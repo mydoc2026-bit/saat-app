@@ -35,7 +35,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <main>
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
-<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۱:۳۰ — تاریخ اور ستارے آسمان سے خودکار (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
+<p class="note" id="ver">نسخہ: ۱۳ دسمبر، رات ۱۲:۰۰ — کارڈ ۱۳ (اپنی حاجت کا عمل) شامل — تاریخ اور ستارے آسمان سے خودکار (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
 <p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ ۷، ۸، ۸ب، ۸ج بھی خود بھرتے ہیں (طالب پہلا، مطلوب دوسرا، متحابہ زائد 220 اور ناقص 284)۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
@@ -174,6 +174,15 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <li>کچھ عرصے بعد دونوں الگ الگ بتائیں کہ تعلق میں کیا بہتر محسوس ہوا؛ کسی پر نتیجہ لازم نہ کریں۔</li>
 </ul>
 <p class="note">اس حصے میں کتاب کے محبت/عطف سے متعلق عنوانات اور صفحات دکھائے جاتے ہیں، مگر ایسے تعویذ، عملیات یا مرحلہ وار نسخے نہیں جو دوسرے شخص کے جذبات پر قابو پانے کا دعویٰ کریں۔ دونوں کی رضامندی کسی عمل کی تاثیر یا نتیجے کی ضمانت نہیں۔</p>
+</section>
+<section class="card" id="haajat">
+<h2>۱۳۔ اپنی حاجت کا عمل — اسمائے حسنیٰ سے (رموزُ الجعفر، باب ۲، نمبر ۱۰ اور ۱۱)</h2>
+<p class="note">کتاب نے یہ طریقہ حاجت مند کے اپنے لیے لکھا ہے: اپنا نام اور ایک اسمِ الٰہی۔ کسی دوسرے کا نام اس میں نہیں آتا، اس لیے یہاں صرف اپنا نام لکھیں۔</p>
+<div class="row"><select id="h13n"></select></div>
+<div class="row"><input id="h13name" placeholder="اپنا نام (مثلاً احمد حسن)"></div>
+<div class="row"><button id="h13b">نقش اور ترتیب بنائیں</button><button id="h13ex">کتاب کی مثال (رزاق، احمد حسن)</button></div>
+<div id="h13r" class="res" hidden></div>
+<p class="note">اثر کی ضمانت میں نہیں دے سکتا؛ یہ کتاب کا بیان ہے۔ حساب (امتزاج، عدد، مربع) کو میں نے کتاب کی مثال سے ملا کر جانچا ہے: رزاق کے ساتھ احمد حسن کا مجموعہ ٹھیک 787 آتا ہے۔</p>
 </section>
 </main>
 <script src="astronomy.min.js"></script><script src="sky.js"></script><script src="lunar.js"></script>
@@ -622,6 +631,7 @@ if($('v1').value&&$('v2').value||$('n1').value&&$('n2').value)setTimeout(autoAll
   if(id==='v1'||id==='v2'){$('n'+id.charAt(1)).value=''}
   clearTimeout(autoT);autoT=setTimeout(autoAll,350)});
 });
+window.__SQ={build:buildSq,show:showSq};
 })();
 </script>
 <script>
@@ -676,6 +686,86 @@ if($('v1').value&&$('v2').value||$('n1').value&&$('n2').value)setTimeout(autoAll
  h+='</tbody></table><p class="note">یہ جدول خود بن جاتی ہے۔ صرف n = 2، 4 اور 7 سے جوڑا بنتا ہے۔ کسی ایک n کا الگ حساب دیکھنا ہو تو اوپر n لکھ کر بٹن دبائیں۔</p>';
  document.getElementById('t4').innerHTML=h;
  var k=document.getElementById('k');if(k&&!k.value){k.value=2;document.getElementById('b4').click()}
+})();
+</script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var AB={'ا':1,'آ':1,'أ':1,'إ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'ة':5,'ه':5,'و':6,'ؤ':6,'ز':7,'ژ':7,'ح':8,'ط':9,'ی':10,'ے':10,'ي':10,'ى':10,'ئ':10,'ک':20,'ك':20,'گ':20,'ل':30,'م':40,'ن':50,'ں':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ڑ':200,'ش':300,'ت':400,'ٹ':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+ /* کتاب کی جدول (ص ۲۹): نام، اسم کے حروف، مقصد، دن (JS: اتوار=0) */
+ var N=[
+  ['کافی','کافی','کفالتِ مہماتِ دنیوی اور تحفظ کے لیے','بدھ',3,111],
+  ['غنی','غنی','برائے دولت','جمعرات',4,1060],
+  ['فتاح','فتاح','فتوحات کے لیے','ہفتہ',6,489],
+  ['رزاق','رزاق','رزق و ملازمت کے لیے','جمعہ',5,308],
+  ['ودود','ودود','محبت و دوستی کے لیے (اپنے لیے، کسی سے زبردستی نہیں)','جمعہ',5,20],
+  ['لطیف','لطیف','افسر یا امراء کی مہربانی کے لیے','جمعرات',4,129],
+  ['واسع','واسع','ترقیِ مرتبہ و ترقیِ رزق کے لیے','بدھ',3,137],
+  ['شہید','شہید','ہیبت اور وقار کے لیے','منگل',2,319],
+  ['شافی','شافی','شفائے امراض کے لیے','بدھ',3,391],
+  ['نعم المولیٰ ونعم النصیر','نعم المولی و نعم النصیر','حاجات میں مدد اور رہنمائی کے لیے','اتوار',0,824]
+ ];
+ function clean(s){return Array.from((s||'').replace(/[ً-ٰٟـۖ-ۭ\s]/g,''))}
+ function lets(s){return clean(s).filter(function(c){return AB[c]})}
+ function sum(a){return a.reduce(function(t,c){return t+AB[c]},0)}
+ function mix(D,Nm){ /* کتاب: اسمِ الٰہی کا ایک حرف، نام کا ایک حرف؛ نام ختم ہو تو اسم کا باقی حصہ پورا */
+  var o=[],i,j;
+  for(i=0;i<Nm.length;i++){o.push(D[i%D.length]);o.push(Nm[i])}
+  j=Nm.length%D.length;if(j>0){for(i=j;i<D.length;i++)o.push(D[i])}
+  return o;
+ }
+ var sel=$('h13n');
+ N.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r[0]+' — '+r[2]+' ('+r[3]+')';sel.appendChild(o)});
+ sel.value=3;
+ function hm(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+ function ll(){var a=parseFloat($('la').value),o=parseFloat($('lo').value);return(isNaN(a)||isNaN(o))?[28.05,69.70]:[a,o]}
+ function nextTimes(dow){
+  if(!(window.Astronomy&&window.SKY))return null;
+  var A=Astronomy,l=ll(),obs=new A.Observer(l[0],l[1],0),now=Date.now(),out=[],k,d0=new Date();
+  d0.setHours(0,0,0,0);
+  for(k=0;k<75&&out.length<3;k++){
+   var st=new Date(d0.getTime()+k*86400000);
+   var sr=A.SearchRiseSet(A.Body.Sun,obs,+1,st,1);if(!sr)continue;
+   var t=sr.date.getTime();if(t<now)continue;
+   if(new Date(t).getDay()!==dow)continue;
+   var ss=A.SearchRiseSet(A.Body.Sun,obs,-1,sr.date,1);
+   var age=SKY.moonInfo(t).ageH/24;
+   var h1=ss?(ss.date.getTime()-t)/12:3600000;
+   out.push({t:t,age:age,ok:age<=14,end:t+h1});
+  }
+  return out;
+ }
+ function build(){
+  var r=$('h13r');r.hidden=false;
+  var it=N[parseInt(sel.value)],raw=$('h13name').value.trim();
+  if(!raw){r.innerHTML='اپنا نام لکھیں۔';return}
+  var D=lets(it[1]),Nm=lets(raw);
+  var dn=sum(D);
+  if(dn!==it[5]){r.innerHTML='<span class="bad">اسم کا عدد '+dn+' آیا مگر کتاب میں '+it[5]+' ہے؛ حساب روک دیا۔</span>';return}
+  if(!Nm.length){r.innerHTML='نام میں ابجد کے حروف نہیں ملے۔';return}
+  var nn=sum(Nm),M=mix(D,Nm),tot=sum(M);
+  var sq=window.__SQ.build(tot,4,0,'k');
+  var h='<b>اسمِ حاجت:</b> '+it[0]+' — عدد '+it[5]+'<br><b>آپ کا نام:</b> '+Nm.join('')+' — عدد '+nn+
+   '<br><b>امتزاج</b> (اسم کا ایک حرف، نام کا ایک حرف، یہاں تک کہ نام کے حروف ختم ہوں اور اسم پورا ہو جائے): <span class="num" style="letter-spacing:2px">'+M.join(' ')+'</span>'+
+   '<br><b>امتزاج کا کل عدد:</b> '+tot+'<br><br><b>نقش (میزان '+tot+')</b> — اس کے اوپر امتزاج کے حروف لکھیں:<br>'+window.__SQ.show(sq,4);
+  h+='<hr><b>کتاب کی ہدایت:</b><br>• دو نقش لکھیں۔ ایک طالب اپنے پاس رکھے (باندھے)، دوسرا گھر میں کسی بھاری چیز کے نیچے دبا دے۔'+
+   '<br>• عروجِ ماہ میں (نئے چاند کے پہلے ۱۴ دن)، <b>'+it[3]+'</b> کے دن، طلوعِ آفتاب پر ساعتِ اول میں، زعفران سے لکھے۔ خوشبو کا بخور کرے۔'+
+   '<br>• ہر روز <b>'+tot+'</b> مرتبہ '+(it[0].indexOf(' ')<0?'یا '+it[0]:it[0])+' پڑھے۔';
+  var nt=nextTimes(it[4]);
+  if(nt&&nt.length){
+   h+='<hr><b>اگلے موزوں اوقات</b> (آپ کے مقام کے طلوعِ آفتاب سے، آسمانی حساب):';
+   nt.forEach(function(x){
+    h+='<br>'+new Date(x.t).toLocaleDateString('ur-PK',{weekday:'long',day:'numeric',month:'long'})+' — ساعتِ اول '+hm(x.t)+' سے '+hm(x.end)+' تک — چاند کی عمر '+x.age.toFixed(1)+' دن '+(x.ok?'<span class="ok">✔ عروجِ ماہ</span>':'<span class="bad">✘ عروج میں نہیں</span>');
+   });
+   h+='<br><span class="note">فہرست میں ✘ والا دن بھی آ سکتا ہے؛ اسے چھوڑ کر ✔ والا لیں۔</span>';
+  }
+  h+='<hr><b>اگر اثر نہ ہو (کتاب، نمبر ۱۱):</b><br>• پہلے عمل کے بعد کچھ دن گزر جائیں اور اثر ظاہر نہ ہو تو نام اور اسم کے حروف کو ملفوظی (الف، با، تا کی طرح) لکھ کر ان کے اعداد سے دوسرا نقش بنائے اور اتنی ہی تعداد میں اسم پڑھے۔ <span class="note">(کتاب نے ملفوظی حروف کے ناموں کی جدول یہاں نہیں دی، اس لیے یہ حساب میں نے نہیں جوڑا۔)</span>'+
+   '<br>• پھر بھی اثر نہ ہو تو اسم پر الحاح بڑھائے؛ کتاب کی مثال میں رزاق (۴ حروف) پر روزانہ ۴۰۰۰ بار ہے (یہ مثال ہے، قاعدہ نہیں لکھا)، روزانہ بخور، اور پہلے والے دونوں نقش پاس رہیں۔'+
+   '<br>• دکان کی ترقی: ایک نقش دکان میں لٹکائے، دوسرا اپنے پاس رکھے۔ ملازمت یا کشائشِ رزق: ایک نقش گھر میں لٹکائے، دوسرا اپنے پاس۔';
+  r.innerHTML=h;
+ }
+ $('h13b').onclick=build;
+ $('h13ex').onclick=function(){sel.value=3;$('h13name').value='احمد حسن';build()};
 })();
 </script>
 </body>
