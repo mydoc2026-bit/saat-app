@@ -96,6 +96,14 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <p class="note">کتاب (صفحہ 33) کے مطابق دونوں گروہوں میں اختلاف ہے۔ یہاں صرف 3، 4 اور 5 کے نقش بنتے ہیں۔</p>
 </section>
 <section class="card">
+<h2>۷ب۔ "عددِ معین" کی کتابی مثالیں (صفحہ 38 تا 40)</h2>
+<p class="note">کتاب کہتی ہے کہ طالب و مطلوب کے ناموں کا مجموعہ "عددِ معین" ہے، پھر اس میں سے "عددِ طرح" نکال کر باقی کو تقسیم کرتے ہیں۔ نیچے وہ مثالیں ہیں جن کی پہلی قطار میں نے کتاب کے نقش سے ملا کر دیکھی۔ بٹن دبائیں تو اوپر خانہ ۷ میں وہی نقش بنے گا۔</p>
+<div class="row"><button type="button" id="ex1">صفحہ 39: میزان 1195، 5×5، قدم 2 (طرح 120)</button></div>
+<div class="row"><button type="button" id="ex2">صفحہ 40: میزان 580، 4×4، قدم 2 (طرح 60)</button></div>
+<div class="row"><button type="button" id="ex3">صفحہ 40: میزان 624، 4×4، قدم 4 (طرح 120)</button></div>
+<p class="note">کتاب کی چوتھی مثال (میزان 494، فرد الزوج) کی ترتیب اس چال سے مختلف ہے، اس لیے وہ یہاں نہیں ڈالی۔ اعداد کی "قسم" پہچاننے کا قاعدہ بھی کتاب کی مثالوں میں پوری طرح ایک سا نہیں بیٹھتا، اس لیے میں نے اسے خود بنا کر نہیں ڈالا۔</p>
+</section>
+<section class="card">
 <h2>۸۔ لوحِ مزدوجات، چار اعداد (صفحہ 34 تا 37)</h2>
 <p class="note">پہلے خانے میں طالب، زائد، ناقص اور مطلوب کے اعداد آتے ہیں، قدم 2 رہتا ہے۔</p>
 <div class="row"><input id="p81" type="number" inputmode="numeric" placeholder="طالب" value="110"><input id="p82" type="number" inputmode="numeric" placeholder="مطلوب" value="92"></div>
@@ -332,7 +340,7 @@ $('b5').onclick=function(){
  var n=parseInt($('m5').value),r=$('r5');r.hidden=false;
  if(!n||n<2||n>100000000){r.innerHTML='2 سے بڑا عدد لکھیں۔';return}
  var dv=divisors(n),s=aliq(n),cls=s===n?'عددِ تام':(s>n?'عددِ زائد':'عددِ ناقص');
- var h=fmt(n)+' : <b>'+cls+'</b><br>اجزا: '+dv.map(fmt).join(' + ')+' = '+fmt(s)+'<br>';
+ var h=fmt(n)+' : <b>'+cls+'</b><br><span class="note">کتاب (صفحہ 11) کے مطابق اجزائے صحیحہ کا مجموعہ اس کا "معشوق" ہے: '+fmt(s)+'</span><br>اجزا: '+dv.map(fmt).join(' + ')+' = '+fmt(s)+'<br>';
  if(dv.length>1){
   h+='<table><thead><tr><th>حصہ</th><th>مقدار</th></tr></thead><tbody>';
   divisors(n).concat(n>1?[n]:[]).filter(function(v){return v>1}).forEach(function(d){
@@ -521,6 +529,9 @@ $('bs').onclick=function(){
   r.innerHTML=h;
  },30);
 };
+$('ex1').onclick=function(){$('s7').value=1195;$('n7').value='5';$('d7').value='2';$('w7').value='k';$('b7').click()};
+$('ex2').onclick=function(){$('s7').value=580;$('n7').value='4';$('d7').value='2';$('w7').value='k';$('b7').click()};
+$('ex3').onclick=function(){$('s7').value=624;$('n7').value='4';$('d7').value='4';$('w7').value='k';$('b7').click()};
 $('b7s').onclick=function(){$('s7').value=126;$('n7').value='4';$('d7').value='0';$('w7').value='k';$('b7').click();$('r7').insertAdjacentHTML('beforeend','<br><span class="note">کتاب صفحہ 44: نقش ساعات کا پہلا خانہ 24 اور آخری 39۔</span>')};
 })();
 </script>
