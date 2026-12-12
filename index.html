@@ -93,6 +93,15 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
   <details><summary class="mute">صفحات (75 تا 122)</summary><div class="chips" id="spg" style="margin-top:6px"></div></details>
 </div>
 
+
+<div class="card" id="rjCard">
+  <h2>📕 رموزُ الجعفر — کاش البرنی (دہلی، ۱۴۱۱ھ)</h2>
+  <div class="mute">پوری کتاب کے سب 199 صفحے اصل اسکین کی شکل میں، کوئی صفحہ چھوٹا نہیں۔ صفحہ نمبر یہاں اسکین کی ترتیب کے ہیں (صفحہ 1 سرورق، 2 ٹائٹل، 3 فہرستِ ابواب)۔ بیچ کتاب میں چھپا ہوا نمبر عموماً اسکین نمبر سے ایک زیادہ ہے (اسکین 100 = چھپا 101)۔</div>
+  <div class="row" style="margin:6px 0"><button class="gold" id="rjgo1">📖 سرورق</button><button id="rjgo3">📑 فہرستِ ابواب</button><input id="rjnum0" inputmode="numeric" placeholder="صفحہ" style="width:70px"><button id="rjgo0">جائیں</button></div>
+  <div id="rjchips"></div>
+  <div class="row" style="margin-top:6px"><button id="rjall">⬇ سب 199 صفحے آف لائن محفوظ کریں</button><span class="mute" id="rjmsg"></span></div>
+</div>
+
 <div class="card">
   <h2>کتاب میں تلاش</h2>
   <input class="wide" id="q" placeholder="لفظ لکھیں: مثلاً سفر، نکاح، بیماری، چوری…">
@@ -120,6 +129,18 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
     <div id="stitle" style="flex:1;font-size:.82rem;color:var(--gold)"></div>
   </div>
   <div id="sbody"><img id="simg" alt=""><div class="stx" id="stext"></div></div>
+</div>
+
+
+<div id="rjv" style="position:fixed;inset:0;background:#000;z-index:9;display:none;flex-direction:column">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px;background:#111826">
+    <button id="rjclose">✕ بند</button>
+    <button id="rjnext">◀ اگلا</button><button id="rjprev">پچھلا ▶</button>
+    <input id="rjnum" inputmode="numeric" style="width:64px"><button id="rjgo">جائیں</button>
+    <button id="rjz">🔍 ×1</button>
+    <div id="rjtitle" style="flex:1;font-size:.82rem;color:var(--gold)"></div>
+  </div>
+  <div id="rjscroll" style="flex:1;overflow:auto;background:#222"><img id="rjimg" alt="" style="width:100%;display:block;background:#fff"></div>
 </div>
 
 <div id="viewer">
@@ -323,6 +344,40 @@ function initChap(){
     $("cmsg").textContent="مکمل ✓";
   };
 }
+// ---------- رموزُ الجعفر (book 3) ----------
+const RJ_N=199;let rp=1,rz=1;
+const rn=n=>String(n).padStart(3,"0");
+function rjShow(p){
+  rp=Math.max(1,Math.min(RJ_N,p));
+  $("rjv").style.display="flex";
+  $("rjimg").src="r/r"+rn(rp)+".webp";$("rjimg").style.width=(100*rz)+"%";
+  $("rjnum").value=rp;$("rjtitle").textContent="رموزُ الجعفر — صفحہ "+rp+" / "+RJ_N+(rp>=5?" (چھپا "+(rp+1)+")":"");
+  $("rjscroll").scrollTop=0;
+  try{localStorage.setItem("saat_rj",rp)}catch(e){}
+  [rp-1,rp+1].forEach(n=>{if(n>=1&&n<=RJ_N){const i=new Image();i.src="r/r"+rn(n)+".webp"}});
+}
+$("rjclose").onclick=()=>$("rjv").style.display="none";
+$("rjnext").onclick=()=>rjShow(rp+1);$("rjprev").onclick=()=>rjShow(rp-1);
+$("rjgo").onclick=()=>rjShow(parseInt($("rjnum").value)||rp);
+$("rjz").onclick=()=>{rz=rz>=3?1:rz+1;$("rjz").textContent="🔍 ×"+rz;$("rjimg").style.width=(100*rz)+"%"};
+$("rjgo1").onclick=()=>rjShow(1);$("rjgo3").onclick=()=>rjShow(3);
+$("rjgo0").onclick=()=>rjShow(parseInt($("rjnum0").value)||1);
+document.addEventListener("keydown",e=>{if($("rjv").style.display==="flex"){if(e.key==="ArrowLeft")rjShow(rp+1);if(e.key==="ArrowRight")rjShow(rp-1);if(e.key==="Escape")$("rjclose").click()}});
+(function(){
+  let h="";
+  for(let a=1;a<=RJ_N;a+=20){const b=Math.min(a+19,RJ_N);
+    h+=`<details><summary class="mute">صفحات ${a} تا ${b}</summary><div class="chips" style="margin:6px 0">`;
+    for(let p=a;p<=b;p++)h+=`<span class="chip" data-p="${p}">${p}</span>`;
+    h+="</div></details>";}
+  $("rjchips").innerHTML=h;
+  $("rjchips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>rjShow(+c.dataset.p));
+  $("rjall").onclick=async()=>{
+    if(!("caches" in window)){$("rjmsg").textContent="اس براؤزر میں آف لائن محفوظ نہیں ہو سکتا۔";return}
+    const c=await caches.open("saat-img-v1");let n=0,bad=0;
+    for(let k=1;k<=RJ_N;k++){try{await c.add("r/r"+rn(k)+".webp")}catch(e){bad++}n++;$("rjmsg").textContent=n+" / "+RJ_N}
+    $("rjmsg").textContent=bad?("مکمل، مگر "+bad+" صفحے نہیں آئے؛ دوبارہ دبائیں"):"مکمل ✓ سب 199 صفحے محفوظ";
+  };
+})();
 // ---------- init ----------
 $("topics").innerHTML=TOPICS.map((t,i)=>`<span class="chip" data-i="${i}">${i+1}. ${t}</span>`).join("");
 $("topics").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{topicSel=+c.dataset.i;markTopic();drawTopic()});
