@@ -35,6 +35,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <main>
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
+<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۰:۳۵ (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
 <p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ ۷، ۸، ۸ب، ۸ج بھی خود بھرتے ہیں (طالب پہلا، مطلوب دوسرا، متحابہ زائد 220 اور ناقص 284)۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
@@ -606,6 +607,7 @@ function pickTarh(a,b,z,pre,btn,rid){
  var r=$(rid);
  if(found)r.innerHTML='<span class="note">عددِ طرح '+$(pre+'84').value+' خود چنا گیا (کتاب کے مطابق عامل چنتا ہے؛ یہاں وہ جو باقی کو 4 پر پورا بانٹے اور کوئی عدد نہ دہرائے)۔</span><br>'+r.innerHTML;
 }
+if($('v1').value&&$('v2').value||$('n1').value&&$('n2').value)setTimeout(autoAll,300);
 ['n1','n2','v1','v2'].forEach(function(id){
  $(id).addEventListener('input',function(){
   if(id==='v1'||id==='v2'){$('n'+id.charAt(1)).value=''}
