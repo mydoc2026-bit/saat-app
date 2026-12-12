@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1420">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>آسمان آج — چاند، ستارے اور نظرات</title>
+<style>
+:root{--bg:#0f1420;--card:#18202f;--ink:#eef1f7;--mute:#9aa6bd;--gold:#e8c26a;--line:#2a3550;--sa:#7fd49a;--na:#f09a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;line-height:2.1;padding:12px;max-width:680px;margin-inline:auto}
+h1{font-size:1.2rem;margin:2px 0 8px;color:var(--gold)}
+h2{font-size:1.02rem;margin:4px 0;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.mute{color:var(--mute);font-size:.82rem}
+.warn{color:#f0b27a;font-size:.84rem}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select,input,button{font-family:inherit;font-size:.92rem;background:#0f1522;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+button{background:#25324d;cursor:pointer}
+button.gold{background:#6b5520;border-color:var(--gold)}
+.t{direction:ltr;unicode-bidi:plaintext;font-family:system-ui,sans-serif;display:inline-block}
+.big{font-size:1.5rem;color:var(--gold);line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:2px 5px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--mute);font-weight:normal;font-size:.8rem}
+.sa{color:var(--sa)}.na{color:var(--na)}
+.asp{border-bottom:1px solid var(--line);padding:4px 0}
+.asp b{font-weight:normal;font-size:1.02rem}
+.tag{font-size:.78rem;padding:0 8px;border-radius:12px;border:1px solid var(--line);margin-inline-start:6px}
+.bk{white-space:pre-wrap;background:#121a29;border-radius:10px;padding:6px 10px;font-size:.95rem;line-height:2.2;margin:4px 0}
+details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
+#pv{position:fixed;inset:0;background:#000;z-index:60;display:none;flex-direction:column}
+#pv .bar{display:flex;gap:6px;align-items:center;padding:6px;background:#111826}
+#pv .sc{flex:1;overflow:auto;background:#222}
+#pv img{display:block;width:100%;background:#fff}
+</style>
+<style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style>
+</head>
+<body><div class="swb"><a href="index.html">⏳ ساعات (پہلا نظام)</a><a href="hisab.html">🧮 حساب کیلکولیٹر</a><a href="asman.html" class="on">🌙 آسمان آج</a></div>
+<h1>🌙 آسمان آج — چاند، ستارے، نظرات</h1>
+
+<div class="card">
+  <div class="row"><span class="mute">وقت:</span><b class="t" id="clock"></b><button id="live" class="gold">⏱ ابھی کا وقت</button></div>
+  <div class="row" style="margin-top:4px"><span class="mute">کوئی اور وقت دیکھیں:</span><input type="datetime-local" id="dt" style="direction:ltr"><button id="dtgo">دکھائیں</button></div>
+  <div class="mute" id="loc"></div>
+  <div class="mute">حساب فون کے اندر ہی ہوتا ہے (انٹرنیٹ نہیں چاہیے)۔ ہر 15 سیکنڈ بعد خود تازہ ہوتا ہے۔ ستاروں کی جگہ آسمانی حساب (astronomy-engine) سے، سیکنڈ کے درجے تک۔</div>
+</div>
+
+<div class="card" id="moon"></div>
+<div class="card" id="hijri"></div>
+<div class="card"><h2>⭐ ستاروں کی جگہ — مغربی اور ہندی</h2><div id="planets"></div>
+  <div class="mute" id="ayn"></div></div>
+<div class="card"><h2>🔗 اس وقت کی نظرات</h2>
+  <div class="row"><label class="mute">فاصلہ حد (درجے):</label><select id="orb"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>8</option></select>
+  <label class="mute"><input type="checkbox" id="outer"> یورینس و نپچون بھی</label></div>
+  <div class="mute">نظر کا زاویہ برج سے نہیں، ستاروں کے درمیان درجوں کے فاصلے سے بنتا ہے، اس لیے مغربی اور ہندی دونوں میں نظرات ایک جیسی ہیں؛ فرق صرف برج کے نام میں ہے۔</div>
+  <div id="asps"></div></div>
+<div class="card"><details><summary>📖 کتاب کے صفحے کھولیں</summary><div class="row" id="pgs" style="margin-top:6px"></div></details></div>
+<div class="warn">یہ حساب آسمان کی اصل جگہ ہے۔ سعد/نحس اور عمل کا حکم صرف کتاب کا ہے؛ جہاں کتاب میں بات نہیں، وہاں "کتاب میں نہیں" لکھا آتا ہے۔</div>
+
+<div id="pv"><div class="bar"><button id="pvx">✕ بند</button><span id="pvt" class="mute"></span></div><div class="sc"><img id="pvi" alt=""></div></div>
+
+<script src="astronomy.min.js"></script>
+<script src="sky.js"></script>
+<script src="book.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const S=SKY,B=SKYBOOK;
+const pn3=n=>String(n).padStart(3,"0");
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function place(){
+  let la=28.05,lo=69.69,txt="محفوظ لوکیشن نہیں ملی، داہرکی کے قریب کا مقام لیا";
+  try{const g=JSON.parse(lsGet("saat_gps")||"null");if(g){la=g[0];lo=g[1];txt="مقام: آپ کی آخری لوکیشن"}}catch(e){}
+  const pnm=lsGet("saat_place");if(pnm)txt="📍 "+pnm;
+  return{la,lo,txt};
+}
+let OVR=null;
+function nowMs(){return OVR!==null?OVR:Date.now()}
+const f2=n=>String(n).padStart(2,"0");
+function fT(ms){if(ms==null)return "—";const d=new Date(ms);return d.getDate()+"/"+(d.getMonth()+1)+" "+f2(d.getHours())+":"+f2(d.getMinutes())}
+function fHM(ms){const d=new Date(ms);return f2(d.getHours())+":"+f2(d.getMinutes())}
+function dur(h){const a=Math.abs(h),H=Math.floor(a),M=Math.round((a-H)*60);return H+" گھنٹے "+M+" منٹ"}
+function pgBtn(key){const p=B.pages[key];return `<button data-pg="${p[0]}" data-t="${p[1]}">📖 ${p[1]}</button>`}
+function openPg(q,t){$("pvi").src="q/q"+pn3(q)+".webp";$("pvt").textContent=t||"";$("pv").style.display="flex"}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(b)openPg(+b.dataset.pg,b.dataset.t)});
+$("pvx").onclick=()=>$("pv").style.display="none";
+$("pgs").innerHTML=Object.keys(B.pages).map(pgBtn).join("");
+
+function sgn(b){return b.sa?"sa":"na"}
+function render(){
+  const ms=nowMs(),P=place();
+  $("clock").textContent=new Date(ms).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  $("loc").textContent=P.txt+(OVR!==null?" · ⚠ آپ نے اپنا وقت چنا ہے":"");
+  const st=S.state(ms),mo=S.moonInfo(ms);
+  const moon=st.bodies[1],sun=st.bodies[0];
+  /* چاند */
+  const bw=S.bounds("Moon",ms,false,3600e3,80),bh=S.bounds("Moon",ms,true,3600e3,80);
+  const mans=S.MANSIONS[mo.mansion];
+  let h=`<h2>🌙 چاند ابھی</h2>
+   <div class="big">مغربی: قمر در ${moon.west.name} <span class="t" style="font-size:1rem">${S.fmtDeg(moon.west.deg)}</span></div>
+   <div class="mute">ہندی: قمر در <b style="color:var(--ink)">${moon.hind.name}</b> <span class="t">${S.fmtDeg(moon.hind.deg)}</span></div>
+   <table>
+   <tr><td>مغربی برج میں آیا / نکلے گا</td><td class="t">${fT(bw.enter)} → ${fT(bw.leave)}</td></tr>
+   <tr><td>ہندی برج میں آیا / نکلے گا</td><td class="t">${fT(bh.enter)} → ${fT(bh.leave)}</td></tr>
+   <tr><td>منزلِ قمر (28 منازل، مغربی حساب پر)</td><td>${mans}</td></tr>
+   <tr><td>قمری تاریخ (حساب، 1 تا 30)</td><td class="t">${mo.qdate}</td></tr>
+   <tr><td>چاند کی عمر (نئے چاند سے)</td><td>${dur(mo.ageH)}</td></tr>
+   <tr><td>روشن حصہ</td><td class="t">${(mo.illum*100).toFixed(1)}%</td></tr>
+   <tr><td>پچھلا / اگلا نیا چاند</td><td class="t">${fT(mo.lastNew)} / ${fT(mo.nextNew)}</td></tr>
+   <tr><td>رفتار</td><td class="t">${moon.speed.toFixed(2)}°/دن</td></tr></table>`;
+  const scorpW=moon.west.name==="عقرب",scorpH=moon.hind.name==="عقرب";
+  if(scorpW||scorpH){h+=`<div class="warn">⚠ قمر در عقرب (${scorpW&&scorpH?"دونوں حساب":scorpW?"مغربی حساب":"ہندی حساب"} میں)۔ کتاب کا اپنا جملہ:</div><div class="bk">${B.moonRule}</div>`}
+  h+=`<div class="row" style="margin-top:4px">${pgBtn("moon")}${pgBtn("bur")}${pgBtn("nahs")}</div>`;
+  $("moon").innerHTML=h;
+  /* تاریخ */
+  const si=S.sighting(ms,P.la,P.lo);
+  const off=+(lsGet("sky_hoff")||0);
+  let base=new Date(ms);if(si&&ms>si.sunset)base=new Date(ms+864e5);
+  base=new Date(base.getTime()+off*864e5);
+  let hj="—";
+  try{const fm=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric"});
+    if(fm.resolvedOptions().calendar.indexOf("islamic")>=0)hj=fm.format(base);}catch(e){}
+  let hh=`<h2>📅 اسلامی تاریخ اور نیا چاند</h2>
+   <div class="big t" style="direction:rtl">${hj}</div>
+   <div class="row"><span class="mute">آپ کا فرق (اعلانِ رویت کے مطابق):</span><button id="hm">−1</button><b class="t">${off>0?"+":""}${off}</b><button id="hp">+1</button></div>
+   <div class="mute">یہ تاریخ سعودی ام القریٰ جنتری کا حوالہ ہے اور غروب کے بعد اگلا دن مانتی ہے۔ پاکستان میں مہینہ رویتِ ہلال کمیٹی کے اعلان سے شروع ہوتا ہے، جو حساب سے 100% نہیں نکالا جا سکتا؛ اس لیے ±1 کا بٹن اعلان کے مطابق خود ٹھیک کریں (یاد رہتا ہے)۔</div>`;
+  if(si){
+    hh+=`<table><tr><td>آج غروبِ آفتاب</td><td class="t">${fHM(si.sunset)}</td></tr>`;
+    if(!si.born){hh+=`<tr><td colspan="2">غروب تک نیا چاند پیدا ہی نہیں ہوا (پیدائش: <span class="t">${fT(si.conj)}</span>)، آج شام نظر نہیں آ سکتا۔</td></tr>`}
+    else if(si.ageH>72){hh+=`<tr><td colspan="2" class="mute">غروب پر چاند کی عمر ${dur(si.ageH)} ہے؛ نیا ہلال دیکھنے کا سوال آج نہیں بنتا۔</td></tr>`}
+    else{
+      const Z={A:["ننگی آنکھ سے نظر آنے کا قوی امکان","sa"],B:["ممکن ہے ننگی آنکھ سے، آسمان بہت صاف ہو (دوربین بہتر)",""],C:["صرف دوربین سے نظر آ سکتا ہے",""],D:["دوربین سے بھی نظر نہیں آ سکتا","na"],D0:["غروب پر چاند افق سے نیچے ہے","na"]}[si.zone];
+      hh+=`<tr><td>نئے چاند کی پیدائش</td><td class="t">${fT(si.conj)}</td></tr>
+      <tr><td>غروب پر چاند کی عمر</td><td>${dur(si.ageH)}</td></tr>
+      <tr><td>غروب پر چاند کی بلندی</td><td class="t">${si.alt.toFixed(1)}°</td></tr>
+      <tr><td>سورج سے زاویائی دوری</td><td class="t">${si.arcl.toFixed(1)}°</td></tr>
+      <tr><td>چاند کتنی دیر بعد ڈوبے گا</td><td>${si.lagMin==null?"—":Math.round(si.lagMin)+" منٹ"}</td></tr>
+      <tr><td>اندازہ (عودہ پیمانہ)</td><td class="${Z[1]}">${Z[0]}</td></tr>`;
+    }
+    hh+="</table>";
+  }
+  $("hijri").innerHTML=hh;
+  const hm=$("hm"),hp=$("hp");
+  if(hm){hm.onclick=()=>{lsSet("sky_hoff",String(off-1));render()};hp.onclick=()=>{lsSet("sky_hoff",String(off+1));render()}}
+  /* ستارے */
+  let ph=`<table><tr><th>ستارہ</th><th>مغربی</th><th>ہندی</th></tr>`;
+  st.bodies.forEach(b=>{
+    ph+=`<tr><td class="${sgn(b)}">${b.n}${b.retro?" ℞":""}</td><td>${b.west.name} <span class="t">${S.fmtDeg(b.west.deg)}</span></td><td>${b.hind.name} <span class="t">${S.fmtDeg(b.hind.deg)}</span></td></tr>`;
+  });
+  $("planets").innerHTML=ph+"</table><div class='mute'>سبز = کتاب میں سعد ستارہ؛ سرخ = نحس ستارہ (کتاب: شمس، قمر، عطارد، زہرہ، مشتری سعد؛ مریخ، زحل، یورینس، نپچون نحس)۔ ℞ = رجعت (الٹی چال)۔</div>";
+  $("ayn").textContent="ہندی حساب: لاہری (چِترا پکشا) اینامَنش "+S.fmtDeg(st.ayan)+" مغربی درجوں سے گھٹا کر۔ کتاب کے مطابق کون سا برج مانا جائے، یہ ابھی طے نہیں، اس لیے دونوں دکھائے ہیں۔";
+  /* نظرات */
+  const orb=+$("orb").value,outer=$("outer").checked;
+  let as=S.aspects(ms,orb,st).filter(a=>outer||(a.ai<7&&a.bi<7));
+  let ah="";
+  if(!as.length)ah=`<div class="mute">اس حد میں کوئی نظر نہیں۔</div>`;
+  as.forEach(a=>{
+    const good=(a.asp.id==="tasdis"||a.asp.id==="tathlith"),bad=(a.asp.id==="tarbi"||a.asp.id==="muqabila");
+    let kind="";
+    if(a.asp.id==="qiran"){
+      if(a.a.sa&&a.b.sa)kind=["سعد (کتاب: سعد کا قران سعد)","sa"];
+      else if(!a.a.sa&&!a.b.sa)kind=["نحس (کتاب: نحس کا قران نحس)","na"];
+      else kind=["کتاب میں سعد/نحس مخلوط قران کا حکم نہیں","" ];
+    }else if(a.asp.id==="tasdis")kind=["سعدِ اصغر","sa"];
+    else if(a.asp.id==="tathlith")kind=["کامل دوستی کی نظر","sa"];
+    else if(a.asp.id==="tarbi")kind=["نحسِ اصغر","na"];
+    else kind=["نحسِ اکبر","na"];
+    const key=a.ai+"-"+a.bi;
+    let bk="";
+    if(a.asp.id==="qiran"){const q=B.qir[key];bk=q?`<b>قرانات (کتاب):</b> ${q}`:"قرانات کی کتابی فہرست میں اس جوڑے کا ذکر نہیں۔"}
+    else{const p=B.pair[key];bk=p?`<b>کتاب کے جدول سے:</b> ${good?p[0]:p[1]}`:"کتاب کے جوڑوں والے جدول میں اس جوڑے کا ذکر نہیں۔"}
+    const when=a.exact==null?"":(a.applying?" · کامل ہو گی: ":" · کامل ہوئی تھی: ")+`<span class="t">${fT(a.exact)}</span>`;
+    ah+=`<div class="asp"><b class="${a.a.sa&&a.b.sa?"sa":""}">${a.a.n} ⟷ ${a.b.n}: ${a.asp.n}</b><span class="tag ${kind[1]}">${kind[0]}</span><br>
+     <span class="mute">فرق <span class="t">${a.orb.toFixed(2)}°</span> · ${a.orb<0.1?"تقریباً کامل":a.applying?"بن رہی ہے":"ہٹ رہی ہے"}${when}</span>
+     <details><summary>کتاب کا متن</summary><div class="bk">${B.asp[a.asp.n]||""}</div><div class="bk">${bk}</div></details></div>`;
+  });
+  ah+=`<div class="row" style="margin-top:6px">${pgBtn("n1")}${pgBtn("n2")}${pgBtn("n3")}${pgBtn("n4")}</div>`;
+  $("asps").innerHTML=ah;
+}
+$("orb").onchange=render;$("outer").onchange=render;
+$("live").onclick=()=>{OVR=null;render()};
+$("dtgo").onclick=()=>{const v=$("dt").value;if(v){OVR=new Date(v).getTime();render()}};
+render();
+setInterval(()=>{if(OVR===null)render()},15000);
+setInterval(()=>{if(OVR===null)$("clock").textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})},1000);
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+</script>
+</body>
+</html>
