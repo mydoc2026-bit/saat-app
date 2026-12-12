@@ -36,7 +36,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
-<p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ (۷ سے آگے) اس سے نہیں بھرتے۔</p>
+<p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ ۷، ۸، ۸ب، ۸ج بھی خود بھرتے ہیں (طالب پہلا، مطلوب دوسرا، متحابہ زائد 220 اور ناقص 284)۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
 <button id="b1">حساب لگائیں</button>
 <div id="r1" class="res" hidden></div>
@@ -584,6 +584,27 @@ function autoAll(){
  x.hidden=false;
  x.innerHTML='<b>مطلوب ('+fmt(b)+')</b><br>'+fmt(b)+' : <b>عددِ '+clsOf(b)+'</b><br>اجزا: '+(dv.length>1?dv.map(fmt).join(' + ')+' = '+fmt(sb):'یہ مفرد عدد ہے')+'<br><span class="note">پہلا عدد طالب ہے اور دوسرا مطلوب۔</span>';
  $('a6').value=a;$('c6').value=b;$('b6').click();
+ /* آگے کے کارڈ: طالب=a، مطلوب=b، متحابہ زائد 220 اور ناقص 284 */
+ var S4=a+b+220+284;
+ $('s7').value=S4;$('n7').value='4';$('d7').value='0';$('w7').value='k';$('b7').click();
+ var r7=$('r7');r7.innerHTML='<span class="note">میزان = طالب '+a+' + مطلوب '+b+' + 220 + 284 = '+S4+' ، 4×4 ، قدم خودکار</span><br>'+r7.innerHTML;
+ $('p81').value=a;$('p82').value=b;$('p83').value=220;$('p84').value=284;$('b8').click();
+ pickTarh(a,b,220,'q','b8b','r8b');
+ pickTarh(a,b,284,'u','b8c','r8c');
+ $('b9t').click();
+}
+function pickTarh(a,b,z,pre,btn,rid){
+ var S=a+b+z,c=Math.ceil(S*0.41/4)*4,found=false;
+ for(var k=0;k<200&&!found;k++){
+  [c+4*k,c-4*k].forEach(function(left){
+   if(found||left<4||left>=S)return;
+   $(pre+'81').value=a;$(pre+'82').value=b;$(pre+'83').value=z;$(pre+'84').value=S-left;
+   $(btn).click();
+   if($(rid).innerHTML.indexOf('class="bad"')<0)found=true;
+  });
+ }
+ var r=$(rid);
+ if(found)r.innerHTML='<span class="note">عددِ طرح '+$(pre+'84').value+' خود چنا گیا (کتاب کے مطابق عامل چنتا ہے؛ یہاں وہ جو باقی کو 4 پر پورا بانٹے اور کوئی عدد نہ دہرائے)۔</span><br>'+r.innerHTML;
 }
 ['n1','n2','v1','v2'].forEach(function(id){
  $(id).addEventListener('input',function(){
