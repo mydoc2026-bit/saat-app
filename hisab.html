@@ -120,6 +120,14 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div id="r8b" class="res" hidden></div>
 </section>
 <section class="card">
+<h2>۸ج۔ لوحِ محب، تین اعداد (صفحہ 35)</h2>
+<p class="note">اسی "پہلے اصول" کا دوسرا لوح۔ اس میں طالب کا عدد اور متحابہ کا ناقص عدد آتے ہیں۔ میزان = طالب + مطلوب + ناقص۔ قدم 2۔</p>
+<div class="row"><input id="u81" type="number" inputmode="numeric" placeholder="طالب" value="110"><input id="u82" type="number" inputmode="numeric" placeholder="مطلوب" value="92"></div>
+<div class="row"><input id="u83" type="number" inputmode="numeric" placeholder="ناقص" value="284"><input id="u84" type="number" inputmode="numeric" placeholder="عددِ طرح" value="294"></div>
+<button id="b8c">لوح بنائیں</button>
+<div id="r8c" class="res" hidden></div>
+</section>
+<section class="card">
 <h2>۹۔ ایامِ فارغہ و ملانہ (صفحہ 19)</h2>
 <input id="d9" type="number" inputmode="numeric" placeholder="قمری تاریخ (1 سے 30)" min="1" max="30">
 <div class="row"><button id="b9">دیکھیں</button><button id="b9t">آج کی قمری تاریخ</button></div>
@@ -442,6 +450,16 @@ $('b8b').onclick=function(){
  var x1=left/4,g=twoKeys(S,m,z,x1,2);
  var h='میزان = '+fmt(t)+' + '+fmt(m)+' + '+fmt(z)+' = '+fmt(S)+'<br>باقی = '+fmt(S)+' − '+fmt(tr)+' = '+fmt(left)+' ، چوتھائی = '+fmt(x1)+'<br>دوروں کے پہلے عدد: '+g.xs.map(fmt).join('، ')+'<br>'+sqHtml(g,[m,z])+(g.dup?'<br><span class="bad">کچھ عدد دہرائے گئے، طرح بدل کر دیکھیں</span>':'');
  h+='<br><span class="note">کتاب کی مثال (110، 92، 220، طرح 250) میں یہی نقش بنتا ہے، میں نے ہر خانہ کتاب سے ملا کر دیکھا۔ کتاب کا بیان: لوح اس طرح تیار ہوتا ہے۔ میں اس کے اثر کی تصدیق نہیں کر سکتا۔</span>';
+ r.innerHTML=h;
+};
+$('b8c').onclick=function(){
+ var t=parseInt($('u81').value),m=parseInt($('u82').value),z=parseInt($('u83').value),tr=parseInt($('u84').value),r=$('r8c');r.hidden=false;
+ if(!t||!m||!z||isNaN(tr)){r.innerHTML='چاروں خانے بھریں۔';return}
+ var d=2,S=t+m+z,left=S-tr;
+ if(left<4||left%4!==0){r.innerHTML='میزان '+fmt(S)+' میں سے طرح نکالنے پر باقی '+fmt(left)+' بچتا ہے، جو 4 پر پورا تقسیم نہیں ہوتا۔ طرح بدلیں۔';return}
+ var x2=left/4,x3=t-2*d,x4=z-d,x1=S-6*d-x2-x3-x4,g=makeRounds([x1,x2,x3,x4],d);
+ var h='میزان = '+fmt(t)+' + '+fmt(m)+' + '+fmt(z)+' = '+fmt(S)+'<br>باقی = '+fmt(S)+' − '+fmt(tr)+' = '+fmt(left)+' ، چوتھائی = '+fmt(x2)+'<br>دوروں کے پہلے عدد: '+g.xs.map(fmt).join('، ')+'<br>'+sqHtml(g,[t,z])+(g.dup?'<br><span class="bad">کچھ عدد دہرائے گئے، طرح بدل کر دیکھیں</span>':'');
+ h+='<br><span class="note">کتاب کی مثال (110، 92، 284، طرح 294) کا ہر خانہ کتاب سے ملا کر دیکھا، میزان 486 پوری آتی ہے۔ دوروں کے پہلے عدد نکالنے کی ترتیب میں نے کتاب کے نقش سے سمجھی ہے، کتاب کے الفاظ میں یہ پوری طرح صاف نہیں لکھی۔</span>';
  r.innerHTML=h;
 };
 $('b9').onclick=function(){showDay(parseInt($('d9').value))};
