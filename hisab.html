@@ -36,7 +36,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
-<p class="note">نام اردو میں لکھیں۔ یا نیچے سیدھے عدد لکھ دیں۔</p>
+<p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ (۷ سے آگے) اس سے نہیں بھرتے۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
 <button id="b1">حساب لگائیں</button>
 <div id="r1" class="res" hidden></div>
@@ -569,6 +569,28 @@ $('ex1').onclick=function(){$('s7').value=1195;$('n7').value='5';$('d7').value='
 $('ex2').onclick=function(){$('s7').value=580;$('n7').value='4';$('d7').value='2';$('w7').value='k';$('b7').click()};
 $('ex3').onclick=function(){$('s7').value=624;$('n7').value='4';$('d7').value='4';$('w7').value='k';$('b7').click()};
 $('b7s').onclick=function(){$('s7').value=126;$('n7').value='4';$('d7').value='0';$('w7').value='k';$('b7').click();$('r7').insertAdjacentHTML('beforeend','<br><span class="note">کتاب صفحہ 44: نقش ساعات کا پہلا خانہ 24 اور آخری 39۔</span>')};
+/* خودکار جائزہ: نام یا عدد لکھتے ہی کارڈ ۱، ۱ب، ۲، ۵، ۶ خود بھر جاتے ہیں */
+var autoT=null;
+function clsOf(n){var sx=aliq(n);return sx===n?'تام':(sx>n?'زائد':'ناقص')}
+function autoAll(){
+ $('b1').click();
+ var a=parseInt($('v1').value),b=parseInt($('v2').value);
+ if(!a||!b)return;
+ $('b1b').click();
+ $('a').value=a;$('b').value=b;$('b2').click();
+ $('m5').value=a;$('b5').click();
+ var r5=$('r5');r5.innerHTML='<b>طالب ('+fmt(a)+')</b><br>'+r5.innerHTML;
+ var x=$('r5x');if(!x){x=document.createElement('div');x.id='r5x';x.className='res';r5.parentNode.insertBefore(x,r5.nextSibling)}
+ var dv=divisors(b),sb=aliq(b);
+ x.hidden=false;
+ x.innerHTML='<b>مطلوب ('+fmt(b)+')</b><br>'+fmt(b)+' : <b>عددِ '+clsOf(b)+'</b><br>اجزا: '+(dv.length>1?dv.map(fmt).join(' + ')+' = '+fmt(sb):'یہ مفرد عدد ہے')+'<br><span class="note">پہلا عدد طالب ہے اور دوسرا مطلوب۔</span>';
+ $('a6').value=a;$('c6').value=b;$('b6').click();
+}
+['n1','n2','v1','v2'].forEach(function(id){
+ $(id).addEventListener('input',function(){
+  if(id==='v1'||id==='v2'){$('n'+id.charAt(1)).value=''}
+  clearTimeout(autoT);autoT=setTimeout(autoAll,350)});
+});
 })();
 </script>
 <script>
