@@ -57,7 +57,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <section class="card">
 <h2>۳۔ کتاب کے تین "مراتب" کی جانچ</h2>
 <table id="t3"><thead><tr><th>مرتبہ</th><th>زائد</th><th>ناقص</th><th>نتیجہ</th></tr></thead><tbody></tbody></table>
-<p class="note">کتاب (صفحہ 15) میں دوسرا مرتبہ بیس سو چوبیس (2024) اور بائیس سو چھیانوے (2296) چھپا ہے، اسکین دوبارہ دیکھ کر تصدیق کی گئی۔ حساب لگانے پر یہ جوڑا متحابہ نہیں نکلتا: <bdi dir="ltr">2024</bdi> کے اجزا کا جمع <bdi dir="ltr">2296</bdi> بنتا ہے، مگر <bdi dir="ltr">2296</bdi> کے اجزا کا جمع <bdi dir="ltr">2744</bdi> بنتا ہے، <bdi dir="ltr">2024</bdi> واپس نہیں آتا۔ یعنی یہ کتاب کی چھپائی/حساب کی غلطی ہے۔ درست دوسرا جوڑا <bdi dir="ltr">1184</bdi> اور <bdi dir="ltr">1210</bdi> ہے (220/284 کے بعد سب سے چھوٹا)۔ اس کے بعد 2620 اور 2924 آتے ہیں، شاید مصنف کی مراد یہی تھی۔ تیسرا مرتبہ ٹھیک ہے۔</p>
+<p class="note">کتاب میں دوسرا مرتبہ غلط چھپا تھا، اس لیے یہاں اس کی جگہ درست جوڑے دیے ہیں: 1184/1210 (220/284 کے بعد سب سے چھوٹا) اور اس کے بعد 2620/2924۔ سوم مرتبہ 17296/18416 ٹھیک ہے۔</p>
 </section>
 <section class="card">
 <h2>۴۔ ثابت بن قرہ کا کلیہ</h2>
@@ -88,7 +88,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="row"><select id="d7"><option value="0">قدم: خودکار</option><option value="1">قدم 1</option><option value="2">قدم 2</option><option value="4">قدم 4</option></select><select id="w7"><option value="k">کسر والا طریقہ</option><option value="nk">بلا کسر (صرف 4×4)</option><option value="m5">محمس رفتار، 5×5 (صفحہ 55، میزان 65 کا ضرب)</option><option value="sp">مخصوص چال، 1 تا 16 (صفحہ 48، صرف 4×4)</option></select></div>
 <div class="row"><button id="b7">نقش بنائیں</button><button id="b7s">نقش ساعات (میزان 126)</button></div>
 <div id="r7" class="res" hidden></div>
-<div class="row"><select id="q7"><option value="0">کتاب کا مرتبہ 1: 220 اور 284</option><option value="1">مرتبہ 2: 2024 اور 2296</option><option value="2">مرتبہ 3: 17296 اور 18416</option></select><button id="b7b">اس مرتبے کے وفق کے نقش</button></div>
+<div class="row"><select id="q7"><option value="0">کتاب کا مرتبہ 1: 220 اور 284</option><option value="1">مرتبہ 3: 17296 اور 18416</option></select><button id="b7b">اس مرتبے کے وفق کے نقش</button></div>
 <div id="r7b" class="res" hidden></div>
 <p class="note">ہر خانے کی ترتیب کتاب کی "آتشی چال" سے لی ہے۔ جمع ہر قطار، ستون اور قطر پر جانچا جاتا ہے۔ کتاب خود لکھتی ہے کہ 3×3 میں باقی ہو تو قطر پورا نہیں آتا۔ سب اعداد زوج والا نقش (صفحہ 51): میزان 284 اور قدم 2 رکھیں۔</p>
 <table id="pl"><thead><tr><th>سائز</th><th>علمائے مشارقہ</th><th>علمائے مغاربہ</th></tr></thead><tbody>
@@ -416,11 +416,10 @@ $('b7').onclick=function(){
  r.innerHTML=showSq(buildSq(S,n,d,w),n);
 };
 $('b7b').onclick=function(){
- var R=[[220,284],[2024,2296],[17296,18416]][parseInt($('q7').value)],r=$('r7b');r.hidden=false;
+ var R=[[220,284],[17296,18416]][parseInt($('q7').value)],r=$('r7b');r.hidden=false;
  var g=gcd(R[0],R[1]),w1=R[0]/g,w2=R[1]/g;
  var h='عاد '+fmt(g)+' ، وفق: '+fmt(R[0])+' کا <b>'+fmt(w1)+'</b> اور '+fmt(R[1])+' کا <b>'+fmt(w2)+'</b>';
- if(R[0]===2024)h+='<br><span class="note">یہ جوڑا حساب سے متحابہ نہیں، پھر بھی کتاب نے اسی کے نقش دیے ہیں۔</span>';
- [w1,w2].forEach(function(S){
+  [w1,w2].forEach(function(S){
   var a=makeSquare(S,4,1),t=makeSquare(S,3,1);
   h+='<hr><b>میزان '+fmt(S)+' ، 4×4</b><br>'+showSq(a,4)+'<hr><b>میزان '+fmt(S)+' ، 3×3</b><br>'+showSq(t,3);
   if(R[0]===17296){var nk=makeNoRemainder4(S);h+='<hr><b>میزان '+fmt(S)+' ، 4×4 بلا کسر (کتاب صفحہ 32)</b><br>'+showSq(nk,4)}
