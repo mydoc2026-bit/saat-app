@@ -35,7 +35,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <main>
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
-<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۰:۳۵ (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
+<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۰:۵۰ (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
 <p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ ۷، ۸، ۸ب، ۸ج بھی خود بھرتے ہیں (طالب پہلا، مطلوب دوسرا، متحابہ زائد 220 اور ناقص 284)۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
@@ -133,7 +133,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <input id="d9" type="number" inputmode="numeric" placeholder="قمری تاریخ (1 سے 30)" min="1" max="30">
 <div class="row"><button id="b9">دیکھیں</button><button id="b9t">آج کی قمری تاریخ</button></div>
 <div id="r9" class="res" hidden></div>
-<p class="note">کتاب کے مطابق اعمالِ جمالی ملانہ میں اور اعمالِ جلالی فارغہ میں کیے جاتے ہیں۔ کتاب میں "تاریخیں" لکھا ہے، میں نے اسے قمری مہینے کی تاریخ سمجھا ہے۔ آج کی تاریخ فون کے ام القریٰ کیلنڈر سے آتی ہے، چاند دیکھنے کے حساب سے ایک دن کا فرق ہو سکتا ہے۔</p>
+<p class="note">کتاب کے مطابق اعمالِ جمالی ملانہ میں اور اعمالِ جلالی فارغہ میں کیے جاتے ہیں۔ کتاب میں "تاریخیں" لکھا ہے، میں نے اسے قمری مہینے کی تاریخ سمجھا ہے۔ آج کی تاریخ پاکستان کی رویتِ ہلال کمیٹی کے اعلان سے لی جاتی ہے، اور صفحہ کھلتے ہی خود لکھ دی جاتی ہے۔</p>
 <table id="t9"><thead><tr><th>قسم</th><th>تاریخیں</th></tr></thead><tbody><tr><td>فارغہ</td><td>1 تا 5، 11 تا 14، 19 تا 21، 25، 26، 29</td></tr><tr><td>ملانہ</td><td>6 تا 10، 15 تا 18، 22 تا 24، 27، 28، 30</td></tr></tbody></table>
 </section>
 <section class="card">
@@ -623,6 +623,45 @@ if($('v1').value&&$('v2').value||$('n1').value&&$('n2').value)setTimeout(autoAll
  el('mlCalc').onclick=function(){var a=el('mlA').value.trim(),b=el('mlB').value.trim(),o=el('mlOut');o.hidden=false;if(!a||!b){o.textContent='براہِ کرم دونوں نام درج کریں۔';return}o.textContent='پہلا نام: '+a+' — ابجد '+val(a)+'؛ دوسرا نام: '+b+' — ابجد '+val(b)+'. یہ صرف روایتی عددی مجموعے ہیں، باہمی محبت یا مطابقت کا پیمانہ نہیں۔'};
  function status(){var ok=el('mlYesA').checked&&el('mlYesB').checked;el('mlStatus').textContent=ok?'دونوں افراد نے اپنی رضامندی کی تصدیق کی ہے۔ یہ صرف باہمی سرگرمیوں کے لیے ہے؛ دونوں میں سے کوئی بھی کسی وقت رک سکتا ہے۔':'دونوں کی رضامندی کی تصدیق ابھی مکمل نہیں۔ کسی ایک کی رضامندی نہ ہو تو مشترکہ سرگرمی نہ کریں۔'}
  el('mlYesA').addEventListener('change',status);el('mlYesB').addEventListener('change',status);
+})();
+</script>
+<script>
+(function(){
+ /* پاکستان کی مرکزی رویتِ ہلال کمیٹی کے اعلان کردہ مہینوں کے پہلے دن (ویب سے تصدیق شدہ، 12 دسمبر 2026) */
+ var AN=[[2026,6,17,'محرم',1448],[2026,8,15,'ربیع الاول',1448],[2026,10,13,'جمادی الاول',1448],[2026,12,11,'رجب',1448]];
+ function dn(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/86400000)}
+ function lunar(dt){
+  var t=dn(dt.getFullYear(),dt.getMonth()+1,dt.getDate()),best=null;
+  AN.forEach(function(a){var diff=t-dn(a[0],a[1],a[2]);if(diff>=0&&diff<=29)best={day:diff+1,mon:a[3],yr:a[4],src:'پاکستان کی رویتِ ہلال کمیٹی کے اعلان کے مطابق'}});
+  if(best)return best;
+  var x=0,mn='',yr='';
+  try{new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(dt).forEach(function(q){if(q.type==='day')x=parseInt(q.value.replace(/[^0-9]/g,''))||x;if(q.type==='month')mn=q.value;if(q.type==='year')yr=q.value})}catch(e){}
+  if(!x){try{new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric'}).formatToParts(dt).forEach(function(q){if(q.type==='day')x=parseInt(q.value)})}catch(e){}}
+  if(!x)return null;
+  x=x-1;if(x<1)x=30;
+  return {day:x,mon:mn,yr:yr,src:'فون کے ام القریٰ کیلنڈر سے، پاکستان کے لیے ایک دن پیچھے (اندازاً، اعلان نہ ملنے پر)'};
+ }
+ function moonAge(dt){var jd=dt.getTime()/86400000+2440587.5,S=29.530588853;return (((jd-2451550.1)%S)+S)%S}
+ function run(){
+  var now=new Date(),L=lunar(now),r=document.getElementById('r9'),d9=document.getElementById('d9');
+  if(!L)return false;
+  var tom=new Date(now.getTime()+86400000),L2=lunar(tom);
+  var evening=now.getHours()>=18;
+  var run_=evening&&L2?L2.day:L.day;
+  d9.value=run_;
+  document.getElementById('b9').click();
+  var box=document.getElementById('lunNow');
+  if(!box){box=document.createElement('div');box.id='lunNow';box.className='res';r.parentNode.insertBefore(box,r)}
+  var h='<b>آج دن میں: '+L.day+' '+L.mon+(L.yr?' '+L.yr:'')+'</b><br><span class="note">'+L.src+'</span>';
+  if(L2)h+='<br>مغرب کے بعد کی رات (چاند کے حساب سے اگلی تاریخ): <b>'+L2.day+' '+L2.mon+'</b>';
+  h+='<br>چاند کی عمر (اندازاً): '+moonAge(now).toFixed(1)+' دن';
+  h+='<br><span class="note">اوپر خانے میں '+(evening&&L2?'اس وقت (مغرب کے بعد) چلنے والی تاریخ':'آج کی تاریخ')+' '+run_+' خود لکھ دی گئی ہے۔ اسلامی دن مغرب سے شروع ہوتا ہے۔</span>';
+  box.hidden=false;box.innerHTML=h;
+  return true;
+ }
+ document.getElementById('b9t').onclick=function(){if(!run()){var r=document.getElementById('r9');r.hidden=false;r.innerHTML='اس فون پر قمری کیلنڈر دستیاب نہیں۔ تاریخ خود لکھیں۔'}};
+ window.__lunar=lunar;
+ run();
 })();
 </script>
 </body>
