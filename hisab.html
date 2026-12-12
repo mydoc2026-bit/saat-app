@@ -112,6 +112,14 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div id="r8" class="res" hidden></div>
 </section>
 <section class="card">
+<h2>۸ب۔ لوحِ مزدوجات، تین اعداد (صفحہ 34)</h2>
+<p class="note">کتاب کا "پہلا اصول": طالب، مطلوب اور متحابہ کا ایک عدد جمع کر کے میزان بنتی ہے۔ اس میں سے "عددِ طرح" نکال کر باقی کا چوتھائی پہلے خانے میں رکھتے ہیں۔ عددِ طرح کتاب کے مطابق مقرر نہیں، عامل خود چنتا ہے، بس باقی چار پر پورا تقسیم ہو۔ قدم 2 ہے۔</p>
+<div class="row"><input id="q81" type="number" inputmode="numeric" placeholder="طالب" value="110"><input id="q82" type="number" inputmode="numeric" placeholder="مطلوب" value="92"></div>
+<div class="row"><input id="q83" type="number" inputmode="numeric" placeholder="زائد یا ناقص" value="220"><input id="q84" type="number" inputmode="numeric" placeholder="عددِ طرح" value="250"></div>
+<button id="b8b">لوح بنائیں</button>
+<div id="r8b" class="res" hidden></div>
+</section>
+<section class="card">
 <h2>۹۔ ایامِ فارغہ و ملانہ (صفحہ 19)</h2>
 <input id="d9" type="number" inputmode="numeric" placeholder="قمری تاریخ (1 سے 30)" min="1" max="30">
 <div class="row"><button id="b9">دیکھیں</button><button id="b9t">آج کی قمری تاریخ</button></div>
@@ -426,6 +434,16 @@ function showDay(d){
  if(!k){r.innerHTML='تاریخ 1 سے 30 کے درمیان ہو۔';return}
  r.innerHTML='قمری تاریخ '+fmt(d)+' : <b class="'+(k==='ملانہ'?'ok':'bad')+'">'+k+'</b><br>'+(k==='ملانہ'?'کتاب: اعمالِ جمالی کے لیے۔':'کتاب: اعمالِ جلالی کے لیے۔');
 }
+$('b8b').onclick=function(){
+ var t=parseInt($('q81').value),m=parseInt($('q82').value),z=parseInt($('q83').value),tr=parseInt($('q84').value),r=$('r8b');r.hidden=false;
+ if(!t||!m||!z||isNaN(tr)){r.innerHTML='چاروں خانے بھریں۔';return}
+ var S=t+m+z,left=S-tr;
+ if(left<4||left%4!==0){r.innerHTML='میزان '+fmt(S)+' میں سے طرح نکالنے پر باقی '+fmt(left)+' بچتا ہے، جو 4 پر پورا تقسیم نہیں ہوتا۔ طرح بدلیں۔';return}
+ var x1=left/4,g=twoKeys(S,m,z,x1,2);
+ var h='میزان = '+fmt(t)+' + '+fmt(m)+' + '+fmt(z)+' = '+fmt(S)+'<br>باقی = '+fmt(S)+' − '+fmt(tr)+' = '+fmt(left)+' ، چوتھائی = '+fmt(x1)+'<br>دوروں کے پہلے عدد: '+g.xs.map(fmt).join('، ')+'<br>'+sqHtml(g,[m,z])+(g.dup?'<br><span class="bad">کچھ عدد دہرائے گئے، طرح بدل کر دیکھیں</span>':'');
+ h+='<br><span class="note">کتاب کی مثال (110، 92، 220، طرح 250) میں یہی نقش بنتا ہے، میں نے ہر خانہ کتاب سے ملا کر دیکھا۔ کتاب کا بیان: لوح اس طرح تیار ہوتا ہے۔ میں اس کے اثر کی تصدیق نہیں کر سکتا۔</span>';
+ r.innerHTML=h;
+};
 $('b9').onclick=function(){showDay(parseInt($('d9').value))};
 $('b9t').onclick=function(){
  try{
