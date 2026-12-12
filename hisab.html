@@ -35,7 +35,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <main>
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
-<p class="note" id="ver">نسخہ: ۱۳ دسمبر، رات ۱۲:۰۰ — کارڈ ۱۳ (اپنی حاجت کا عمل) شامل — تاریخ اور ستارے آسمان سے خودکار (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
+<p class="note" id="ver">نسخہ: ۱۳ دسمبر، رات ۱۲:۴۰ — کارڈ ۱۳ اور ۱۴ (حاجت کا عمل، عزیمت) — تاریخ اور ستارے آسمان سے خودکار (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
 <p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ ۷، ۸، ۸ب، ۸ج بھی خود بھرتے ہیں (طالب پہلا، مطلوب دوسرا، متحابہ زائد 220 اور ناقص 284)۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
@@ -183,6 +183,20 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="row"><button id="h13b">نقش اور ترتیب بنائیں</button><button id="h13ex">کتاب کی مثال (رزاق، احمد حسن)</button></div>
 <div id="h13r" class="res" hidden></div>
 <p class="note">اثر کی ضمانت میں نہیں دے سکتا؛ یہ کتاب کا بیان ہے۔ حساب (امتزاج، عدد، مربع) کو میں نے کتاب کی مثال سے ملا کر جانچا ہے: رزاق کے ساتھ احمد حسن کا مجموعہ ٹھیک 787 آتا ہے۔</p>
+</section>
+<section class="card" id="azm">
+<h2>۱۴۔ عزیمت بنائیں — اپنی حاجت کے لیے (قواعدِ عملیات، نمبر ۴۸ اور ۴۹)</h2>
+<p class="note">کتاب کا طریقہ: نام کے پہلے حرف (سرِ حرف) سے اس کا موکل اور اسمِ الٰہی لیا جاتا ہے، اور ان دونوں کے ساتھ عزیمت بنتی ہے۔ کتاب نے اپنی مثال میں "ترقی" کی عزیمت بھی دی ہے، یہاں وہی ڈھانچہ ہے۔ صرف اپنا نام اور اپنی حاجت لکھیں۔</p>
+<div class="row"><input id="az_name" placeholder="اپنا نام (مثلاً احمد یا محمد علی)"><select id="az_let"></select></div>
+<div class="row"><select id="az_ism"></select><input id="az_ism2" placeholder="یا اسمِ الٰہی خود لکھیں (اختیاری)"></div>
+<div class="row"><input id="az_aim" placeholder="اپنی حاجت (مثلاً میرے رزق میں کشادگی دے)"></div>
+<div class="row"><button id="az_b">عزیمت بنائیں</button><button id="az_c">نقل کریں</button></div>
+<div id="az_r" class="res" hidden></div>
+<details><summary>کتاب کے جدول (تصدیق کے لیے، اپنی PDF سے لیا ہوا اصل سائز)</summary>
+<p class="note">نمبر ۴۸: حروف اور ان کے موکل (قواعدِ عملیات، چھپا صفحہ ۴۶)</p><img src="q/t48.webp" alt="جدول ۴۸" style="max-width:100%" loading="lazy">
+<p class="note">نمبر ۴۴: برج اور ان کے موکل (چھپا صفحہ ۴۲)؛ یہی موکل حروف کی ترتیب سے بروج میں بھی آتے ہیں، اس لیے دونوں جدولوں سے ایک دوسرے کی جانچ ہوتی ہے۔</p><img src="q/t44.webp" alt="جدول ۴۴" style="max-width:100%" loading="lazy">
+</details>
+<p class="note">⚠ والے موکل کی لکھائی ہاتھ کی چھوٹی ہے؛ میں نے دونوں جدولوں سے ملا کر پڑھا ہے، مگر اوپر کی تصویر سے ایک نظر ملا لیں۔ اثر کی ضمانت میں نہیں دے سکتا؛ یہ کتاب کا بیان ہے۔</p>
 </section>
 </main>
 <script src="astronomy.min.js"></script><script src="sky.js"></script><script src="lunar.js"></script>
@@ -766,6 +780,54 @@ window.__SQ={build:buildSq,show:showSq};
  }
  $('h13b').onclick=build;
  $('h13ex').onclick=function(){sel.value=3;$('h13name').value='احمد حسن';build()};
+})();
+</script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ /* قواعدِ عملیات نمبر ۴۸ (جدول)، دوسرا عنصر ⚠ = لکھائی کم صاف */
+ var M={'ا':['اسرافیل',0],'ب':['جبرائیل',0],'ج':['کلکائیل',0],'د':['دردائیل',0],'ہ':['دوریائیل',0],'و':['رفتمائیل',1],'ز':['سرفائیل',1],'ح':['تنکفیل',0],'ط':['اسمائیل',0],'ی':['سرکتائیل',1],'ک':['حروزائیل',1],'ل':['طاطائیل',1],'م':['رومائیل',0],'ن':['حولائیل',0],
+  'س':['ہمواکیل',1],'ع':['لومائیل',0],'ف':['سرحمائیل',1],'ص':['اجمائیل',1],'ق':['عطرائیل',0],'ر':['اموکیل',1],'ش':['ہمزائیل',0],'ت':['عزرائیل',0],'ث':['میکائیل',0],'خ':['مہکائیل',0],'ذ':['اہرائیل',0],'ض':['عطکائیل',0],'ظ':['تورائیل',0],'غ':['لوفائیل',0]};
+ /* سرِ حرف سے اسمِ الٰہی: رموزُ الجعفر ص ۲۵ کی فہرست، اور ز کے لیے قواعدِ عملیات ۴۹ کی مثال (زکی) */
+ var I={'ا':['اللہ','احد','اول','آخر'],'ب':['بصیر','باطن','باسط'],'ت':['تواب'],'ث':['باعث'],'ج':['جبار','جلیل'],'ح':['حی','حلیم','حکیم','حبیب'],'خ':['خبیر','خالق'],'د':['دائم'],'ذ':['ذوالجلال'],'ر':['رشید'],'ز':['زکی'],'س':['سمیع','سلام'],'ش':['شکور'],'ص':['صمد','صبور'],'ع':['علیم','عادل','علی','عالم'],'غ':['غنی','غفور'],'ف':['فتاح'],'ق':['قادر','قدوس','قیوم'],'ک':['کریم','کبیر'],'ل':['لطیف'],'م':['مومن','مہیمن'],'ن':['نور','نافع'],'و':['واحد','ودود'],'ہ':['ہو اللہ','ہو الرحمن','ہادی'],'ی':['محیی','ممیت']};
+ var NORM={'آ':'ا','أ':'ا','إ':'ا','ء':'ا','ھ':'ہ','ه':'ہ','ۃ':'ہ','ة':'ہ','ي':'ی','ى':'ی','ے':'ی','ئ':'ی','ك':'ک','ں':'ن','ؤ':'و'};
+ var LET='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ک ل م ن و ہ ی'.split(' ');
+ var sel=$('az_let'),ism=$('az_ism'),last='';
+ var o0=document.createElement('option');o0.value='';o0.textContent='سرِ حرف: نام سے خود';sel.appendChild(o0);
+ LET.forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=l+' — '+M[l][0];sel.appendChild(o)});
+ function clean(s){return (s||'').replace(/[ً-ٰٟـۖ-ۭ]/g,'').trim().split(/\s+/).filter(Boolean)}
+ function autoLetter(name){
+  var w=clean(name);if(!w.length)return '';
+  var first=w[0];if(first==='محمد'&&w.length>1)first=w[1]; /* کتاب ص ۴۵: محمد علی، محمد حسین وغیرہ میں "محمد" نہیں گنتے */
+  var c=first.charAt(0);return NORM[c]||c;
+ }
+ function curLetter(){var v=sel.value;return v||autoLetter($('az_name').value)}
+ function fillIsm(){
+  var l=curLetter();if(l===last)return;last=l;ism.innerHTML='';
+  var a=I[l]||[];var o=document.createElement('option');o.value='';o.textContent=a.length?'اسمِ الٰہی چنیں':'اس حرف کا اسم کتاب میں ناپڑھا [؟]؛ خود لکھیں';ism.appendChild(o);
+  a.forEach(function(n){var p=document.createElement('option');p.value=n;p.textContent='یا '+n;ism.appendChild(p)});
+  if(a.length===1)ism.value=a[0];
+ }
+ $('az_name').addEventListener('input',fillIsm);sel.addEventListener('change',function(){last='';fillIsm()});
+ var out='';
+ function build(){
+  var r=$('az_r');r.hidden=false;out='';
+  var l=curLetter();
+  if(!$('az_name').value.trim()&&!sel.value){r.innerHTML='اپنا نام لکھیں۔';return}
+  if(!M[l]){r.innerHTML='نام کا پہلا حرف ("'+(l||'؟')+'") کتاب کی جدول میں نہیں ہے۔ اوپر سے سرِ حرف خود چن لیں۔';return}
+  var m=M[l],name=($('az_ism2').value.trim()||ism.value);
+  var aim=$('az_aim').value.trim();
+  if(!name){r.innerHTML='اسمِ الٰہی چنیں یا خود لکھیں۔';return}
+  if(!aim){r.innerHTML='اپنی حاجت لکھیں۔';return}
+  name=name.replace(/^یا\s+/,'');
+  out='عزمت علیکم یا '+m[0]+' '+aim+' بحق یا '+name+' العجل العجل العجل الساعۃ الساعۃ الوحا الوحا';
+  var h='<b>سرِ حرف:</b> '+l+' &nbsp; <b>موکل:</b> '+m[0]+(m[1]?' <span class="bad">⚠ تصویر سے ملا لیں</span>':'')+'<br><b>اسمِ الٰہی:</b> یا '+name+'<hr><div dir="rtl" style="font-size:1.25em;line-height:2.1">'+out+'</div><hr>'+
+   '<span class="note">ڈھانچہ کتاب کی عزیمت کے مطابق ہے: "عزمت علیکم یا [موکل] [حاجت] بحق یا [اسم] العجل العجل العجل الساعۃ الساعۃ الوحا الوحا"۔ کتاب لکھتی ہے کہ یہ عزیمت عمل، وظیفے یا نقش کے وقت پڑھی جاتی ہے؛ اس مثال میں گنتی نہیں لکھی، اس لیے میں نے کوئی گنتی نہیں جوڑی۔ کارڈ ۱۳ کا نقش اور وِرد کرتے وقت اسے ساتھ پڑھ سکتے ہیں۔</span>';
+  r.innerHTML=h;
+ }
+ $('az_b').onclick=build;
+ $('az_c').onclick=function(){if(!out)build();if(!out)return;try{navigator.clipboard.writeText(out).then(function(){$('az_c').textContent='نقل ہو گئی ✔'},function(){$('az_c').textContent='نقل نہ ہو سکی'})}catch(e){$('az_c').textContent='نقل نہ ہو سکی'}};
+ fillIsm();
 })();
 </script>
 </body>
