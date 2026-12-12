@@ -35,7 +35,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <main>
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
-<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۰:۵۸ (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
+<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۱:۰۵ (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
 <p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ ۷، ۸، ۸ب، ۸ج بھی خود بھرتے ہیں (طالب پہلا، مطلوب دوسرا، متحابہ زائد 220 اور ناقص 284)۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
@@ -65,6 +65,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <input id="k" type="number" inputmode="numeric" placeholder="n لکھیں (2 سے 8)" min="2" max="8">
 <button id="b4">جوڑا بنائیں</button>
 <div id="r4" class="res" hidden></div>
+<div id="t4"></div>
 <p class="note"><bdi dir="ltr">p = 3·2^(n−1) − 1</bdi>، <bdi dir="ltr">q = 3·2^n − 1</bdi>، <bdi dir="ltr">r = 9·2^(2n−1) − 1</bdi>۔ تینوں مفرد ہوں تو جوڑا <bdi dir="ltr">2^n · p · q</bdi> اور <bdi dir="ltr">2^n · r</bdi> بنتا ہے۔</p>
 </section>
 <section class="card">
@@ -662,6 +663,19 @@ if($('v1').value&&$('v2').value||$('n1').value&&$('n2').value)setTimeout(autoAll
  document.getElementById('b9t').onclick=function(){if(!run()){var r=document.getElementById('r9');r.hidden=false;r.innerHTML='اس فون پر قمری کیلنڈر دستیاب نہیں۔ تاریخ خود لکھیں۔'}};
  window.__lunar=lunar;
  run();
+})();
+</script>
+<script>
+(function(){
+ function pr(n){if(n<2)return false;for(var d=2;d*d<=n;d++)if(n%d===0)return false;return true}
+ var P=Math.pow,h='<table><thead><tr><th>n</th><th>p</th><th>q</th><th>r</th><th>نتیجہ</th></tr></thead><tbody>';
+ for(var n=2;n<=8;n++){
+  var p=3*P(2,n-1)-1,q=3*P(2,n)-1,r=9*P(2,2*n-1)-1,ok=pr(p)&&pr(q)&&pr(r);
+  h+='<tr><td>'+n+'</td><td>'+p+'</td><td>'+q+'</td><td>'+r+'</td><td>'+(ok?'<span class="ok">✔ '+(P(2,n)*p*q)+' اور '+(P(2,n)*r)+'</span>':'<span class="bad">✘</span>')+'</td></tr>';
+ }
+ h+='</tbody></table><p class="note">یہ جدول خود بن جاتی ہے۔ صرف n = 2، 4 اور 7 سے جوڑا بنتا ہے۔ کسی ایک n کا الگ حساب دیکھنا ہو تو اوپر n لکھ کر بٹن دبائیں۔</p>';
+ document.getElementById('t4').innerHTML=h;
+ var k=document.getElementById('k');if(k&&!k.value){k.value=2;document.getElementById('b4').click()}
 })();
 </script>
 </body>
