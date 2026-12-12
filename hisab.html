@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اعدادِ متحابہ کیلکولیٹر</title>
+<meta name="claude:search" content="Urdu calculator page: abjad (ابجد) values of two names, their number relation (تماثل، تداخل، توافق، تباین), and a checker for amicable number pairs such as 220 and 284. Mobile friendly, right-to-left, simple cards. Also called amicable numbers calculator.">
+<style>
+:root{--bg:#faf6ec;--card:#fff;--ink:#2a2418;--mut:#7a6f58;--acc:#8a5a14;--ok:#1f7a3d;--bad:#b3261e;--line:#e4dac2}
+@media(prefers-color-scheme:dark){:root{--bg:#181510;--card:#241f16;--ink:#f1e8d2;--mut:#b5a888;--acc:#e0b060;--ok:#6fd08c;--bad:#ff8a80;--line:#3b3325}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",system-ui,sans-serif;line-height:2.1;font-size:17px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style><style>.swb{background:#faf6ec}.swb a{background:#fff;color:#2a2418;border-color:#d9cdb0}.swb a.on{background:#8a5a16;color:#fff}</style></head>
+<body><div class="swb"><a href="index.html">⏳ ساعات (پہلا نظام)</a><a href="hisab.html" class="on">🧮 حساب کیلکولیٹر</a></div>
+<style>
+header{padding:18px 16px 4px;text-align:center}
+h1{margin:0;font-size:24px;color:var(--acc)}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+main{max-width:640px;margin:auto;padding:8px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+h2{margin:0 0 6px;font-size:19px}
+input{width:100%;font:inherit;font-size:19px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);margin:4px 0}
+button{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:6px 16px;margin-top:6px;cursor:pointer}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.res{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(138,90,20,.08)}
+.ok{color:var(--ok);font-weight:bold}.bad{color:var(--bad);font-weight:bold}
+.num{direction:ltr;unicode-bidi:embed;font-family:system-ui,monospace}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
+.note{font-size:14px;color:var(--mut)}.sq{width:auto;margin:6px auto;direction:ltr}.sq td{border:1px solid var(--line);padding:4px 8px;min-width:44px}.sq td.key{background:rgba(138,90,20,.22);font-weight:bold}select{font:inherit;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);width:100%;margin:4px 0}hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+</style>
+<header><h1>اعدادِ متحابہ کیلکولیٹر</h1><p>کتاب "جذب القلوب" کے حساب والے حصے پر</p></header>
+<main>
+<section class="card">
+<h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
+<div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
+<p class="note">نام اردو میں لکھیں۔ یا نیچے سیدھے عدد لکھ دیں۔</p>
+<div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
+<button id="b1">حساب لگائیں</button>
+<div id="r1" class="res" hidden></div>
+</section>
+<section class="card">
+<h2>۱ب۔ غالب اور مغلوب</h2>
+<p class="note">اوپر والے خانے ۱ کے دونوں عدد استعمال ہوتے ہیں۔ پہلا طالب ہے، دوسرا مطلوب۔ (کتاب صفحہ 20 اور 21)</p>
+<button id="b1b">غالب و مغلوب دیکھیں</button>
+<div id="r1b" class="res" hidden></div>
+</section>
+<section class="card">
+<h2>۲۔ کیا یہ جوڑا متحابہ ہے؟</h2>
+<div class="row"><input id="a" type="number" inputmode="numeric" placeholder="مثلاً 220"><input id="b" type="number" inputmode="numeric" placeholder="مثلاً 284"></div>
+<button id="b2">جانچیں</button>
+<div id="r2" class="res" hidden></div>
+<p class="note">مستند معلوم جوڑے: 220/284، 1184/1210، 2620/2924، 5020/5564، 6232/6368، 10744/10856، 12285/14595، 17296/18416۔</p>
+</section>
+<section class="card">
+<h2>۳۔ کتاب کے تین "مراتب" کی جانچ</h2>
+<table id="t3"><thead><tr><th>مرتبہ</th><th>زائد</th><th>ناقص</th><th>نتیجہ</th></tr></thead><tbody></tbody></table>
+<p class="note">کتاب نے دوسرا مرتبہ 2024 اور 2296 لکھا ہے۔ حساب لگانے پر یہ جوڑا متحابہ نہیں نکلتا۔ تیسرا مرتبہ ٹھیک ہے۔</p>
+</section>
+<section class="card">
+<h2>۴۔ ثابت بن قرہ کا کلیہ</h2>
+<input id="k" type="number" inputmode="numeric" placeholder="n لکھیں (2 سے 8)" min="2" max="8">
+<button id="b4">جوڑا بنائیں</button>
+<div id="r4" class="res" hidden></div>
+<p class="note">p=3·2^(n−1)−1، q=3·2^n−1، r=9·2^(2n−1)−1۔ تینوں مفرد ہوں تو جوڑا 2^n·p·q اور 2^n·r بنتا ہے۔</p>
+</section>
+<section class="card">
+<h2>۵۔ اقسامِ اعداد اور کسور (فصل ۱)</h2>
+<input id="m5" type="number" inputmode="numeric" placeholder="کوئی عدد لکھیں" min="2">
+<button id="b5">جانچیں</button>
+<div id="r5" class="res" hidden></div>
+<p class="note">کتاب: جس کے اجزا (اپنے سوا مقسوم علیہ) کا جمع اصل کے برابر ہو وہ تام، زیادہ ہو تو زائد، کم ہو تو ناقص۔ کتاب کے مطابق تام عدد کا طریقہ: 2^(k−1)·(2^k−1)۔</p>
+<div class="row"><input id="k5" type="number" inputmode="numeric" placeholder="k (2 سے 12)" min="2" max="12"><button id="b5b">عددِ تام کا طریقہ</button></div>
+<div id="r5b" class="res" hidden></div>
+</section>
+<section class="card">
+<h2>۶۔ تناسب، عادِ مشترک اور وفق (صفحہ 12 تا 29)</h2>
+<div class="row"><input id="a6" type="number" inputmode="numeric" placeholder="پہلا عدد"><input id="c6" type="number" inputmode="numeric" placeholder="دوسرا عدد"></div>
+<button id="b6">تقسیم کے مراحل دیکھیں</button>
+<div id="r6" class="res" hidden></div>
+<p class="note">کتاب بڑے کو چھوٹے پر بار بار تقسیم کرتی ہے جب تک باقی صفر نہ ہو۔ آخری مقسوم علیہ "عددِ ثالث" یا "عاد" ہے۔ ہر عدد کو عاد پر تقسیم کریں تو اس کا "وفق" ملتا ہے (مثلاً 220 کا 55 اور 284 کا 71)۔</p>
+</section>
+<section class="card">
+<h2>۷۔ نقش، وفق کے مربع (صفحہ 20 تا 43)</h2>
+<div class="row"><input id="s7" type="number" inputmode="numeric" placeholder="میزان (ہر قطار کا جمع)"><select id="n7"><option value="4">4×4 مربع</option><option value="3">3×3 مثلث</option><option value="5">5×5 مخمس</option></select></div>
+<div class="row"><select id="d7"><option value="0">قدم: خودکار</option><option value="1">قدم 1</option><option value="2">قدم 2</option><option value="4">قدم 4</option></select><select id="w7"><option value="k">کسر والا طریقہ</option><option value="nk">بلا کسر (صرف 4×4)</option><option value="m5">محمس رفتار، 5×5 (صفحہ 55، میزان 65 کا ضرب)</option><option value="sp">مخصوص چال، 1 تا 16 (صفحہ 48، صرف 4×4)</option></select></div>
+<div class="row"><button id="b7">نقش بنائیں</button><button id="b7s">نقش ساعات (میزان 126)</button></div>
+<div id="r7" class="res" hidden></div>
+<div class="row"><select id="q7"><option value="0">کتاب کا مرتبہ 1: 220 اور 284</option><option value="1">مرتبہ 2: 2024 اور 2296</option><option value="2">مرتبہ 3: 17296 اور 18416</option></select><button id="b7b">اس مرتبے کے وفق کے نقش</button></div>
+<div id="r7b" class="res" hidden></div>
+<p class="note">ہر خانے کی ترتیب کتاب کی "آتشی چال" سے لی ہے۔ جمع ہر قطار، ستون اور قطر پر جانچا جاتا ہے۔ کتاب خود لکھتی ہے کہ 3×3 میں باقی ہو تو قطر پورا نہیں آتا۔ سب اعداد زوج والا نقش (صفحہ 51): میزان 284 اور قدم 2 رکھیں۔</p>
+<table id="pl"><thead><tr><th>سائز</th><th>علمائے مشارقہ</th><th>علمائے مغاربہ</th></tr></thead><tbody>
+<tr><td>3×3</td><td>قمر</td><td>زحل</td></tr><tr><td>4×4</td><td>عطارد</td><td>مشتری</td></tr><tr><td>5×5</td><td>زہرہ</td><td>مریخ</td></tr><tr><td>6×6</td><td>شمس</td><td>شمس</td></tr><tr><td>7×7</td><td>مریخ</td><td>زہرہ</td></tr><tr><td>8×8</td><td>مشتری</td><td>عطارد</td></tr><tr><td>9×9</td><td>زحل</td><td>قمر</td></tr></tbody></table>
+<p class="note">کتاب (صفحہ 33) کے مطابق دونوں گروہوں میں اختلاف ہے۔ یہاں صرف 3، 4 اور 5 کے نقش بنتے ہیں۔</p>
+</section>
+<section class="card">
+<h2>۸۔ لوحِ مزدوجات، چار اعداد (صفحہ 34 تا 37)</h2>
+<p class="note">پہلے خانے میں طالب، زائد، ناقص اور مطلوب کے اعداد آتے ہیں، قدم 2 رہتا ہے۔</p>
+<div class="row"><input id="p81" type="number" inputmode="numeric" placeholder="طالب" value="110"><input id="p82" type="number" inputmode="numeric" placeholder="مطلوب" value="92"></div>
+<div class="row"><input id="p83" type="number" inputmode="numeric" placeholder="زائد" value="220"><input id="p84" type="number" inputmode="numeric" placeholder="ناقص" value="284"></div>
+<button id="b8">دونوں لوح بنائیں</button>
+<div id="r8" class="res" hidden></div>
+</section>
+<section class="card">
+<h2>۹۔ ایامِ فارغہ و ملانہ (صفحہ 19)</h2>
+<input id="d9" type="number" inputmode="numeric" placeholder="قمری تاریخ (1 سے 30)" min="1" max="30">
+<div class="row"><button id="b9">دیکھیں</button><button id="b9t">آج کی قمری تاریخ</button></div>
+<div id="r9" class="res" hidden></div>
+<p class="note">کتاب کے مطابق اعمالِ جمالی ملانہ میں اور اعمالِ جلالی فارغہ میں کیے جاتے ہیں۔ کتاب میں "تاریخیں" لکھا ہے، میں نے اسے قمری مہینے کی تاریخ سمجھا ہے۔ آج کی تاریخ فون کے ام القریٰ کیلنڈر سے آتی ہے، چاند دیکھنے کے حساب سے ایک دن کا فرق ہو سکتا ہے۔</p>
+<table id="t9"><thead><tr><th>قسم</th><th>تاریخیں</th></tr></thead><tbody><tr><td>فارغہ</td><td>1 تا 5، 11 تا 14، 19 تا 21، 25، 26، 29</td></tr><tr><td>ملانہ</td><td>6 تا 10، 15 تا 18، 22 تا 24، 27، 28، 30</td></tr></tbody></table>
+</section>
+<section class="card">
+<h2>۱۰۔ اوقات اور عددِ ساعات (صفحہ 18 اور 43)</h2>
+<p><b>اچھا وقت (کتاب کے مطابق):</b> زہرہ نحس ستاروں سے بری ہو، سعد میں ہو، اور طالع زہرہ کے گھروں (میزان یا ثور) میں ہو۔ شمس برجِ شرف میں ہو تو بہت اچھا، اور مریخ کے ساتھ سعد نظر (تثلیث یا تسدیس) ہو تو مزید بہتر۔</p>
+<p class="note">ان شرطوں کا حساب اگلے خانے (۱۱) میں ہے۔</p>
+<p><b>عددِ ساعات:</b> دن رات کی 24 ساعتیں ہیں۔ کتاب 24 سے 39 تک کے اعداد لیتی ہے: پہلے آٹھ (24 تا 31) کا جمع <span class="num" id="h1"></span>، آخری آٹھ (32 تا 39) کا جمع <span class="num" id="h2"></span>۔</p>
+</section>
+<section class="card">
+<h2>۱۱۔ اوقاتِ تاثیر کا حساب (صفحہ 18 اور 19)</h2>
+<div class="row"><input id="la" type="number" step="any" inputmode="decimal" placeholder="عرض بلد" value="24.86"><input id="lo" type="number" step="any" inputmode="decimal" placeholder="طول بلد" value="67.01"></div>
+<p class="note">پہلے سے کراچی کے ہیں۔ اپنے شہر کے لیے "میری جگہ" دبائیں یا خود لکھیں۔</p>
+<div class="row"><button id="bg">میری جگہ</button><button id="bn">ابھی کی حالت</button></div>
+<button id="bs">اگلے 30 دن کے اچھے اوقات</button>
+<div id="r11" class="res" hidden></div>
+<p class="note"><b>میں نے کتاب کی شرطیں اس طرح لی ہیں:</b><br>۱) طالع (چڑھتا برج) ثور یا میزان ہو۔<br>۲) زہرہ پر مریخ یا زحل کی قران، تربیع یا مقابلہ نہ ہو (6 درجے تک)۔<br>یہ دو شرطیں لازمی ہیں۔ آگے کے اضافی نشان: شمس برجِ حمل میں ہو، زہرہ اور مریخ کے درمیان تثلیث یا تسدیس ہو، اور زہرہ پر مشتری کی قران، تسدیس یا تثلیث ہو۔<br>ستاروں کی جگہ تقریباً 0.1 درجے تک ٹھیک نکلتی ہے (میں نے ایک معیاری فلکیاتی لائبریری سے ملا کر دیکھا)، برج بروجِ استوائی (tropical) ہیں۔ کتاب کے الفاظ کی تعبیر میری ہے، اس لیے اسے کتاب کی شرطوں کا اندازاً حساب سمجھیں۔ اس کے کسی اثر کی میں تصدیق نہیں کر سکتا۔</p>
+</section>
+</main>
+<script>
+(function(){
+var AB={'ا':1,'آ':1,'أ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'ة':5,'و':6,'ز':7,'ژ':7,'ح':8,'ط':9,'ی':10,'ے':10,'ي':10,'ئ':10,'ک':20,'ك':20,'گ':20,'ل':30,'م':40,'ن':50,'ں':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ڑ':200,'ش':300,'ت':400,'ٹ':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+function $(i){return document.getElementById(i)}
+function abjad(s){var t=0;for(var i=0;i<s.length;i++){t+=AB[s[i]]||0}return t}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+function aliq(n){var s=1;if(n<2)return 0;for(var d=2;d*d<=n;d++){if(n%d===0){s+=d;if(d*d!==n)s+=n/d}}return s}
+function prime(n){if(n<2)return false;for(var d=2;d*d<=n;d++)if(n%d===0)return false;return true}
+function fmt(n){return '<span class="num">'+n+'</span>'}
+function rel(a,b){
+ if(a===b)return 'متماثل (دونوں برابر)';
+ var s=Math.min(a,b),l=Math.max(a,b);
+ if(l%s===0)return 'متداخل (چھوٹا بڑے کو پورا تقسیم کرتا ہے)';
+ var g=gcd(l,s);
+ if(g>1)return 'متوافق (مشترک عاد '+g+')';
+ return 'متباین (کوئی مشترک عاد نہیں)';
+}
+$('b1').onclick=function(){
+ var a=parseInt($('v1').value),b=parseInt($('v2').value),h='';
+ var n1=$('n1').value.trim(),n2=$('n2').value.trim();
+ if(n1){a=abjad(n1);$('v1').value=a}
+ if(n2){b=abjad(n2);$('v2').value=b}
+ var r=$('r1');r.hidden=false;
+ if(!a||!b){r.innerHTML='دونوں نام یا دونوں عدد لکھیں۔';return}
+ r.innerHTML='پہلا: '+fmt(a)+' &nbsp; دوسرا: '+fmt(b)+'<br>تناسب: <b>'+rel(a,b)+'</b><br><span class="note">ابجد وہ عام ترتیب ہے (ا=1 ... غ=1000)۔ ٹ، پ، چ جیسے حروف کو ت، ب، ج کی قیمت دی گئی ہے۔ ایک نام کی دو مختلف گنتیاں بھی ہو سکتی ہیں، اس لیے عدد خود بھی لکھ سکتے ہیں۔</span>';
+};
+$('b1b').onclick=function(){
+ var n1=$('n1').value.trim(),n2=$('n2').value.trim();
+ if(n1)$('v1').value=abjad(n1);
+ if(n2)$('v2').value=abjad(n2);
+ var a=parseInt($('v1').value),b=parseInt($('v2').value),r=$('r1b');r.hidden=false;
+ if(!a||!b){r.innerHTML='پہلے خانہ ۱ میں دونوں نام یا عدد لکھیں۔';return}
+ var ra=a%9,rb=b%9,w,why;
+ var da=ra||9,db=rb||9;
+ if(ra===0&&rb===0){
+  var qa=a/9,qb=b/9;
+  if(qa===qb){w=0;why='دونوں کی باقی صفر اور خارجِ قسمت برابر، فیصلہ نہیں'}
+  else{w=qa>qb?1:2;why='دونوں کی باقی صفر، جس کا خارجِ قسمت بڑا وہ غالب ('+qa+' اور '+qb+')'}
+ }else{
+  var d=(rb-ra+9)%9;
+  if(d===0){
+   if(da%2===1){w=1;why='دونوں کی باقی برابر اور طاق (فرد)، طالب غالب'}
+   else{w=2;why='دونوں کی باقی برابر اور جفت (زوج)، مطلوب غالب'}
+  }else if(d%2===0){w=1;why='جدول کے مطابق '+da+' غالب ہے '+db+' پر'}
+  else{w=2;why='جدول کے مطابق '+db+' غالب ہے '+da+' پر'}
+ }
+ var h='طالب '+fmt(a)+' ÷ 9 = باقی '+fmt(da)+(ra===0?' (صفر کو 9 لیا)':'')+'<br>مطلوب '+fmt(b)+' ÷ 9 = باقی '+fmt(db)+(rb===0?' (صفر کو 9 لیا)':'')+'<br>';
+ if(w===0)h+='<b>'+why+'</b>';
+ else{
+  var win=w===1?'طالب':'مطلوب',lose=w===1?'مطلوب':'طالب';
+  h+='غالب: <b>'+win+'</b><br><span class="note">'+why+'</span><br>کتاب کے مطابق: <b>'+lose+'</b> (مغلوب) کے اعداد پر زائد 220 ڈالیں، اور <b>'+win+'</b> (غالب) کے اعداد پر ناقص 284۔';
+ }
+ r.innerHTML=h;
+};
+$('b2').onclick=function(){
+ var a=parseInt($('a').value),b=parseInt($('b').value),r=$('r2');r.hidden=false;
+ if(!a||!b||a<2||b<2){r.innerHTML='دو عدد لکھیں۔';return}
+ var sa=aliq(a),sb=aliq(b);
+ var ok=(sa===b&&sb===a&&a!==b);
+ r.innerHTML=fmt(a)+' کے اجزا کا مجموعہ: '+fmt(sa)+'<br>'+fmt(b)+' کے اجزا کا مجموعہ: '+fmt(sb)+'<br>'+(ok?'<span class="ok">✔ یہ جوڑا متحابہ ہے</span>':'<span class="bad">✘ یہ جوڑا متحابہ نہیں</span>');
+};
+var rows=[['اول',220,284],['دوم (کتاب کے مطابق)',2024,2296],['سوم',17296,18416]];
+var tb=document.querySelector('#t3 tbody');
+rows.forEach(function(x){
+ var ok=aliq(x[1])===x[2]&&aliq(x[2])===x[1];
+ var tr=document.createElement('tr');
+ tr.innerHTML='<td>'+x[0]+'</td><td>'+fmt(x[1])+'</td><td>'+fmt(x[2])+'</td><td>'+(ok?'<span class="ok">✔</span>':'<span class="bad">✘</span>')+'</td>';
+ tb.appendChild(tr);
+});
+$('b4').onclick=function(){
+ var n=parseInt($('k').value),r=$('r4');r.hidden=false;
+ if(!n||n<2||n>8){r.innerHTML='n کو 2 سے 8 کے درمیان رکھیں۔';return}
+ var P=Math.pow,p=3*P(2,n-1)-1,q=3*P(2,n)-1,rr=9*P(2,2*n-1)-1;
+ var pr=prime(p)&&prime(q)&&prime(rr);
+ var h='p='+fmt(p)+' ، q='+fmt(q)+' ، r='+fmt(rr)+'<br>';
+ if(pr){var A=P(2,n)*p*q,B=P(2,n)*rr;h+='<span class="ok">تینوں مفرد ہیں</span><br>جوڑا: '+fmt(A)+' اور '+fmt(B)+'<br><span class="note">کتاب کے مراحل: فردِ اول '+fmt(p)+' اور '+fmt(q)+'، فردِ ثالث '+fmt(p*q)+'، تینوں کا جمع '+fmt(p+q+p*q)+'۔ زائد = '+fmt(P(2,n))+'×'+fmt(p*q)+' اور ناقص = '+fmt(P(2,n))+'×'+fmt(p+q+p*q)+'</span>'}
+ else{h+='<span class="bad">تینوں مفرد نہیں، اس لیے اس n سے جوڑا نہیں بنتا</span>'}
+ r.innerHTML=h;
+};
+// خالص حساب کے فنکشن (DOM کے بغیر) تاکہ node میں جانچ ہو سکے
+var SQ={};
+// بنیادی مربع: ہر خانے کا نمبر k (1..n*n)، قطار بائیں سے دائیں
+SQ[3]={order:[[1,2],[3,1],[2,3],[3,3],[2,2],[1,1],[2,1],[1,3],[3,2]],base:15};
+SQ[4]={order:[[1,4],[2,2],[3,1],[4,3],[4,2],[3,4],[2,3],[1,1],[3,3],[4,1],[1,2],[2,4],[2,1],[1,3],[4,4],[3,2]],base:34};
+SQ[5]={grid:[[7,13,19,25,1],[20,21,2,8,14],[3,9,15,16,22],[11,17,23,4,10],[24,5,6,12,18]],base:65};
+function baseGrid(n){
+ var g=[],i,j;
+ if(n===5){return SQ[5].grid.map(function(r){return r.slice()})}
+ for(i=0;i<n;i++){g.push([]);for(j=0;j<n;j++)g[i].push(0)}
+ SQ[n].order.forEach(function(p,idx){g[p[0]-1][p[1]-1]=idx+1});
+ return g;
+}
+function checkSquare(g){
+ var n=g.length,t=null,ok={rows:true,cols:true,d1:true,d2:true},i,j,s;
+ function eq(v){if(t===null)t=v;return v===t}
+ var r0=0;for(j=0;j<n;j++)r0+=g[0][j];t=r0;
+ for(i=0;i<n;i++){s=0;for(j=0;j<n;j++)s+=g[i][j];if(s!==t)ok.rows=false}
+ for(j=0;j<n;j++){s=0;for(i=0;i<n;i++)s+=g[i][j];if(s!==t)ok.cols=false}
+ s=0;for(i=0;i<n;i++)s+=g[i][i];if(s!==t)ok.d1=false;
+ s=0;for(i=0;i<n;i++)s+=g[i][n-1-i];if(s!==t)ok.d2=false;
+ return {sum:t,ok:ok,all:ok.rows&&ok.cols&&ok.d1&&ok.d2};
+}
+// عام نقش: مجموعہ S، سائز n، قدم d. 3 اور 4 میں باقی (کسر) بھی سنبھالتا ہے (d=1 پر)
+function makeSquare(S,n,d){
+ d=d||1;var base=baseGrid(n),b=SQ[n].base,k=n*n,x,r=0,extraCells=0;
+ var rem=S-(n*b-0)+0; // placeholder
+ // لائن کا مجموعہ = n*x + d*(b-n)
+ var fix=d*(b-n),left=S-fix;
+ if(left<0)return {err:'مجموعہ بہت چھوٹا ہے'};
+ x=Math.floor(left/n);r=left-n*x;
+ if(r!==0&&(n===5||d!==1)){
+  return {err:'اس مجموعے اور قدم کے ساتھ ٹھیک تقسیم نہیں ہوتی۔ قدم یا مجموعہ بدلیں'};
+ }
+ if(x<1)return {err:'شروعاتی عدد 1 سے کم آ رہا ہے۔ بڑا مجموعہ لیں'};
+ // باقی r: آخری n*r خانوں میں +1 (کتاب کا "کسر کا اضافہ")
+ var g=base.map(function(row){return row.map(function(kk){
+  var v=x+d*(kk-1);
+  if(r>0&&kk>k-n*r)v+=1;
+  return v})});
+ var c=checkSquare(g);
+ return {grid:g,x:x,r:r,d:d,check:c,S:S};
+}
+// بلا کسر 4x4 : 13..16 کی جگہ N..N+3 ، N=S-21
+var BASE5=[[16,10,1,12,26],[9,21,19,13,3],[15,11,0,14,25],[5,6,23,24,7],[20,17,22,2,4]];
+function makeBase5(S){
+ if(S<65||S%65!==0)return {err:'اس چال میں میزان 65 کا ضرب ہونا چاہیے (65، 130، 195 ...)'};
+ var q=S/65,g=BASE5.map(function(r){return r.map(function(k){return k*q})});
+ return {grid:g,x:q,r:0,d:q,check:checkSquare(g),S:S,note:'درمیانی خانہ خالی رہتا ہے (کتاب میں وہاں نام لکھا جاتا ہے)۔ کتاب کی مثال: 2900 ÷ 65 = 60۔'};
+}
+var SPECIAL4=[[4,15,14,1],[9,6,7,12],[5,10,11,8],[16,3,2,13]];
+function makeSpecial4(S,d){
+ d=d||1;var left=S-d*30;if(left<4||left%4!==0)return {err:'اس چال میں (میزان − 30×قدم) کو 4 پر پورا تقسیم ہونا چاہیے'};
+ var x=left/4,g=SPECIAL4.map(function(r){return r.map(function(k){return x+d*(k-1)})});
+ return {grid:g,x:x,r:0,d:d,check:checkSquare(g),S:S};
+}
+function makeNoRemainder4(S){
+ var N=S-21;if(N<13)return {err:'مجموعہ کم از کم 34 ہو'};
+ var base=baseGrid(4);
+ var g=base.map(function(row){return row.map(function(kk){return kk>=13?N+(kk-13):kk})});
+ return {grid:g,N:N,check:checkSquare(g),S:S};
+}
+// دوری (rounds) والا 4x4: چار آغازی عدد x1..x4 ، قدم d
+function makeRounds(xs,d){
+ var o=SQ[4].order,g=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+ o.forEach(function(p,i){g[p[0]-1][p[1]-1]=xs[Math.floor(i/4)]+d*(i%4)});
+ var S=0;for(var j=0;j<4;j++)S+=g[0][j];
+ var seen={},dup=false;g.forEach(function(r){r.forEach(function(v){if(seen[v])dup=true;seen[v]=1})});
+ return {grid:g,check:checkSquare(g),dup:dup,xs:xs,d:d};
+}
+// چار اعداد پہلی قطار میں (دائیں سے بائیں a,b,c,e) : (1,4)=x1 ,(1,3)=x4+d,(1,2)=x3+2d,(1,1)=x2+3d
+function fourKeys(a,b,c,e,d){
+ d=d||2;
+ return makeRounds([a,e-3*d,c-2*d,b-d],d);
+}
+// دو کلیدی اعداد: key3 (تیسرا عنصر دور 3)، key4 (دوسرا عنصر دور 4)، x1 دیا جائے تو x2 نکلتا ہے
+function twoKeys(S,key3,key4,x1,d){
+ d=d||2;var x3=key3-2*d,x4=key4-d,sum=S-6*d,x2=sum-x1-x3-x4;
+ return makeRounds([x1,x2,x3,x4],d);
+}
+function divisors(n){var a=[1],d;for(d=2;d*d<=n;d++){if(n%d===0){a.push(d);if(d*d!==n)a.push(n/d)}}a.sort(function(p,q){return p-q});return a}
+function euclid(a,b){var big=Math.max(a,b),sm=Math.min(a,b),st=[];while(sm){var q=Math.floor(big/sm),r=big%sm;st.push([big,sm,q,r]);big=sm;sm=r}return {steps:st,g:big}}
+function isPrime(n){return prime(n)}
+// ایامِ فارغہ و ملانہ
+var FARIGHA=[[1,5],[11,14],[19,21],[25,26],[29,29]],MALANA=[[6,10],[15,18],[22,24],[27,28],[30,30]];
+function dayKind(d){
+ var i;for(i=0;i<FARIGHA.length;i++)if(d>=FARIGHA[i][0]&&d<=FARIGHA[i][1])return 'فارغہ';
+ for(i=0;i<MALANA.length;i++)if(d>=MALANA[i][0]&&d<=MALANA[i][1])return 'ملانہ';
+ return null;
+}
+
+
+function sqHtml(res,keys){
+ var h='<table class="sq">';
+ res.grid.forEach(function(r){h+='<tr>';r.forEach(function(v){h+='<td'+(keys&&keys.indexOf(v)>=0?' class="key"':'')+'>'+fmt(v)+'</td>'});h+='</tr>'});
+ h+='</table>';
+ var c=res.check,o=c.ok;
+ h+='ہر قطار کا جمع: '+fmt(c.sum)+' &nbsp; قطاریں '+(o.rows?'<span class="ok">✔</span>':'<span class="bad">✘</span>')+' ستون '+(o.cols?'<span class="ok">✔</span>':'<span class="bad">✘</span>')+' قطر '+((o.d1&&o.d2)?'<span class="ok">✔</span>':'<span class="bad">✘</span>');
+ return h;
+}
+var ORD={2:'نصف',3:'تہائی',4:'چوتھائی'};
+$('b5').onclick=function(){
+ var n=parseInt($('m5').value),r=$('r5');r.hidden=false;
+ if(!n||n<2||n>100000000){r.innerHTML='2 سے بڑا عدد لکھیں۔';return}
+ var dv=divisors(n),s=aliq(n),cls=s===n?'عددِ تام':(s>n?'عددِ زائد':'عددِ ناقص');
+ var h=fmt(n)+' : <b>'+cls+'</b><br>اجزا: '+dv.map(fmt).join(' + ')+' = '+fmt(s)+'<br>';
+ if(dv.length>1){
+  h+='<table><thead><tr><th>حصہ</th><th>مقدار</th></tr></thead><tbody>';
+  divisors(n).concat(n>1?[n]:[]).filter(function(v){return v>1}).forEach(function(d){
+   var nm=ORD[d]||(d+'واں');h+='<tr><td>'+nm+' حصہ</td><td>'+fmt(n/d)+'</td></tr>'});
+  h+='<tr><td><b>کسور کا جمع</b></td><td><b>'+fmt(s)+'</b></td></tr></tbody></table>';
+ }else{h+='یہ مفرد عدد ہے، اس کا صرف 1 جزو ہے۔'}
+ r.innerHTML=h;
+};
+$('b5b').onclick=function(){
+ var k=parseInt($('k5').value),r=$('r5b');r.hidden=false;
+ if(!k||k<2||k>12){r.innerHTML='k کو 2 سے 12 کے درمیان رکھیں۔';return}
+ var m=Math.pow(2,k)-1,v=Math.pow(2,k-1)*m,h='2^'+(k-1)+' × '+fmt(m)+' = '+fmt(v)+'<br>';
+ if(isPrime(m)){h+='<span class="ok">'+m+' مفرد ہے</span><br>جانچ: اجزا کا جمع '+fmt(aliq(v))+(aliq(v)===v?' <span class="ok">✔ تام</span>':' <span class="bad">✘</span>')}
+ else{h+='<span class="bad">'+m+' مفرد نہیں</span>، اس لیے یہ عدد تام نہیں۔ اجزا کا جمع '+fmt(aliq(v))+'۔'}
+ if(k===4)h+='<br><span class="note">کتاب نے صفحہ 10 پر 8×15=120 کو عددِ تام لکھا ہے۔ 15 مفرد نہیں، اس لیے 120 تام نہیں۔ یہ کتاب کی غلطی ہے۔</span>';
+ r.innerHTML=h;
+};
+$('b6').onclick=function(){
+ var a=parseInt($('a6').value),b=parseInt($('c6').value),r=$('r6');r.hidden=false;
+ if(!a||!b||a<1||b<1){r.innerHTML='دونوں عدد لکھیں۔';return}
+ var e=euclid(a,b),h='<table><thead><tr><th>مقسوم</th><th>مقسوم علیہ</th><th>خارجِ قسمت</th><th>باقی</th></tr></thead><tbody>';
+ e.steps.forEach(function(s){h+='<tr><td>'+fmt(s[0])+'</td><td>'+fmt(s[1])+'</td><td>'+fmt(s[2])+'</td><td>'+fmt(s[3])+'</td></tr>'});
+ h+='</tbody></table>عددِ ثالث (عاد): <b>'+fmt(e.g)+'</b><br>';
+ if(a===b)h+='<b>متماثل</b>';
+ else if(Math.max(a,b)%Math.min(a,b)===0)h+='<b>متداخل</b>';
+ else if(e.g>1)h+='<b>متوافق</b>';
+ else h+='<b>متباین</b>';
+ h+='<br>وفق: '+fmt(a)+' ÷ '+fmt(e.g)+' = <b>'+fmt(a/e.g)+'</b> ، '+fmt(b)+' ÷ '+fmt(e.g)+' = <b>'+fmt(b/e.g)+'</b>';
+ if(e.g>1&&a!==b&&Math.max(a,b)%Math.min(a,b)!==0)h+='<br>مخرج کا '+(e.g===2?'نصف':e.g===3?'تہائی':e.g===4?'چوتھائی':(e.g+'واں حصہ'))+' دونوں عددوں کا وفق ہے۔';
+ r.innerHTML=h;
+};
+function autoD(S,n){
+ if(n===4){var c=[];if(S%8===0)c.push(4);if(S%4===0)c.push(2);c.push(1);
+  for(var i=0;i<c.length;i++){if(S-30*c[i]>=4)return c[i]}return 1}
+ if(n===5)return 2;
+ return 1;
+}
+function buildSq(S,n,d,way){
+ if(way==='m5'){if(n!==5)return {err:'یہ چال صرف 5×5 میں ہے'};return makeBase5(S)}
+ if(way==='sp'){if(n!==4)return {err:'یہ چال صرف 4×4 میں ہے'};return makeSpecial4(S,d>0?d:(S%8===0?4:(S%4===0?2:1)))}
+ if(way==='nk'){if(n!==4)return {err:'بلا کسر طریقہ صرف 4×4 میں ہے'};return makeNoRemainder4(S)}
+ var dd=d>0?d:autoD(S,n);
+ var res=makeSquare(S,n,dd);
+ if(res.err&&d===0&&n===5){res=makeSquare(S,n,1)}
+ return res;
+}
+function showSq(res,n){
+ if(res.err)return '<span class="bad">'+res.err+'</span>';
+ var h=sqHtml(res);
+ if(res.N!==undefined)h+='<br>طریقہ: 1 تا 12 اور چار بڑے عدد '+fmt(res.N)+' سے '+fmt(res.N+3)+' تک (N = میزان − 21)۔';
+ else{h+='<br>پہلا عدد '+fmt(res.x)+'، قدم '+fmt(res.d);if(res.r>0)h+='، کسر '+fmt(res.r)+' (آخری '+fmt(n*res.r)+' خانوں میں 1 کا اضافہ)'}
+ return h;
+}
+$('b7').onclick=function(){
+ var S=parseInt($('s7').value),n=parseInt($('n7').value),d=parseInt($('d7').value),w=$('w7').value,r=$('r7');r.hidden=false;
+ if(!S||S<1){r.innerHTML='میزان لکھیں۔';return}
+ r.innerHTML=showSq(buildSq(S,n,d,w),n);
+};
+$('b7b').onclick=function(){
+ var R=[[220,284],[2024,2296],[17296,18416]][parseInt($('q7').value)],r=$('r7b');r.hidden=false;
+ var g=gcd(R[0],R[1]),w1=R[0]/g,w2=R[1]/g;
+ var h='عاد '+fmt(g)+' ، وفق: '+fmt(R[0])+' کا <b>'+fmt(w1)+'</b> اور '+fmt(R[1])+' کا <b>'+fmt(w2)+'</b>';
+ if(R[0]===2024)h+='<br><span class="note">یہ جوڑا حساب سے متحابہ نہیں، پھر بھی کتاب نے اسی کے نقش دیے ہیں۔</span>';
+ [w1,w2].forEach(function(S){
+  var a=makeSquare(S,4,1),t=makeSquare(S,3,1);
+  h+='<hr><b>میزان '+fmt(S)+' ، 4×4</b><br>'+showSq(a,4)+'<hr><b>میزان '+fmt(S)+' ، 3×3</b><br>'+showSq(t,3);
+  if(R[0]===17296){var nk=makeNoRemainder4(S);h+='<hr><b>میزان '+fmt(S)+' ، 4×4 بلا کسر (کتاب صفحہ 32)</b><br>'+showSq(nk,4)}
+ });
+ r.innerHTML=h;
+};
+$('b8').onclick=function(){
+ var t=parseInt($('p81').value),m=parseInt($('p82').value),z=parseInt($('p83').value),nq=parseInt($('p84').value),r=$('r8');r.hidden=false;
+ if(!t||!m||!z||!nq){r.innerHTML='چاروں اعداد لکھیں۔';return}
+ var S=t+m+z+nq,keys=[t,m,z,nq];
+ var A=fourKeys(t,z,nq,m,2),B=fourKeys(m,nq,z,t,2);
+ var h='میزان = '+fmt(S)+'<br><b>طالب کے لیے (پہلی قطار: '+[t,z,nq,m].map(fmt).join('، ')+')</b><br>'+sqHtml(A,keys)+(A.dup?'<br><span class="bad">کچھ عدد دہرائے گئے (اعداد آپس میں بہت قریب)</span>':'');
+ h+='<hr><b>مطلوب کے لیے (پہلی قطار: '+[m,nq,z,t].map(fmt).join('، ')+')</b><br>'+sqHtml(B,keys)+(B.dup?'<br><span class="bad">کچھ عدد دہرائے گئے</span>':'');
+ h+='<br><span class="note">پہلی قطار دائیں سے بائیں پڑھیں۔ کتاب کا بیان: ایک لوح طالب کو اور ایک مطلوب کو دی جاتی ہے۔ میں اس کے اثر کی تصدیق نہیں کر سکتا۔</span>';
+ r.innerHTML=h;
+};
+function showDay(d){
+ var k=dayKind(d),r=$('r9');r.hidden=false;
+ if(!k){r.innerHTML='تاریخ 1 سے 30 کے درمیان ہو۔';return}
+ r.innerHTML='قمری تاریخ '+fmt(d)+' : <b class="'+(k==='ملانہ'?'ok':'bad')+'">'+k+'</b><br>'+(k==='ملانہ'?'کتاب: اعمالِ جمالی کے لیے۔':'کتاب: اعمالِ جلالی کے لیے۔');
+}
+$('b9').onclick=function(){showDay(parseInt($('d9').value))};
+$('b9t').onclick=function(){
+ try{
+  var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date());
+  var day=0;p.forEach(function(x){if(x.type==='day')day=parseInt(x.value)});
+  if(!day)throw 0;$('d9').value=day;showDay(day);
+ }catch(e){var r=$('r9');r.hidden=false;r.innerHTML='اس فون پر قمری کیلنڈر دستیاب نہیں۔ تاریخ خود لکھیں۔'}
+};
+(function(){var a=0,b=0,i;for(i=24;i<=31;i++)a+=i;for(i=32;i<=39;i++)b+=i;$('h1').textContent=a;$('h2').textContent=b})();
+
+var AST=(function(){
+ var R=Math.PI/180;
+ function nrm(x){x=x%360;return x<0?x+360:x}
+ function jd(date){return date.getTime()/86400000+2440587.5}
+ function kep(M,e){M=M*R;var E=M+e*Math.sin(M)*(1+e*Math.cos(M));
+  for(var i=0;i<12;i++){var dE=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));E-=dE;if(Math.abs(dE)<1e-9)break}return E}
+ var EL={
+  sun:function(d){return {N:0,i:0,w:282.9404+4.70935e-5*d,a:1,e:0.016709-1.151e-9*d,M:356.0470+0.9856002585*d}},
+  mars:function(d){return {N:49.5574+2.11081e-5*d,i:1.8497-1.78e-8*d,w:286.5016+2.92961e-5*d,a:1.523688,e:0.093405+2.516e-9*d,M:18.6021+0.5240207766*d}},
+  venus:function(d){return {N:76.6799+2.46590e-5*d,i:3.3946+2.75e-8*d,w:54.8910+1.38374e-5*d,a:0.723330,e:0.006773-1.302e-9*d,M:48.0052+1.6021302244*d}},
+  jup:function(d){return {N:100.4542+2.76854e-5*d,i:1.3030-1.557e-7*d,w:273.8777+1.64505e-5*d,a:5.20256,e:0.048498+4.469e-9*d,M:19.8950+0.0830853001*d}},
+  sat:function(d){return {N:113.6634+2.38980e-5*d,i:2.4886-1.081e-7*d,w:339.3939+2.97661e-5*d,a:9.55475,e:0.055546-9.499e-9*d,M:316.9670+0.0334442282*d}}
+ };
+ function helio(el){
+  var E=kep(el.M,el.e),xv=el.a*(Math.cos(E)-el.e),yv=el.a*Math.sqrt(1-el.e*el.e)*Math.sin(E);
+  var v=Math.atan2(yv,xv)/R,r=Math.sqrt(xv*xv+yv*yv),N=el.N*R,i=el.i*R,u=(v+el.w)*R;
+  return {x:r*(Math.cos(N)*Math.cos(u)-Math.sin(N)*Math.sin(u)*Math.cos(i)),y:r*(Math.sin(N)*Math.cos(u)+Math.cos(N)*Math.sin(u)*Math.cos(i)),r:r,v:v,w:el.w}
+ }
+ function positions(date){
+  var d=jd(date)-2451543.5,s=helio(EL.sun(d)),sl=nrm(s.v+s.w);
+  var xs=s.r*Math.cos(sl*R),ys=s.r*Math.sin(sl*R),out={sun:sl};
+  ['mars','venus','jup','sat'].forEach(function(k){var h=helio(EL[k](d));out[k]=nrm(Math.atan2(h.y+ys,h.x+xs)/R)});
+  return out;
+ }
+ function ascendant(date,lat,lon){
+  var J=jd(date),T=(J-2451545)/36525;
+  var gmst=280.46061837+360.98564736629*(J-2451545)+0.000387933*T*T;
+  var th=nrm(gmst+lon)*R,eps=(23.4392911-0.0130042*T)*R,ph=lat*R;
+  return nrm(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(eps)+Math.tan(ph)*Math.sin(eps)))/R);
+ }
+ function sep(a,b){var d=Math.abs(nrm(a-b));return d>180?360-d:d}
+ function aspect(a,b,orb){var s=sep(a,b),A=[[0,'قران'],[60,'تسدیس'],[90,'تربیع'],[120,'تثلیث'],[180,'مقابلہ']];
+  for(var i=0;i<A.length;i++)if(Math.abs(s-A[i][0])<=orb)return {deg:A[i][0],name:A[i][1],off:Math.abs(s-A[i][0])};return null}
+ var SIGNS=['حمل','ثور','جوزا','سرطان','اسد','سنبلہ','میزان','عقرب','قوس','جدی','دلو','حوت'];
+ function sign(l){return SIGNS[Math.floor(nrm(l)/30)]}
+ // کتاب کی شرطیں
+ function evaluate(date,lat,lon){
+  var p=positions(date),asc=ascendant(date,lat,lon),orb=6,bad=[],good=[];
+  var as=Math.floor(asc/30);
+  var A=(as===1||as===6);
+  ['mars','sat'].forEach(function(k){var a=aspect(p.venus,p[k],orb);if(a&&(a.deg===0||a.deg===90||a.deg===180))bad.push({k:k,a:a})});
+  var B=bad.length===0;
+  var C=Math.floor(p.sun/30)===0;
+  var vm=aspect(p.venus,p.mars,orb),D=!!(vm&&(vm.deg===60||vm.deg===120));
+  var vj=aspect(p.venus,p.jup,orb),Ej=!!(vj&&(vj.deg===0||vj.deg===60||vj.deg===120));
+  return {p:p,asc:asc,A:A,B:B,bad:bad,C:C,D:D,vm:vm,Ej:Ej,vj:vj,ok:A&&B};
+ }
+ function scan(from,lat,lon,days,stepMin){
+  var res=[],cur=null,t=from.getTime(),end=t+days*86400000,st=stepMin*60000;
+  for(;t<=end;t+=st){var e=evaluate(new Date(t),lat,lon);
+   if(e.ok){if(!cur){cur={start:t,ev:e}}cur.end=t}
+   else if(cur){cur.end=t;res.push(cur);cur=null}}
+  if(cur){res.push(cur)}
+  return res;
+ }
+ return {positions:positions,ascendant:ascendant,evaluate:evaluate,scan:scan,sign:sign,SIGNS:SIGNS,aspect:aspect,nrm:nrm};
+})();
+
+
+function hijriDay(dt){try{var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric'}).formatToParts(dt);var x=0;p.forEach(function(q){if(q.type==='day')x=parseInt(q.value)});return x||0}catch(e){return 0}}
+function fmtDT(ms){var dt=new Date(ms);try{return dt.toLocaleString('ur-PK',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return dt.toString()}}
+function deg(l){var n=AST.nrm(l);return AST.sign(n)+' '+Math.floor(n%30)+'°'}
+function getLL(){var la=parseFloat($('la').value),lo=parseFloat($('lo').value);if(isNaN(la)||isNaN(lo)||Math.abs(la)>80||Math.abs(lo)>180)return null;return [la,lo]}
+function yn(v){return v?'<span class="ok">✔</span>':'<span class="bad">✘</span>'}
+$('bg').onclick=function(){
+ var r=$('r11');r.hidden=false;
+ if(!navigator.geolocation){r.innerHTML='اس فون میں جگہ کی سہولت نہیں۔ عرض و طول خود لکھیں۔';return}
+ navigator.geolocation.getCurrentPosition(function(p){$('la').value=p.coords.latitude.toFixed(3);$('lo').value=p.coords.longitude.toFixed(3);r.innerHTML='جگہ مل گئی۔ اب "ابھی کی حالت" دبائیں۔'},function(){r.innerHTML='جگہ کی اجازت نہیں ملی۔ عرض و طول خود لکھیں۔'});
+};
+$('bn').onclick=function(){
+ var ll=getLL(),r=$('r11');r.hidden=false;if(!ll){r.innerHTML='عرض اور طول ٹھیک لکھیں۔';return}
+ var e=AST.evaluate(new Date(),ll[0],ll[1]),p=e.p;
+ var h='<b>اس وقت</b><br>طالع: '+deg(e.asc)+' &nbsp; شمس: '+deg(p.sun)+'<br>زہرہ: '+deg(p.venus)+' &nbsp; مریخ: '+deg(p.mars)+'<br>مشتری: '+deg(p.jup)+' &nbsp; زحل: '+deg(p.sat)+'<hr>';
+ h+=yn(e.A)+' طالع ثور یا میزان میں ہے<br>'+yn(e.B)+' زہرہ پر مریخ یا زحل کی نحس نظر نہیں'+(e.bad.length?' ('+e.bad.map(function(b){return (b.k==='mars'?'مریخ ':'زحل ')+b.a.name}).join('، ')+')':'')+'<br>';
+ h+='اضافی: '+yn(e.C)+' شمس برجِ حمل میں &nbsp; '+yn(e.D)+' زہرہ و مریخ میں '+(e.vm&&(e.vm.deg===60||e.vm.deg===120)?e.vm.name:'تثلیث/تسدیس')+' &nbsp; '+yn(e.Ej)+' زہرہ پر مشتری کی سعد نظر<hr>';
+ h+=e.ok?'<b class="ok">دونوں لازمی شرطیں پوری ہیں</b>':'<b class="bad">ابھی دونوں لازمی شرطیں پوری نہیں</b>';
+ r.innerHTML=h;
+};
+$('bs').onclick=function(){
+ var ll=getLL(),r=$('r11');r.hidden=false;if(!ll){r.innerHTML='عرض اور طول ٹھیک لکھیں۔';return}
+ r.innerHTML='حساب ہو رہا ہے...';
+ setTimeout(function(){
+  var w=AST.scan(new Date(),ll[0],ll[1],30,5);
+  if(!w.length){r.innerHTML='اگلے 30 دن میں کوئی وقت نہیں ملا۔';return}
+  var h='<table><thead><tr><th>شروع</th><th>ختم</th><th>اضافی</th></tr></thead><tbody>';
+  w.slice(0,10).forEach(function(x){
+   var hd=hijriDay(new Date(x.start)),k=hd?dayKind(hd):null,ex=[];
+   if(x.ev.C)ex.push('شمس حمل');if(x.ev.D)ex.push('زہرہ-مریخ');if(x.ev.Ej)ex.push('مشتری');
+   h+='<tr><td>'+fmtDT(x.start)+'</td><td>'+fmtDT(x.end)+'</td><td>'+(ex.join('، ')||'-')+(k?'<br><span class="note">قمری '+hd+' : '+k+'</span>':'')+'</td></tr>'});
+  h+='</tbody></table>کل '+w.length+' وقت ملے، پہلے 10 دکھائے۔ وقت فون کے وقت کے مطابق ہیں اور پانچ منٹ کے قدم سے گنے گئے ہیں۔';
+  r.innerHTML=h;
+ },30);
+};
+$('b7s').onclick=function(){$('s7').value=126;$('n7').value='4';$('d7').value='0';$('w7').value='k';$('b7').click();$('r7').insertAdjacentHTML('beforeend','<br><span class="note">کتاب صفحہ 44: نقش ساعات کا پہلا خانہ 24 اور آخری 39۔</span>')};
+})();
+</script>
+</body>
+</html>
