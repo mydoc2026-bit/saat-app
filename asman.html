@@ -64,6 +64,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
 
 <script src="astronomy.min.js"></script>
 <script src="sky.js"></script>
+<script src="lunar.js"></script>
 <script src="book.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -117,16 +118,13 @@ function render(){
   $("moon").innerHTML=h;
   /* تاریخ */
   const si=S.sighting(ms,P.la,P.lo);
-  const off=+(lsGet("sky_hoff")||0);
-  let base=new Date(ms);if(si&&ms>si.sunset)base=new Date(ms+864e5);
-  base=new Date(base.getTime()+off*864e5);
-  let hj="—";
-  try{const fm=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric"});
-    if(fm.resolvedOptions().calendar.indexOf("islamic")>=0)hj=fm.format(base);}catch(e){}
+  const off=PKL.offset();
+  const T=PKL.dayAt(ms,P.la,P.lo);
+  const hj=T?(T.day+" "+T.mon+" "+T.yr+" ھ"):"—";
   let hh=`<h2>📅 اسلامی تاریخ اور نیا چاند</h2>
    <div class="big t" style="direction:rtl">${hj}</div>
    <div class="row"><span class="mute">آپ کا فرق (اعلانِ رویت کے مطابق):</span><button id="hm">−1</button><b class="t">${off>0?"+":""}${off}</b><button id="hp">+1</button></div>
-   <div class="mute">یہ تاریخ سعودی ام القریٰ جنتری کا حوالہ ہے اور غروب کے بعد اگلا دن مانتی ہے۔ پاکستان میں مہینہ رویتِ ہلال کمیٹی کے اعلان سے شروع ہوتا ہے، جو حساب سے 100% نہیں نکالا جا سکتا؛ اس لیے ±1 کا بٹن اعلان کے مطابق خود ٹھیک کریں (یاد رہتا ہے)۔</div>`;
+   <div class="mute">${T?T.src+" · "+(T.evening?"غروب ہو چکا، اگلی تاریخ شروع ہے":"غروب پر اگلی تاریخ شروع ہو گی"):""}۔ مہینہ رویتِ ہلال کے اعلان سے شروع ہوتا ہے، جو حساب سے 100% نہیں نکلتا؛ اس لیے اعلان کے مطابق ±1 خود ٹھیک کریں۔ یہی تاریخ کیلکولیٹر میں بھی چلتی ہے۔</div>`;
   if(si){
     hh+=`<table><tr><td>آج غروبِ آفتاب</td><td class="t">${fHM(si.sunset)}</td></tr>`;
     if(!si.born){hh+=`<tr><td colspan="2">غروب تک نیا چاند پیدا ہی نہیں ہوا (پیدائش: <span class="t">${fT(si.conj)}</span>)، آج شام نظر نہیں آ سکتا۔</td></tr>`}
@@ -144,7 +142,7 @@ function render(){
   }
   $("hijri").innerHTML=hh;
   const hm=$("hm"),hp=$("hp");
-  if(hm){hm.onclick=()=>{lsSet("sky_hoff",String(off-1));render()};hp.onclick=()=>{lsSet("sky_hoff",String(off+1));render()}}
+  if(hm){hm.onclick=()=>{PKL.setOffset(off-1);render()};hp.onclick=()=>{PKL.setOffset(off+1);render()}}
   /* ستارے */
   let ph=`<table><tr><th>ستارہ</th><th>مغربی</th><th>ہندی</th></tr>`;
   st.bodies.forEach(b=>{

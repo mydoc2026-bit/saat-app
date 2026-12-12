@@ -35,7 +35,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <main>
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
-<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۱:۰۵ (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
+<p class="note" id="ver">نسخہ: ۱۲ دسمبر، رات ۱۱:۳۰ — تاریخ اور ستارے آسمان سے خودکار (اگر یہ سطر نظر نہ آئے تو صفحہ پرانا ہے)</p>
 <div class="row"><input id="n1" placeholder="پہلا نام (طالب)" autocomplete="off"><input id="n2" placeholder="دوسرا نام (مطلوب)" autocomplete="off"></div>
 <p class="note">نام اردو میں لکھیں یا نیچے سیدھے عدد لکھ دیں۔ لکھتے ہی نیچے کے کارڈ ۱ب، ۲، ۵ اور ۶ خود بھر جاتے ہیں، آپ بس سکرول کرتے جائیں۔ نقش اور لوح والے کارڈ ۷، ۸، ۸ب، ۸ج بھی خود بھرتے ہیں (طالب پہلا، مطلوب دوسرا، متحابہ زائد 220 اور ناقص 284)۔</p>
 <div class="row"><input id="v1" type="number" inputmode="numeric" placeholder="عدد 1"><input id="v2" type="number" inputmode="numeric" placeholder="عدد 2"></div>
@@ -133,6 +133,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <h2>۹۔ ایامِ فارغہ و ملانہ (صفحہ 19)</h2>
 <input id="d9" type="number" inputmode="numeric" placeholder="قمری تاریخ (1 سے 30)" min="1" max="30">
 <div class="row"><button id="b9">دیکھیں</button><button id="b9t">آج کی قمری تاریخ</button></div>
+<div class="row"><span class="note">رویت کے اعلان سے ہاتھ کا فرق:</span><button id="hm9">−1</button><b id="ho9">0</b><button id="hp9">+1</button></div>
 <div id="r9" class="res" hidden></div>
 <p class="note">کتاب کے مطابق اعمالِ جمالی ملانہ میں اور اعمالِ جلالی فارغہ میں کیے جاتے ہیں۔ کتاب میں "تاریخیں" لکھا ہے، میں نے اسے قمری مہینے کی تاریخ سمجھا ہے۔ آج کی تاریخ پاکستان کی رویتِ ہلال کمیٹی کے اعلان سے لی جاتی ہے، اور صفحہ کھلتے ہی خود لکھ دی جاتی ہے۔</p>
 <table id="t9"><thead><tr><th>قسم</th><th>تاریخیں</th></tr></thead><tbody><tr><td>فارغہ</td><td>1 تا 5، 11 تا 14، 19 تا 21، 25، 26، 29</td></tr><tr><td>ملانہ</td><td>6 تا 10، 15 تا 18، 22 تا 24، 27، 28، 30</td></tr></tbody></table>
@@ -146,6 +147,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <section class="card">
 <h2>۱۱۔ اوقاتِ تاثیر کا حساب (صفحہ 18 اور 19)</h2>
 <div class="row"><input id="la" type="number" step="any" inputmode="decimal" placeholder="عرض بلد" value="28.05"><input id="lo" type="number" step="any" inputmode="decimal" placeholder="طول بلد" value="69.70"></div>
+<p class="note">ستاروں کی جگہ اب آسمانی حساب (astronomy-engine) سے آتی ہے، سیکنڈ کے درجے تک۔ طالع پہلے کی طرح مغربی (حرکی) برج سے ہے۔</p>
 <p class="note">پہلے سے ڈہرکی کے ہیں (28.05 شمال، 69.70 مشرق)۔ کسی اور جگہ کے لیے "میری جگہ" دبائیں یا خود لکھیں۔</p>
 <div class="row"><button id="bg">میری جگہ</button><button id="bn">ابھی کی حالت</button></div>
 <button id="bs">اگلے 30 دن کے اچھے اوقات</button>
@@ -174,6 +176,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <p class="note">اس حصے میں کتاب کے محبت/عطف سے متعلق عنوانات اور صفحات دکھائے جاتے ہیں، مگر ایسے تعویذ، عملیات یا مرحلہ وار نسخے نہیں جو دوسرے شخص کے جذبات پر قابو پانے کا دعویٰ کریں۔ دونوں کی رضامندی کسی عمل کی تاثیر یا نتیجے کی ضمانت نہیں۔</p>
 </section>
 </main>
+<script src="astronomy.min.js"></script><script src="sky.js"></script><script src="lunar.js"></script>
 <script>
 (function(){
 var AB={'ا':1,'آ':1,'أ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'ة':5,'و':6,'ز':7,'ژ':7,'ح':8,'ط':9,'ی':10,'ے':10,'ي':10,'ئ':10,'ک':20,'ك':20,'گ':20,'ل':30,'م':40,'ن':50,'ں':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ڑ':200,'ش':300,'ت':400,'ٹ':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
@@ -491,7 +494,12 @@ var AST=(function(){
   var v=Math.atan2(yv,xv)/R,r=Math.sqrt(xv*xv+yv*yv),N=el.N*R,i=el.i*R,u=(v+el.w)*R;
   return {x:r*(Math.cos(N)*Math.cos(u)-Math.sin(N)*Math.sin(u)*Math.cos(i)),y:r*(Math.sin(N)*Math.cos(u)+Math.cos(N)*Math.sin(u)*Math.cos(i)),r:r,v:v,w:el.w}
  }
+ var NODE={};
+ function nodeAt(h){if(!NODE[h]){var ms=h*3600000;NODE[h]={sun:SKY.lon('Sun',ms),venus:SKY.lon('Venus',ms),mars:SKY.lon('Mars',ms),jup:SKY.lon('Jupiter',ms),sat:SKY.lon('Saturn',ms)}}return NODE[h]}
+ function precise(ms){var h=Math.floor(ms/3600000),f=(ms-h*3600000)/3600000,a=nodeAt(h),b=nodeAt(h+1),o={};
+  ['sun','venus','mars','jup','sat'].forEach(function(k){var d=b[k]-a[k];if(d>180)d-=360;if(d<-180)d+=360;o[k]=nrm(a[k]+d*f)});return o}
  function positions(date){
+  if(typeof SKY!=='undefined'&&typeof Astronomy!=='undefined'&&!window.__oldpos)return precise(date.getTime());
   var d=jd(date)-2451543.5,s=helio(EL.sun(d)),sl=nrm(s.v+s.w);
   var xs=s.r*Math.cos(sl*R),ys=s.r*Math.sin(sl*R),out={sun:sl};
   ['mars','venus','jup','sat'].forEach(function(k){var h=helio(EL[k](d));out[k]=nrm(Math.atan2(h.y+ys,h.x+xs)/R)});
@@ -559,7 +567,7 @@ $('bs').onclick=function(){
   if(!w.length){r.innerHTML='اگلے 30 دن میں کوئی وقت نہیں ملا۔';return}
   var h='<table><thead><tr><th>شروع</th><th>ختم</th><th>اضافی</th></tr></thead><tbody>';
   w.slice(0,10).forEach(function(x){
-   var hd=hijriDay(new Date(x.start)),k=hd?dayKind(hd):null,ex=[];
+   var TT=window.PKL?PKL.dayAt(x.start,ll[0],ll[1]):null,hd=TT?TT.day:hijriDay(new Date(x.start)),k=hd?dayKind(hd):null,ex=[];
    if(x.ev.C)ex.push('شمس حمل');if(x.ev.D)ex.push('زہرہ-مریخ');if(x.ev.Ej)ex.push('مشتری');
    h+='<tr><td>'+fmtDT(x.start)+'</td><td>'+fmtDT(x.end)+'</td><td>'+(ex.join('، ')||'-')+(k?'<br><span class="note">قمری '+hd+' : '+k+'</span>':'')+'</td></tr>'});
   h+='</tbody></table>کل '+w.length+' وقت ملے، پہلے 10 دکھائے۔ وقت فون کے وقت کے مطابق ہیں اور پانچ منٹ کے قدم سے گنے گئے ہیں۔';
@@ -628,41 +636,33 @@ if($('v1').value&&$('v2').value||$('n1').value&&$('n2').value)setTimeout(autoAll
 </script>
 <script>
 (function(){
- /* پاکستان کی مرکزی رویتِ ہلال کمیٹی کے اعلان کردہ مہینوں کے پہلے دن (ویب سے تصدیق شدہ، 12 دسمبر 2026) */
- var AN=[[2026,6,17,'محرم',1448],[2026,8,15,'ربیع الاول',1448],[2026,10,13,'جمادی الاول',1448],[2026,12,11,'رجب',1448]];
- function dn(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/86400000)}
- function lunar(dt){
-  var t=dn(dt.getFullYear(),dt.getMonth()+1,dt.getDate()),best=null;
-  AN.forEach(function(a){var diff=t-dn(a[0],a[1],a[2]);if(diff>=0&&diff<=29)best={day:diff+1,mon:a[3],yr:a[4],src:'پاکستان کی رویتِ ہلال کمیٹی کے اعلان کے مطابق'}});
-  if(best)return best;
-  var x=0,mn='',yr='';
-  try{new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(dt).forEach(function(q){if(q.type==='day')x=parseInt(q.value.replace(/[^0-9]/g,''))||x;if(q.type==='month')mn=q.value;if(q.type==='year')yr=q.value})}catch(e){}
-  if(!x){try{new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric'}).formatToParts(dt).forEach(function(q){if(q.type==='day')x=parseInt(q.value)})}catch(e){}}
-  if(!x)return null;
-  x=x-1;if(x<1)x=30;
-  return {day:x,mon:mn,yr:yr,src:'فون کے ام القریٰ کیلنڈر سے، پاکستان کے لیے ایک دن پیچھے (اندازاً، اعلان نہ ملنے پر)'};
- }
- function moonAge(dt){var jd=dt.getTime()/86400000+2440587.5,S=29.530588853;return (((jd-2451550.1)%S)+S)%S}
+ /* قمری تاریخ اب lunar.js سے آتی ہے (آسمان آج والا صفحہ بھی یہی استعمال کرتا ہے) اور غروب کا وقت آسمانی حساب سے */
+ var $=function(i){return document.getElementById(i)};
+ function ll(){var a=parseFloat($('la').value),o=parseFloat($('lo').value);return(isNaN(a)||isNaN(o))?[28.05,69.70]:[a,o]}
+ function hm(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
  function run(){
-  var now=new Date(),L=lunar(now),r=document.getElementById('r9'),d9=document.getElementById('d9');
-  if(!L)return false;
-  var tom=new Date(now.getTime()+86400000),L2=lunar(tom);
-  var evening=now.getHours()>=18;
-  var run_=evening&&L2?L2.day:L.day;
-  d9.value=run_;
-  document.getElementById('b9').click();
-  var box=document.getElementById('lunNow');
+  var P=window.PKL;if(!P)return false;
+  var now=Date.now(),l=ll(),T=P.dayAt(now,l[0],l[1]),r=$('r9');
+  if(!T)return false;
+  $('d9').value=T.day;$('b9').click();
+  var box=$('lunNow');
   if(!box){box=document.createElement('div');box.id='lunNow';box.className='res';r.parentNode.insertBefore(box,r)}
-  var h='<b>آج دن میں: '+L.day+' '+L.mon+(L.yr?' '+L.yr:'')+'</b><br><span class="note">'+L.src+'</span>';
-  if(L2)h+='<br>مغرب کے بعد کی رات (چاند کے حساب سے اگلی تاریخ): <b>'+L2.day+' '+L2.mon+'</b>';
-  h+='<br>چاند کی عمر (اندازاً): '+moonAge(now).toFixed(1)+' دن';
-  h+='<br><span class="note">اوپر خانے میں '+(evening&&L2?'اس وقت (مغرب کے بعد) چلنے والی تاریخ':'آج کی تاریخ')+' '+run_+' خود لکھ دی گئی ہے۔ اسلامی دن مغرب سے شروع ہوتا ہے۔</span>';
+  var h='<b>اس وقت کی قمری تاریخ: '+T.day+' '+T.mon+(T.yr?' '+T.yr:'')+'</b><br><span class="note">'+T.src+'</span>';
+  if(T.sunset!=null){
+   if(T.evening)h+='<br>آج غروب '+hm(T.sunset)+' پر ہو چکا، اس لیے نئی تاریخ شروع ہے۔ دن میں تاریخ '+T.dayTime.day+' تھی۔';
+   else h+='<br>آج غروب '+hm(T.sunset)+' پر ہو گا؛ اس کے بعد تاریخ '+(T.nextEve?T.nextEve.day:'؟')+' ہو جائے گی۔';
+  }
+  if(window.SKY&&window.Astronomy){var mi=SKY.moonInfo(now);h+='<br>چاند کی عمر: '+(mi.ageH/24).toFixed(2)+' دن (آسمانی حساب، نئے چاند کی پیدائش '+new Date(mi.lastNew).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')'}
+  h+='<br><span class="note">اوپر خانے میں یہ تاریخ خود لکھ دی گئی ہے۔ اسلامی دن مغرب سے شروع ہوتا ہے۔</span>';
   box.hidden=false;box.innerHTML=h;
   return true;
  }
- document.getElementById('b9t').onclick=function(){if(!run()){var r=document.getElementById('r9');r.hidden=false;r.innerHTML='اس فون پر قمری کیلنڈر دستیاب نہیں۔ تاریخ خود لکھیں۔'}};
- window.__lunar=lunar;
- run();
+ function offUI(){var o=window.PKL?PKL.offset():0;$('ho9').textContent=(o>0?'+':'')+o}
+ $('hm9').onclick=function(){PKL.setOffset(PKL.offset()-1);offUI();run()};
+ $('hp9').onclick=function(){PKL.setOffset(PKL.offset()+1);offUI();run()};
+ $('b9t').onclick=function(){if(!run()){var r=$('r9');r.hidden=false;r.innerHTML='قمری کیلنڈر دستیاب نہیں۔ تاریخ خود لکھیں۔'}};
+ window.__lunar=window.PKL?PKL.lunar:null;
+ offUI();run();
 })();
 </script>
 <script>

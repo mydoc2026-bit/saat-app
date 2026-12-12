@@ -1,0 +1,38 @@
+/* پاکستان کی قمری تاریخ: ایک ہی ذریعہ، جو ساعات کیلکولیٹر اور آسمان آج دونوں استعمال کرتے ہیں۔ */
+(function(root){
+"use strict";
+/* پاکستان کی مرکزی رویتِ ہلال کمیٹی کے اعلان کردہ مہینوں کے پہلے دن (ویب سے تصدیق شدہ، 12 دسمبر 2026) */
+var AN=[[2026,6,17,"محرم",1448],[2026,8,15,"ربیع الاول",1448],[2026,10,13,"جمادی الاول",1448],[2026,12,11,"رجب",1448]];
+function dn(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/86400000)}
+function offset(){try{return parseInt(localStorage.getItem("sky_hoff")||"0")||0}catch(e){return 0}}
+function setOffset(v){try{localStorage.setItem("sky_hoff",String(v))}catch(e){}}
+function wrap(d,o){return((d-1+o)%30+30)%30+1}
+function base(dt){
+  var t=dn(dt.getFullYear(),dt.getMonth()+1,dt.getDate()),best=null;
+  AN.forEach(function(a){var diff=t-dn(a[0],a[1],a[2]);if(diff>=0&&diff<=29)best={day:diff+1,mon:a[3],yr:a[4],src:"پاکستان کی رویتِ ہلال کمیٹی کے اعلان کے مطابق"}});
+  if(best)return best;
+  var x=0,mn="",yr="";
+  try{new Intl.DateTimeFormat("ur-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).formatToParts(dt).forEach(function(q){if(q.type==="day")x=parseInt(q.value.replace(/[^0-9]/g,""))||x;if(q.type==="month")mn=q.value;if(q.type==="year")yr=q.value})}catch(e){}
+  if(!x){try{new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric"}).formatToParts(dt).forEach(function(q){if(q.type==="day")x=parseInt(q.value)})}catch(e){}}
+  if(!x)return null;
+  x=x-1;if(x<1)x=30;
+  return{day:x,mon:mn,yr:yr,src:"فون کے ام القریٰ کیلنڈر سے، پاکستان کے لیے ایک دن پیچھے (اندازاً، اعلان نہ ملنے پر)"};
+}
+function lunar(dt){
+  var b=base(dt);if(!b)return null;
+  var o=offset();
+  if(o)return{day:wrap(b.day,o),mon:b.mon,yr:b.yr,src:b.src+" · آپ کا ہاتھ سے فرق: "+(o>0?"+":"")+o+" دن"};
+  return b;
+}
+/* ms پر قمری تاریخ؛ غروبِ آفتاب کے بعد اگلی تاریخ شروع مانی جاتی ہے */
+function dayAt(ms,la,lo){
+  var d=new Date(ms),L0=lunar(d),nx=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12),L1=lunar(nx);
+  if(!L0)return null;
+  var ss=root.SKY&&root.SKY.sunsetMs?root.SKY.sunsetMs(ms,la,lo):null;
+  var ev=ss!=null?ms>ss:d.getHours()>=18;
+  var c=(ev&&L1)?L1:L0;
+  return{day:c.day,mon:c.mon,yr:c.yr,src:c.src,evening:ev,sunset:ss,dayTime:L0,nextEve:L1};
+}
+root.PKL={lunar:lunar,dayAt:dayAt,offset:offset,setOffset:setOffset,AN:AN};
+if(typeof module!=="undefined")module.exports=root.PKL;
+})(typeof window!=="undefined"?window:globalThis);

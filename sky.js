@@ -125,6 +125,11 @@ function sighting(ms,lat,lon_){
   var ms2=mset?mset.date.getTime():null;
   return{sunset:S,conj:conj,born:true,ageH:ageH,alt:m.alt,arcl:arcl,V:V,zone:z,moonset:ms2,lagMin:ms2?(ms2-S)/60000:null};
 }
-root.SKY={BODIES:BODIES,SIGNS:SIGNS,MANSIONS:MANSIONS,ASP:ASP,lon:lon,ayan:ayan,state:state,bounds:bounds,aspects:aspects,moonInfo:moonInfo,sighting:sighting,fmtDeg:fmtDeg,signOf:signOf,norm:norm};
+function sunsetMs(ms,lat,lon_){
+  try{var obs=new A.Observer(lat,lon_,0),d0=new Date(ms);
+  var mid=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()).getTime();
+  var ss=A.SearchRiseSet(A.Body.Sun,obs,-1,new Date(mid),1);return ss?ss.date.getTime():null}catch(e){return null}
+}
+root.SKY={sunsetMs:sunsetMs,BODIES:BODIES,SIGNS:SIGNS,MANSIONS:MANSIONS,ASP:ASP,lon:lon,ayan:ayan,state:state,bounds:bounds,aspects:aspects,moonInfo:moonInfo,sighting:sighting,fmtDeg:fmtDeg,signOf:signOf,norm:norm};
 if(typeof module!=="undefined")module.exports=root.SKY;
 })(typeof window!=="undefined"?window:globalThis);
