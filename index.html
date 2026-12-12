@@ -100,6 +100,9 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
   <div class="row" style="margin:6px 0"><button class="gold" id="rjgo1">📖 سرورق</button><button id="rjgo3">📑 فہرستِ ابواب</button><input id="rjnum0" inputmode="numeric" placeholder="صفحہ" style="width:70px"><button id="rjgo0">جائیں</button></div>
   <div id="rjchips"></div>
   <div class="row" style="margin-top:6px"><button id="rjall">⬇ سب 199 صفحے آف لائن محفوظ کریں</button><span class="mute" id="rjmsg"></span></div>
+  <div class="mute" id="rjstat" style="margin-top:6px"></div>
+  <input class="wide" id="rjq" placeholder="رموزُ الجعفر کے لکھے ہوئے متن میں تلاش…" style="margin-top:6px">
+  <div class="res" id="rjres"></div>
 </div>
 
 <div class="card">
@@ -137,10 +140,10 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
     <button id="rjclose">✕ بند</button>
     <button id="rjnext">◀ اگلا</button><button id="rjprev">پچھلا ▶</button>
     <input id="rjnum" inputmode="numeric" style="width:64px"><button id="rjgo">جائیں</button>
-    <button id="rjz">🔍 ×1</button>
+    <button id="rjz">🔍 ×1</button><button id="rjtog">📝 متن</button>
     <div id="rjtitle" style="flex:1;font-size:.82rem;color:var(--gold)"></div>
   </div>
-  <div id="rjscroll" style="flex:1;overflow:auto;background:#222"><img id="rjimg" alt="" style="width:100%;display:block;background:#fff"></div>
+  <div id="rjscroll" style="flex:1;overflow:auto;background:#222"><img id="rjimg" alt="" style="width:100%;display:block;background:#fff"><div id="rjtext" style="display:none;background:#10161f;color:#e8ecf2;padding:10px;line-height:2;font-size:1.05rem;white-space:pre-wrap;direction:rtl"></div></div>
 </div>
 
 <div id="viewer">
@@ -346,6 +349,20 @@ function initChap(){
 }
 // ---------- رموزُ الجعفر (book 3) ----------
 const RJ_N=199;let rp=1,rz=1;
+function initRJ(){
+  const last=RJ.length?RJ[RJ.length-1].r:0;
+  $("rjstat").textContent="📝 متن اب تک لکھا جا چکا: صفحہ 1 تا "+last+" / "+RJ_N+"۔ جہاں [؟] ہے وہاں لفظ صاف نہیں پڑھا گیا، تصویر دیکھیں؛ باقی صفحوں کا متن لکھا جا رہا ہے۔";
+  $("rjq").oninput=()=>{
+    const raw=$("rjq").value.trim(),q=norm(raw),out=$("rjres");
+    if(q.length<2){out.innerHTML="";return}
+    let h="",n=0;
+    for(const p of RJ){const tx=norm(p.text),i=tx.indexOf(q);if(i<0)continue;n++;if(n>40)break;
+      const j=p.text.indexOf(raw),sn=p.text.substr(Math.max(0,(j>=0?j:i)-30),90).replace(/\n/g," ");
+      h+=`<a data-r="${p.r}">صفحہ ${p.r}${p.pr?" (چھپا "+esc(p.pr)+")":""}<br><span class="mute">…${esc(sn)}…</span></a>`}
+    out.innerHTML=h||'<div class="mute">کوئی نتیجہ نہیں۔</div>';
+    out.querySelectorAll("a").forEach(a=>{a.onclick=()=>{rjMode=3;rjShow(+a.dataset.r)}});
+  };
+}
 const rn=n=>String(n).padStart(3,"0");
 function rjShow(p){
   rp=Math.max(1,Math.min(RJ_N,p));
@@ -353,9 +370,19 @@ function rjShow(p){
   $("rjimg").src="r/r"+rn(rp)+".webp";$("rjimg").style.width=(100*rz)+"%";
   $("rjnum").value=rp;$("rjtitle").textContent="رموزُ الجعفر — صفحہ "+rp+" / "+RJ_N+(rp>=5?" (چھپا "+(rp+1)+")":"");
   $("rjscroll").scrollTop=0;
+  rjTxt();
   try{localStorage.setItem("saat_rj",rp)}catch(e){}
   [rp-1,rp+1].forEach(n=>{if(n>=1&&n<=RJ_N){const i=new Image();i.src="r/r"+rn(n)+".webp"}});
 }
+let RJ=[],rjMode=1; // 1=تصویر، 2=متن، 3=دونوں
+function rjTxt(){
+  const pg=RJ.find(x=>x.r===rp),t=$("rjtext");
+  t.textContent=pg?pg.text:"اس صفحے کا متن ابھی نہیں لکھا گیا؛ اوپر کی تصویر دیکھیں۔";
+  $("rjimg").style.display=rjMode===2?"none":"block";
+  t.style.display=rjMode===1?"none":"block";
+  $("rjtog").textContent=rjMode===1?"📝 متن":rjMode===2?"🖼 تصویر+متن":"🖼 صرف تصویر";
+}
+$("rjtog").onclick=()=>{rjMode=rjMode===3?1:rjMode+1;rjTxt()};
 $("rjclose").onclick=()=>$("rjv").style.display="none";
 $("rjnext").onclick=()=>rjShow(rp+1);$("rjprev").onclick=()=>rjShow(rp-1);
 $("rjgo").onclick=()=>rjShow(parseInt($("rjnum").value)||rp);
@@ -478,6 +505,7 @@ $("offl").onclick=async()=>{
   try{DATA=await (await fetch("data.json")).json()}catch(e){DATA={}}
   try{CHAP=(await (await fetch("chap.json")).json()).pages;initChap()}catch(e){$("csec").innerHTML='<div class="warn">باب 4-8 کا ڈیٹا نہیں کھلا۔</div>'}
   try{STARS=(await (await fetch("stars.json")).json()).pages;initStars()}catch(e){$("ssec").innerHTML='<div class="warn">ستاروں کا ڈیٹا نہیں کھلا۔</div>'}
+  try{RJ=(await (await fetch("rj.json")).json()).pages;initRJ()}catch(e){$("rjstat").textContent="رموزُ الجعفر کا متن نہیں کھلا؛ تصویریں پھر بھی کھلتی ہیں۔"}
   ALLQ=CHAP.concat(STARS);
   let ok=0,tot=0;ORDER.forEach(en=>{const d=DATA[en];if(d){ok+=Object.keys(d.topics).length}});
   const done=ORDER.filter(en=>DATA[en]&&DATA[en].complete).length;
