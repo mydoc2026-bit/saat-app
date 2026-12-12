@@ -60,7 +60,7 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
   <div class="row"><button class="gold" id="gps">📍 میری لوکیشن</button><button id="auto">🔄 خود کار: چالو</button><label>شہر:</label><select id="city"></select>
     <label>عرض</label><input id="lat" inputmode="decimal"><label>طول</label><input id="lon" inputmode="decimal">
     <button id="go">حساب</button></div>
-  <div class="mute" id="locnote">ایپ کھلتے ہی آپ کی موجودہ لوکیشن خود لے لیتی ہے اور سفر کرنے پر خود بدلتی رہتی ہے؛ ساعات اسی کے مطابق نکلتی ہیں۔ شہر چنیں گے تو خود کار بند ہو جائے گا۔</div>
+  <div class="mute" id="locnote">ایپ کھلتے ہی لوکیشن ایک بار لے کر وہیں ٹھہری رہتی ہے، صرف 2 کلومیٹر سے زیادہ سفر پر بدلتی ہے؛ لوکیشن نہ ملے تو آخری محفوظ مقام ہی رہتا ہے؛ ساعات اسی کے مطابق نکلتی ہیں۔ شہر چنیں گے تو خود کار بند ہو جائے گا۔</div>
 </div>
 
 <div class="card"><div class="mute">🗺 گوگل میپ سے: میپ میں اپنی جگہ دبا کر «Share» کا لنک یا ہندسے (مثلاً 28.0477, 69.6890) یہاں پیسٹ کریں</div><div class="row"><input id="mapin" class="wide" style="direction:ltr" placeholder="https://maps.app.goo.gl/… یا 28.0477, 69.6890"><button class="gold" id="mapgo">لگائیں</button></div></div>
@@ -363,6 +363,7 @@ async function placeName(la,lo,pre){
 }
 async function ipLoc(){
   if(GOT||!AUTO)return;
+  try{if(localStorage.getItem("saat_gps"))return}catch(e){}
   try{
     const r=await fetch("https://ipwho.is/");
     const j=await r.json();
@@ -372,7 +373,12 @@ async function ipLoc(){
     render();
   }catch(e){}
 }
-function applyFix(p){applyFix0(p);GOT=true;placeName(p.coords.latitude,p.coords.longitude,"📍 ")}
+function dkm(a,b,c,d){const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+// پہلی لوکیشن پکڑے رکھو؛ صرف تب بدلو جب 2 کلومیٹر سے زیادہ دور چلے جائیں
+function applyFix(p){
+  const la=p.coords.latitude,lo=p.coords.longitude,cl=parseFloat($("lat").value),co=parseFloat($("lon").value);
+  if(GOT&&!isNaN(cl)&&!isNaN(co)&&dkm(cl,co,la,lo)<2)return;
+  applyFix0(p);GOT=true;placeName(la,lo,"📍 ")}
 function applyFix0(p){
   const la=p.coords.latitude,lo=p.coords.longitude;
   $("lat").value=la.toFixed(4);$("lon").value=lo.toFixed(4);
@@ -390,7 +396,7 @@ function startAuto(){
 function stopAuto(){if(WID!==null&&navigator.geolocation)navigator.geolocation.clearWatch(WID);WID=null}
 function refreshNow(){if(AUTO&&navigator.geolocation)navigator.geolocation.getCurrentPosition(applyFix,()=>{},{enableHighAccuracy:false,maximumAge:0,timeout:15000})}
 $("auto").onclick=()=>{AUTO=!AUTO;try{localStorage.setItem("saat_auto",AUTO?"1":"0")}catch(e){}updAuto();if(AUTO){$("locnote").textContent="لوکیشن لی جا رہی ہے…";startAuto()}else stopAuto()};
-$("gps").onclick=()=>{AUTO=true;try{localStorage.setItem("saat_auto","1")}catch(e){}updAuto();$("locnote").textContent="لوکیشن لی جا رہی ہے…";startAuto();refreshNow()};
+$("gps").onclick=()=>{GOT=false;AUTO=true;try{localStorage.setItem("saat_auto","1")}catch(e){}updAuto();$("locnote").textContent="لوکیشن لی جا رہی ہے…";startAuto();refreshNow()};
 $("city").onchange=()=>{if($("city").value==="__cur")return;AUTO=false;try{localStorage.setItem("saat_auto","0")}catch(e){}stopAuto();updAuto();setCity()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshNow();render()}});
 setInterval(refreshNow,300000);
