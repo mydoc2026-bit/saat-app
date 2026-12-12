@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1420">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>الساعات — لائیو ساعت اور کتاب</title>
+<meta name="claude:search" content="A personal Urdu reader for the book Al-Saat (planetary hours), parts one and two. It computes the current planetary hour for the user's location (GPS or city), shows the ruling planet, the book's own hour-by-hour ruling for the day, and the book's exact text and page for each of 31 topics per planet. All 276 book pages are included as images with a pager and zoom. Installable, works offline. Dark, mobile-first.">
+<style>
+:root{--bg:#0f1420;--card:#18202f;--ink:#eef1f7;--mute:#9aa6bd;--gold:#e8c26a;--line:#2a3550;--ok:#2f7d4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;line-height:2.1;padding:12px;max-width:680px;margin-inline:auto}
+h1{font-size:1.2rem;margin:2px 0 8px;color:var(--gold)}
+h2{font-size:1.02rem;margin:4px 0;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.big{font-size:2rem;color:var(--gold);line-height:1.8}
+.mute{color:var(--mute);font-size:.82rem}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select,input,button{font-family:inherit;font-size:.92rem;background:#0f1522;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+input{width:96px;direction:ltr}
+input.wide{width:100%;direction:rtl}
+button{background:#25324d;cursor:pointer}
+button.gold{background:#6b5520;border-color:var(--gold)}
+.bar{height:9px;background:#0f1522;border-radius:6px;overflow:hidden;direction:ltr}
+.bar>i{display:block;height:100%;background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:16px;background:#202b44;border:1px solid var(--line);cursor:pointer;font-size:.88rem}
+.chip.on{background:#6b5520;border-color:var(--gold)}
+.chip.na{opacity:.45;cursor:default}
+.chip.todo{border-style:dashed}
+.t{direction:ltr;unicode-bidi:plaintext;font-family:system-ui,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td{padding:1px 6px;border-bottom:1px solid var(--line)}
+tr.now td{background:#2b3a1f;color:#d6f5a0}
+.txt{white-space:pre-wrap;font-size:1rem;line-height:2.3;margin-top:6px;background:#121a29;border-radius:10px;padding:8px 10px}
+.hl{background:#2b3a1f;color:#d6f5a0;border-radius:6px;padding:0 4px}
+#viewer{position:fixed;inset:0;background:#000;z-index:9;display:none;flex-direction:column}
+#vbar{display:flex;gap:6px;align-items:center;padding:6px;background:#111826;flex-wrap:wrap}
+#vscroll{flex:1;overflow:auto;background:#222}
+#vscroll img{display:block;margin:0 auto;background:#fff}
+#vtitle{flex:1;font-size:.82rem;color:var(--gold)}
+.list a{display:block;padding:0 4px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.list a span{float:left;color:var(--mute)}
+.sv{position:fixed;inset:0;background:#0f1420;z-index:10;display:none;flex-direction:column}
+#sbar{display:flex;gap:6px;align-items:center;padding:6px;background:#111826;flex-wrap:wrap}
+#sbody{flex:1;overflow:auto;padding:8px}
+#sbody img{display:block;margin:0 auto 10px;background:#fff}
+.stx{white-space:pre-wrap;font-size:1.02rem;line-height:2.4;background:#121a29;border-radius:10px;padding:8px 10px}
+.warn{color:#f0b27a;font-size:.82rem}
+.res a{display:block;border-bottom:1px solid var(--line);cursor:pointer;padding:2px 4px;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>⏳ الساعات — اس وقت کی ساعت اور کتاب</h1>
+
+<div class="card">
+  <div class="row"><button class="gold" id="gps">📍 میری لوکیشن</button><button id="auto">🔄 خود کار: چالو</button><label>شہر:</label><select id="city"></select>
+    <label>عرض</label><input id="lat" inputmode="decimal"><label>طول</label><input id="lon" inputmode="decimal">
+    <button id="go">حساب</button></div>
+  <div class="mute" id="locnote">ایپ کھلتے ہی آپ کی موجودہ لوکیشن خود لے لیتی ہے اور سفر کرنے پر خود بدلتی رہتی ہے؛ ساعات اسی کے مطابق نکلتی ہیں۔ شہر چنیں گے تو خود کار بند ہو جائے گا۔</div>
+</div>
+
+<div class="card"><div class="mute">🗺 گوگل میپ سے: میپ میں اپنی جگہ دبا کر «Share» کا لنک یا ہندسے (مثلاً 28.0477, 69.6890) یہاں پیسٹ کریں</div><div class="row"><input id="mapin" class="wide" style="direction:ltr" placeholder="https://maps.app.goo.gl/… یا 28.0477, 69.6890"><button class="gold" id="mapgo">لگائیں</button></div></div>
+<div class="card" id="now"></div>
+<div class="card" id="dayhour"></div>
+
+<div class="card">
+  <h2>سوال یا کام چنیں (31 عنوانات)</h2>
+  <div class="chips" id="topics"></div>
+  <div id="topicOut" style="margin-top:8px"></div>
+</div>
+
+<div class="card" id="chapCard">
+  <h2>📚 عناصر، موکلات، تعویذات، نقوش، جفر، زکات — قواعدِ عملیات، باب 4 تا 8</h2>
+  <div class="mute">کتاب کے چھپے صفحہ 39 تا 74۔ ہر صفحے کا متن اور اسی صفحے کی تصویر۔ ہاتھ سے بنے نقشے اور دھندلے لفظ [؟] ہیں؛ ایسی جگہ تصویر دیکھیں۔</div>
+  <input class="wide" id="cq" placeholder="اس حصے میں تلاش: مثلاً موکل، مثلث، زکات، تکسیر…">
+  <div class="res" id="cres"></div>
+  <div class="row" style="margin-top:6px"><button id="call">⬇ ان صفحوں کی تصویریں آف لائن محفوظ کریں</button><span class="mute" id="cmsg"></span></div>
+  <details open><summary class="mute">عنوانات (نمبر وار)</summary><div class="list" id="csec"></div></details>
+  <details><summary class="mute">صفحات (39 تا 74)</summary><div class="chips" id="cpg" style="margin-top:6px"></div></details>
+</div>
+
+<div class="card" id="starsCard">
+  <h2>⭐ ستارے — قواعدِ عملیات (کاش البرنی)، باب 9 تا 11</h2>
+  <div class="mute">قوانینِ نجوم، تعینِ اوقات، موثر اوقاتِ عملیات (کتاب کے صفحہ 75 تا 122)۔ ہر صفحے کا متن اور اسی صفحے کی تصویر۔ [؟] کا مطلب: لفظ صاف نہ پڑھا گیا، تصویر دیکھیں۔</div>
+  <input class="wide" id="sq" placeholder="ستاروں والے حصے میں تلاش: مثلاً شرف، تسخیر، استخارہ، قران…">
+  <div class="res" id="sres"></div>
+  <div class="row" style="margin-top:6px"><button id="sall">⬇ ستاروں کی تصویریں آف لائن محفوظ کریں</button><span class="mute" id="smsg"></span></div>
+  <details open><summary class="mute">عنوانات (نمبر وار)</summary><div class="list" id="ssec"></div></details>
+  <details><summary class="mute">صفحات (75 تا 122)</summary><div class="chips" id="spg" style="margin-top:6px"></div></details>
+</div>
+
+<div class="card">
+  <h2>کتاب میں تلاش</h2>
+  <input class="wide" id="q" placeholder="لفظ لکھیں: مثلاً سفر، نکاح، بیماری، چوری…">
+  <div class="res" id="qres"></div>
+</div>
+
+<div class="card">
+  <h2>کتاب کی فہرست (الساعات حصہ اول و دوم)</h2>
+  <div class="list" id="toc"></div>
+</div>
+
+<div class="card"><details><summary class="mute">آج کے 24 گھنٹے</summary><div id="tbl"></div></details></div>
+
+<div class="card">
+  <div class="row"><button id="offl">⬇ ساری کتاب آف لائن محفوظ کریں (تقریباً 22 MB)</button><span class="mute" id="offmsg"></span></div>
+  <div class="mute">فون کے براؤزر مینو سے "ہوم اسکرین میں شامل کریں / ایپ انسٹال کریں" دبائیں، تو یہ عام ایپ کی طرح کھلے گی۔</div>
+</div>
+<div class="warn" id="stat"></div>
+
+<div class="sv" id="sv">
+  <div id="sbar">
+    <button id="sclose">✕ بند</button>
+    <button id="snext">◀ اگلا</button><button id="sprev">پچھلا ▶</button>
+    <button id="sz">🔍 ×1</button><button id="stog">📄 متن / 🖼 تصویر</button>
+    <div id="stitle" style="flex:1;font-size:.82rem;color:var(--gold)"></div>
+  </div>
+  <div id="sbody"><img id="simg" alt=""><div class="stx" id="stext"></div></div>
+</div>
+
+<div id="viewer">
+  <div id="vbar">
+    <button id="vclose">✕ بند</button>
+    <button id="vnext">◀ اگلا</button><button id="vprev">پچھلا ▶</button>
+    <input id="vnum" inputmode="numeric" style="width:64px"><button id="vgo">جائیں</button>
+    <button id="vz">🔍 ×1</button>
+    <div id="vtitle"></div>
+  </div>
+  <div id="vscroll"><img id="vimg" alt=""></div>
+</div>
+
+<script>
+const PL=[["زحل","Saturn"],["مشتری","Jupiter"],["مریخ","Mars"],["شمس","Sun"],["زہرہ","Venus"],["عطارد","Mercury"],["قمر","Moon"]];
+const DAYRULER={0:3,1:6,2:2,3:5,4:1,5:4,6:0};
+const DAYN=["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
+const SEC={"Sun":[242,257],"Moon":[258,272],"Mercury":[273,288],"Venus":[289,302],"Mars":[303,315],"Jupiter":[316,330],"Saturn":[331,346]};
+const ORDER=["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn"];
+const NM={};PL.forEach(p=>NM[p[1]]=p[0]);
+const TOPICS=["اثرات","منسوبات","اسماء و موکل","مقابلہ دشمن","خاتم تحفظ و غلبہ","خاتم و لوح عروج","افراد","تجارت","چوری","حمل و اولاد","خبر","دفین","زراعت","سلطان / سلطنت","سکونت","سفر","شکار","شراکت","شادی","ضمیر","عورت","غلبہ","غائب","کام (پورا ہو گا یا نہ)","گم شدہ","گریختہ","موسم","مرض","حالتِ مریض","احوالِ یوم ساعت","نوروز"];
+const TOC=[
+["فہرست مندرجات (حصہ اول)",77],["باب اول: مصائب سے چھٹکارا",83],["صحیح سوچنا اور صحیح فیصلہ",89],["باب دوم: ستاروں کے اثرات",92],
+["باب سوم: ستاروں کے ناموں کا تعین",99],["ستاروں سے دنوں کے تعلقات",100],["باب چہارم: ستاروں کی روزانہ تقسیم",106],["نقشہ ساعات",108],["ساعتوں کی منسوبات",109],
+["قمر اور عطارد کی ساعتیں",109],["زہرہ کی ساعتیں",112],["شمس کی ساعتیں",113],["مریخ کی ساعتیں",114],["مشتری کی ساعتیں",115],["زحل کی ساعتیں",117],["نئے سیارے",118],
+["باب پنجم: اختیاراتِ سیارگان",121],["کون سے کاروبار کرنے چاہئیں",122],["روپیہ آئے گا یا نہیں",123],["شراکت کیسی رہے گی",124],["سفر کیسا رہے گا / محبت اور دوستی کا انجام",125],
+["فلاں وقت کس قسم کے لوگوں سے ملنا چاہیے",126],["مددگار اور مفید لوگ کون ہیں",127],["کس کام کے لیے کون سا وقت مفید ہے",128],["کامیابی کے لیے صحیح اعمال",130],["کن باتوں سے پرہیز کرنا چاہیے",131],
+["فلاں وقت مجھے کیا کرنا چاہیے",132],["فلاں وقت کس قسم کے حالات پیش آتے ہیں",134],["سیارگان کے احکامات و اثرات",136],["آپ واقعات کو کیسے بدل سکتے ہیں",138],["تجزیہ و ہدایات",139],
+["باب ششم: اعداد اور علم الساعات",143],["دوستی و دشمنی کواکب / ساعات کی تقسیم",144],["ساعات کے دائرے",146],["باب ہفتم: صحت کے خطرات اور احتیاط",160],["ضمیر کا حال معلوم کرنا",161],
+["منسوبات، اوقاتِ ممنوع العمل، صدقات",162],["اسمِ حاجت، تاریخِ پیدائش معلوم کرنا",164],["سوال کا جواب نکالنا (یہ کام ہو گا یا نہیں)",166],["عمل کے لیے دن/رات کی ساعات",167],
+["باب ہشتم: ساعات کے نقشے",169],["اختصارات",173],["سال بھر کی ساعتوں کے جدول",175],
+["حصہ دوم: ارشاد و فہرست",238],["فہرست عنوانات (31 عنوان)",239],["اخبار و آثار (دیباچہ)",240],
+["احکام ساعتِ شمس",242],["احکام ساعتِ قمر",258],["احکام ساعتِ عطارد",273],["احکام ساعتِ زہرہ",289],["احکام ساعتِ مریخ",303],["احکام ساعتِ مشتری",316],["احکام ساعتِ زحل",331],
+["دعائے محی الرفات",346],["منسوباتِ کواکب (جدول)",347]];
+const CITIES={"کراچی":[24.86,67.01],"لاہور":[31.55,74.34],"اسلام آباد":[33.68,73.05],"پشاور":[34.01,71.58],"کوئٹہ":[30.18,66.99],"ملتان":[30.2,71.47],"فیصل آباد":[31.42,73.08],"حیدرآباد":[25.39,68.37],"مکہ":[21.42,39.83],"دبئی":[25.2,55.27]};
+const R=Math.PI/180,$=id=>document.getElementById(id);
+let DATA={};
+const pn=p=>String(p).padStart(3,"0");
+// ---------- sun / hours ----------
+function sunUTC(y,m,d,lat,lon){
+  const n=Math.round((Date.UTC(y,m,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(n-1);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const c=Math.cos(90.833*R)/(Math.cos(lat*R)*Math.cos(dec))-Math.tan(lat*R)*Math.tan(dec);
+  if(c>1||c<-1)return null;
+  const ha=Math.acos(c)/R,b=Date.UTC(y,m,d);
+  return{rise:b+(720-4*(lon+ha)-eq)*6e4,set:b+(720-4*(lon-ha)-eq)*6e4};
+}
+const sunFor=(ts,lat,lon)=>{const d=new Date(ts);return sunUTC(d.getFullYear(),d.getMonth(),d.getDate(),lat,lon)};
+function hours(now,lat,lon){
+  const t=sunFor(now,lat,lon);if(!t)return null;
+  let rise,set,nrise;
+  if(now<t.rise){const y=sunFor(now-864e5,lat,lon);rise=y.rise;set=y.set;nrise=t.rise}
+  else{rise=t.rise;set=t.set;nrise=sunFor(now+864e5,lat,lon).rise}
+  const wd=new Date(rise).getDay(),dl=(set-rise)/12,nl=(nrise-set)/12,list=[],st=DAYRULER[wd];
+  for(let k=0;k<24;k++){const a=k<12?rise+k*dl:set+(k-12)*nl;list.push({k,a,b:a+(k<12?dl:nl),p:(st+k)%7,night:k>=12})}
+  return{list,wd,rise,set};
+}
+const f=ts=>new Date(ts).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+const mins=ms=>Math.round(ms/6e4);
+// ---------- data helpers ----------
+const tinfo=(en,k)=>{const d=DATA[en];if(!d)return{st:"todo"};if((d.absent||[]).includes(k))return{st:"na"};const t=d.topics[String(k)];return t?{st:"ok",t}:{st:"todo"}};
+function pagesLinks(t){let s="";for(let p=t.p;p<=t.pe;p++)s+=`<button class="gold" data-pg="${p}">📖 صفحہ ${p}</button> `;return s}
+function bindPg(box,title){box.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>openViewer(+b.dataset.pg,title))}
+// ---------- viewer ----------
+let vp=75,vz=1;
+function showPage(p){
+  vp=Math.max(75,Math.min(350,p));
+  $("vimg").src="i/p"+pn(vp)+".webp";$("vnum").value=vp;
+  $("vscroll").scrollTop=0;$("vimg").style.width=(100*vz)+"%";
+  try{localStorage.setItem("saat_last",vp)}catch(e){}
+  [vp-1,vp+1].forEach(q=>{if(q>=75&&q<=350){const i=new Image();i.src="i/p"+pn(q)+".webp"}});
+}
+function openViewer(p,title){$("viewer").style.display="flex";$("vtitle").textContent=(title||"")+" — صفحہ "+p;showPage(p)}
+$("vclose").onclick=()=>$("viewer").style.display="none";
+$("vnext").onclick=()=>showPage(vp+1);$("vprev").onclick=()=>showPage(vp-1);
+$("vgo").onclick=()=>showPage(parseInt($("vnum").value)||vp);
+$("vz").onclick=()=>{vz=vz>=3?1:vz+1;$("vz").textContent="🔍 ×"+vz;$("vimg").style.width=(100*vz)+"%"};
+document.addEventListener("keydown",e=>{if($("viewer").style.display==="flex"){if(e.key==="ArrowLeft")showPage(vp+1);if(e.key==="ArrowRight")showPage(vp-1);if(e.key==="Escape")$("vclose").click()}});
+// ---------- main render ----------
+let curP=null,topicSel=-1,selPlanet=null,CUR=null;
+function render(){
+  const lat=parseFloat($("lat").value),lon=parseFloat($("lon").value),now=Date.now();
+  const H=(isFinite(lat)&&isFinite(lon))?hours(now,lat,lon):null,box=$("now");
+  if(!H){box.textContent="اس مقام پر آج حساب ممکن نہیں۔";return}
+  const cur=H.list.find(h=>now>=h.a&&now<h.b)||H.list[0],fr=(now-cur.a)/(cur.b-cur.a);
+  CUR=cur;curP=PL[cur.p][1];
+  box.innerHTML=`<div class="mute">${DAYN[H.wd]} · دن کا مالک: ${PL[DAYRULER[H.wd]][0]} · ${cur.night?"رات":"دن"} کی ساعت ${cur.k%12+1}</div>
+  <div class="big">${PL[cur.p][0]}</div><div class="t">${f(cur.a)} – ${f(cur.b)}</div>
+  <div class="bar"><i style="width:${Math.min(100,Math.max(0,fr*100)).toFixed(0)}%"></i></div>
+  <div class="mute">گزر چکا ${(fr*100).toFixed(0)}٪ · باقی ${mins(cur.b-now)} منٹ · طلوع <span class="t">${f(H.rise)}</span> · غروب <span class="t">${f(H.set)}</span></div>
+  <div style="margin-top:6px"><button class="gold" id="bNow">📖 اس ساعت کے اثرات (کتاب سے)</button></div>`;
+  $("bNow").onclick=()=>{topicSel=0;selPlanet=curP;markTopic();drawTopic();$("topicOut").scrollIntoView({behavior:"smooth"})};
+  $("tbl").innerHTML="<table>"+H.list.map(h=>`<tr class="${h===cur?"now":""}"><td>${h.night?"رات":"دن"} ${h.k%12+1}</td><td>${PL[h.p][0]}</td><td class="t">${f(h.a)}–${f(h.b)}</td></tr>`).join("")+"</table>";
+  // book's own hour-by-hour ruling for today's weekday ruler (topic 30)
+  const dr=PL[DAYRULER[H.wd]][1],ti=tinfo(dr,30),dh=$("dayhour");
+  if(ti.st==="ok"){
+    const lines=ti.t.text.split("\n").filter(x=>/ساعت\s*\(/.test(x)),idx=cur.k%12,ln=lines[idx]||"";
+    dh.innerHTML=`<h2>کتاب کا حکم: ${DAYN[H.wd]} کی ${idx+1}ویں ساعت</h2><div class="txt"><span class="hl">${ln}</span></div>`+
+      (cur.night?`<div class="mute">یہ رات کی ساعت ہے؛ کتاب نے ایک ہی بارہ ساعتوں کی فہرست دی ہے، اوپر والی لائن اسی نمبر کی ہے۔</div>`:"")+
+      `<div style="margin-top:6px">${pagesLinks(ti.t)}</div>`;
+    bindPg(dh,"احوالِ یوم ساعت "+NM[dr]);
+  }else dh.innerHTML=`<h2>کتاب کا حکم: ${DAYN[H.wd]}</h2><div class="mute">${NM[dr]} کا "احوالِ یوم ساعت" (عنوان 30) ابھی پڑھا جا رہا ہے۔</div>`;
+  drawTopic();
+}
+function markTopic(){$("topics").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",+x.dataset.i===topicSel))}
+function drawTopic(){
+  const o=$("topicOut");
+  if(topicSel<0){o.innerHTML='<span class="mute">کوئی عنوان چنیں، پھر ساتوں ستاروں کا حکم کھلے گا۔ موجودہ ساعت والا ستارہ نمایاں ہے۔</span>';return}
+  const k=topicSel+1,sp=selPlanet||curP||"Sun";
+  let h=`<div><b>${TOPICS[topicSel]}</b> — عنوان نمبر ${k}</div><div class="chips" style="margin-top:4px">`;
+  ORDER.forEach(en=>{const ti=tinfo(en,k);
+    h+=`<span class="chip ${en===sp?"on":""} ${ti.st==="na"?"na":""} ${ti.st==="todo"?"todo":""}" data-p="${en}">${NM[en]}${en===curP?" (اب)":""}${ti.st==="ok"?" · "+ti.t.p:ti.st==="na"?" · —":" · ⏳"}</span>`});
+  h+="</div>";
+  const ti=tinfo(sp,k);
+  if(ti.st==="ok"){h+=`<div class="mute" style="margin-top:6px">${NM[sp]} — ${ti.t.title||TOPICS[topicSel]} — صفحہ ${ti.t.p}${ti.t.pe>ti.t.p?" سے "+ti.t.pe:""}</div><div class="txt">${esc(ti.t.text)}</div><div style="margin-top:6px">${pagesLinks(ti.t)}</div>`}
+  else if(ti.st==="na"){h+=`<div class="txt">کتاب میں ${NM[sp]} کے احکام کے اندر یہ عنوان آیا ہی نہیں (صفحات پڑھ کر تصدیق کی گئی)۔</div>`}
+  else{const s=SEC[sp];h+=`<div class="txt">${NM[sp]} کے اس عنوان کا درست صفحہ ابھی پڑھا نہیں گیا (کام جاری ہے)۔</div><div style="margin-top:6px"><button class="gold" data-pg="${s[0]}">📖 ${NM[sp]} کے احکام کا آغاز (صفحہ ${s[0]})</button></div>`}
+  o.innerHTML=h;
+  o.querySelectorAll(".chip[data-p]").forEach(c=>c.onclick=()=>{selPlanet=c.dataset.p;drawTopic()});
+  bindPg(o,NM[sp]+" · "+TOPICS[topicSel]);
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+// ---------- search ----------
+function norm(s){return s.replace(/[ً-ٰٟ]/g,"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةہۃ]/g,"ہ").replace(/[ھ]/g,"ہ")}
+$("q").oninput=()=>{
+  const q=norm($("q").value.trim()),out=$("qres");
+  if(q.length<2){out.innerHTML="";return}
+  let h="",n=0;
+  for(const en of ORDER){const d=DATA[en];if(!d)continue;
+    for(const k of Object.keys(d.topics)){const t=d.topics[k],tx=norm(t.text),i=tx.indexOf(q);
+      if(i<0&&!norm(t.title||"").includes(q))continue;
+      n++;if(n>40)break;
+      const sn=i>=0?t.text.substr(Math.max(0,i-30),90).replace(/\n/g," "):"";
+      h+=`<a data-p="${en}" data-k="${k}">${NM[en]} · ${TOPICS[k-1]} · صفحہ ${t.p}<br><span class="mute">…${esc(sn)}…</span></a>`}}
+  out.innerHTML=h||'<div class="mute">کوئی نتیجہ نہیں (ابھی صرف پڑھے جا چکے ستاروں میں تلاش ہوتی ہے)۔</div>';
+  out.querySelectorAll("a").forEach(a=>a.onclick=()=>{topicSel=+a.dataset.k-1;selPlanet=a.dataset.p;markTopic();drawTopic();$("topicOut").scrollIntoView({behavior:"smooth"})});
+};
+
+// ---------- stars (book 2: قواعدِ عملیات) ----------
+const SQ0=36,SQ1=119;let STARS=[],CHAP=[],ALLQ=[],sq=72,sz=1,sshow=3;
+const qn=n=>String(n).padStart(3,"0");
+function showStar(q){
+  sq=Math.max(SQ0,Math.min(SQ1,q));const pg=ALLQ.find(p=>p.q===sq);if(!pg)return;
+  $("sv").style.display="flex";
+  $("stitle").textContent="چھپا ہوا صفحہ "+pg.pr+" (تصویر q"+qn(sq)+")"+(pg.secs.length?" · عنوان "+pg.secs.map(x=>x[0]).join("، "):"");
+  $("simg").src="q/q"+qn(sq)+".webp";$("simg").style.width=(100*sz)+"%";
+  $("stext").textContent=pg.text;
+  $("simg").style.display=(sshow&1)?"block":"none";$("stext").style.display=(sshow&2)?"block":"none";
+  $("sbody").scrollTop=0;
+  try{localStorage.setItem("saat_star",sq)}catch(e){}
+  [sq-1,sq+1].forEach(n=>{if(n>=SQ0&&n<=SQ1){const i=new Image();i.src="q/q"+qn(n)+".webp"}});
+}
+$("sclose").onclick=()=>$("sv").style.display="none";
+$("snext").onclick=()=>showStar(sq+1);$("sprev").onclick=()=>showStar(sq-1);
+$("sz").onclick=()=>{sz=sz>=3?1:sz+1;$("sz").textContent="🔍 ×"+sz;$("simg").style.width=(100*sz)+"%"};
+$("stog").onclick=()=>{sshow=sshow===3?1:sshow===1?2:3;showStar(sq)};
+function initStars(){
+  const secs=[];STARS.forEach(p=>p.secs.forEach(x=>secs.push([x[0],x[1],p.q,p.pr])));
+  $("ssec").innerHTML=secs.map(x=>`<a data-q="${x[2]}">${x[0]}۔ ${esc(x[1])}<span class="t">${x[3]}</span></a>`).join("");
+  $("ssec").querySelectorAll("a").forEach(a=>a.onclick=()=>showStar(+a.dataset.q));
+  $("spg").innerHTML=STARS.map(p=>`<span class="chip" data-q="${p.q}">${p.pr}</span>`).join("");
+  $("spg").querySelectorAll(".chip").forEach(c=>c.onclick=()=>showStar(+c.dataset.q));
+  $("sq").oninput=()=>{
+    const q=norm($("sq").value.trim()),out=$("sres");
+    if(q.length<2){out.innerHTML="";return}
+    let h="",n=0;
+    for(const p of STARS){const tx=norm(p.text),i=tx.indexOf(q);if(i<0)continue;n++;if(n>40)break;
+      const j=p.text.indexOf($("sq").value.trim()),sn=p.text.substr(Math.max(0,(j>=0?j:i)-30),90).replace(/\n/g," ");
+      h+=`<a data-q="${p.q}">صفحہ ${p.pr}<br><span class="mute">…${esc(sn)}…</span></a>`}
+    out.innerHTML=h||'<div class="mute">کوئی نتیجہ نہیں۔</div>';
+    out.querySelectorAll("a").forEach(a=>a.onclick=()=>showStar(+a.dataset.q));
+  };
+  $("sall").onclick=async()=>{
+    if(!("caches" in window)){$("smsg").textContent="اس براؤزر میں آف لائن محفوظ نہیں ہو سکتا۔";return}
+    const c=await caches.open("saat-img-v1");let n=0;
+    for(let k=72;k<=119;k++){try{await c.add("q/q"+qn(k)+".webp")}catch(e){}n++;$("smsg").textContent=n+" / 48"}
+    $("smsg").textContent="مکمل ✓";
+  };
+}
+function initChap(){
+  const secs=[];CHAP.forEach(p=>p.secs.forEach(x=>secs.push([x[0],x[1],p.q,p.pr])));
+  $("csec").innerHTML=secs.map(x=>`<a data-q="${x[2]}">${x[0]}۔ ${esc(x[1])}<span class="t">${x[3]}</span></a>`).join("");
+  $("csec").querySelectorAll("a").forEach(a=>a.onclick=()=>showStar(+a.dataset.q));
+  $("cpg").innerHTML=CHAP.map(p=>`<span class="chip" data-q="${p.q}">${p.pr}</span>`).join("");
+  $("cpg").querySelectorAll(".chip").forEach(c=>c.onclick=()=>showStar(+c.dataset.q));
+  $("cq").oninput=()=>{
+    const raw=$("cq").value.trim(),q=norm(raw),out=$("cres");
+    if(q.length<2){out.innerHTML="";return}
+    let h="",n=0;
+    for(const p of CHAP){const i=norm(p.text).indexOf(q);if(i<0)continue;n++;if(n>40)break;
+      const j=p.text.indexOf(raw),sn=p.text.substr(Math.max(0,(j>=0?j:i)-30),90).replace(/\n/g," ");
+      h+=`<a data-q="${p.q}">صفحہ ${p.pr}<br><span class="mute">…${esc(sn)}…</span></a>`}
+    out.innerHTML=h||'<div class="mute">کوئی نتیجہ نہیں۔</div>';
+    out.querySelectorAll("a").forEach(a=>a.onclick=()=>showStar(+a.dataset.q));
+  };
+  $("call").onclick=async()=>{
+    if(!("caches" in window)){$("cmsg").textContent="اس براؤزر میں آف لائن محفوظ نہیں ہو سکتا۔";return}
+    const c=await caches.open("saat-img-v1");let n=0;
+    for(let k=36;k<=71;k++){try{await c.add("q/q"+qn(k)+".webp")}catch(e){}n++;$("cmsg").textContent=n+" / 36"}
+    $("cmsg").textContent="مکمل ✓";
+  };
+}
+// ---------- init ----------
+$("topics").innerHTML=TOPICS.map((t,i)=>`<span class="chip" data-i="${i}">${i+1}. ${t}</span>`).join("");
+$("topics").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{topicSel=+c.dataset.i;markTopic();drawTopic()});
+$("toc").innerHTML=TOC.map(t=>`<a data-p="${t[1]}">${t[0]}<span class="t">${t[1]}</span></a>`).join("");
+$("toc").querySelectorAll("a").forEach(a=>a.onclick=()=>openViewer(+a.dataset.p,a.firstChild.textContent));
+$("city").innerHTML=Object.keys(CITIES).map(c=>`<option>${c}</option>`).join("");
+function setCity(){const [a,b]=CITIES[$("city").value];$("lat").value=a;$("lon").value=b;$("locnote").textContent="مقام: "+$("city").value;try{localStorage.setItem("saat_city",$("city").value);localStorage.removeItem("saat_gps")}catch(e){}render()}
+$("city").onchange=setCity;$("go").onclick=render;
+$("gps").onclick=()=>{
+  if(!navigator.geolocation){$("locnote").textContent="اس براؤزر میں لوکیشن دستیاب نہیں۔ شہر چنیں۔";return}
+  $("locnote").textContent="لوکیشن لی جا رہی ہے…";
+  navigator.geolocation.getCurrentPosition(p=>{
+    $("lat").value=p.coords.latitude.toFixed(4);$("lon").value=p.coords.longitude.toFixed(4);
+    $("locnote").textContent="مقام: آپ کی موجودہ لوکیشن";
+    try{localStorage.setItem("saat_gps",JSON.stringify([p.coords.latitude,p.coords.longitude]))}catch(e){}
+    render();
+  },e=>{$("locnote").textContent="لوکیشن نہیں ملی ("+(e.code===1?"اجازت بند ہے":"دستیاب نہیں")+")۔ اس صفحے کے اندر یہ بند ہو سکتی ہے؛ ایپ ہوم اسکرین سے انسٹال کر کے کھولیں، یا شہر چنیں۔"},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+};
+// ---------- automatic location ----------
+let AUTO=true,WID=null;
+try{AUTO=localStorage.getItem("saat_auto")!=="0"}catch(e){}
+function updAuto(){$("auto").textContent=AUTO?"🔄 خود کار: چالو":"⏸ خود کار: بند"}
+let GOT=false;
+function showPlace(nm){
+  try{
+    const s=$("city");let o=s.querySelector('option[value="__cur"]');
+    if(!o){o=document.createElement("option");o.value="__cur";s.insertBefore(o,s.firstChild)}
+    o.textContent="📍 "+nm;s.value="__cur";
+  }catch(e){}
+}
+async function placeName(la,lo,pre){
+  try{
+    const r=await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+la+"&longitude="+lo+"&localityLanguage=ur");
+    const j=await r.json();
+    const nm=[j.locality,j.city,j.principalSubdivision,j.countryName].filter((x,i,a)=>x&&a.indexOf(x)===i).join("، ");
+    if(nm){$("locnote").textContent=pre+nm+" · تازہ کاری "+f(Date.now());showPlace(nm);try{localStorage.setItem("saat_place",nm)}catch(e){}}
+  }catch(e){}
+}
+async function ipLoc(){
+  if(GOT||!AUTO)return;
+  try{
+    const r=await fetch("https://ipwho.is/");
+    const j=await r.json();
+    if(!j||j.success===false||j.latitude==null)throw 0;
+    $("lat").value=Number(j.latitude).toFixed(4);$("lon").value=Number(j.longitude).toFixed(4);
+    $("locnote").textContent="📍 تقریبی مقام (انٹرنیٹ سے): "+[j.city,j.region,j.country].filter(Boolean).join("، ")+" — درست مقام کے لیے فون کی لوکیشن کھولیں";
+    render();
+  }catch(e){}
+}
+function applyFix(p){applyFix0(p);GOT=true;placeName(p.coords.latitude,p.coords.longitude,"📍 ")}
+function applyFix0(p){
+  const la=p.coords.latitude,lo=p.coords.longitude;
+  $("lat").value=la.toFixed(4);$("lon").value=lo.toFixed(4);
+  $("locnote").textContent="مقام: آپ کی موجودہ لوکیشن (خود کار) · تازہ کاری "+f(Date.now());
+  try{localStorage.setItem("saat_gps",JSON.stringify([la,lo]))}catch(e){}
+  render();
+}
+function gpsErr(e){gpsErr0(e);ipLoc()}
+function gpsErr0(e){$("locnote").textContent="لوکیشن نہیں ملی ("+(e.code===1?"اجازت بند ہے — براؤزر/فون کی سیٹنگ میں اس ایپ کے لیے لوکیشن کی اجازت دیں":"دستیاب نہیں")+")۔ آخری محفوظ مقام یا چنا ہوا شہر استعمال ہو رہا ہے۔"}
+function startAuto(){
+  if(!navigator.geolocation){$("locnote").textContent="اس براؤزر میں لوکیشن دستیاب نہیں۔ شہر چنیں۔";return}
+  if(WID!==null)navigator.geolocation.clearWatch(WID);
+  WID=navigator.geolocation.watchPosition(applyFix,gpsErr,{enableHighAccuracy:false,maximumAge:120000,timeout:30000});
+}
+function stopAuto(){if(WID!==null&&navigator.geolocation)navigator.geolocation.clearWatch(WID);WID=null}
+function refreshNow(){if(AUTO&&navigator.geolocation)navigator.geolocation.getCurrentPosition(applyFix,()=>{},{enableHighAccuracy:false,maximumAge:0,timeout:15000})}
+$("auto").onclick=()=>{AUTO=!AUTO;try{localStorage.setItem("saat_auto",AUTO?"1":"0")}catch(e){}updAuto();if(AUTO){$("locnote").textContent="لوکیشن لی جا رہی ہے…";startAuto()}else stopAuto()};
+$("gps").onclick=()=>{AUTO=true;try{localStorage.setItem("saat_auto","1")}catch(e){}updAuto();$("locnote").textContent="لوکیشن لی جا رہی ہے…";startAuto();refreshNow()};
+$("city").onchange=()=>{if($("city").value==="__cur")return;AUTO=false;try{localStorage.setItem("saat_auto","0")}catch(e){}stopAuto();updAuto();setCity()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshNow();render()}});
+setInterval(refreshNow,300000);
+$("mapgo").onclick=async()=>{
+  let s=($("mapin").value||"").trim(),m;
+  if(!s)return;
+  $("locnote").textContent="گوگل میپ کا لنک پڑھ رہی ہے…";
+  if(/^https?:\/\//i.test(s)&&!/[@!=]-?\d+\.\d+/.test(s)){try{const r=await fetch(s);s=r.url+" "+(await r.text()).slice(0,4000)}catch(e){}}
+  m=s.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|query|center)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/)||s.match(/(-?\d{1,2}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/);
+  if(!m){$("locnote").textContent="لنک سے ہندسے نہیں ملے۔ میپ میں جگہ دبا کر اوپر کے ہندسے (جیسے 28.0477, 69.6890) کاپی کر کے پیسٹ کریں۔";return}
+  const la=parseFloat(m[1]),lo=parseFloat(m[2]);
+  AUTO=false;stopAuto();GOT=true;try{localStorage.setItem("saat_auto","0");localStorage.setItem("saat_gps",JSON.stringify([la,lo]));localStorage.removeItem("saat_city")}catch(e){}
+  updAuto();$("lat").value=la.toFixed(4);$("lon").value=lo.toFixed(4);
+  $("locnote").textContent="📍 گوگل میپ کے مطابق مقام لگا دیا گیا ("+la.toFixed(4)+"، "+lo.toFixed(4)+")";
+  render();placeName(la,lo,"📍 ");
+};
+$("offl").onclick=async()=>{
+  if(!("caches" in window)){$("offmsg").textContent="اس براؤزر میں آف لائن محفوظ نہیں ہو سکتا۔";return}
+  const c=await caches.open("saat-img-v1");let n=0;
+  for(let p=75;p<=350;p++){try{await c.add("i/p"+pn(p)+".webp")}catch(e){}n++;$("offmsg").textContent=n+" / 276"}
+  $("offmsg").textContent="مکمل ✓ — اب انٹرنیٹ کے بغیر بھی کتاب کھلے گی۔";
+};
+(async()=>{
+  try{DATA=await (await fetch("data.json")).json()}catch(e){DATA={}}
+  try{CHAP=(await (await fetch("chap.json")).json()).pages;initChap()}catch(e){$("csec").innerHTML='<div class="warn">باب 4-8 کا ڈیٹا نہیں کھلا۔</div>'}
+  try{STARS=(await (await fetch("stars.json")).json()).pages;initStars()}catch(e){$("ssec").innerHTML='<div class="warn">ستاروں کا ڈیٹا نہیں کھلا۔</div>'}
+  ALLQ=CHAP.concat(STARS);
+  let ok=0,tot=0;ORDER.forEach(en=>{const d=DATA[en];if(d){ok+=Object.keys(d.topics).length}});
+  const done=ORDER.filter(en=>DATA[en]&&DATA[en].complete).length;
+  $("stat").textContent="پڑھائی کی حالت: "+ORDER.filter(en=>DATA[en]&&DATA[en].complete).map(e=>NM[e]).join("، ")+" مکمل ("+done+" / 7 ستارے)؛ باقی ستاروں کا درست صفحہ و متن پڑھا جا رہا ہے۔ جہاں ⏳ لکھا ہے وہ ابھی باقی ہے۔";
+  try{const g=JSON.parse(localStorage.getItem("saat_gps")||"null");if(g){$("lat").value=g[0].toFixed(4);$("lon").value=g[1].toFixed(4);$("locnote").textContent="مقام: آپ کی آخری لوکیشن";}}catch(e){}
+  try{const c=localStorage.getItem("saat_city");if(c&&CITIES[c])$("city").value=c}catch(e){}
+  if(!$("lat").value)setCity();else render();
+  
+  updAuto();try{const pn=localStorage.getItem("saat_place");if(pn)showPlace(pn);if(pn&&$("locnote"))$("locnote").textContent="📍 آخری مقام: "+pn}catch(e){}
+  if(AUTO){startAuto();setTimeout(ipLoc,4000)}
+  setInterval(render,20000);
+})();
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+</script>
+</body>
+</html>
