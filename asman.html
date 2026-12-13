@@ -49,6 +49,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
 </div>
 
 <div class="card" id="hr"></div>
+<div class="card" id="nz"></div>
 <div class="card" id="moon"></div>
 <div class="card" id="hijri"></div>
 <div class="card"><h2>⭐ ستاروں کی جگہ — مغربی اور ہندی</h2><div id="planets"></div>
@@ -64,6 +65,10 @@ details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
   <div class="row"><label class="mute"><input type="checkbox" id="onlyok" checked> صرف وہ جن میں چاند کی شرط پوری ہو</label></div>
   <div id="goodl"></div>
   <div class="mute">چاند کی جانچ: عقرب میں نہ ہو (ہبوط)، جدی میں نہ ہو (وبال)، سورج کے ۱۲° کے اندر نہ ہو (تحت الشعاع، یہ حد میرا اندازہ ہے)، طریقِ محترقہ (۱۵° میزان سے ۱۵° عقرب) میں نہ ہو، اور مریخ، زحل، یورینس، نیپچون سے ۳° کے اندر قران، تربیع یا مقابلہ نہ ہو۔ گرہن کی جانچ نہیں ہے۔ کتاب ان شرطوں کے نمبر نہیں دیتی، اس لیے حدیں اندازے کی ہیں۔</div></div>
+<div class="card" id="wk"><h2>🗓 ہفتہ وار نقشہ: ساعتیں اور چاند کی نظریں</h2>
+  <div class="mute">اگلے ۷ دن کی ساعتیں (آپ کی لوکیشن کے طلوع و غروب سے؛ ہر دن طلوع سے اگلے طلوع تک، یعنی رات کی ساعتیں اسی دن کے ساتھ) اور چاند کی ہر نظر کا شروع، کامل اور ختم وقت۔ "سبز" = کتاب کے مطابق سعد ساعت اور اوپر والی چاند کی شرطیں پوری؛ "★" = اسی وقت چاند کی سعد نظر بھی چل رہی ہو۔ سبز وقت رہنمائی ہے، حکم نہیں۔</div>
+  <div class="row"><label class="mute"><input type="checkbox" id="onlygreen"> ساعتوں کی فہرست میں صرف سبز وقت</label></div>
+  <div id="wkb"><div class="mute">حساب ہو رہا ہے…</div></div></div>
 <div class="card"><details><summary>📖 کتاب کے صفحے کھولیں</summary><div class="row" id="pgs" style="margin-top:6px"></div></details></div>
 <div class="warn">یہ حساب آسمان کی اصل جگہ ہے۔ سعد/نحس اور عمل کا حکم صرف کتاب کا ہے؛ جہاں کتاب میں بات نہیں، وہاں "کتاب میں نہیں" لکھا آتا ہے۔</div>
 
@@ -213,6 +218,8 @@ function render(){
   ah+=`<div class="row" style="margin-top:6px">${pgBtn("n1")}${pgBtn("n2")}${pgBtn("n3")}${pgBtn("n4")}</div>`;
   $("asps").innerHTML=ah;
   renderGood();
+  try{drawNz(ms,st,P,S.aspects(ms,orb,st),orb)}catch(e){$("nz").innerHTML='<div class="warn">ابھی کی نظریں میں خرابی: '+e.message+"</div>"}
+  setTimeout(()=>{try{renderWeek()}catch(e){$("wkb").innerHTML='<div class="warn">ہفتہ وار حساب میں خرابی: '+e.message+"</div>"}},30);
 }
 
 
@@ -295,6 +302,147 @@ function renderGood(){
   });
   $("goodl").innerHTML=out;
 }
+/* ---- ابھی کی نظریں (تین کارڈ) اور ہفتہ وار نقشہ: نظر کی شروع / کامل / ختم کھڑکی ---- */
+const TONEC={g:"#6fd08c",r:"#ff7b72",y:"#f0c35a",p:"#d68cf0"};
+const ASPG=[[0,"قران","qiran"],[60,"تسدیس","tasdis"],[300,"تسدیس","tasdis"],[90,"تربیع","tarbi"],[270,"تربیع","tarbi"],[120,"تثلیث","tathlith"],[240,"تثلیث","tathlith"],[180,"مقابلہ","muqabila"]];
+function pickG(cur,a){const tg=(a===0||a===180)?[a]:[a,360-a];let g=tg[0],m=1e9;tg.forEach(x=>{const d=Math.abs(sd(cur-x));if(d<m){m=d;g=x}});return g}
+/* نظر کا موجودہ دور: k1، k2 کے درمیان زاویہ g کے آس پاس orb درجے کے اندر رہنے کی مدت */
+function aspWin(k1,k2,g,ms,orb,rel){
+  const f=t=>sd(S.lon(k2,t)-S.lon(k1,t)-g),inn=t=>Math.abs(f(t))<=orb;
+  const step=Math.max(300000,Math.min(43200000,orb/Math.max(rel,0.02)*864e5/8));
+  const bis=(lo,hi)=>{const sl=inn(lo);for(let i=0;i<22;i++){const m=(lo+hi)/2;if(inn(m)===sl)lo=m;else hi=m}return(lo+hi)/2};
+  let enter=null,leave=null,t,i;
+  for(i=1;i<=500;i++){t=ms+i*step;if(!inn(t)){leave=bis(t-step,t);break}}
+  for(i=1;i<=500;i++){t=ms-i*step;if(!inn(t)){enter=bis(t,t+step);break}}
+  const lo=enter!==null?enter:ms-40*step,hi=leave!==null?leave:ms+40*step,N=30;
+  let exact=null,p=lo,fp=f(lo);
+  for(i=1;i<=N;i++){
+    const q=lo+(hi-lo)*i/N,fq=f(q);
+    if((fp<=0&&fq>0)||(fp>=0&&fq<0)){
+      let a=p,b=q,fa=fp;
+      for(let k=0;k<24;k++){const m=(a+b)/2,fm=f(m);if((fa<=0&&fm<=0)||(fa>=0&&fm>=0)){a=m;fa=fm}else b=m}
+      exact=(a+b)/2;break;
+    }
+    p=q;fp=fq;
+  }
+  return{enter,leave,exact};
+}
+function aspKind(id,sa1,sa2){
+  if(id==="qiran")return sa1&&sa2?["سعد","sa"]:(!sa1&&!sa2)?["نحس","na"]:["سعد/نحس مخلوط",""];
+  if(id==="tasdis")return["سعدِ اصغر","sa"];
+  if(id==="tathlith")return["کامل دوستی","sa"];
+  if(id==="tarbi")return["نحسِ اصغر","na"];
+  return["نحسِ اکبر","na"];
+}
+function durS(h){return h>=48?Math.round(h/24)+" دن":dur(h)}
+function winTable(w,ms){
+  const ex=w.exact==null?"—":fT(w.exact)+(w.exact<ms?" (ہو چکی)":"");
+  return `<table><tr><td>شروع (نظر لگی)</td><td class="t">${w.enter==null?"پہلے سے جاری":fT(w.enter)}</td></tr>
+   <tr><td>کامل (عین زاویہ)</td><td class="t">${ex}</td></tr>
+   <tr><td>ختم (نظر ٹوٹے گی)</td><td class="t">${w.leave==null?"بہت لمبی":fT(w.leave)}</td></tr>
+   <tr><td>ختم ہونے میں</td><td>${w.leave==null?"—":durS((w.leave-ms)/3600e3)}</td></tr></table>`;
+}
+function nzOne(title,a,st,ms,orb){
+  if(!a)return `<div class="asp"><span class="mute">${title}</span><br><span class="mute">اس گنجائش (${orb}°) میں کوئی نظر نہیں۔ اگلی نظر نیچے ہفتہ وار نقشے میں ہے۔</span></div>`;
+  const g=pickG(S.norm(S.lon(a.b.k,ms)-S.lon(a.a.k,ms)),a.asp.a);
+  const rel=Math.abs(st.bodies[a.bi].speed-st.bodies[a.ai].speed);
+  const w=aspWin(a.a.k,a.b.k,g,ms,orb,rel);
+  const kd=aspKind(a.asp.id,a.a.sa,a.b.sa);
+  const pct=Math.max(4,Math.round((1-a.orb/orb)*100));
+  return `<div class="asp"><span class="mute">${title}</span><br>
+   <b class="${kd[1]}" style="font-size:1.12rem">${a.a.n} ⟷ ${a.b.n}: ${a.asp.n} ${a.asp.a}°</b><span class="tag ${kd[1]}">${kd[0]}</span>
+   <div style="height:6px;background:#0f1522;border-radius:3px;margin:4px 0;overflow:hidden"><div style="width:${pct}%;height:100%;background:${kd[1]==="na"?"var(--na)":kd[1]==="sa"?"var(--sa)":"var(--gold)"}"></div></div>
+   <span class="mute">فرق <span class="t">${a.orb.toFixed(2)}°</span> · ${a.orb<0.1?"تقریباً کامل":a.applying?"بن رہی ہے":"ہٹ رہی ہے"}</span>${winTable(w,ms)}</div>`;
+}
+function drawNz(ms,st,P,as,orb){
+  const o=$("nz");if(!o)return;
+  let h=`<h2>🧭 ابھی کی نظریں</h2><div class="mute">گنجائش ${orb}° (اوپر "نظرات" والے ڈبے سے بدلیں)۔ کتاب نے صرف ٹھیک زاویے بتائے ہیں، گنجائش کتاب میں نہیں؛ یہ میرا حساب کا پیمانہ ہے۔ سعد/نحس کا حکم کتاب کے اصول سے۔</div>`;
+  const H=hourNow(ms,P.la,P.lo);
+  if(H){
+    const z=KAM.get(H.wd,H.night,H.k%12),nx=hourNow(H.b+1000,P.la,P.lo);
+    h+=`<div class="asp"><span class="mute">⏳ ساعت کا مالک</span><br><b class="big">${PLN[H.p]}</b> <span style="color:${TONEC[z.tone]}">/ ${z.name}</span><br>
+     <span class="mute">${fHM(H.a)} – ${fHM(H.b)} · ختم ہونے میں ${dur((H.b-ms)/3600e3)}${nx?` · اگلی ساعت: ${PLN[nx.p]} / ${KAM.get(nx.wd,nx.night,nx.k%12).name}`:""}</span></div>`;
+  }
+  const A7=as.filter(a=>a.ai<7&&a.bi<7);
+  h+=nzOne("🌙 چاند کی تازہ نظر",A7.find(a=>a.ai===1||a.bi===1),st,ms,orb);
+  h+=nzOne("🎯 سب سے قریبی نظر (چاند کے علاوہ)",A7.find(a=>a.ai!==1&&a.bi!==1),st,ms,orb);
+  o.innerHTML=h;
+}
+
+/* ---- ہفتہ وار نقشہ ---- */
+let WK={key:null,shown:null};
+function weekData(ms0,P,orb){
+  const key=Math.floor(ms0/3600000)+"|"+P.la.toFixed(2)+"|"+P.lo.toFixed(2)+"|"+orb;
+  if(WK.key===key)return WK;
+  const days=7,H20=1200000,n=days*72,K=["Sun","Mercury","Venus","Mars","Jupiter","Saturn"];
+  const Lm=[],Lk=K.map(()=>[]);
+  for(let s=0;s<=n;s++){const t=ms0+s*H20;Lm.push(S.lon("Moon",t));K.forEach((k,i)=>Lk[i].push(S.lon(k,t)))}
+  const mw=[];
+  K.forEach((k,i)=>{
+    const body=S.BODIES.find(b=>b.k===k);
+    ASPG.forEach(([g,nm,id])=>{
+      let s=0;
+      while(s<=n){
+        if(Math.abs(sd(Lm[s]-Lk[i][s]-g))<=orb){
+          const w=aspWin(k,"Moon",g,ms0+s*H20,orb,12);
+          mw.push({body,nm,id,g,enter:w.enter,leave:w.leave,exact:w.exact});
+          const endS=w.leave==null?n+1:Math.floor((w.leave-ms0)/H20)+1;
+          s=Math.max(s+1,endS);
+        }else s++;
+      }
+    });
+  });
+  mw.sort((x,y)=>(x.enter==null?ms0:x.enter)-(y.enter==null?ms0:y.enter));
+  const d0=new Date(ms0),hrs=[];
+  for(let di=0;di<days;di++){
+    const base=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+di,12,0,0).getTime();
+    const t=sunF(base,P.la,P.lo),t2=sunF(base+864e5,P.la,P.lo);
+    if(!t||!t2)continue;
+    const wd=new Date(t.rise).getDay(),dl=(t.set-t.rise)/12,nl=(t2.rise-t.set)/12;
+    for(let k=0;k<24;k++){
+      const a=k<12?t.rise+k*dl:t.set+(k-12)*nl,b=a+(k<12?dl:nl);
+      if(b<=ms0)continue;
+      const z=KAM.get(wd,k>=12,k%12),p=(DR[wd]+k)%7,mid=(Math.max(a,ms0)+b)/2;
+      let ok=false,star=false;
+      if(z.tone==="g"){
+        ok=[Math.max(a,ms0)+1000,mid,b-1000].every(x=>moonCheck(x).length===0);
+        if(ok)star=mw.some(w=>aspKind(w.id,w.body.sa,1)[1]==="sa"&&(w.enter==null||w.enter<=mid)&&(w.leave==null||w.leave>=mid));
+      }
+      hrs.push({di,a,b,k,night:k>=12,p,z,wd,ok,star});
+    }
+  }
+  WK={key,shown:null,mw,hrs,ms0,days};
+  return WK;
+}
+function renderWeek(){
+  const ms=nowMs(),P=place(),orb=+$("orb").value,og=$("onlygreen").checked;
+  const W=weekData(ms,P,orb),sk=W.key+"|"+og;
+  if(WK.shown===sk)return;
+  const dayName=ts=>new Date(ts).toLocaleDateString("ur-PK",{weekday:"long",day:"numeric",month:"long"});
+  const good=W.hrs.filter(x=>x.ok).slice(0,8);
+  let out=`<div style="color:var(--gold)"><b>آنے والے سبز وقت (پہلے ${good.length})</b></div>`;
+  if(!good.length)out+='<div class="mute">اس ہفتے کوئی ایسا وقت نہیں ملا جس میں سعد ساعت اور چاند کی شرطیں دونوں ہوں۔</div>';
+  good.forEach(x=>{out+=`<div class="asp"><b class="sa">${dayName(x.a)} · <span class="t">${fHM(Math.max(x.a,ms))}–${fHM(x.b)}</span></b> <span class="mute">${PLN[x.p]} / ${x.z.name}${x.star?" · ★ چاند کی سعد نظر بھی":""}</span></div>`});
+  const days=[...new Set(W.hrs.map(x=>x.di))];
+  days.forEach(di=>{
+    const hs=W.hrs.filter(x=>x.di===di),sL=new Date(new Date(W.ms0).getFullYear(),new Date(W.ms0).getMonth(),new Date(W.ms0).getDate()+di).getTime(),eL=sL+864e5;
+    const mws=W.mw.filter(w=>(w.leave==null||w.leave>sL)&&(w.enter==null||w.enter<eL));
+    const ng=hs.filter(x=>x.ok).length;
+    let mh="";
+    mws.forEach(w=>{const kd=aspKind(w.id,w.body.sa,1);
+      mh+=`<div class="asp"><b class="${kd[1]}">قمر ⟷ ${w.body.n}: ${w.nm}</b><span class="tag ${kd[1]}">${kd[0]}</span><br><span class="mute t">شروع ${w.enter==null?"پہلے سے":fT(w.enter)} · کامل ${w.exact==null?"—":fT(w.exact)} · ختم ${w.leave==null?"—":fT(w.leave)}</span></div>`});
+    let tb="<table>";
+    hs.filter(x=>!og||x.ok).forEach(x=>{
+      tb+=`<tr><td class="t">${fHM(Math.max(x.a,ms))}–${fHM(x.b)}</td><td>${PLN[x.p]}</td><td style="color:${TONEC[x.z.tone]}">${x.z.name}</td><td>${x.ok?(x.star?'<b class="sa">★ سبز</b>':'<b class="sa">✔ سبز</b>'):(x.z.tone==="g"?'<span class="mute">چاند کی شرط ✗</span>':"")}</td></tr>`});
+    tb+="</table>";
+    out+=`<details${di===0?" open":""} style="margin-top:6px"><summary>${dayName(sL+43200000)} · سبز وقت: ${ng}</summary>
+      <div class="mute" style="margin-top:4px">چاند کی نظریں (شروع / کامل / ختم)</div>${mh||'<div class="mute">اس دن اس گنجائش میں چاند کی کوئی نظر نہیں۔</div>'}
+      <div class="mute" style="margin-top:4px">ساعتیں</div>${tb}</details>`;
+  });
+  $("wkb").innerHTML=out;WK.shown=sk;
+}
+$("onlygreen").onchange=()=>{WK.shown=null;renderWeek()};
+
 $("onlyok").onchange=renderGood;
 $("orb").onchange=render;$("outer").onchange=render;
 $("live").onclick=()=>{OVR=null;render()};
