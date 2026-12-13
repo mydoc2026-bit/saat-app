@@ -183,6 +183,9 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="row"><select id="mlNiyat"><option value="m">نیت: محبت</option><option value="j">نیت: جلبِ قلب (دل کھنچ آئے)</option><option value="t">نیت: تسخیر (گرویدہ و مسخر ہو)</option><option value="q">نیت: قرب و ملاپ (دوری نہ ہو، ملاقات آسان ہو)</option></select><select id="mlIsm"><option value="ودود">اسم: یا ودود (کتاب کی جدول)</option><option value="بدوح">اسم: یا بدوح (آپ کی مرضی)</option></select></div>
 <div class="row"><button type="button" id="mlLoveA">عمل ۱: پہلا شریک کرے (دوسرے کے لیے)</button><button type="button" id="mlLoveB">عمل ۲: دوسرا شریک کرے (پہلے کے لیے)</button></div>
 <div class="res" id="mlLoveOut" hidden></div>
+<div class="row"><button type="button" id="mlCardB">📄 ایک صفحے کا کارڈ (ہر شریک کا الگ صفحہ)</button><button type="button" id="mlCardP" hidden>🖨 پرنٹ / PDF</button></div>
+<style>#mlCard .pg{border:1px solid #d9cdb0;border-radius:10px;padding:10px;margin:8px 0;background:#fff}#mlCard h3{margin:0 0 6px}#mlCard h4{margin:10px 0 4px;border-bottom:1px solid #d9cdb0}@media print{body.pcard *{visibility:hidden}body.pcard #mlCard,body.pcard #mlCard *{visibility:visible}body.pcard #mlCard{position:absolute;top:0;left:0;width:100%}body.pcard #mlCard .pg{page-break-after:always;border:0}}</style>
+<div id="mlCard" hidden></div>
 <hr><p><b>لوحِ محبت</b> (نمبر ۲۳، صفحہ ۴۸): کتاب کہتی ہے کہ ۲۲۰ کا مربع نقش طالب کے لیے اور ۲۸۴ کا مطلوب کے لیے، "مخصوص چال" سے۔</p><div class="row"><button type="button" id="mlLoh">لوحِ محبت بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlLohOut" hidden></div><hr><p><b>لوحِ انموذج</b> (نمبر ۲۴، صفحہ ۴۸–۴۹): کتاب کے مطابق طالب کی لوح کا میزان ۲۲۰ اور مطلوب کی ۲۸۴ ہوتا ہے؛ ۹ خانوں کے اندرونی نقش کے ساتھ چار گوشے اور چار سرے۔</p><div class="row"><button type="button" id="mlAnm">لوحِ انموذج بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlAnmOut" hidden></div><hr><p><b>طلسمِ اعدادِ متحابہ</b> (نمبر ۲۷، صفحہ ۵۲) — کتاب کے الفاظ کا خلاصہ، میرے اپنے الفاظ میں</p>
 <div class="note" style="line-height:1.9">
 <p>۱) دو چیزیں بنانی ہیں، ایک طالب کی اور ایک مطلوب کی۔ کتاب جس لفظ سے انہیں پکارتی ہے وہ اسکین میں صاف نہیں پڑھا جاتا [؟]؛ اس لیے ص۵۲ پر خود دیکھ لیں۔</p>
@@ -934,6 +937,46 @@ window.__SQ={build:buildSq,show:showSq};
  document.getElementById('mlLoveB').onclick=function(){love('mlB','mlA')};
 
  document.getElementById('mlNisfBoth').onclick=function(){var a=document.getElementById('mlA').value.trim(),b=document.getElementById('mlB').value.trim(),o=document.getElementById('mlNisfOut');if(!a||!b){o.hidden=false;o.textContent='اوپر دونوں نام لکھیں۔';return}var t=document.createElement('div'),u=document.createElement('div');showN(a,b,t,false);showN(b,a,u,false);o.innerHTML='<p><b>۱) '+a+' طالب، '+b+' مطلوب</b></p>'+t.innerHTML+'<hr><p><b>۲) '+b+' طالب، '+a+' مطلوب</b></p>'+u.innerHTML;o.hidden=false};
+ function t30(dow){
+  if(!(window.Astronomy&&window.SKY))return null;
+  var A=Astronomy,la=parseFloat(document.getElementById('la').value),lo=parseFloat(document.getElementById('lo').value);
+  if(isNaN(la)||isNaN(lo)){la=28.05;lo=69.70}
+  var obs=new A.Observer(la,lo,0),now=Date.now(),out=[],d0=new Date();d0.setHours(0,0,0,0);
+  for(var k=0;k<30;k++){
+   var sr=A.SearchRiseSet(A.Body.Sun,obs,+1,new Date(d0.getTime()+k*86400000),1);if(!sr)continue;
+   var t=sr.date.getTime();if(t<now||new Date(t).getDay()!==dow)continue;
+   var ss=A.SearchRiseSet(A.Body.Sun,obs,-1,sr.date,1),age=SKY.moonInfo(t).ageH/24;
+   out.push({t:t,age:age,ok:age<=14,end:t+(ss?(ss.date.getTime()-t)/12:3600000)});
+  }
+  return out}
+ function hh(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+ function pageFor(n,di,ti){
+  var nm=document.getElementById(di).value.trim(),tg=document.getElementById(ti).value.trim(),ism=document.getElementById('mlIsm').value;
+  var ns=document.getElementById('mlNiyat'),nt=ns.options[ns.selectedIndex].text.replace(/^نیت:\s*/,'');
+  love(di,ti);
+  var az=document.getElementById('az_r').innerHTML,h13=document.getElementById('h13r').innerHTML;
+  var nd=document.createElement('div');showN(nm,tg,nd,false);
+  var h='<div class="pg"><h3>صفحہ '+n+': '+nm+' کرے، '+tg+' کے لیے</h3><p>نیت: <b>'+nt+'</b> — اسم: <b>یا '+ism+'</b> — تاریخِ تیاری: '+new Date().toLocaleDateString('ur-PK')+'</p>';
+  h+='<h4>۱) مربعِ نصفی (کتاب نمبر ۲۱، ص۴۶)</h4>'+nd.innerHTML;
+  h+='<h4>۲) عزیمت (قواعدِ عملیات کا ڈھانچہ)</h4>'+az;
+  if(ism=='ودود')h+='<h4>۳) اسمِ ودود کا نقش (کتاب کی جدول)</h4>'+h13;
+  h+='<h4>'+(ism=='ودود'?'۴':'۳')+') اگلے ۳۰ دن کے اوقات</h4>';
+  if(ism=='ودود'){
+   var ts=t30(5);
+   if(!ts)h+='<p>آسمانی حساب ابھی لوڈ نہیں ہوا؛ صفحہ دوبارہ کھول کر کوشش کریں۔</p>';
+   else if(!ts.length)h+='<p>اگلے ۳۰ دن میں جمعہ نہیں ملا۔</p>';
+   else{h+='<p>کتاب میں ودود کا دن جمعہ ہے؛ ساعتِ اول طلوعِ آفتاب (آپ کے مقام) سے۔ ✔ = عروجِ ماہ (چاند کی عمر ۱۴ دن تک)۔</p>';
+    ts.forEach(function(x){h+='<p>'+new Date(x.t).toLocaleDateString('ur-PK',{weekday:'long',day:'numeric',month:'long'})+' — '+hh(x.t)+' تا '+hh(x.end)+' — چاند کی عمر '+x.age.toFixed(1)+' دن '+(x.ok?'✔':'✘ (چھوڑ دیں)')+'</p>'})}
+  }else h+='<p>بدوح کے لیے کتاب کے ان صفحوں میں دن یا ساعت نہیں ملی، اس لیے یہاں وقت نہیں دیا۔</p>';
+  h+='<p style="font-size:.85em">یہ خلاصہ کتاب کے حساب اور ڈھانچے کا ہے؛ عزیمت کی عبارت کی صحت اور اصل ہدایات کتاب کے صفحے سے دیکھیں۔ کسی نتیجے کی ضمانت نہیں۔</p></div>';
+  return h}
+ document.getElementById('mlCardB').onclick=function(){
+  var a=document.getElementById('mlA').value.trim(),b=document.getElementById('mlB').value.trim(),o=document.getElementById('mlCard');
+  o.hidden=false;
+  if(!a||!b){o.textContent='اوپر دونوں نام لکھیں۔';return}
+  o.innerHTML=pageFor(1,'mlA','mlB')+pageFor(2,'mlB','mlA');
+  document.getElementById('mlCardP').hidden=false};
+ document.getElementById('mlCardP').onclick=function(){document.body.classList.add('pcard');window.onafterprint=function(){document.body.classList.remove('pcard')};window.print();setTimeout(function(){document.body.classList.remove('pcard')},1500)};
  document.getElementById('mlNisfEx').onclick=function(){showN('محمود','محمد',document.getElementById('mlNisfOut'),true)};
 })();
 </script>
