@@ -57,6 +57,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
   <label class="mute"><input type="checkbox" id="outer"> یورینس و نپچون بھی</label></div>
   <div class="mute">نظر کا زاویہ برج سے نہیں، ستاروں کے درمیان درجوں کے فاصلے سے بنتا ہے، اس لیے مغربی اور ہندی دونوں میں نظرات ایک جیسی ہیں؛ فرق صرف برج کے نام میں ہے۔</div>
   <div id="asps"></div></div>
+<div class="card"><h2>📖 تثلیث/تسدیس کے جدول کا بایاں خانہ (ص ۱۲۱–۱۲۲)</h2><div class="mute">کتاب کے الفاظ ہو بہو۔ جن اندراجات کا ہدف کسی دوسرے شخص کو قابو کرنا ہے وہ یہاں نہیں لکھے؛ وہ کتاب کے صفحے کے بٹن میں کھلتے ہیں۔</div><div id="lawtab"></div></div>
 <div class="card" id="goodc"><h2>🌟 اگلے ۷ دن کے سعد اوقات</h2>
   <div class="mute">تسدیس اور تثلیث کے ٹھیک وقت (سات بڑے ستاروں شمس سے زحل تک)، اور ہر وقت پر کتاب کی چاند والی شرط کی جانچ۔</div>
   <div class="row"><label class="mute"><input type="checkbox" id="onlyok" checked> صرف وہ جن میں چاند کی شرط پوری ہو</label></div>
@@ -280,6 +281,12 @@ render();
 setInterval(()=>{if(OVR===null)render()},15000);
 setInterval(()=>{if(OVR===null)$("clock").textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})},1000);
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+
+(function(){const N=["شمس","قمر","عطارد","زہرہ","مریخ","مشتری","زحل"];
+const L={"1-4":"دفعیہ حاسدان","1-5":"ترقیِ جاہ و جلال۔ حصولِ زر و مال۔ نفعِ کاروبار","1-6":"ترقیِ زراعت و بقائے جائیداد","2-4":"شفائے بیمار۔ قوتِ بدن","2-5":"ترقیِ علوم و صنعت و حرفت","2-6":"حل المشکلات","3-4":"فتنہ و فساد دور کرنا","3-5":"دفعِ غضبِ حکام و امراء","3-6":"محبت و نکاح کے استحکام کے لیے","4-5":"حصولِ زر و مال","4-6":"ترقیِ زراعت، عمارت و کارخانہ جات","0-5":"ترقیِ دولت و عزت نزدیکِ حکام","5-6":"دفعِ غضبِ سلاطین","0-6":"حصولِ مدعا و طلبِ حاجات"};
+const e=document.getElementById("lawtab");if(!e)return;
+e.innerHTML="<table>"+Object.keys(L).map(k=>{const p=k.split("-");return `<tr><td>${N[p[0]]} ⟷ ${N[p[1]]}</td><td>${L[k]}</td></tr>`}).join("")+"</table>"+
+ '<div class="mute">پانچ جوڑوں (شمس–قمر، قمر–عطارد، قمر–زہرہ، عطارد–زہرہ، شمس–مریخ) کے سارے اندراجات شخص پر اثر والے ہیں، اس لیے خالی ہیں۔ "خواب بندی" اور "تسخیر" والے الفاظ بھی کٹے ہوئے ہیں۔</div>';})();
 </script>
 </body>
 </html>
