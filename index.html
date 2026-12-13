@@ -141,10 +141,10 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
     <button id="rjclose">✕ بند</button>
     <button id="rjnext">◀ اگلا</button><button id="rjprev">پچھلا ▶</button>
     <input id="rjnum" inputmode="numeric" style="width:64px"><button id="rjgo">جائیں</button>
-    <button id="rjz">🔍 ×1</button><button id="rjtog">📝 متن</button>
+    <button id="rjz">🔍 ×1</button><button id="rjtog">📄 متن / 🖼 تصویر</button>
     <div id="rjtitle" style="flex:1;font-size:.82rem;color:var(--gold)"></div>
   </div>
-  <div id="rjscroll" style="flex:1;overflow:auto;background:#222"><img id="rjimg" alt="" style="width:100%;display:block;background:#fff"><div id="rjtext" style="display:none;background:#10161f;color:#e8ecf2;padding:10px;line-height:2;font-size:1.05rem;white-space:pre-wrap;direction:rtl"></div></div>
+  <div id="rjscroll" style="flex:1;overflow:auto;background:#222"><img id="rjimg" alt="" style="width:100%;display:block;margin:0 auto 10px;background:#fff"><div id="rjtext" class="stx" style="display:block;margin:0 8px 14px;direction:rtl"></div></div>
 </div>
 
 <div id="viewer">
@@ -380,15 +380,15 @@ function rjShow(p){
   try{localStorage.setItem("saat_rj",rp)}catch(e){}
   [rp-1,rp+1].forEach(n=>{if(n>=1&&n<=RJ_N){const i=new Image();i.src="r/r"+rn(n)+".webp"}});
 }
-let RJ=[],rjMode=1; // 1=تصویر، 2=متن، 3=دونوں
+let RJ=[],rjMode=3; // 1=تصویر، 2=متن، 3=دونوں (پہلے سے دونوں، باقی کتابوں کی طرح)
 function rjTxt(){
   const pg=RJ.find(x=>x.r===rp),t=$("rjtext");
   t.textContent=pg?pg.text:"اس صفحے کا متن ابھی نہیں لکھا گیا؛ اوپر کی تصویر دیکھیں۔";
   $("rjimg").style.display=rjMode===2?"none":"block";
   t.style.display=rjMode===1?"none":"block";
-  $("rjtog").textContent=rjMode===1?"📝 متن":rjMode===2?"🖼 تصویر+متن":"🖼 صرف تصویر";
+  $("rjtog").textContent="📄 متن / 🖼 تصویر";
 }
-$("rjtog").onclick=()=>{rjMode=rjMode===3?1:rjMode+1;rjTxt()};
+$("rjtog").onclick=()=>{rjMode=rjMode===3?1:rjMode===1?2:3;rjTxt()};
 $("rjclose").onclick=()=>$("rjv").style.display="none";
 $("rjnext").onclick=()=>rjShow(rp+1);$("rjprev").onclick=()=>rjShow(rp-1);
 $("rjgo").onclick=()=>rjShow(parseInt($("rjnum").value)||rp);
