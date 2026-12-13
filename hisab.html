@@ -183,7 +183,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="row"><select id="mlNiyat"><option value="m">نیت: محبت</option><option value="j">نیت: جلبِ قلب (دل کھنچ آئے)</option><option value="t">نیت: تسخیر (گرویدہ و مسخر ہو)</option><option value="q">نیت: قرب و ملاپ (دوری نہ ہو، ملاقات آسان ہو)</option></select><select id="mlIsm"><option value="ودود">اسم: یا ودود (کتاب کی جدول)</option><option value="بدوح">اسم: یا بدوح (آپ کی مرضی)</option></select></div>
 <div class="row"><button type="button" id="mlLoveA">عمل ۱: پہلا شریک کرے (دوسرے کے لیے)</button><button type="button" id="mlLoveB">عمل ۲: دوسرا شریک کرے (پہلے کے لیے)</button></div>
 <div class="res" id="mlLoveOut" hidden></div>
-<hr><p><b>لوحِ محبت</b> (نمبر ۲۳، صفحہ ۴۸): کتاب کہتی ہے کہ ۲۲۰ کا مربع نقش طالب کے لیے اور ۲۸۴ کا مطلوب کے لیے، "مخصوص چال" سے۔</p><div class="row"><button type="button" id="mlLoh">لوحِ محبت بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlLohOut" hidden></div>
+<hr><p><b>لوحِ محبت</b> (نمبر ۲۳، صفحہ ۴۸): کتاب کہتی ہے کہ ۲۲۰ کا مربع نقش طالب کے لیے اور ۲۸۴ کا مطلوب کے لیے، "مخصوص چال" سے۔</p><div class="row"><button type="button" id="mlLoh">لوحِ محبت بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlLohOut" hidden></div><hr><p><b>لوحِ انموذج</b> (نمبر ۲۴، صفحہ ۴۸–۴۹): کتاب کے مطابق طالب کی لوح کا میزان ۲۲۰ اور مطلوب کی ۲۸۴ ہوتا ہے؛ ۹ خانوں کے اندرونی نقش کے ساتھ چار گوشے اور چار سرے۔</p><div class="row"><button type="button" id="mlAnm">لوحِ انموذج بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlAnmOut" hidden></div>
 <div class="row"><button type="button" data-bk="22-31">📖 فصل ۵ کے سب صفحے (۴۲ تا ۵۹)</button><button type="button" data-bk="24-24">📖 مربعِ نصفی (ص۴۶ ، ۴۷)</button></div>
 </div>
 <p class="note">کتاب کے اعمال کا حساب اور صفحے اوپر دونوں ڈبے لگنے کے بعد کھلتے ہیں۔ دونوں کی رضامندی کسی عمل کی تاثیر یا نتیجے کی ضمانت نہیں۔ عزیمت کی عربی عبارت میں نے خود نہیں لکھی؛ وہ کتاب کے صفحے سے ہی پڑھیں۔</p>
@@ -893,6 +893,17 @@ window.__SQ={build:buildSq,show:showSq};
  }
  document.getElementById('mlNisf').onclick=function(){var a=document.getElementById('mlA').value.trim(),b=document.getElementById('mlB').value.trim(),o=document.getElementById('mlNisfOut');if(!a||!b){o.hidden=false;o.textContent='اوپر دونوں نام لکھیں۔';return}showN(a,b,o,false)};
 
+ document.getElementById('mlAnm').onclick=function(){
+  var o=document.getElementById('mlAnmOut'),h='';
+  [[220,'طالب کی لوح'],[284,'مطلوب کی لوح']].forEach(function(x){
+   var S=x[0],c=S/4,core=[[c+3,c+4,c-1],[c+2,null,c-2],[c+1,c-4,c-3]],cor=[c-7,c+5,c-5,c+7],tip=[c-8,c-6,c+6,c+8];
+   var sum=function(a){return a.reduce(function(p,q){return p+q},0)};
+   h+='<p><b>'+x[1]+' — میزان '+S+'</b></p><table class="sq" style="margin:auto">';
+   core.forEach(function(r){h+='<tr>'+r.map(function(v){return '<td>'+(v===null?'<small>نام</small>':v)+'</td>'}).join('')+'</tr>'});
+   h+='</table><p>چار گوشے (اوپر بائیں، اوپر دائیں، نیچے بائیں، نیچے دائیں): '+cor.join('، ')+' — جمع '+sum(cor)+(sum(cor)==S?' ✔':' ✘')+'<br>چار سرے (اوپر، بائیں، دائیں، نیچے): '+tip.join('، ')+' — جمع '+sum(tip)+(sum(tip)==S?' ✔':' ✘')+'<br>درمیان کا خانہ خالی ہے؛ کتاب اس میں نام لکھنے کو کہتی ہے (عدد '+c+' اس کی جگہ کا حصہ ہے)۔</p>';
+  });
+  h+='<p class="note">یہ دونوں لوح کتاب کے ص۴۹ کے دونوں نقشوں کی ہندسے بہ ہندسے نقل ہیں؛ میں نے ہر ہندسہ بڑی تصویر سے پڑھا اور جانچا: اندر کے ۸ عدد پے در پے ہیں، گوشوں اور سروں کا جمع ٹھیک ۲۲۰/۲۸۴ آتا ہے۔ کتاب نے یہ ترتیب صرف ۲۲۰ اور ۲۸۴ کے لیے دکھائی ہے، دوسرے اعداد کے لیے اپنا اصول نہیں لکھا، اس لیے یہاں اور کوئی عدد نہیں دیا گیا۔ عددِ عدل: ۱۱۰ اور ۱۴۲۔</p>';
+  o.innerHTML=h;o.hidden=false};
  document.getElementById('mlLoh').onclick=function(){
   var o=document.getElementById('mlLohOut'),h='';
   [[220,'طالب کا لوح'],[284,'مطلوب کا لوح']].forEach(function(x){var r=window.__SQ.build(x[0],4,0,'sp');h+='<p><b>'+x[1]+' — میزان '+x[0]+'</b></p>'+window.__SQ.show(r,4)});
