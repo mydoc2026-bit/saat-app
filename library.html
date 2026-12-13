@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d17">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>میری لائبریری — اپنی کتابیں</title>
+<style>
+@font-face{font-family:"NastaliqLib";font-weight:400;font-display:swap;src:url(lib/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:"NastaliqLib";font-weight:700;font-display:swap;src:url(lib/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:"NastaliqLib";font-weight:400 700;font-display:swap;src:url(lib/fonts/noto-nastaliq-urdu-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --bg:#080c15;--card:#141c2d;--card2:#1b2539;--ink:#f3eedf;--mute:#9aa6bd;
+  --gold:#e8c26a;--gold2:#b98d2f;--line:rgba(232,194,106,.2);--line2:#27334f;--green:#3fb27c;--red:#e5786d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;line-height:1.9;
+  background:
+   radial-gradient(900px 420px at 50% -140px,#1e2c52 0%,transparent 62%),
+   radial-gradient(520px 380px at 105% 38%,rgba(232,194,106,.07),transparent 60%),
+   radial-gradient(520px 380px at -10% 78%,rgba(63,178,124,.06),transparent 60%),
+   var(--bg);
+  min-height:100vh;padding:0 12px 40px;max-width:720px;margin-inline:auto;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c26a' stroke-opacity='.075' stroke-width='1'%3E%3Cpath d='M36 8l7 21 21 7-21 7-7 21-7-21-21-7 21-7z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E")}
+.nq{font-family:"NastaliqLib","Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif}
+button,input{font-family:inherit;font-size:.95rem;color:var(--ink)}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* tabs */
+.swb{display:flex;gap:6px;margin:0 -12px 6px;position:sticky;top:0;z-index:50;padding:8px 12px 6px;background:linear-gradient(#080c15 72%,rgba(8,12,21,0))}
+.swb a{flex:1;text-align:center;font-size:.86rem;padding:7px 4px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7;white-space:nowrap}
+.swb a.on{background:linear-gradient(180deg,#f2d687,#d6ab45);color:#0f1420;font-weight:bold;border-color:#e8c26a}
+
+/* hero */
+.hero{text-align:center;padding:14px 8px 8px;position:relative}
+.orn{width:150px;height:46px;display:block;margin:0 auto -2px}
+.hero h1{margin:0;font-size:2.1rem;line-height:2.1;font-weight:700;padding:6px 0 2px;
+  background:linear-gradient(180deg,#fff4c9 0%,#ecc968 48%,#b98d2f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(232,194,106,.25))}
+.hero .sub{margin:0 0 10px;color:#cfd6e6;font-size:.95rem}
+.stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.stat{min-width:92px;padding:6px 12px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);backdrop-filter:blur(4px)}
+.stat b{display:block;font-size:1.25rem;color:var(--gold);line-height:1.5}
+.stat span{font-size:.76rem;color:var(--mute)}
+.cta{border:0;border-radius:16px;padding:10px 22px;font-size:1.02rem;font-weight:bold;color:#2a1f05;
+  background:linear-gradient(180deg,#f7e08f,#d9ac45);box-shadow:0 10px 22px -8px rgba(217,172,69,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.cta:active{transform:translateY(1px) scale(.99)}
+
+/* continue */
+.cont{display:flex;gap:12px;align-items:center;margin:14px 0 4px;padding:10px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(120deg,rgba(232,194,106,.12),rgba(255,255,255,.02) 55%);position:relative;overflow:hidden}
+.cont .mini{width:66px;flex:none}
+.cont .ci{flex:1;min-width:0}
+.cont .ci small{color:var(--gold);font-size:.78rem}
+.cont .ci h3{margin:0;font-size:1.05rem;line-height:2.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont .ci p{margin:0;color:var(--mute);font-size:.8rem}
+.pbar{height:6px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin:4px 0;direction:rtl}
+.pbar i{display:block;height:100%;background:linear-gradient(270deg,#f2d687,#3fb27c);border-radius:5px}
+.btn{border:1px solid var(--line2);background:#222e48;border-radius:12px;padding:6px 14px}
+.btn.gold{background:linear-gradient(180deg,#f2d687,#d6ab45);color:#2a1f05;border-color:#e8c26a;font-weight:bold}
+.btn.danger{background:#5b2320;border-color:#a2423b}
+.btn:active{filter:brightness(1.15)}
+
+/* tools */
+.tools{margin:14px 0 4px}
+.sbox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:16px;padding:2px 12px}
+.sbox input{flex:1;background:none;border:0;outline:0;padding:8px 0;min-width:0}
+.sbox input::placeholder{color:#7d8aa5}
+.cats{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 2px}
+.chip{border:1px solid var(--line2);background:#18223a;border-radius:999px;padding:3px 13px;font-size:.88rem;color:#d6dcea}
+.chip.on{background:linear-gradient(180deg,#f2d687,#d6ab45);color:#2a1f05;border-color:#e8c26a;font-weight:bold}
+.sec{margin:20px 2px 8px;font-size:1.22rem;line-height:2.1;color:var(--gold);font-weight:700;display:flex;align-items:baseline;gap:8px}
+.sec small{font:400 .8rem "Noto Naskh Arabic",system-ui,sans-serif;color:var(--mute)}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(270deg,var(--line),transparent);align-self:center}
+
+/* shelf */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:4px 2px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.book{position:relative;min-width:0}
+.cover{position:relative;aspect-ratio:3/4;border-radius:12px 4px 4px 12px;overflow:hidden;cursor:pointer;background:#1a2236;
+  box-shadow:0 18px 26px -14px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .18s}
+.cover:active{transform:scale(.975)}
+.cover::after{content:"";position:absolute;top:0;bottom:0;right:0;width:15px;pointer-events:none;
+  background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(255,255,255,.10) 38%,rgba(0,0,0,.12) 62%,transparent)}
+.cover::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 38%)}
+.cimg{width:100%;height:100%;object-fit:cover;display:block}
+.cbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.55);z-index:3}
+.cbar i{display:block;height:100%;float:right;background:linear-gradient(270deg,#f2d687,#3fb27c)}
+.rib{position:absolute;top:0;left:10px;z-index:3;min-width:26px;padding:0 6px 8px;text-align:center;font-size:.78rem;color:#2a1f05;font-weight:bold;
+  background:linear-gradient(180deg,#f2d687,#d6ab45);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);line-height:2}
+.dots{position:absolute;top:6px;right:6px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:rgba(8,12,21,.62);backdrop-filter:blur(3px);font-size:1.1rem;line-height:1;padding:0;color:#fff}
+.bt{margin:8px 2px 0;font-size:.98rem;line-height:2.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:2px 0}
+.bm{margin:0 2px;font-size:.76rem;color:var(--mute);line-height:1.6}
+.bm em{font-style:normal;color:#7fb69a}
+.addc{aspect-ratio:3/4;border-radius:14px;border:2px dashed rgba(232,194,106,.5);background:linear-gradient(160deg,rgba(232,194,106,.09),rgba(255,255,255,.02));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;cursor:pointer;padding:10px}
+.addc .plus{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:2rem;color:#2a1f05;background:linear-gradient(180deg,#f7e08f,#d9ac45);box-shadow:0 10px 22px -8px rgba(217,172,69,.6);line-height:1}
+.addc b{color:var(--gold);font-size:1rem}
+.addc span{color:var(--mute);font-size:.78rem}
+.addc:active{background:rgba(232,194,106,.16)}
+
+/* generated cover */
+.gc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 18px 14px;text-align:center;color:#fff3cf}
+.gc .gf{position:absolute;inset:8px 20px 8px 8px;border:1px solid rgba(232,194,106,.65);border-radius:7px}
+.gc .gf::after{content:"";position:absolute;inset:4px;border:1px solid rgba(232,194,106,.28);border-radius:4px}
+.gc .gstar{width:34px;height:34px;color:#f0cf7a;margin-bottom:2px;position:relative}
+.gc .gt{position:relative;font-size:1.12rem;line-height:2.2;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:2px 0}
+.gc .gs{position:relative;margin-top:2px;font-size:.74rem;color:#e8d9a8;opacity:.9}
+
+/* rail */
+.rail{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.rail .book{width:116px;flex:none;scroll-snap-align:start}
+.rail .bt{font-size:.88rem}
+.rail .gc{padding:12px 14px 8px}.rail .gc .gt{font-size:.9rem;line-height:2.15}.rail .gc .gstar{width:28px;height:28px}
+.hint{margin:2px 4px 0;color:var(--mute);font-size:.8rem}
+
+/* store card */
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;padding:12px 14px;margin:16px 0}
+.card h3{margin:0 0 4px;color:var(--gold);font-size:1.02rem}
+.mute{color:var(--mute);font-size:.82rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.usage{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 4px}
+.usage i{display:block;height:100%;background:linear-gradient(270deg,#e8c26a,#3fb27c)}
+
+.empty{grid-column:1/-1;text-align:center;padding:18px 10px;color:#cfd6e6}
+.empty svg{width:150px;height:auto;opacity:.95}
+.empty p{margin:4px 0}
+
+/* overlays */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:400;background:#fff3cf;color:#2a1f05;padding:7px 18px;border-radius:999px;font-size:.92rem;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center;animation:tin .25s}
+@keyframes tin{from{opacity:0;transform:translate(-50%,12px)}}
+.busy{position:fixed;inset:0;z-index:300;background:rgba(5,8,14,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;backdrop-filter:blur(3px);color:#fff3cf;text-align:center;padding:20px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(232,194,106,.25);border-top-color:var(--gold);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ovl{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,5,10,0);transition:background .25s}
+.ovl.on{background:rgba(3,5,10,.66)}
+.ovl .bd{position:absolute;inset:0}
+.sheet{position:relative;width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0;
+  background:linear-gradient(180deg,#1b2540,#101728);padding:8px 16px 22px;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.ovl.on .sheet{transform:none}
+.grab{width:44px;height:4px;border-radius:3px;background:rgba(255,255,255,.25);margin:4px auto 6px}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sh-h b{color:var(--gold);font-size:1.15rem;line-height:2.1}
+.fi{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:12px;padding:8px 12px;margin:4px 0 8px;outline:0}
+.fi:focus{border-color:var(--gold)}
+.lab{font-size:.8rem;color:var(--mute)}
+.li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer}
+.li .pn{flex:none;min-width:56px;text-align:center;padding:1px 8px;border-radius:10px;background:rgba(232,194,106,.14);color:var(--gold);font-size:.84rem}
+.li .tx{flex:1;min-width:0;font-size:.95rem;line-height:1.9}
+.li .tx mark{background:rgba(232,194,106,.35);color:#fff;border-radius:4px;padding:0 2px}
+.li .x{flex:none;border:0;background:none;color:#c98a85;font-size:1.1rem;padding:4px 8px}
+.dlg{position:fixed;inset:0;z-index:500;background:rgba(3,5,10,.72);display:grid;place-items:center;padding:20px}
+.dbox{background:#1a2340;border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-width:340px;width:100%;text-align:center}
+.dbox p{margin:0 0 12px;line-height:2}
+.dbox .row{justify-content:center}
+
+/* reader */
+.rd{position:fixed;inset:0;z-index:100;background:#05070d;display:none;flex-direction:column}
+.rd.on{display:flex}
+.rtop,.rbot{background:linear-gradient(180deg,#141c30,#0d1322);padding:6px 8px;flex:none}
+.rtop{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.rbot{border-top:1px solid var(--line);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.rd.imm .rtop,.rd.imm .rbot{display:none}
+.rtit{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold);font-size:1rem;line-height:2.1;padding:0 6px}
+.ib{width:40px;height:40px;flex:none;border-radius:12px;border:1px solid var(--line2);background:#1c2742;font-size:1.1rem;padding:0;line-height:1;color:#fff}
+.ib.sm{width:34px;height:34px;font-size:1rem}
+.ib.on{background:linear-gradient(180deg,#f2d687,#d6ab45);color:#2a1f05;border-color:#e8c26a}
+.stage{flex:1;overflow:auto;display:flex;background:radial-gradient(700px 500px at 50% 30%,#1a2238,#0a0e19);position:relative;overscroll-behavior:contain}
+.pgbox{margin:auto;padding:7px;flex:none}
+.pgbox canvas{display:block;background:#fff;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);animation:pgin .22s ease-out}
+@keyframes pgin{from{opacity:.15;transform:translateX(var(--dx,0))}}
+.rd.m1 .pgbox canvas{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.95);box-shadow:none;outline:1px solid rgba(232,194,106,.18)}
+.rd.m1 .stage{background:#000}
+.rd.m2 .pgbox canvas{filter:sepia(.5) brightness(.97) contrast(.98)}
+.rd.m2 .stage{background:radial-gradient(700px 500px at 50% 30%,#3a2e1e,#1d160d)}
+.stage .spin{position:absolute;top:50%;left:50%;margin:-22px;display:none}
+.stage.ld .spin{display:block}
+.perr{margin:auto;color:#f0b27a;padding:20px;text-align:center}
+.r1{display:flex;align-items:center;gap:8px}
+.nb{flex:none;border:1px solid var(--line);background:linear-gradient(180deg,#26345a,#1a2542);border-radius:12px;padding:8px 14px;font-size:.92rem;color:#fff3cf;min-width:84px}
+.nb:disabled{opacity:.35}
+.sl{flex:1;min-width:0}
+.sl input{width:100%;accent-color:#e8c26a;height:30px;margin:0}
+.r2{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.85rem;color:#cfd6e6;flex-wrap:nowrap}
+.r2 input{width:62px;text-align:center;background:rgba(255,255,255,.07);border:1px solid var(--line2);border-radius:10px;padding:3px 4px;direction:ltr}
+.r2 .sp{flex:1}
+</style>
+</head>
+<body>
+<nav class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html" class="on">📚 لائبریری</a></nav>
+
+<header class="hero">
+  <svg class="orn" viewBox="0 0 150 46" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs>
+    <g fill="none" stroke="url(#og)" stroke-width="1.3" stroke-linecap="round"><path d="M4 23H52M98 23H146" opacity=".7"/><path d="M14 23H40M110 23H136" stroke-width="2.4" opacity=".35"/>
+    <g transform="translate(75 23)"><rect x="-12" y="-12" width="24" height="24" rx="1.5"/><rect x="-12" y="-12" width="24" height="24" rx="1.5" transform="rotate(45)"/><circle r="5.4"/><circle r="1.6" fill="#f2d687"/></g></g></svg>
+  <h1 class="nq">میری لائبریری</h1>
+  <p class="sub">اپنی پسند کی کتابیں — جب چاہیں، ایک ٹچ پر، مکمل پڑھیں</p>
+  <div class="stats" id="stats"></div>
+  <button class="cta" id="addBtn">＋ نئی کتاب شامل کریں</button>
+</header>
+
+<section id="cont"></section>
+
+<section class="tools">
+  <div class="sbox"><span>🔎</span><input id="sq" type="search" placeholder="کتاب، مصنف یا اپنی نشانی کا نام تلاش کریں…" autocomplete="off"></div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<h2 class="sec nq">📚 میری کتابیں <small id="cnt"></small></h2>
+<div class="grid" id="grid"></div>
+
+<h2 class="sec nq">🕌 ایپ میں پہلے سے موجود</h2>
+<div class="rail" id="rail"></div>
+<p class="hint">ان کتابوں کے صفحے اور متن ایپ میں پہلے سے ہیں؛ کسی پر دبائیں تو اس کی فہرست والے حصے میں پہنچ جائیں گے۔</p>
+
+<section class="card" id="store">
+  <h3 class="nq">💾 جگہ اور حفاظت</h3>
+  <div class="mute" id="stmsg">…</div>
+  <div class="usage"><i id="stbar" style="width:0%"></i></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="persist">🛡 کتابیں محفوظ رکھنے کی درخواست</button>
+    <button class="btn" id="exp">📤 نشانیاں محفوظ کریں</button>
+    <button class="btn" id="imp">📥 نشانیاں بحال کریں</button>
+  </div>
+  <p class="mute" style="margin:8px 0 0">کتابیں صرف آپ کے فون کے براؤزر میں رہتی ہیں؛ انٹرنیٹ پر کہیں اپلوڈ نہیں ہوتیں اور کوئی دوسرا انہیں نہیں دیکھ سکتا۔ براؤزر کا ڈیٹا صاف کریں گے تو یہ ختم ہو سکتی ہیں، اس لیے اصل PDF اپنے فون میں سنبھال رکھیں۔</p>
+</section>
+
+<input type="file" id="file" multiple accept="application/pdf,.pdf,image/*" hidden>
+<input type="file" id="jfile" accept="application/json,.json" hidden>
+
+<!-- reader -->
+<div class="rd" id="rd">
+  <div class="rtop">
+    <button class="ib" id="rdx" title="بند">✕</button>
+    <div class="rtit nq" id="rdt"></div>
+    <button class="ib" id="rds" title="متن میں تلاش">🔍</button>
+    <button class="ib" id="rdl" title="فہرست و نشانیاں">📑</button>
+    <button class="ib" id="rdm" title="اس صفحے پر نشانی">🔖</button>
+    <button class="ib" id="rdv" title="رات / آرام / عام">🌓</button>
+  </div>
+  <div class="stage" id="stage"><div class="pgbox" id="pgbox"></div><div class="spin"></div></div>
+  <div class="rbot">
+    <div class="r1"><button class="nb" id="rprev">▶ پچھلا</button><div class="sl"><input type="range" id="rslide" min="1" max="1" value="1"></div><button class="nb" id="rnext">اگلا ◀</button></div>
+    <div class="r2"><span>صفحہ</span><input id="rjump" inputmode="numeric"><span id="rtot"></span><span class="sp"></span>
+      <button class="ib sm" id="rzo">−</button><span id="rzl">۱۰۰٪</span><button class="ib sm" id="rzi">＋</button><button class="ib sm" id="rfit" title="پورا صفحہ">⤢</button><button class="ib sm" id="rflip" title="سوائپ کی سمت بدلیں">⇄</button></div>
+  </div>
+</div>
+
+<script src="lib/pdf.min.js"></script>
+<script>
+(()=>{
+'use strict';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const ud=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const lat=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const norm=s=>lat(String(s||'').normalize('NFKC')).toLowerCase()
+  .replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک')
+  .replace(/[أإآٱ]/g,'ا').replace(/[ةۃھهۂ]/g,'ہ').replace(/\s+/g,' ').trim();
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k==='html')e.innerHTML=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c));}
+  return e;
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const mb=b=>(b/1048576).toFixed(b>1e7?0:1);
+const STAR='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="22" height="22" rx="1.5"/><rect x="9" y="9" width="22" height="22" rx="1.5" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="5.2"/><circle cx="20" cy="20" r="1.4" fill="currentColor"/></svg>';
+const CATS=[
+  {k:'amal',n:'عملیات',c:['#0d3a34','#23806b']},
+  {k:'nujum',n:'نجوم و ساعات',c:['#1b2252','#5a4fb3']},
+  {k:'jafr',n:'اعداد و جفر',c:['#4c1327','#ac3b58']},
+  {k:'other',n:'دیگر',c:['#3a2e20','#92703a']}
+];
+const CAT=k=>CATS.find(c=>c.k===k)||CATS[3];
+const BUILTIN=[
+  {t:'الساعات',s:'حصہ اول و دوم',pg:276,href:'index.html#toc',cat:'nujum'},
+  {t:'قواعدِ عملیات',s:'باب ۴ تا ۸',pg:36,href:'index.html#chapCard',cat:'amal'},
+  {t:'ستارے',s:'قواعدِ عملیات، باب ۹–۱۱',pg:48,href:'index.html#starsCard',cat:'nujum'},
+  {t:'رموزُ الجعفر',s:'کاش البرنی',pg:199,href:'index.html#rjCard',cat:'jafr'}
+];
+
+/* ---------- IndexedDB ---------- */
+let dbp;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{
+  if(!window.indexedDB)return rej(new Error('noidb'));
+  const r=indexedDB.open('saat-lib',1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('files',{keyPath:'id'})};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}))}
+async function idb(store,mode,fn){const d=await db();return new Promise((res,rej)=>{
+  const t=d.transaction(store,mode);const rq=fn(t.objectStore(store));
+  t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('abort'));})}
+const dbAll=s=>idb(s,'readonly',o=>o.getAll());
+const dbGet=(s,k)=>idb(s,'readonly',o=>o.get(k));
+const dbPut=(s,v)=>idb(s,'readwrite',o=>o.put(v));
+const dbDel=(s,k)=>idb(s,'readwrite',o=>o.delete(k));
+
+/* ---------- overlay stack + back button ---------- */
+const stack=[];let pendingAfter=null;
+function pushOv(el,onclose){stack.push({el,onclose});history.pushState({ov:stack.length},'')}
+function goBack(then){pendingAfter=then||null;history.back()}
+addEventListener('popstate',()=>{
+  const o=stack.pop();
+  if(o){try{o.onclose&&o.onclose()}catch(e){console.error(e)}}
+  const f=pendingAfter;pendingAfter=null;if(f)f();
+});
+function sheet(title,body,onclose){
+  const ov=h('div',{class:'ovl'},h('div',{class:'bd',onclick:()=>goBack()}),
+    h('div',{class:'sheet'},h('div',{class:'grab'}),
+      h('div',{class:'sh-h'},h('b',{class:'nq'},title),h('button',{class:'ib sm',onclick:()=>goBack()},'✕')),body));
+  document.body.append(ov);requestAnimationFrame(()=>ov.classList.add('on'));
+  pushOv(ov,()=>{ov.remove();onclose&&onclose()});
+  return ov;
+}
+function toast(msg,ms=2800){
+  document.querySelectorAll('.toast').forEach(x=>x.remove());
+  const t=h('div',{class:'toast'},msg);document.body.append(t);setTimeout(()=>t.remove(),ms);
+}
+let busyEl=null;
+function busy(msg){
+  if(!msg){busyEl&&busyEl.remove();busyEl=null;return}
+  if(!busyEl){busyEl=h('div',{class:'busy'},h('div',{class:'spin',style:'display:block;position:static'}),h('div',{class:'bm2'}));document.body.append(busyEl)}
+  $('.bm2',busyEl).textContent=msg;
+}
+function ask(msg,ok='ہاں'){return new Promise(res=>{
+  const d=h('div',{class:'dlg'},h('div',{class:'dbox'},h('p',null,msg),
+    h('div',{class:'row'},h('button',{class:'btn',onclick:()=>done(false)},'نہیں'),h('button',{class:'btn danger',onclick:()=>done(true)},ok))));
+  function done(v){d.remove();res(v)}document.body.append(d)})}
+
+/* ---------- library state ---------- */
+let books=[],curCat='all',query='';
+async function loadBooks(){
+  try{books=await dbAll('books')}catch(e){books=[];$('#grid').replaceChildren(h('div',{class:'empty'},h('p',null,'اس براؤزر میں کتابیں محفوظ نہیں ہو سکتیں۔ (پرائیویٹ/انکوگنیٹو ٹیب بند کر کے دوبارہ کھولیں)')));return false}
+  return true;
+}
+const progOf=b=>b.opened?Math.min(100,Math.round(100*(b.last||1)/Math.max(1,b.pages))):0;
+
+function genCover(title,cat,sub){
+  const c=CAT(cat);
+  return h('div',{class:'gc',style:`background:radial-gradient(120% 80% at 30% 0%,${c.c[1]},${c.c[0]} 70%)`},
+    h('div',{class:'gf'}),h('div',{class:'gstar',html:STAR}),h('div',{class:'gt nq'},title),sub?h('div',{class:'gs'},sub):null);
+}
+function bookCard(b,hit){
+  const prog=progOf(b);
+  return h('article',{class:'book'},
+    h('div',{class:'cover',onclick:()=>openBook(b.id)},
+      b.cover?h('img',{class:'cimg',src:b.cover,alt:'',loading:'lazy'}):genCover(b.title,b.cat,b.author),
+      (b.marks&&b.marks.length)?h('span',{class:'rib',title:'نشانیاں'},ud(b.marks.length)):null,
+      h('div',{class:'cbar'},h('i',{style:`width:${prog}%`}))),
+    h('button',{class:'dots',title:'ترمیم',onclick:e=>{e.stopPropagation();editSheet(b)}},'⋯'),
+    h('div',{class:'bt nq',onclick:()=>openBook(b.id)},b.title),
+    h('div',{class:'bm'},(b.author?b.author+' · ':'')+ud(b.pages)+' صفحے'+(prog?' · '+ud(prog)+'٪ پڑھا':'')),
+    hit?h('div',{class:'bm'},h('em',null,'🔖 '+hit)):null);
+}
+function renderStats(){
+  $('#stats').style.display=books.length?'':'none';
+  const pages=books.reduce((a,b)=>a+b.pages,0),read=books.reduce((a,b)=>a+(b.opened?(b.last||1):0),0);
+  const pct=pages?Math.round(100*read/pages):0;
+  $('#stats').replaceChildren(
+    h('div',{class:'stat'},h('b',null,ud(books.length)),h('span',null,'اپنی کتابیں')),
+    h('div',{class:'stat'},h('b',null,ud(pages)),h('span',null,'کل صفحے')),
+    h('div',{class:'stat'},h('b',null,ud(pct)+'٪'),h('span',null,'اب تک پڑھا')));
+}
+function renderCont(){
+  const b=books.filter(x=>x.opened).sort((a,c)=>c.opened-a.opened)[0];
+  const box=$('#cont');
+  if(!b){box.replaceChildren();return}
+  const prog=progOf(b);
+  box.replaceChildren(h('div',{class:'cont'},
+    h('div',{class:'mini book'},h('div',{class:'cover',onclick:()=>openBook(b.id)},b.cover?h('img',{class:'cimg',src:b.cover,alt:''}):genCover(b.title,b.cat,''))),
+    h('div',{class:'ci'},h('small',null,'جہاں چھوڑا تھا'),h('h3',{class:'nq'},b.title),
+      h('p',null,'صفحہ '+ud(b.last||1)+' / '+ud(b.pages)+' · '+ud(prog)+'٪'),
+      h('div',{class:'pbar'},h('i',{style:`width:${prog}%`}))),
+    h('button',{class:'btn gold',onclick:()=>openBook(b.id)},'پڑھنا جاری رکھیں')));
+}
+function renderCats(){
+  const mk=(k,n)=>h('button',{class:'chip'+(curCat===k?' on':''),onclick:()=>{curCat=k;renderCats();renderGrid()}},n);
+  $('#cats').replaceChildren(mk('all','سب'),...CATS.map(c=>mk(c.k,c.n)));
+}
+function renderGrid(){
+  const q=norm(query);let list=books.slice();
+  if(curCat!=='all')list=list.filter(b=>b.cat===curCat);
+  const hits={};
+  if(q)list=list.filter(b=>{
+    if(norm(b.title+' '+b.author).includes(q))return true;
+    const m=(b.marks||[]).find(x=>x.t&&norm(x.t).includes(q));
+    if(m){hits[b.id]=m.t+' — صفحہ '+ud(m.p);return true}return false});
+  list.sort((a,c)=>(c.opened||0)-(a.opened||0)||c.added-a.added);
+  $('#cnt').textContent=books.length?'('+ud(list.length)+' / '+ud(books.length)+')':'';
+  const add=h('div',{class:'addc',onclick:pick},h('div',{class:'plus'},'＋'),h('b',{class:'nq'},'نئی کتاب شامل کریں'),h('span',null,'PDF یا تصویریں، اپنے فون سے'));
+  const nodes=[add,...list.map(b=>bookCard(b,hits[b.id]))];
+  if(!books.length)nodes.push(h('div',{class:'empty'},
+    h('div',{html:'<svg viewBox="0 0 200 110"><g fill="none" stroke="#e8c26a" stroke-opacity=".7" stroke-width="2"><path d="M12 96h176"/><rect x="26" y="34" width="22" height="62" rx="2"/><rect x="52" y="20" width="26" height="76" rx="2"/><rect x="82" y="40" width="20" height="56" rx="2"/><rect x="106" y="26" width="24" height="70" rx="2" stroke-dasharray="5 4"/><path d="M142 96l14-52 22 6-14 52z" stroke-dasharray="5 4"/></g></svg>'}),
+    h('p',{class:'nq',style:'font-size:1.1rem;line-height:2.2;color:#f0cf7a'},'الماری ابھی خالی ہے'),
+    h('p',{class:'mute'},'اوپر والے "＋" کو دبائیں، فون سے اپنی کتاب (PDF) چنیں؛ وہ یہیں شیلف پر سج جائے گی اور انٹرنیٹ کے بغیر بھی کھلے گی۔')));
+  else if(!list.length)nodes.push(h('div',{class:'empty'},h('p',{class:'mute'},'اس تلاش پر کوئی کتاب نہیں ملی۔')));
+  $('#grid').replaceChildren(...nodes);
+}
+function renderRail(){
+  $('#rail').replaceChildren(...BUILTIN.map(b=>h('a',{class:'book',href:b.href},
+    h('div',{class:'cover'},genCover(b.t,b.cat,ud(b.pg)+' صفحے')),h('div',{class:'bt nq'},b.t),h('div',{class:'bm'},b.s))));
+}
+function renderAll(){renderStats();renderCont();renderCats();renderGrid()}
+
+/* ---------- storage card ---------- */
+async function updStore(){
+  const msg=$('#stmsg'),bar=$('#stbar');let t='';
+  try{
+    if(navigator.storage&&navigator.storage.estimate){
+      const e=await navigator.storage.estimate();const u=e.usage||0,q=e.quota||1;
+      bar.style.width=Math.max(1,Math.min(100,100*u/q))+'%';
+      t='استعمال شدہ جگہ: '+ud(mb(u))+' MB (فون میں تقریباً '+ud(Math.round(q/1073741824))+' GB تک کی گنجائش)۔ ';
+    }
+    if(navigator.storage&&navigator.storage.persisted){
+      const p=await navigator.storage.persisted();t+=p?'✅ براؤزر نے کتابیں محفوظ رکھنے کا وعدہ کر لیا ہے۔':'براؤزر نے ابھی پکا وعدہ نہیں کیا۔';
+    }
+  }catch(e){}
+  msg.textContent=t||'جگہ کی معلومات اس براؤزر میں دستیاب نہیں۔';
+}
+async function askPersist(loud){
+  try{if(navigator.storage&&navigator.storage.persist){const ok=await navigator.storage.persist();if(loud)toast(ok?'✅ کتابیں محفوظ رکھنے کی اجازت مل گئی':'براؤزر نے ابھی اجازت نہیں دی؛ ایپ کو ہوم اسکرین میں شامل کر لیں تو بہتر ہے')}}catch(e){}
+  updStore();
+}
+
+/* ---------- importing ---------- */
+const fileIn=$('#file');
+function pick(){fileIn.value='';fileIn.click()}
+fileIn.addEventListener('change',()=>addFiles([...fileIn.files]));
+const cleanName=n=>n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim()||'نئی کتاب';
+
+async function coverFromPdf(doc){
+  const pg=await doc.getPage(1);const v0=pg.getViewport({scale:1});
+  const v=pg.getViewport({scale:320/v0.width});
+  const cv=document.createElement('canvas');cv.width=Math.round(v.width);cv.height=Math.round(v.height);
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:v,background:'#ffffff'}).promise;
+  return cv.toDataURL('image/jpeg',.72);
+}
+async function coverFromBlob(blob){
+  const bm=await createImageBitmap(blob);const sc=320/bm.width;
+  const cv=document.createElement('canvas');cv.width=320;cv.height=Math.round(bm.height*sc);
+  const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bm,0,0,cv.width,cv.height);
+  bm.close&&bm.close();return cv.toDataURL('image/jpeg',.72);
+}
+async function importPdf(f,i,n){
+  const id=newId();
+  busy('کتاب محفوظ ہو رہی ہے… ('+ud(i)+' / '+ud(n)+')\n'+f.name+' — '+ud(mb(f.size))+' MB');
+  await dbPut('files',{id,blob:f});
+  let doc,cover='',pages=0;const url=URL.createObjectURL(f);
+  try{
+    doc=await pdfjsLib.getDocument({url,isEvalSupported:false}).promise;pages=doc.numPages;
+    try{cover=await coverFromPdf(doc)}catch(e){cover=''}
+  }catch(e){
+    await dbDel('files',id).catch(()=>{});
+    toast(e&&e.name==='PasswordException'?'یہ PDF پاس ورڈ والی ہے: '+f.name:'یہ PDF کھل نہیں سکی: '+f.name,4500);return null;
+  }finally{if(doc)doc.destroy();URL.revokeObjectURL(url)}
+  const b={id,kind:'pdf',title:cleanName(f.name),author:'',cat:curCat==='all'?'other':curCat,pages,size:f.size,added:Date.now(),last:1,opened:0,cover,marks:[]};
+  await dbPut('books',b);return b;
+}
+async function importImages(imgs){
+  const id=newId();busy('تصویریں کتاب بن رہی ہیں… ('+ud(imgs.length)+' صفحے)');
+  await dbPut('files',{id,blobs:imgs});
+  let cover='';try{cover=await coverFromBlob(imgs[0])}catch(e){}
+  const size=imgs.reduce((a,x)=>a+x.size,0);
+  const b={id,kind:'img',title:cleanName(imgs[0].name).replace(/[\s_-]*\d+$/,'')||'تصویروں کی کتاب',author:'',cat:curCat==='all'?'other':curCat,pages:imgs.length,size,added:Date.now(),last:1,opened:0,cover,marks:[]};
+  await dbPut('books',b);return b;
+}
+async function addFiles(files){
+  if(!files.length)return;
+  if(!window.pdfjsLib){toast('PDF پڑھنے والا حصہ لوڈ نہیں ہوا؛ صفحہ دوبارہ کھولیں');return}
+  const isPdf=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  const isImg=f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);
+  const pdfs=files.filter(isPdf);
+  const imgs=files.filter(f=>!isPdf(f)&&isImg(f)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const bad=files.length-pdfs.length-imgs.length;
+  const added=[];
+  try{
+    let i=0;for(const f of pdfs){const b=await importPdf(f,++i,pdfs.length);if(b)added.push(b)}
+    if(imgs.length){const b=await importImages(imgs);if(b)added.push(b)}
+  }catch(e){console.error(e);toast('کتاب محفوظ نہیں ہو سکی — شاید فون میں جگہ کم ہے',4500)}
+  busy();
+  await loadBooks();renderAll();updStore();
+  if(bad)toast(ud(bad)+' فائل کی قسم قبول نہیں (صرف PDF یا تصویر)',4000);
+  if(added.length){askPersist();
+    if(added.length===1)editSheet(added.find(Boolean)&&books.find(x=>x.id===added[0].id),true);
+    else toast(ud(added.length)+' کتابیں شامل ہو گئیں ✅');}
+}
+
+/* ---------- edit sheet ---------- */
+function editSheet(b,isNew){
+  if(!b)return;
+  const ti=h('input',{class:'fi',value:b.title,placeholder:'کتاب کا نام'});
+  const au=h('input',{class:'fi',value:b.author||'',placeholder:'مصنف (اختیاری)'});
+  let cat=b.cat;const cb=h('div',{class:'cats'});
+  const drawCats=()=>cb.replaceChildren(...CATS.map(c=>h('button',{class:'chip'+(cat===c.k?' on':''),onclick:()=>{cat=c.k;drawCats()}},c.n)));drawCats();
+  const save=async()=>{b.title=ti.value.trim()||b.title;b.author=au.value.trim();b.cat=cat;await dbPut('books',b)};
+  const body=h('div',null,
+    isNew?h('p',{class:'mute',style:'margin:0 0 6px'},'✅ کتاب شیلف پر آ گئی ہے۔ چاہیں تو نام اور زمرہ درست کر لیں:'):null,
+    h('div',{class:'lab'},'کتاب کا نام'),ti,h('div',{class:'lab'},'مصنف'),au,h('div',{class:'lab'},'زمرہ'),cb,
+    h('p',{class:'mute',style:'margin:6px 0'},ud(b.pages)+' صفحے · '+ud(mb(b.size))+' MB'+(b.kind==='img'?' · تصویروں سے بنی کتاب':'')),
+    h('div',{class:'row',style:'margin-top:8px'},
+      h('button',{class:'btn gold',onclick:async()=>{await save();goBack(()=>{renderAll();toast('محفوظ ہو گیا ✅')})}},'محفوظ کریں'),
+      isNew?h('button',{class:'btn',onclick:async()=>{await save();goBack(()=>{renderAll();openBook(b.id)})}},'📖 ابھی پڑھیں'):null,
+      b.kind==='pdf'?h('button',{class:'btn',onclick:()=>downloadBook(b)},'⬇ فون میں فائل محفوظ'):null,
+      h('button',{class:'btn danger',onclick:async()=>{
+        if(await ask('"'+b.title+'" شیلف سے ہٹا دیں؟ (نشانیاں بھی ختم ہو جائیں گی)','ہٹا دیں')){
+          await dbDel('books',b.id);await dbDel('files',b.id);goBack(async()=>{await loadBooks();renderAll();updStore();toast('کتاب ہٹا دی گئی')})}}},'🗑 حذف')));
+  sheet(isNew?'نئی کتاب':'کتاب کی تفصیل',body);
+}
+async function downloadBook(b){
+  const rec=await dbGet('files',b.id);if(!rec||!rec.blob){toast('فائل نہیں ملی');return}
+  const a=h('a',{href:URL.createObjectURL(rec.blob),download:b.title.replace(/[\\/:*?"<>|]/g,' ')+'.pdf'});
+  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+}
+
+/* ---------- marks backup ---------- */
+$('#exp').onclick=()=>{
+  if(!books.length){toast('ابھی کوئی کتاب نہیں');return}
+  const data={v:1,saved:new Date().toISOString(),books:books.map(b=>({title:b.title,author:b.author,cat:b.cat,pages:b.pages,last:b.last,marks:b.marks||[]}))};
+  const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'})),download:'library-marks.json'});
+  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('نشانیوں کی فائل محفوظ ہو گئی ✅');
+};
+$('#imp').onclick=()=>{$('#jfile').value='';$('#jfile').click()};
+$('#jfile').addEventListener('change',async()=>{
+  const f=$('#jfile').files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());let n=0;
+    for(const x of d.books||[]){
+      const b=books.find(y=>norm(y.title)===norm(x.title)&&y.pages===x.pages);if(!b)continue;
+      const have=new Set((b.marks||[]).map(m=>m.p+'|'+m.t));b.marks=b.marks||[];
+      for(const m of x.marks||[])if(!have.has(m.p+'|'+m.t)){b.marks.push(m);n++}
+      if(x.last&&!b.opened){b.last=x.last}
+      await dbPut('books',b);
+    }
+    renderAll();toast(ud(n)+' نشانیاں بحال ہوئیں (وہی کتابیں جو شیلف پر موجود ہیں)',4000);
+  }catch(e){toast('یہ فائل پڑھی نہیں جا سکی')}
+});
+
+/* ---------- reader ---------- */
+let R=null;
+const ZS=[1,1.5,2,3,4];
+const rd=$('#rd'),stage=$('#stage'),pgbox=$('#pgbox');
+const MODES=['اصل','رات','آرام'];
+let mode=0,flip=false;
+try{mode=+localStorage.getItem('lib_mode')||0;flip=localStorage.getItem('lib_flip')==='1'}catch(e){}
+
+async function openSource(b){
+  const rec=await dbGet('files',b.id);if(!rec)throw new Error('nofile');
+  if(b.kind==='pdf'){
+    const url=URL.createObjectURL(rec.blob);
+    const doc=await pdfjsLib.getDocument({url,isEvalSupported:false}).promise;
+    const sz={};
+    return{n:doc.numPages,
+      async size(p){if(sz[p])return sz[p];const pg=await doc.getPage(p);const v=pg.getViewport({scale:1});return sz[p]=[v.width,v.height]},
+      async draw(p,cv){const pg=await doc.getPage(p);const v0=pg.getViewport({scale:1});
+        await pg.render({canvasContext:cv.getContext('2d'),viewport:pg.getViewport({scale:cv.width/v0.width}),background:'#ffffff'}).promise},
+      async text(p){const pg=await doc.getPage(p);const t=await pg.getTextContent();return t.items.map(i=>i.str).join(' ')},
+      destroy(){try{doc.destroy()}catch(e){}URL.revokeObjectURL(url)}};
+  }
+  const bl=rec.blobs,sz={};
+  return{n:bl.length,
+    async size(p){if(sz[p])return sz[p];const bm=await createImageBitmap(bl[p-1]);const s=[bm.width,bm.height];bm.close&&bm.close();return sz[p]=s},
+    async draw(p,cv){const bm=await createImageBitmap(bl[p-1]);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+      x.imageSmoothingQuality='high';x.drawImage(bm,0,0,cv.width,cv.height);bm.close&&bm.close()},
+    async text(){return ''},destroy(){}};
+}
+async function openBook(id){
+  if(R)return;
+  const b=books.find(x=>x.id===id);if(!b)return;
+  if(!window.pdfjsLib&&b.kind==='pdf'){toast('PDF پڑھنے والا حصہ لوڈ نہیں ہوا');return}
+  const my=R={book:b,src:null,cur:b.last||1,zoom:1,token:0,cache:new Map(),dir:1,marks:b.marks=b.marks||[]};
+  rd.className='rd on m'+mode;pushOv(rd,closeReader);
+  $('#rdt').textContent=b.title;$('#pgbox').replaceChildren();stage.classList.add('ld');
+  try{my.src=await openSource(b)}catch(e){
+    console.error(e);if(R===my){goBack(()=>toast('کتاب کھل نہیں سکی — شاید فائل خراب ہے'))}return}
+  if(R!==my){my.src.destroy();return}
+  $('#rslide').max=my.src.n;$('#rtot').textContent='/ '+ud(my.src.n);
+  b.opened=Date.now();dbPut('books',b).catch(()=>{});
+  show(Math.min(my.cur,my.src.n));
+}
+function closeReader(){
+  if(!R)return;const r=R;R=null;rd.classList.remove('on','imm');
+  clearTimeout(r.saveT);dbPut('books',r.book).catch(()=>{});
+  r.searchAbort=true;if(r.src)r.src.destroy();pgbox.replaceChildren();
+  renderAll();
+}
+async function pageCanvas(p){
+  const r=R;if(r.cache.has(p))return r.cache.get(p);
+  const pr=(async()=>{
+    const[pw,ph]=await r.src.size(p);const asp=pw/ph;
+    const cw=Math.max(120,stage.clientWidth-14),ch=Math.max(120,stage.clientHeight-14);
+    const w=Math.min(cw,ch*asp)*r.zoom,hh=w/asp;
+    let dpr=Math.min(window.devicePixelRatio||1,2.5);while(w*dpr*hh*dpr>7e6)dpr*=.9;
+    const cv=document.createElement('canvas');cv.width=Math.round(w*dpr);cv.height=Math.round(hh*dpr);
+    cv.style.width=w+'px';cv.style.height=hh+'px';
+    await r.src.draw(p,cv);return cv;
+  })();
+  r.cache.set(p,pr);
+  while(r.cache.size>5){const k=[...r.cache.keys()].find(x=>x!==p&&x!==r.cur);if(k==null)break;r.cache.delete(k)}
+  pr.catch(()=>r.cache.delete(p));return pr;
+}
+async function show(p,quiet){
+  const r=R;if(!r||!r.src)return;
+  p=Math.max(1,Math.min(r.src.n,p|0||1));const prev=r.cur;r.dir=p>=prev?1:-1;r.cur=p;r.book.last=p;
+  const tk=++r.token;updUi();stage.classList.add('ld');
+  clearTimeout(r.saveT);
+  r.saveT=setTimeout(()=>{if(r.book)dbPut('books',r.book).catch(()=>{})},700);
+  let cv;
+  try{cv=await pageCanvas(p)}catch(e){
+    if(tk!==r.token||R!==r)return;console.error(e);stage.classList.remove('ld');
+    pgbox.replaceChildren(h('div',{class:'perr'},'یہ صفحہ دکھایا نہیں جا سکا'));return}
+  if(tk!==r.token||R!==r)return;
+  cv.style.setProperty('--dx',(r.dir>0?-26:26)*(quiet?0:1)+'px');
+  cv.style.animation='none';void cv.offsetWidth;cv.style.animation='';
+  pgbox.replaceChildren(cv);stage.classList.remove('ld');stage.scrollTop=0;stage.scrollLeft=0;
+  if(r.zoom<=1.01){setTimeout(()=>{if(R===r&&r.token===tk){pageCanvas(p+r.dir).catch(()=>{})}},60)}
+}
+function updUi(){
+  const r=R;if(!r)return;
+  $('#rslide').value=r.cur;$('#rjump').value=r.cur;
+  $('#rprev').disabled=r.cur<=1;$('#rnext').disabled=r.cur>=r.src.n;
+  $('#rzl').textContent=ud(Math.round(r.zoom*100))+'٪';
+  $('#rdm').classList.toggle('on',r.marks.some(m=>m.p===r.cur));
+  $('#rdv').textContent=mode===1?'🌙':mode===2?'📜':'☀';
+}
+function go(d){if(!R||!R.src)return;const n=R.cur+d;if(n<1||n>R.src.n)return;show(n)}
+const goNext=()=>go(1),goPrev=()=>go(-1);
+function setZoom(z){const r=R;if(!r)return;r.zoom=z;r.cache.clear();show(r.cur,true)}
+function zstep(d){const r=R;if(!r)return;let i=ZS.indexOf(r.zoom);if(i<0)i=0;i=Math.max(0,Math.min(ZS.length-1,i+d));setZoom(ZS[i])}
+
+$('#rdx').onclick=()=>goBack();
+$('#rnext').onclick=goNext;$('#rprev').onclick=goPrev;
+$('#rslide').addEventListener('input',e=>{$('#rjump').value=e.target.value});
+$('#rslide').addEventListener('change',e=>show(+e.target.value));
+$('#rjump').addEventListener('keydown',e=>{if(e.key==='Enter'){show(parseInt(lat($('#rjump').value),10)||1);e.target.blur()}});
+$('#rjump').addEventListener('change',()=>show(parseInt(lat($('#rjump').value),10)||1));
+$('#rzi').onclick=()=>zstep(1);$('#rzo').onclick=()=>zstep(-1);$('#rfit').onclick=()=>setZoom(1);
+$('#rflip').onclick=()=>{flip=!flip;try{localStorage.setItem('lib_flip',flip?'1':'0')}catch(e){}toast(flip?'اب دائیں سے بائیں سوائپ پر اگلا صفحہ آئے گا':'اب بائیں سے دائیں سوائپ پر اگلا صفحہ آئے گا (اردو کتاب کی طرح)',3200)};
+$('#rdv').onclick=()=>{mode=(mode+1)%3;try{localStorage.setItem('lib_mode',mode)}catch(e){}rd.className=rd.className.replace(/\bm\d\b/,'m'+mode);updUi();toast('رنگ: '+MODES[mode],1400)};
+$('#rdm').onclick=()=>{
+  const r=R;if(!r)return;const i=r.marks.findIndex(m=>m.p===r.cur);
+  if(i>=0){r.marks.splice(i,1);toast('نشانی ہٹا دی')}else{r.marks.push({p:r.cur,t:'',ts:Date.now()});toast('🔖 صفحہ '+ud(r.cur)+' پر نشانی لگ گئی')}
+  dbPut('books',r.book).catch(()=>{});updUi();
+};
+// swipe + tap
+let tx=null,ty=0,tt=0;
+stage.addEventListener('touchstart',e=>{if(e.touches.length!==1){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=Date.now()},{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(tx==null||!R)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+  const vs=(window.visualViewport&&visualViewport.scale)||1;if(vs>1.05)return;
+  if(Math.abs(dx)>55&&Math.abs(dx)>1.6*Math.abs(dy)&&R.zoom<=1.01){go((dx>0?1:-1)*(flip?-1:1));return}
+  if(Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-tt<320)tapAt(t.clientX);
+},{passive:true});
+stage.addEventListener('click',e=>{if(e.pointerType==='mouse'||!('ontouchstart' in window))tapAt(e.clientX)});
+function tapAt(x){
+  const r=R;if(!r)return;const b=stage.getBoundingClientRect(),f=(x-b.left)/b.width;
+  if(r.zoom<=1.01&&f<.26)go(flip?-1:1);else if(r.zoom<=1.01&&f>.74)go(flip?1:-1);
+  else rd.classList.toggle('imm');
+}
+addEventListener('keydown',e=>{
+  if(!R||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowLeft')goNext();else if(e.key==='ArrowRight')goPrev();else if(e.key==='Escape')goBack();
+});
+let rzT;new ResizeObserver(()=>{if(!R||!R.src)return;clearTimeout(rzT);rzT=setTimeout(()=>{if(R){R.cache.clear();show(R.cur,true)}},180)}).observe(stage);
+
+/* marks panel */
+$('#rdl').onclick=()=>{
+  const r=R;if(!r)return;
+  const list=h('div'),inp=h('input',{class:'fi',placeholder:'اس صفحے کو نام دیں، مثلاً: باب ۳ — تسخیر کا عمل'});
+  const draw=()=>{
+    const ms=r.marks.slice().sort((a,b)=>a.p-b.p);
+    list.replaceChildren(...(ms.length?ms.map(m=>h('div',{class:'li',onclick:()=>goBack(()=>show(m.p))},
+        h('span',{class:'pn'},'ص '+ud(m.p)),h('span',{class:'tx'},m.t||'نشانی'),
+        h('button',{class:'x',title:'ہٹائیں',onclick:e=>{e.stopPropagation();r.marks.splice(r.marks.indexOf(m),1);dbPut('books',r.book).catch(()=>{});draw();updUi()}},'✕')))
+      :[h('p',{class:'mute'},'ابھی کوئی نشانی نہیں۔ نیچے نام لکھ کر موجودہ صفحہ محفوظ کریں؛ یہ آپ کی اپنی فہرستِ عنوانات بنتی جائے گی۔')]));
+  };draw();
+  const add=h('button',{class:'btn gold',onclick:()=>{
+    const t=inp.value.trim();const m=r.marks.find(x=>x.p===r.cur);
+    if(m)m.t=t||m.t;else r.marks.push({p:r.cur,t,ts:Date.now()});
+    inp.value='';dbPut('books',r.book).catch(()=>{});draw();updUi();toast('محفوظ ہو گیا ✅',1400)}},'🔖 صفحہ '+ud(r.cur)+' محفوظ کریں');
+  sheet('📑 فہرست و نشانیاں',h('div',null,h('div',{class:'lab'},'موجودہ صفحہ کے لیے نام (اختیاری)'),inp,add,h('div',{style:'margin-top:10px'},list)));
+};
+
+/* in-book text search */
+$('#rds').onclick=()=>{
+  const r=R;if(!r)return;
+  const inp=h('input',{class:'fi',type:'search',placeholder:'لفظ لکھیں…'}),res=h('div'),st=h('div',{class:'mute'});
+  const run=async()=>{
+    const q=norm(inp.value);if(q.length<2){st.textContent='کم از کم دو حرف لکھیں';return}
+    r.searchAbort=false;res.replaceChildren();let chars=0,found=0;
+    for(let p=1;p<=r.src.n;p++){
+      if(r.searchAbort||R!==r)break;
+      st.textContent='تلاش جاری ہے… صفحہ '+ud(p)+' / '+ud(r.src.n)+' — ملے: '+ud(found);
+      let t='';try{t=norm(await r.src.text(p))}catch(e){}
+      chars+=t.length;
+      let i=t.indexOf(q),T=t,Q=q;
+      if(i<0){ // بعض PDF میں حروف الٹی ترتیب یا الگ الگ ٹکڑوں میں ہوتے ہیں
+        const tn=t.replace(/ /g,''),qn=q.replace(/ /g,''),qr=[...qn].reverse().join('');
+        let j=tn.indexOf(qn);if(j>=0){i=j;T=tn;Q=qn}else{j=tn.indexOf(qr);if(j>=0){i=j;T=tn;Q=qr}}}
+      if(i>=0){found++;
+        const a=T.slice(Math.max(0,i-34),i),m=T.slice(i,i+Q.length),z=T.slice(i+Q.length,i+Q.length+44);
+        res.append(h('div',{class:'li',onclick:()=>{r.searchAbort=true;goBack(()=>show(p))}},h('span',{class:'pn'},'ص '+ud(p)),h('span',{class:'tx'},'… '+a,h('mark',null,m),z+' …')));
+        if(found>=120)break}
+      if(p===30&&chars<60){st.textContent='ℹ یہ اسکین شدہ کتاب ہے (صفحے تصویر ہیں)، اس لیے لفظ سے تلاش ممکن نہیں۔ نشانیوں کی فہرست استعمال کریں۔';return}
+      if(p%6===0)await sleep(0);
+    }
+    st.textContent=found?'مکمل: '+ud(found)+' صفحوں میں ملا':'کہیں نہیں ملا';
+  };
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+  sheet('🔍 اس کتاب میں تلاش',h('div',null,h('p',{class:'mute',style:'margin:0 0 4px'},'صرف ان PDF میں چلتی ہے جن میں لکھا ہوا متن ہو؛ اسکین شدہ صفحوں میں نہیں۔'),inp,
+    h('div',{class:'row'},h('button',{class:'btn gold',onclick:run},'تلاش'),h('button',{class:'btn',onclick:()=>{r.searchAbort=true}},'روکیں')),st,h('div',{style:'margin-top:6px'},res)),
+    ()=>{r.searchAbort=true});
+  setTimeout(()=>inp.focus(),350);
+};
+
+/* ---------- search box, buttons ---------- */
+$('#sq').addEventListener('input',e=>{query=e.target.value;renderGrid()});
+$('#addBtn').onclick=pick;
+$('#persist').onclick=()=>askPersist(true);
+addEventListener('pagehide',()=>{if(R)dbPut('books',R.book).catch(()=>{})});
+
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+/* ---------- start ---------- */
+(async()=>{
+  renderRail();renderCats();
+  if(await loadBooks())renderAll();else renderStats();
+  updStore();
+})();
+})();
+</script>
+</body>
+</html>
