@@ -68,6 +68,15 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
 <div class="card" id="now"></div>
 <div class="card" id="dayhour"></div>
 
+<div class="card" id="allBooks">
+  <h2>📚 سب کتابیں — عنوانات ایک جگہ</h2>
+  <div class="row" id="abtabs">
+    <button data-b="toc">📖 الساعات</button><button data-b="csec">📚 باب 4–8</button><button data-b="ssec">⭐ ستارے</button><button data-b="rjsec">📕 رموزُ الجعفر</button>
+  </div>
+  <div class="mute" id="abnote" style="margin:6px 0"></div>
+  <div id="abbody"></div>
+</div>
+
 <div class="card">
   <h2>سوال یا کام چنیں (31 عنوانات)</h2>
   <div class="chips" id="topics"></div>
@@ -418,6 +427,7 @@ const RJTOC=[{"h": 1, "t": "سرورق", "r": 1}, {"h": 1, "t": "عنوان صف
   $("rjsec").querySelectorAll("a").forEach(a=>a.onclick=()=>{rjMode=3;rjShow(+a.dataset.r)});
 })();
 // ---------- init ----------
+
 $("topics").innerHTML=TOPICS.map((t,i)=>`<span class="chip" data-i="${i}">${i+1}. ${t}</span>`).join("");
 $("topics").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{topicSel=+c.dataset.i;markTopic();drawTopic()});
 $("toc").innerHTML=TOC.map(t=>`<a data-p="${t[1]}">${t[0]}<span class="t">${t[1]}</span></a>`).join("");
@@ -531,6 +541,31 @@ $("offl").onclick=async()=>{
   setInterval(render,20000);
 })();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+// ---------- سب کتابوں کے عنوانات ایک جگہ ----------
+(function(){
+  const NOTE={toc:"الساعات (حصہ اول و دوم): عنوان دبائیں تو اس کتاب کا صفحہ کھلے گا۔ بائیں طرف صفحہ نمبر۔",csec:"قواعدِ عملیات باب 4–8 (چھپے صفحے 39–74)۔ بائیں طرف کتاب کا چھپا صفحہ نمبر۔",ssec:"قواعدِ عملیات باب 9–11، ستارے (چھپے صفحے 75–122)۔ بائیں طرف کتاب کا چھپا صفحہ نمبر۔",rjsec:"رموزُ الجعفر: بائیں طرف اسکین کا صفحہ نمبر (چھپا = اسکین + 1)۔"};
+  const body=$("abbody");
+  ["toc","csec","ssec","rjsec"].forEach(id=>{
+    const el=$(id);if(!el)return;
+    const w=document.createElement("div");w.id="ab_"+id;w.style.display="none";
+    const det=el.closest("details");
+    w.appendChild(el);body.appendChild(w);
+    if(det)det.style.display="none";
+  });
+  const oldToc=body.querySelector("#ab_toc");
+  // پرانا «کتاب کی فہرست» کارڈ اب خالی ہے، چھپا دیں
+  const emp=[...document.querySelectorAll(".card")].find(c=>c.querySelector("h2")&&c.querySelector("h2").textContent.startsWith("کتاب کی فہرست")&&!c.querySelector(".list"));
+  if(emp)emp.style.display="none";
+  function pick(b){
+    ["toc","csec","ssec","rjsec"].forEach(id=>{$("ab_"+id).style.display=id===b?"block":"none"});
+    document.querySelectorAll("#abtabs button").forEach(x=>x.classList.toggle("gold",x.dataset.b===b));
+    $("abnote").textContent=NOTE[b];
+    try{localStorage.setItem("saat_abtab",b)}catch(e){}
+  }
+  document.querySelectorAll("#abtabs button").forEach(x=>x.onclick=()=>pick(x.dataset.b));
+  let b="rjsec";try{b=localStorage.getItem("saat_abtab")||"rjsec"}catch(e){}
+  pick(b);
+})();
 </script>
 </body>
 </html>
