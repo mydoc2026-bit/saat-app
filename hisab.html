@@ -602,7 +602,7 @@ function yn(v){return v?'<span class="ok">✔</span>':'<span class="bad">✘</sp
 $('bg').onclick=function(){
  var r=$('r11');r.hidden=false;
  if(!navigator.geolocation){r.innerHTML='اس فون میں جگہ کی سہولت نہیں۔ عرض و طول خود لکھیں۔';return}
- navigator.geolocation.getCurrentPosition(function(p){$('la').value=p.coords.latitude.toFixed(3);$('lo').value=p.coords.longitude.toFixed(3);r.innerHTML='جگہ مل گئی۔ اب "ابھی کی حالت" دبائیں۔'},function(){r.innerHTML='جگہ کی اجازت نہیں ملی۔ عرض و طول خود لکھیں۔'});
+ navigator.geolocation.getCurrentPosition(function(p){$('la').value=p.coords.latitude.toFixed(3);$('lo').value=p.coords.longitude.toFixed(3);r.innerHTML='جگہ مل گئی۔ اب "ابھی کی حالت" دبائیں۔'},function(){r.innerHTML='جگہ کی اجازت نہیں ملی۔ عرض و طول خود لکھیں۔'},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 };
 $('bn').onclick=function(){
  var ll=getLL(),r=$('r11');r.hidden=false;if(!ll){r.innerHTML='عرض اور طول ٹھیک لکھیں۔';return}

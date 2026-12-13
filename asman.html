@@ -90,7 +90,7 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function place(){
   let la=28.05,lo=69.69,txt="محفوظ لوکیشن نہیں ملی، داہرکی کے قریب کا مقام لیا";
-  try{const g=JSON.parse(lsGet("saat_gps")||"null");if(g){la=g[0];lo=g[1];txt="مقام: آپ کی آخری لوکیشن"}}catch(e){}
+  try{const g=JSON.parse(lsGet("saat_gps")||"null");if(g&&g.length>=3&&g[2]<=5000){la=g[0];lo=g[1];txt="مقام: آپ کی آخری لوکیشن"}}catch(e){}
   const pnm=lsGet("saat_place");if(pnm)txt="📍 "+pnm;
   return{la,lo,txt};
 }

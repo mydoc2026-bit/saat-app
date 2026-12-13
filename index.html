@@ -191,7 +191,7 @@ const TOC=[
 ["حصہ دوم: ارشاد و فہرست",238],["فہرست عنوانات (31 عنوان)",239],["اخبار و آثار (دیباچہ)",240],
 ["احکام ساعتِ شمس",242],["احکام ساعتِ قمر",258],["احکام ساعتِ عطارد",273],["احکام ساعتِ زہرہ",289],["احکام ساعتِ مریخ",303],["احکام ساعتِ مشتری",316],["احکام ساعتِ زحل",331],
 ["دعائے محی الرفات",346],["منسوباتِ کواکب (جدول)",347]];
-const CITIES={"کراچی":[24.86,67.01],"لاہور":[31.55,74.34],"اسلام آباد":[33.68,73.05],"پشاور":[34.01,71.58],"کوئٹہ":[30.18,66.99],"ملتان":[30.2,71.47],"فیصل آباد":[31.42,73.08],"حیدرآباد":[25.39,68.37],"مکہ":[21.42,39.83],"دبئی":[25.2,55.27]};
+const CITIES={"ڈہرکی":[28.03,69.69],"گھوٹکی":[28.0,69.32],"سکھر":[27.71,68.86],"کراچی":[24.86,67.01],"لاہور":[31.55,74.34],"اسلام آباد":[33.68,73.05],"پشاور":[34.01,71.58],"کوئٹہ":[30.18,66.99],"ملتان":[30.2,71.47],"فیصل آباد":[31.42,73.08],"حیدرآباد":[25.39,68.37],"مکہ":[21.42,39.83],"دبئی":[25.2,55.27]};
 const R=Math.PI/180,$=id=>document.getElementById(id);
 let DATA={};
 const pn=p=>String(p).padStart(3,"0");
@@ -443,9 +443,9 @@ $("gps").onclick=()=>{
   navigator.geolocation.getCurrentPosition(p=>{
     $("lat").value=p.coords.latitude.toFixed(4);$("lon").value=p.coords.longitude.toFixed(4);
     $("locnote").textContent="مقام: آپ کی موجودہ لوکیشن";
-    try{localStorage.setItem("saat_gps",JSON.stringify([p.coords.latitude,p.coords.longitude]))}catch(e){}
+    try{localStorage.setItem("saat_gps",JSON.stringify([p.coords.latitude,p.coords.longitude,p.coords.accuracy||99999]))}catch(e){}
     render();
-  },e=>{$("locnote").textContent="لوکیشن نہیں ملی ("+(e.code===1?"اجازت بند ہے":"دستیاب نہیں")+")۔ اس صفحے کے اندر یہ بند ہو سکتی ہے؛ ایپ ہوم اسکرین سے انسٹال کر کے کھولیں، یا شہر چنیں۔"},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+  },e=>{$("locnote").textContent="لوکیشن نہیں ملی ("+(e.code===1?"اجازت بند ہے":"دستیاب نہیں")+")۔ اس صفحے کے اندر یہ بند ہو سکتی ہے؛ ایپ ہوم اسکرین سے انسٹال کر کے کھولیں، یا شہر چنیں۔"},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 };
 // ---------- automatic location ----------
 let AUTO=true,WID=null;
@@ -474,6 +474,7 @@ async function ipLoc(){
     const r=await fetch("https://ipwho.is/");
     const j=await r.json();
     if(!j||j.success===false||j.latitude==null)throw 0;
+    if(dkm(28.03,69.69,Number(j.latitude),Number(j.longitude))<150)return; /* انٹرنیٹ کا اندازہ ڈہرکی کے آس پاس ہو تو ڈہرکی ہی رکھو */
     $("lat").value=Number(j.latitude).toFixed(4);$("lon").value=Number(j.longitude).toFixed(4);
     $("locnote").textContent="📍 تقریبی مقام (انٹرنیٹ سے): "+[j.city,j.region,j.country].filter(Boolean).join("، ")+" — درست مقام کے لیے فون کی لوکیشن کھولیں";
     render();
@@ -481,15 +482,19 @@ async function ipLoc(){
 }
 function dkm(a,b,c,d){const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 // پہلی لوکیشن پکڑے رکھو؛ صرف تب بدلو جب 2 کلومیٹر سے زیادہ دور چلے جائیں
+let ACC=Infinity;
 function applyFix(p){
-  const la=p.coords.latitude,lo=p.coords.longitude,cl=parseFloat($("lat").value),co=parseFloat($("lon").value);
-  if(GOT&&!isNaN(cl)&&!isNaN(co)&&dkm(cl,co,la,lo)<2)return;
-  applyFix0(p);GOT=true;placeName(la,lo,"📍 ")}
+  const la=p.coords.latitude,lo=p.coords.longitude,ac=p.coords.accuracy||99999,cl=parseFloat($("lat").value),co=parseFloat($("lon").value);
+  const far=!isNaN(cl)&&!isNaN(co)?dkm(cl,co,la,lo):99999;
+  if(GOT&&ac>5000&&ACC<=5000)return; /* موٹی/تقریبی لوکیشن اچھی لوکیشن کو نہ بدلے */
+  if(GOT&&far<2&&ac>=ACC*0.9)return;
+  ACC=ac;applyFix0(p);GOT=true;placeName(la,lo,"📍 ")}
 function applyFix0(p){
-  const la=p.coords.latitude,lo=p.coords.longitude;
+  const la=p.coords.latitude,lo=p.coords.longitude,ac=p.coords.accuracy||99999;
   $("lat").value=la.toFixed(4);$("lon").value=lo.toFixed(4);
-  $("locnote").textContent="مقام: آپ کی موجودہ لوکیشن (خود کار) · تازہ کاری "+f(Date.now());
-  try{localStorage.setItem("saat_gps",JSON.stringify([la,lo]))}catch(e){}
+  const accTxt=ac>=1000?"±"+(ac/1000).toFixed(1)+" کلومیٹر":"±"+Math.round(ac)+" میٹر";
+  $("locnote").textContent=(ac>5000?"⚠️ تقریبی مقام ("+accTxt+") — فون کی لوکیشن 'درست مقام / GPS' کھولیں یا 'میری لوکیشن' دبائیں · ":"مقام: آپ کی موجودہ لوکیشن ("+accTxt+") · ")+"تازہ کاری "+f(Date.now());
+  try{localStorage.setItem("saat_gps",JSON.stringify([la,lo,ac]))}catch(e){}
   render();
 }
 function gpsErr(e){gpsErr0(e);ipLoc()}
@@ -497,10 +502,10 @@ function gpsErr0(e){$("locnote").textContent="لوکیشن نہیں ملی ("+(e
 function startAuto(){
   if(!navigator.geolocation){$("locnote").textContent="اس براؤزر میں لوکیشن دستیاب نہیں۔ شہر چنیں۔";return}
   if(WID!==null)navigator.geolocation.clearWatch(WID);
-  WID=navigator.geolocation.watchPosition(applyFix,gpsErr,{enableHighAccuracy:false,maximumAge:120000,timeout:30000});
+  WID=navigator.geolocation.watchPosition(applyFix,gpsErr,{enableHighAccuracy:true,maximumAge:30000,timeout:30000});
 }
 function stopAuto(){if(WID!==null&&navigator.geolocation)navigator.geolocation.clearWatch(WID);WID=null}
-function refreshNow(){if(AUTO&&navigator.geolocation)navigator.geolocation.getCurrentPosition(applyFix,()=>{},{enableHighAccuracy:false,maximumAge:0,timeout:15000})}
+function refreshNow(){if(AUTO&&navigator.geolocation)navigator.geolocation.getCurrentPosition(applyFix,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
 $("auto").onclick=()=>{AUTO=!AUTO;try{localStorage.setItem("saat_auto",AUTO?"1":"0")}catch(e){}updAuto();if(AUTO){$("locnote").textContent="لوکیشن لی جا رہی ہے…";startAuto()}else stopAuto()};
 $("gps").onclick=()=>{GOT=false;AUTO=true;try{localStorage.setItem("saat_auto","1")}catch(e){}updAuto();$("locnote").textContent="لوکیشن لی جا رہی ہے…";startAuto();refreshNow()};
 $("city").onchange=()=>{if($("city").value==="__cur")return;AUTO=false;try{localStorage.setItem("saat_auto","0")}catch(e){}stopAuto();updAuto();setCity()};
@@ -514,7 +519,7 @@ $("mapgo").onclick=async()=>{
   m=s.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|query|center)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/)||s.match(/(-?\d{1,2}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/);
   if(!m){$("locnote").textContent="لنک سے ہندسے نہیں ملے۔ میپ میں جگہ دبا کر اوپر کے ہندسے (جیسے 28.0477, 69.6890) کاپی کر کے پیسٹ کریں۔";return}
   const la=parseFloat(m[1]),lo=parseFloat(m[2]);
-  AUTO=false;stopAuto();GOT=true;try{localStorage.setItem("saat_auto","0");localStorage.setItem("saat_gps",JSON.stringify([la,lo]));localStorage.removeItem("saat_city")}catch(e){}
+  AUTO=false;stopAuto();GOT=true;try{localStorage.setItem("saat_auto","0");localStorage.setItem("saat_gps",JSON.stringify([la,lo,0]));localStorage.removeItem("saat_city")}catch(e){}
   updAuto();$("lat").value=la.toFixed(4);$("lon").value=lo.toFixed(4);
   $("locnote").textContent="📍 گوگل میپ کے مطابق مقام لگا دیا گیا ("+la.toFixed(4)+"، "+lo.toFixed(4)+")";
   render();placeName(la,lo,"📍 ");
@@ -534,7 +539,7 @@ $("offl").onclick=async()=>{
   let ok=0,tot=0;ORDER.forEach(en=>{const d=DATA[en];if(d){ok+=Object.keys(d.topics).length}});
   const done=ORDER.filter(en=>DATA[en]&&DATA[en].complete).length;
   $("stat").textContent="پڑھائی کی حالت: "+ORDER.filter(en=>DATA[en]&&DATA[en].complete).map(e=>NM[e]).join("، ")+" مکمل ("+done+" / 7 ستارے)؛ باقی ستاروں کا درست صفحہ و متن پڑھا جا رہا ہے۔ جہاں ⏳ لکھا ہے وہ ابھی باقی ہے۔";
-  try{const g=JSON.parse(localStorage.getItem("saat_gps")||"null");if(g){$("lat").value=g[0].toFixed(4);$("lon").value=g[1].toFixed(4);$("locnote").textContent="مقام: آپ کی آخری لوکیشن";}}catch(e){}
+  try{let g=JSON.parse(localStorage.getItem("saat_gps")||"null");if(g&&!(g.length>=3&&g[2]<=5000)){g=null;localStorage.removeItem("saat_gps");localStorage.removeItem("saat_place")}if(g){$("lat").value=g[0].toFixed(4);$("lon").value=g[1].toFixed(4);$("locnote").textContent="مقام: آپ کی آخری لوکیشن";}}catch(e){}
   try{const c=localStorage.getItem("saat_city");if(c&&CITIES[c])$("city").value=c}catch(e){}
   if(!$("lat").value)setCity();else render();
   
