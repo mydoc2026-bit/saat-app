@@ -206,6 +206,12 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 </details>
 <p class="note">⚠ والے موکل کی لکھائی ہاتھ کی چھوٹی ہے؛ میں نے دونوں جدولوں سے ملا کر پڑھا ہے، مگر اوپر کی تصویر سے ایک نظر ملا لیں۔ اثر کی ضمانت میں نہیں دے سکتا؛ یہ کتاب کا بیان ہے۔</p>
 </section>
+<section class="card" id="chk">
+<h2>۱۵۔ کتاب سے ملاپ — کتاب کے دعوے بمقابلہ حساب</h2>
+<p class="note">یہاں کتاب میں چھپی مثالیں اور دعوے الگ سے دوبارہ حساب کر کے ملائے جاتے ہیں۔ ✔ کا مطلب ہے کتاب اور حساب ایک ہیں۔ ✘ آئے تو مجھے بتائیں، وہاں یا کتاب میں چھاپے کی غلطی ہے یا میرے حساب میں۔</p>
+<div class="row"><button type="button" id="chkGo">سب مثالیں جانچیں</button></div>
+<div class="res" id="chkOut" hidden></div>
+</section>
 </main>
 <script src="astronomy.min.js"></script><script src="sky.js"></script><script src="lunar.js"></script>
 <script>
@@ -888,6 +894,37 @@ window.__SQ={build:buildSq,show:showSq};
   h+='<p class="note">کتاب نے صرف "مخصوص چال" اور میزان ۲۲۰/۲۸۴ لکھی ہے، قدم نہیں لکھا۔ قدم میں نے خودکار لیا ہے (اوپر کارڈ ۷ میں بدل کر دیکھ سکتے ہیں)۔ اس لوح کے ساتھ باقی ہدایت (لوہے/پتھر پر لکھنا، ساعاتِ سعد) کتاب کے ص۴۸ سے پڑھیں۔ اس کے بعد کے الواح (انموذج ص۴۸–۴۹، جذبِ محبت ص۴۹–۵۱) میں نے نہیں لیے، کیونکہ ان کے چھوٹے اعداد اسکین میں اتنے صاف نہیں کہ بغیر اندازے کے لکھے جا سکیں۔</p>';
   o.innerHTML=h;o.hidden=false};
  document.getElementById('mlNisfEx').onclick=function(){showN('محمود','محمد',document.getElementById('mlNisfOut'),true)};
+})();
+</script>
+<script>
+(function(){
+ var AB={'ا':1,'آ':1,'أ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ے':10,'ک':20,'گ':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+ function ab(t){return Array.from(t).reduce(function(a,c){return a+(AB[c]||0)},0)}
+ function aliq(n){var s=1;for(var d=2;d*d<=n;d++)if(n%d===0){s+=d;if(d*d!==n)s+=n/d}return n>1?s:0}
+ function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+ function isP(n){if(n<2)return false;for(var d=2;d*d<=n;d++)if(n%d===0)return false;return true}
+ function sqOk(S,n,d,w){var r=window.__SQ.build(S,n,d,w);return !r.err&&r.check&&r.check.all}
+ var T=[
+  ['ص۸–۱۰','۲۲۰ کے اجزا کا مجموعہ ۲۸۴ اور ۲۸۴ کے اجزا کا مجموعہ ۲۲۰ (اعدادِ متحابہ)',function(){return [aliq(220)+' اور '+aliq(284),aliq(220)===284&&aliq(284)===220]}],
+  ['ص۲۳–۲۷','تیسرا مرتبہ ۱۷۲۹۶ / ۱۸۴۱۶ متحابہ ہے',function(){return [aliq(17296)+' اور '+aliq(18416),aliq(17296)===18416&&aliq(18416)===17296]}],
+  ['ص۹','۲۸ عددِ تام، ۱۲ زائد، ۱۰ ناقص',function(){return [aliq(28)+'، '+aliq(12)+'، '+aliq(10),aliq(28)===28&&aliq(12)>12&&aliq(10)<10]}],
+  ['ص۱۰','آدم ۴۵ اور حوا ۱۵: تناسب متداخل (۱۵ سے ۴۵ پورا تقسیم)',function(){var a=ab('ادم'),h=ab('حوا');return ['آدم '+a+'، حوا '+h,a===45&&h===15&&a%h===0]}],
+  ['ص۲۰–۲۲','محمود ۹۸ اور محمد ۹۲',function(){var a=ab('محمود'),b=ab('محمد');return [a+' اور '+b,a===98&&b===92]}],
+  ['ص۲۸–۳۰','وفق: ۲۲۰ کا ۵۵ اور ۲۸۴ کا ۷۱ (مشترک عاد ۴)',function(){var g=gcd(220,284);return ['عاد '+g+'، وفق '+(220/g)+' اور '+(284/g),g===4&&220/g===55&&284/g===71]}],
+  ['ص۱۲–۲۹','۲۸ اور ۱۰۰: عاد ۴، وفق ۷ اور ۲۵',function(){var g=gcd(28,100);return ['عاد '+g+'، وفق '+(28/g)+' اور '+(100/g),g===4&&28/g===7&&100/g===25]}],
+  ['ثابت بن قرہ','n=۲ اور n=۴ اور n=۷ سے متحابہ جوڑے بنتے ہیں؛ n=۳، ۵، ۶ سے نہیں',function(){var res=[];var all=true;[2,3,4,5,6,7].forEach(function(n){var p=3*Math.pow(2,n-1)-1,q=3*Math.pow(2,n)-1,r=9*Math.pow(2,2*n-1)-1,ok=isP(p)&&isP(q)&&isP(r);res.push(n+(ok?' ہاں':' نہیں'));if(ok!==(n===2||n===4||n===7))all=false});return [res.join('، '),all]}],
+  ['ص۴۶','مربعِ نصفی: طالب محمود ۱۵۶، مطلوب محمد ۱۸۴، میزان ۶۹۴',function(){var n1=Math.floor((98+220)/2)-3,n2=Math.floor((92+284)/2)-4;return [n1+' اور '+n2,n1===156&&n2===184]}],
+  ['ص۳۴','۳×۳ نقش میزان ۱۵: ہر قطار، ستون، قطر برابر',function(){return ['میزان ۱۵',sqOk(15,3,0,'k')]}],
+  ['ص۳۰–۳۲','۴×۴ نقش میزان ۳۴',function(){return ['میزان ۳۴',sqOk(34,4,0,'k')]}],
+  ['ص۳۲','۵×۵ نقش میزان ۶۵',function(){return ['میزان ۶۵',sqOk(65,5,0,'k')]}],
+  ['ص۴۸','مخصوص چال کا لوح ۲۲۰ اور ۲۸۴',function(){return ['۲۲۰ اور ۲۸۴',sqOk(220,4,0,'sp')&&sqOk(284,4,0,'sp')]}],
+  ['ص۵۱','لوحِ زوج الزوج ۲۸۴: ہر خانہ زوج، میزان برابر',function(){var r=window.__SQ.build(284,4,2,'k');var ev=!r.err&&r.grid&&r.grid.every(function(row){return row.every(function(x){return x%2===0})});return ['میزان ۲۸۴، قدم ۲',!r.err&&r.check&&r.check.all&&ev]}]
+ ];
+ document.getElementById('chkGo').onclick=function(){
+  var o=document.getElementById('chkOut'),h='<table><tr><th>کتاب</th><th>دعویٰ</th><th>حساب</th><th></th></tr>',good=0;
+  T.forEach(function(t){var r;try{r=t[2]()}catch(e){r=['خرابی: '+e.message,false]}if(r[1])good++;h+='<tr><td>'+t[0]+'</td><td style="text-align:right">'+t[1]+'</td><td class="num">'+r[0]+'</td><td>'+(r[1]?'<span class="ok">✔</span>':'<span class="bad">✘</span>')+'</td></tr>'});
+  h+='</table><p><b>'+good+' میں سے '+T.length+' کتاب کے مطابق</b></p><p class="note">صفحہ نمبر اندازے سے دیے ہیں جہاں کتاب نے خود صفحہ نہیں لکھا؛ مثال کی جگہ "📖 کتاب" کے بٹن سے دیکھ لیں۔</p>';
+  o.innerHTML=h;o.hidden=false};
 })();
 </script>
 </body>
