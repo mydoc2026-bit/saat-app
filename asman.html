@@ -115,7 +115,7 @@ function drawHr(ms,P){const H=hourNow(ms,P.la,P.lo),o=$("hr");if(!H){o.innerHTML
  const z=KAM.get(H.wd,H.night,H.k%12);
  o.innerHTML=`<h2>⏳ ساعت اور کتاب کا حکم</h2><div class="mute">${DN[H.wd]} · ${H.night?"رات":"دن"} کی ساعت ${H.k%12+1} · ${fHM(H.a)} – ${fHM(H.b)}</div>
  <div class="big">${PLN[H.p]} <span class="mute">/</span> <span style="color:${{g:"#6fd08c",r:"#ff7b72",y:"#f0c35a",p:"#d68cf0"}[z.tone]}">${z.name}</span></div>
- <div class="bk"><b>${z.name}:</b> ${z.txt}</div><div class="mute">کتاب «الساعات» حصہ اول، ص ۹۴–۹۵ (پوری ساعتی فہرست ساعات والے صفحے پر)۔</div>`}
+ <div class="bk"><b>${z.name}:</b> ${z.txt}</div><div class="mute" style="margin-top:4px">عمل کے لیے (کتاب ص ۹۶): <b style="color:#f0c35a">${KAM.actGet(H.wd,H.night,H.k%12)}</b></div><div class="mute">کتاب «الساعات» حصہ اول، ص ۹۴–۹۶ (پوری ساعتی فہرست ساعات والے صفحے پر)۔</div>`}
 
 function sgn(b){return b.sa?"sa":"na"}
 function render(){

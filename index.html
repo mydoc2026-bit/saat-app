@@ -236,13 +236,13 @@ function render(){
   const kz=KAM.get(H.wd,cur.night,cur.k%12);
   box.innerHTML=`<div class="mute">${DAYN[H.wd]} · دن کا مالک: ${PL[DAYRULER[H.wd]][0]} · ${cur.night?"رات":"دن"} کی ساعت ${cur.k%12+1}</div>
   <div class="big">${PL[cur.p][0]} <span class="kslash">/</span> <span class="k-${kz.tone}">${kz.name}</span></div>
-  <div class="kbox k-b${kz.tone}"><b>${kz.name}:</b> ${kz.txt}<div style="margin-top:6px"><button class="gold" data-kp="166">📖 صفحہ ۹۴</button> <button class="gold" data-kp="167">📖 صفحہ ۹۵ (جدول)</button></div></div><div class="t">${f(cur.a)} – ${f(cur.b)}</div>
+  <div class="kbox k-b${kz.tone}"><b>${kz.name}:</b> ${kz.txt}<div style="margin-top:6px"><b>عمل کے لیے (ص ۹۶):</b> <span class="k-y">${KAM.actGet(H.wd,cur.night,cur.k%12)}</span></div><div style="margin-top:6px"><button class="gold" data-kp="166">📖 صفحہ ۹۴</button> <button class="gold" data-kp="167">📖 صفحہ ۹۵ (جدول)</button> <button class="gold" data-kp="168">📖 صفحہ ۹۶</button></div></div><div class="t">${f(cur.a)} – ${f(cur.b)}</div>
   <div class="bar"><i style="width:${Math.min(100,Math.max(0,fr*100)).toFixed(0)}%"></i></div>
   <div class="mute">گزر چکا ${(fr*100).toFixed(0)}٪ · باقی ${mins(cur.b-now)} منٹ · طلوع <span class="t">${f(H.rise)}</span> · غروب <span class="t">${f(H.set)}</span></div>
   <div style="margin-top:6px"><button class="gold" id="bNow">📖 اس ساعت کے اثرات (کتاب سے)</button></div>`;
   box.querySelectorAll("[data-kp]").forEach(b=>b.onclick=()=>openViewer(+b.dataset.kp,"یہ کام ہوگا یا نہ"));
   $("bNow").onclick=()=>{topicSel=0;selPlanet=curP;markTopic();drawTopic();$("topicOut").scrollIntoView({behavior:"smooth"})};
-  $("tbl").innerHTML="<table>"+H.list.map(h=>`<tr class="${h===cur?"now":""}"><td>${h.night?"رات":"دن"} ${h.k%12+1}</td><td>${PL[h.p][0]}</td><td class="k-${KAM.get(H.wd,h.night,h.k%12).tone}">${KAM.get(H.wd,h.night,h.k%12).name}</td><td class="t">${f(h.a)}–${f(h.b)}</td></tr>`).join("")+"</table>";
+  $("tbl").innerHTML="<table>"+H.list.map(h=>`<tr class="${h===cur?"now":""}"><td>${h.night?"رات":"دن"} ${h.k%12+1}</td><td>${PL[h.p][0]}</td><td class="k-${KAM.get(H.wd,h.night,h.k%12).tone}">${KAM.get(H.wd,h.night,h.k%12).name}</td><td>${KAM.actGet(H.wd,h.night,h.k%12)}</td><td class="t">${f(h.a)}–${f(h.b)}</td></tr>`).join("")+"</table>";
   // book's own hour-by-hour ruling for today's weekday ruler (topic 30)
   const dr=PL[DAYRULER[H.wd]][1],ti=tinfo(dr,30),dh=$("dayhour");
   if(ti.st==="ok"){
