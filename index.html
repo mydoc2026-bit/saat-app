@@ -52,7 +52,8 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
 .warn{color:#f0b27a;font-size:.82rem}
 .res a{display:block;border-bottom:1px solid var(--line);cursor:pointer;padding:2px 4px;font-size:.9rem}
 </style>
-<style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style></head>
+<style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style><style>.kslash{color:#8a94a8}.k-g{color:#6fd08c}.k-r{color:#ff7b72}.k-y{color:#f0c35a}.k-p{color:#d68cf0}.kbox{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);line-height:1.9}.k-bg{border-color:#2f7d4a;background:#12261a}.k-br{border-color:#8f3a35;background:#2a1514}.k-by{border-color:#8a6d1f;background:#2a2410}.k-bp{border-color:#7a3d93;background:#23142b}</style>
+</head>
 <body><div class="swb"><a href="index.html" class="on">⏳ ساعات (پہلا نظام)</a><a href="hisab.html">🧮 حساب کیلکولیٹر</a><a href="asman.html">🌙 آسمان آج</a></div>
 <h1>⏳ الساعات — اس وقت کی ساعت اور کتاب</h1>
 
@@ -157,6 +158,7 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
   <div id="vscroll"><img id="vimg" alt=""></div>
 </div>
 
+<script src="kam.js"></script>
 <script>
 const PL=[["زحل","Saturn"],["مشتری","Jupiter"],["مریخ","Mars"],["شمس","Sun"],["زہرہ","Venus"],["عطارد","Mercury"],["قمر","Moon"]];
 const DAYRULER={0:3,1:6,2:2,3:5,4:1,5:4,6:0};
@@ -231,13 +233,16 @@ function render(){
   if(!H){box.textContent="اس مقام پر آج حساب ممکن نہیں۔";return}
   const cur=H.list.find(h=>now>=h.a&&now<h.b)||H.list[0],fr=(now-cur.a)/(cur.b-cur.a);
   CUR=cur;curP=PL[cur.p][1];
+  const kz=KAM.get(H.wd,cur.night,cur.k%12);
   box.innerHTML=`<div class="mute">${DAYN[H.wd]} · دن کا مالک: ${PL[DAYRULER[H.wd]][0]} · ${cur.night?"رات":"دن"} کی ساعت ${cur.k%12+1}</div>
-  <div class="big">${PL[cur.p][0]}</div><div class="t">${f(cur.a)} – ${f(cur.b)}</div>
+  <div class="big">${PL[cur.p][0]} <span class="kslash">/</span> <span class="k-${kz.tone}">${kz.name}</span></div>
+  <div class="kbox k-b${kz.tone}"><b>${kz.name}:</b> ${kz.txt}<div style="margin-top:6px"><button class="gold" data-kp="166">📖 صفحہ ۹۴</button> <button class="gold" data-kp="167">📖 صفحہ ۹۵ (جدول)</button></div></div><div class="t">${f(cur.a)} – ${f(cur.b)}</div>
   <div class="bar"><i style="width:${Math.min(100,Math.max(0,fr*100)).toFixed(0)}%"></i></div>
   <div class="mute">گزر چکا ${(fr*100).toFixed(0)}٪ · باقی ${mins(cur.b-now)} منٹ · طلوع <span class="t">${f(H.rise)}</span> · غروب <span class="t">${f(H.set)}</span></div>
   <div style="margin-top:6px"><button class="gold" id="bNow">📖 اس ساعت کے اثرات (کتاب سے)</button></div>`;
+  box.querySelectorAll("[data-kp]").forEach(b=>b.onclick=()=>openViewer(+b.dataset.kp,"یہ کام ہوگا یا نہ"));
   $("bNow").onclick=()=>{topicSel=0;selPlanet=curP;markTopic();drawTopic();$("topicOut").scrollIntoView({behavior:"smooth"})};
-  $("tbl").innerHTML="<table>"+H.list.map(h=>`<tr class="${h===cur?"now":""}"><td>${h.night?"رات":"دن"} ${h.k%12+1}</td><td>${PL[h.p][0]}</td><td class="t">${f(h.a)}–${f(h.b)}</td></tr>`).join("")+"</table>";
+  $("tbl").innerHTML="<table>"+H.list.map(h=>`<tr class="${h===cur?"now":""}"><td>${h.night?"رات":"دن"} ${h.k%12+1}</td><td>${PL[h.p][0]}</td><td class="k-${KAM.get(H.wd,h.night,h.k%12).tone}">${KAM.get(H.wd,h.night,h.k%12).name}</td><td class="t">${f(h.a)}–${f(h.b)}</td></tr>`).join("")+"</table>";
   // book's own hour-by-hour ruling for today's weekday ruler (topic 30)
   const dr=PL[DAYRULER[H.wd]][1],ti=tinfo(dr,30),dh=$("dayhour");
   if(ti.st==="ok"){
