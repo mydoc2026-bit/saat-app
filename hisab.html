@@ -180,7 +180,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="res" id="mlNisfOut" hidden></div>
 <hr><p><b>💞 دونوں کے لیے محبت کا عمل</b> (کارڈ ۱۳ اور ۱۴ کے ذریعے)</p>
 <p class="note">کتاب میں "ہم دونوں" والا عمل نہیں لکھا، اس لیے کتاب کا طریقہ جوں کا توں رکھا ہے: ہر شخص اپنا نام لے کر دوسرے کے لیے الگ عمل کرتا ہے۔ <b>عمل ۱:</b> پہلا شریک کرے، دوسرے کے لیے۔ <b>عمل ۲:</b> دوسرا شریک کرے، پہلے کے لیے۔ دونوں الگ الگ بنتے ہیں۔ اسم آپ کی مرضی سے: "ودود" (کتاب کی جدول میں محبت و دوستی کا اسم، میزان ۲۰) یا "بدوح" (یہ نام کتاب کی جدول میں نہیں، آپ کی اپنی مرضی کا اختیار ہے؛ ابجد میں بھی ۲۰ بنتا ہے)۔ بٹن دبائیں؛ کارڈ ۱۴ میں عزیمت بھر جاتی ہے، اور "ودود" ہو تو کارڈ ۱۳ بھی۔</p>
-<div class="row"><select id="mlNiyat"><option value="m">نیت: محبت</option><option value="j">نیت: جلبِ قلب (دل کھنچ آئے)</option><option value="t">نیت: تسخیر (گرویدہ و مسخر ہو)</option></select><select id="mlIsm"><option value="ودود">اسم: یا ودود (کتاب کی جدول)</option><option value="بدوح">اسم: یا بدوح (آپ کی مرضی)</option></select></div>
+<div class="row"><select id="mlNiyat"><option value="m">نیت: محبت</option><option value="j">نیت: جلبِ قلب (دل کھنچ آئے)</option><option value="t">نیت: تسخیر (گرویدہ و مسخر ہو)</option><option value="q">نیت: قرب و ملاپ (دوری نہ ہو، ملاقات آسان ہو)</option></select><select id="mlIsm"><option value="ودود">اسم: یا ودود (کتاب کی جدول)</option><option value="بدوح">اسم: یا بدوح (آپ کی مرضی)</option></select></div>
 <div class="row"><button type="button" id="mlLoveA">عمل ۱: پہلا شریک کرے (دوسرے کے لیے)</button><button type="button" id="mlLoveB">عمل ۲: دوسرا شریک کرے (پہلے کے لیے)</button></div>
 <div class="res" id="mlLoveOut" hidden></div>
 <hr><p><b>لوحِ محبت</b> (نمبر ۲۳، صفحہ ۴۸): کتاب کہتی ہے کہ ۲۲۰ کا مربع نقش طالب کے لیے اور ۲۸۴ کا مطلوب کے لیے، "مخصوص چال" سے۔</p><div class="row"><button type="button" id="mlLoh">لوحِ محبت بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlLohOut" hidden></div>
@@ -899,7 +899,7 @@ window.__SQ={build:buildSq,show:showSq};
   h+='<p class="note">کتاب نے صرف "مخصوص چال" اور میزان ۲۲۰/۲۸۴ لکھی ہے، قدم نہیں لکھا۔ قدم میں نے خودکار لیا ہے (اوپر کارڈ ۷ میں بدل کر دیکھ سکتے ہیں)۔ اس لوح کے ساتھ باقی ہدایت (لوہے/پتھر پر لکھنا، ساعاتِ سعد) کتاب کے ص۴۸ سے پڑھیں۔ اس کے بعد کے الواح (انموذج ص۴۸–۴۹، جذبِ محبت ص۴۹–۵۱) میں نے نہیں لیے، کیونکہ ان کے چھوٹے اعداد اسکین میں اتنے صاف نہیں کہ بغیر اندازے کے لکھے جا سکیں۔</p>';
   o.innerHTML=h;o.hidden=false};
 
- function aimOf(m,d,t){return m=='m'?t+' کے دل میں '+d+' کی محبت پیدا فرما':m=='j'?t+' کے دل کو '+d+' کی طرف کھینچ دے اور کشش پیدا فرما':t+' کو '+d+' کا گرویدہ اور مسخر کر دے'}
+ function aimOf(m,d,t){return m=='q'?d+' اور '+t+' کو ایک دوسرے کے قریب رکھ، ملاقات آسان فرما اور دوری یا جدائی سے بچا':m=='m'?t+' کے دل میں '+d+' کی محبت پیدا فرما':m=='j'?t+' کے دل کو '+d+' کی طرف کھینچ دے اور کشش پیدا فرما':t+' کو '+d+' کا گرویدہ اور مسخر کر دے'}
  function love(di,ti){
   var nm=document.getElementById(di).value.trim(),tg=document.getElementById(ti).value.trim(),o=document.getElementById('mlLoveOut');o.hidden=false;
   if(!nm||!tg){o.textContent='اوپر دونوں شریکوں کے نام لکھیں۔';return}
