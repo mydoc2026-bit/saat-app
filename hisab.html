@@ -179,9 +179,9 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="row"><button type="button" id="mlNisf">مربعِ نصفی بنائیں</button><button type="button" id="mlNisfBoth">دونوں طرف (پہلا←دوسرا اور دوسرا←پہلا)</button><button type="button" id="mlNisfEx">کتاب کی مثال (محمود / محمد)</button></div>
 <div class="res" id="mlNisfOut" hidden></div>
 <hr><p><b>💞 دونوں کے لیے محبت کا عمل</b> (کارڈ ۱۳ اور ۱۴ کے ذریعے)</p>
-<p class="note">کتاب کا اسمِ "ودود" محبت و دوستی کے لیے ہے، اور کتاب کی ہدایت یہی ہے کہ ہر شخص اپنا نام لے کر کرے۔ اس لیے دونوں شریک اپنے اپنے نام سے یہ عمل کرتے ہیں، دونوں کی مشترکہ نیت "ہمارے درمیان محبت و اتفاق" ہے۔ بٹن دبائیں، نتیجہ کارڈ ۱۳ (نقش، ترتیب، وقت) اور کارڈ ۱۴ (عزیمت) میں بھر جاتا ہے۔</p>
-<div class="row"><select id="mlNiyat"><option value="m">نیت: محبت و اتفاق</option><option value="j">نیت: جلبِ قلب (دلوں میں ایک دوسرے کی کشش)</option><option value="t">نیت: تسخیر (دونوں ایک دوسرے کے گرویدہ)</option></select></div>
-<div class="row"><button type="button" id="mlLoveA">پہلے شریک کے نام سے</button><button type="button" id="mlLoveB">دوسرے شریک کے نام سے</button></div>
+<p class="note">کتاب میں "ہم دونوں" والا عمل نہیں لکھا، اس لیے کتاب کا طریقہ جوں کا توں رکھا ہے: ہر شخص اپنا نام لے کر دوسرے کے لیے الگ عمل کرتا ہے۔ <b>عمل ۱:</b> پہلا شریک کرے، دوسرے کے لیے۔ <b>عمل ۲:</b> دوسرا شریک کرے، پہلے کے لیے۔ دونوں الگ الگ بنتے ہیں۔ اسم آپ کی مرضی سے: "ودود" (کتاب کی جدول میں محبت و دوستی کا اسم، میزان ۲۰) یا "بدوح" (یہ نام کتاب کی جدول میں نہیں، آپ کی اپنی مرضی کا اختیار ہے؛ ابجد میں بھی ۲۰ بنتا ہے)۔ بٹن دبائیں؛ کارڈ ۱۴ میں عزیمت بھر جاتی ہے، اور "ودود" ہو تو کارڈ ۱۳ بھی۔</p>
+<div class="row"><select id="mlNiyat"><option value="m">نیت: محبت</option><option value="j">نیت: جلبِ قلب (دل کھنچ آئے)</option><option value="t">نیت: تسخیر (گرویدہ و مسخر ہو)</option></select><select id="mlIsm"><option value="ودود">اسم: یا ودود (کتاب کی جدول)</option><option value="بدوح">اسم: یا بدوح (آپ کی مرضی)</option></select></div>
+<div class="row"><button type="button" id="mlLoveA">عمل ۱: پہلا شریک کرے (دوسرے کے لیے)</button><button type="button" id="mlLoveB">عمل ۲: دوسرا شریک کرے (پہلے کے لیے)</button></div>
 <div class="res" id="mlLoveOut" hidden></div>
 <hr><p><b>لوحِ محبت</b> (نمبر ۲۳، صفحہ ۴۸): کتاب کہتی ہے کہ ۲۲۰ کا مربع نقش طالب کے لیے اور ۲۸۴ کا مطلوب کے لیے، "مخصوص چال" سے۔</p><div class="row"><button type="button" id="mlLoh">لوحِ محبت بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlLohOut" hidden></div>
 <div class="row"><button type="button" data-bk="22-31">📖 فصل ۵ کے سب صفحے (۴۲ تا ۵۹)</button><button type="button" data-bk="24-24">📖 مربعِ نصفی (ص۴۶ ، ۴۷)</button></div>
@@ -899,18 +899,19 @@ window.__SQ={build:buildSq,show:showSq};
   h+='<p class="note">کتاب نے صرف "مخصوص چال" اور میزان ۲۲۰/۲۸۴ لکھی ہے، قدم نہیں لکھا۔ قدم میں نے خودکار لیا ہے (اوپر کارڈ ۷ میں بدل کر دیکھ سکتے ہیں)۔ اس لوح کے ساتھ باقی ہدایت (لوہے/پتھر پر لکھنا، ساعاتِ سعد) کتاب کے ص۴۸ سے پڑھیں۔ اس کے بعد کے الواح (انموذج ص۴۸–۴۹، جذبِ محبت ص۴۹–۵۱) میں نے نہیں لیے، کیونکہ ان کے چھوٹے اعداد اسکین میں اتنے صاف نہیں کہ بغیر اندازے کے لکھے جا سکیں۔</p>';
   o.innerHTML=h;o.hidden=false};
 
- var AIM={m:'ہم دونوں کے درمیان محبت اور اتفاق پیدا فرما',j:'ہم دونوں کے دلوں میں ایک دوسرے کی محبت اور کشش پیدا فرما',t:'ہم دونوں کو ایک دوسرے کی محبت میں گرویدہ اور مسخر کر دے'};
- function love(idn){
-  var nm=document.getElementById(idn).value.trim(),o=document.getElementById('mlLoveOut');o.hidden=false;
-  if(!nm){o.textContent='اوپر اس شریک کا نام لکھیں۔';return}
-  var sel=document.getElementById('h13n');sel.value=4;document.getElementById('h13name').value=nm;document.getElementById('h13b').click();
+ function aimOf(m,d,t){return m=='m'?t+' کے دل میں '+d+' کی محبت پیدا فرما':m=='j'?t+' کے دل کو '+d+' کی طرف کھینچ دے اور کشش پیدا فرما':t+' کو '+d+' کا گرویدہ اور مسخر کر دے'}
+ function love(di,ti){
+  var nm=document.getElementById(di).value.trim(),tg=document.getElementById(ti).value.trim(),o=document.getElementById('mlLoveOut');o.hidden=false;
+  if(!nm||!tg){o.textContent='اوپر دونوں شریکوں کے نام لکھیں۔';return}
+  var ism=document.getElementById('mlIsm').value;
+  if(ism=='ودود'){document.getElementById('h13n').value=4;document.getElementById('h13name').value=nm;document.getElementById('h13b').click()}
   document.getElementById('az_name').value=nm;document.getElementById('az_name').dispatchEvent(new Event('input'));
-  document.getElementById('az_ism2').value='ودود';document.getElementById('az_aim').value=AIM[document.getElementById('mlNiyat').value];
+  document.getElementById('az_ism2').value=ism;document.getElementById('az_aim').value=aimOf(document.getElementById('mlNiyat').value,nm,tg);
   document.getElementById('az_b').click();
-  o.innerHTML='✔ "'+nm+'" کے نام سے کارڈ ۱۳ (اسمِ ودود، محبت و دوستی) اور کارڈ ۱۴ (عزیمت، نیت اوپر والی) بھر گئے ہیں۔ <a href="#haajat">کارڈ ۱۳ پر جائیں</a> • <a href="#azm">کارڈ ۱۴ پر جائیں</a><br><span class="note">دوسرے شریک کے لیے اسی طرح اس کے نام کا بٹن دبائیں؛ نتیجہ بدل جائے گا، اس لیے پہلا نقل کر لیں۔<br>اسمِ الٰہی تینوں نیتوں میں "ودود" ہی ہے، کیونکہ کتاب کی جدول میں محبت کا یہی اسم ہے؛ تسخیر یا جلب کے لیے کتاب نے الگ اسم نہیں دیا، میں نے اپنی طرف سے نہیں بدلا۔ فرق صرف نیت کے الفاظ میں ہے، اور دونوں طرف سے رضامندی کے ساتھ ہے۔</span>';
+  o.innerHTML='✔ عمل: "'+nm+'" کرے، "'+tg+'" کے لیے، اسم "یا '+ism+'"۔ نتیجہ کارڈ '+(ism=='ودود'?'۱۳ اور ':'')+'۱۴ میں بھر گیا۔ <a href="#haajat">کارڈ ۱۳</a> • <a href="#azm">کارڈ ۱۴ پر جائیں</a><br><span class="note">دوسرا عمل (الٹے نام سے) دوسرا بٹن دبا کر بنائیں؛ نتیجہ بدل جائے گا، اس لیے پہلا نقل کر لیں۔'+(ism=='بدوح'?' بدوح کتاب کی جدول میں نہیں، اس لیے کارڈ ۱۳ کی جدول اس کے لیے نہیں بنتی۔':'')+' عزیمت کا ڈھانچہ قواعدِ عملیات کا ہے؛ نیت کا جملہ میرا لکھا ہوا ہے، کتاب میں لفظ بہ لفظ نہیں۔</span>';
  }
- document.getElementById('mlLoveA').onclick=function(){love('mlA')};
- document.getElementById('mlLoveB').onclick=function(){love('mlB')};
+ document.getElementById('mlLoveA').onclick=function(){love('mlA','mlB')};
+ document.getElementById('mlLoveB').onclick=function(){love('mlB','mlA')};
 
  document.getElementById('mlNisfBoth').onclick=function(){var a=document.getElementById('mlA').value.trim(),b=document.getElementById('mlB').value.trim(),o=document.getElementById('mlNisfOut');if(!a||!b){o.hidden=false;o.textContent='اوپر دونوں نام لکھیں۔';return}var t=document.createElement('div'),u=document.createElement('div');showN(a,b,t,false);showN(b,a,u,false);o.innerHTML='<p><b>۱) '+a+' طالب، '+b+' مطلوب</b></p>'+t.innerHTML+'<hr><p><b>۲) '+b+' طالب، '+a+' مطلوب</b></p>'+u.innerHTML;o.hidden=false};
  document.getElementById('mlNisfEx').onclick=function(){showN('محمود','محمد',document.getElementById('mlNisfOut'),true)};
