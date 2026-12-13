@@ -178,6 +178,10 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <p class="note">اوپر دونوں ڈبے لگنے پر یہ کھلتا ہے۔ یہاں وہ حساب ہے جو کتاب میں دوطرفہ طالب و مطلوب کے لیے لکھا ہے: <b>مربعِ نصفی</b> (کتاب نمبر ۲۱، صفحہ ۴۶)۔ پہلا شریک "طالب" اور دوسرا "مطلوب" لیا گیا ہے؛ دونوں ایک دوسرے کے لیے ہوں تو دوسرا حساب الٹے نام لکھ کر بھی کر لیں۔</p>
 <div class="row"><button type="button" id="mlNisf">مربعِ نصفی بنائیں</button><button type="button" id="mlNisfEx">کتاب کی مثال (محمود / محمد)</button></div>
 <div class="res" id="mlNisfOut" hidden></div>
+<hr><p><b>💞 دونوں کے لیے محبت کا عمل</b> (کارڈ ۱۳ اور ۱۴ کے ذریعے)</p>
+<p class="note">کتاب کا اسمِ "ودود" محبت و دوستی کے لیے ہے، اور کتاب کی ہدایت یہی ہے کہ ہر شخص اپنا نام لے کر کرے۔ اس لیے دونوں شریک اپنے اپنے نام سے یہ عمل کرتے ہیں، دونوں کی مشترکہ نیت "ہمارے درمیان محبت و اتفاق" ہے۔ بٹن دبائیں، نتیجہ کارڈ ۱۳ (نقش، ترتیب، وقت) اور کارڈ ۱۴ (عزیمت) میں بھر جاتا ہے۔</p>
+<div class="row"><button type="button" id="mlLoveA">پہلے شریک کے نام سے</button><button type="button" id="mlLoveB">دوسرے شریک کے نام سے</button></div>
+<div class="res" id="mlLoveOut" hidden></div>
 <hr><p><b>لوحِ محبت</b> (نمبر ۲۳، صفحہ ۴۸): کتاب کہتی ہے کہ ۲۲۰ کا مربع نقش طالب کے لیے اور ۲۸۴ کا مطلوب کے لیے، "مخصوص چال" سے۔</p><div class="row"><button type="button" id="mlLoh">لوحِ محبت بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlLohOut" hidden></div>
 <div class="row"><button type="button" data-bk="22-31">📖 فصل ۵ کے سب صفحے (۴۲ تا ۵۹)</button><button type="button" data-bk="24-24">📖 مربعِ نصفی (ص۴۶ ، ۴۷)</button></div>
 </div>
@@ -893,6 +897,18 @@ window.__SQ={build:buildSq,show:showSq};
   [[220,'طالب کا لوح'],[284,'مطلوب کا لوح']].forEach(function(x){var r=window.__SQ.build(x[0],4,0,'sp');h+='<p><b>'+x[1]+' — میزان '+x[0]+'</b></p>'+window.__SQ.show(r,4)});
   h+='<p class="note">کتاب نے صرف "مخصوص چال" اور میزان ۲۲۰/۲۸۴ لکھی ہے، قدم نہیں لکھا۔ قدم میں نے خودکار لیا ہے (اوپر کارڈ ۷ میں بدل کر دیکھ سکتے ہیں)۔ اس لوح کے ساتھ باقی ہدایت (لوہے/پتھر پر لکھنا، ساعاتِ سعد) کتاب کے ص۴۸ سے پڑھیں۔ اس کے بعد کے الواح (انموذج ص۴۸–۴۹، جذبِ محبت ص۴۹–۵۱) میں نے نہیں لیے، کیونکہ ان کے چھوٹے اعداد اسکین میں اتنے صاف نہیں کہ بغیر اندازے کے لکھے جا سکیں۔</p>';
   o.innerHTML=h;o.hidden=false};
+
+ function love(idn){
+  var nm=document.getElementById(idn).value.trim(),o=document.getElementById('mlLoveOut');o.hidden=false;
+  if(!nm){o.textContent='اوپر اس شریک کا نام لکھیں۔';return}
+  var sel=document.getElementById('h13n');sel.value=4;document.getElementById('h13name').value=nm;document.getElementById('h13b').click();
+  document.getElementById('az_name').value=nm;document.getElementById('az_name').dispatchEvent(new Event('input'));
+  document.getElementById('az_ism2').value='ودود';document.getElementById('az_aim').value='ہم دونوں کے درمیان محبت اور اتفاق پیدا فرما';
+  document.getElementById('az_b').click();
+  o.innerHTML='✔ "'+nm+'" کے نام سے کارڈ ۱۳ (اسمِ ودود، محبت و دوستی) اور کارڈ ۱۴ (عزیمت، نیت: ہم دونوں کے درمیان محبت اور اتفاق) بھر گئے ہیں۔ <a href="#haajat">کارڈ ۱۳ پر جائیں</a> • <a href="#azm">کارڈ ۱۴ پر جائیں</a><br><span class="note">دوسرے شریک کے لیے اسی طرح اس کے نام کا بٹن دبائیں؛ نتیجہ بدل جائے گا، اس لیے پہلا نقل کر لیں۔</span>';
+ }
+ document.getElementById('mlLoveA').onclick=function(){love('mlA')};
+ document.getElementById('mlLoveB').onclick=function(){love('mlB')};
  document.getElementById('mlNisfEx').onclick=function(){showN('محمود','محمد',document.getElementById('mlNisfOut'),true)};
 })();
 </script>
