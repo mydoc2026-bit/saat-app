@@ -51,6 +51,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
 <div class="card" id="hr"></div>
 <div class="card" id="nz"></div>
 <div class="card" id="moon"></div>
+<div class="card" id="ghmoon"></div>
 <div class="card" id="hijri"></div>
 <div class="card"><h2>⭐ ستاروں کی جگہ — مغربی اور ہندی</h2><div id="planets"></div>
   <div class="mute" id="ayn"></div></div>
@@ -79,6 +80,8 @@ details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
 <script src="lunar.js"></script>
 <script src="book.js"></script>
 <script src="kam.js?v=33"></script>
+<script src="ghayat.js?v=2"></script>
+<script src="ghmoon.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const S=SKY,B=SKYBOOK;
@@ -149,6 +152,7 @@ function render(){
   if(scorpW||scorpH){h+=`<div class="warn">⚠ قمر در عقرب (${scorpW&&scorpH?"دونوں حساب":scorpW?"مغربی حساب":"ہندی حساب"} میں)۔ کتاب کا اپنا جملہ:</div><div class="bk">${B.moonRule}</div>`}
   h+=`<div class="row" style="margin-top:4px">${pgBtn("moon")}${pgBtn("bur")}${pgBtn("nahs")}</div>`;
   $("moon").innerHTML=h;
+  try{$("ghmoon").innerHTML=GHM.html(ms,st,mo,+$("orb").value,S.fmtDeg);$("ghmoon").querySelectorAll("[data-gm]").forEach(b=>b.onclick=()=>GH.open(0,b.dataset.gm,b.dataset.gt))}catch(e){$("ghmoon").innerHTML=""}
   /* تاریخ */
   const si=S.sighting(ms,P.la,P.lo);
   const off=PKL.offset();
