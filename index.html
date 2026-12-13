@@ -556,15 +556,15 @@ if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").c
   // پرانا «کتاب کی فہرست» کارڈ اب خالی ہے، چھپا دیں
   const emp=[...document.querySelectorAll(".card")].find(c=>c.querySelector("h2")&&c.querySelector("h2").textContent.startsWith("کتاب کی فہرست")&&!c.querySelector(".list"));
   if(emp)emp.style.display="none";
+  let cur=null;
   function pick(b){
+    cur=b;
     ["toc","csec","ssec","rjsec"].forEach(id=>{$("ab_"+id).style.display=id===b?"block":"none"});
     document.querySelectorAll("#abtabs button").forEach(x=>x.classList.toggle("gold",x.dataset.b===b));
-    $("abnote").textContent=NOTE[b];
-    try{localStorage.setItem("saat_abtab",b)}catch(e){}
+    $("abnote").textContent=b?NOTE[b]+" (فہرست بند کرنے کے لیے یہی بٹن دوبارہ دبائیں۔)":"کسی کتاب کا بٹن دبائیں تو اس کی فہرست کھلے گی؛ وہی بٹن دوبارہ دبائیں تو بند ہو جائے گی۔";
   }
-  document.querySelectorAll("#abtabs button").forEach(x=>x.onclick=()=>pick(x.dataset.b));
-  let b="rjsec";try{b=localStorage.getItem("saat_abtab")||"rjsec"}catch(e){}
-  pick(b);
+  document.querySelectorAll("#abtabs button").forEach(x=>x.onclick=()=>pick(cur===x.dataset.b?null:x.dataset.b));
+  pick(null);
 })();
 </script>
 </body>
