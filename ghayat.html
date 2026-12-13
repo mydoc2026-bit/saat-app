@@ -28,6 +28,13 @@ body{display:flex;flex-direction:column;line-height:2}
 .bar button{font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px;cursor:pointer}
 .bar input[type=number]{width:62px;font-family:inherit;font-size:.95rem;text-align:center;background:#101726;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px}
 .bar .m{flex:1;text-align:center;font-size:.78rem;color:var(--mute);line-height:1.6}
+#tx2{padding:8px 12px 20px;text-align:right;border-top:1px solid var(--line);background:#101726}
+#tx2 .tabs{display:flex;gap:6px;margin-bottom:6px}
+#tx2 .tabs button{font-family:inherit;font-size:.85rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 12px;cursor:pointer}
+#tx2 .tabs button.on{background:#6b5520;border-color:var(--gold)}
+#tx2 .body{white-space:pre-wrap;line-height:2.3;font-size:1.02rem}
+#tx2 .body.ar{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.15rem;direction:rtl}
+#tx2 .note{font-size:.76rem;color:var(--mute);line-height:1.8;margin-top:6px}
 </style>
 </head>
 <body>
@@ -38,7 +45,7 @@ body{display:flex;flex-direction:column;line-height:2}
   <button id="bZ">🔍 ×1</button>
 </div>
 <div class="src">حوالہ: غایۃ الحکیم، منسوب بہ مسلمہ المجریطی، ہیلمٹ رِٹر کا عربی تنقیدی ایڈیشن (ہیمبرگ)۔ ہر اسکین صفحے پر کتاب کے دو صفحے ہیں۔</div>
-<div id="st"><img id="im" alt=""></div>
+<div id="st"><img id="im" alt=""><div id="tx2"><div class="tabs"><button id="tU" class="on">اردو ترجمہ</button><button id="tA">عربی متن</button></div><div class="body" id="tb"></div><div class="note" id="tn"></div></div></div>
 <div class="bar">
   <button id="bN">‹ اگلا</button>
   <input type="number" id="num" min="1" max="218" inputmode="numeric">
@@ -62,7 +69,7 @@ const TOC=[
  ["مقالہ ۴ — نو فصول",null],
  ["۱ انوار و فیض، جوہر، عقل و نفس",286],["۲ قمر کی روحانیت، قلفطریات",295],["۳ قبط کے اسرار",309],["۴ مبرزین کے کلام کے نکات",319],["۵ دس علوم",333],["۶ دخناتِ کواکب",341],["۷ ابو بکر بن وحشیہ سے نبط کے اعمال",350],["۸ اشیاء کی خواص سے تاثیرات",396],["۹ مرکب طلسمات",405]
 ];
-let cur=1,zoom=1;
+let cur=1,zoom=1,GH=null,tab="ur";
 const $=id=>document.getElementById(id);
 try{cur=Math.max(1,Math.min(N,+localStorage.getItem("gh_last")||1))}catch(e){}
 function show(p){
@@ -72,8 +79,21 @@ function show(p){
   const a=(cur-10)*2,b=a+1;
   $("mt").textContent="اسکین "+cur+" / "+N+(cur>=10&&a>=0?" · چھپے صفحے "+a+"–"+b:" · ابتدائی صفحے");
   try{localStorage.setItem("gh_last",cur)}catch(e){}
+  drawTx();
   [cur-1,cur+1].forEach(q=>{if(q>=1&&q<=N){const i=new Image();i.src="g/g"+PAD(q)+".webp"}});
 }
+function drawTx(){
+  const b=$("tb"),n=$("tn");
+  const pg=GH&&GH.get(cur);
+  $("tU").className=tab==="ur"?"on":"";$("tA").className=tab==="ar"?"on":"";
+  b.className="body"+(tab==="ar"?" ar":"");
+  if(!GH){b.textContent="";n.textContent="";return}
+  if(!pg){b.textContent="اس صفحے کا متن اور اردو ترجمہ ابھی لکھا نہیں گیا۔ ابھی کام جاری ہے؛ اوپر صفحے کی تصویر دیکھیں۔";n.textContent="";return}
+  b.textContent=(tab==="ur"?pg.ur:pg.ar)||"—";
+  n.textContent=tab==="ur"?"اردو ترجمہ بغرض فہم ہے؛ لفظ بہ لفظ نہیں۔ جو عبارتیں عربی میں ضروری ہیں (آیات، دعائیں، عزائم، اسماء، حروف) عربی ہی میں رکھی گئی ہیں۔ ناپڑھا گیا لفظ [؟] سے ظاہر ہے۔":"عربی متن اصل صفحے سے ٹائپ کیا گیا ہے؛ حاشیے کے نسخوں کے اختلاف (C, S, V وغیرہ) شامل نہیں۔";
+}
+$("tU").onclick=()=>{tab="ur";drawTx()};$("tA").onclick=()=>{tab="ar";drawTx()};
+fetch("gh.json").then(r=>r.json()).then(j=>{GH=new Map(j.pages.map(p=>[p.s,p]));drawTx()}).catch(()=>{});
 $("bN").onclick=()=>show(cur+1);$("bP").onclick=()=>show(cur-1);
 $("bG").onclick=()=>show(parseInt($("num").value)||cur);
 $("num").addEventListener("keydown",e=>{if(e.key==="Enter")show(parseInt($("num").value)||cur)});
