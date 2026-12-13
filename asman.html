@@ -57,6 +57,11 @@ details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
   <label class="mute"><input type="checkbox" id="outer"> یورینس و نپچون بھی</label></div>
   <div class="mute">نظر کا زاویہ برج سے نہیں، ستاروں کے درمیان درجوں کے فاصلے سے بنتا ہے، اس لیے مغربی اور ہندی دونوں میں نظرات ایک جیسی ہیں؛ فرق صرف برج کے نام میں ہے۔</div>
   <div id="asps"></div></div>
+<div class="card" id="goodc"><h2>🌟 اگلے ۷ دن کے سعد اوقات</h2>
+  <div class="mute">تسدیس اور تثلیث کے ٹھیک وقت (سات بڑے ستاروں شمس سے زحل تک)، اور ہر وقت پر کتاب کی چاند والی شرط کی جانچ۔</div>
+  <div class="row"><label class="mute"><input type="checkbox" id="onlyok" checked> صرف وہ جن میں چاند کی شرط پوری ہو</label></div>
+  <div id="goodl"></div>
+  <div class="mute">چاند کی جانچ: عقرب میں نہ ہو (ہبوط)، جدی میں نہ ہو (وبال)، سورج کے ۱۲° کے اندر نہ ہو (تحت الشعاع، یہ حد میرا اندازہ ہے)، طریقِ محترقہ (۱۵° میزان سے ۱۵° عقرب) میں نہ ہو، اور مریخ، زحل، یورینس، نیپچون سے ۳° کے اندر قران، تربیع یا مقابلہ نہ ہو۔ گرہن کی جانچ نہیں ہے۔ کتاب ان شرطوں کے نمبر نہیں دیتی، اس لیے حدیں اندازے کی ہیں۔</div></div>
 <div class="card"><details><summary>📖 کتاب کے صفحے کھولیں</summary><div class="row" id="pgs" style="margin-top:6px"></div></details></div>
 <div class="warn">یہ حساب آسمان کی اصل جگہ ہے۔ سعد/نحس اور عمل کا حکم صرف کتاب کا ہے؛ جہاں کتاب میں بات نہیں، وہاں "کتاب میں نہیں" لکھا آتا ہے۔</div>
 
@@ -177,7 +182,63 @@ function render(){
   });
   ah+=`<div class="row" style="margin-top:6px">${pgBtn("n1")}${pgBtn("n2")}${pgBtn("n3")}${pgBtn("n4")}</div>`;
   $("asps").innerHTML=ah;
+  renderGood();
 }
+
+/* ---- سعد اوقات: اگلے ۷ دن ---- */
+const sd=x=>{x=((x%360)+360)%360;return x>180?x-360:x};
+function sepA(c,a){c=((c%360)+360)%360;return a===0?Math.min(c,360-c):a===180?Math.abs(c-180):Math.min(Math.abs(c-a),Math.abs(c-(360-a)))}
+function moonCheck(t){
+  const lm=S.lon("Moon",t),ls=S.lon("Sun",t),bad=[];
+  const si=Math.floor(lm/30)%12;
+  if(si===7)bad.push("چاند عقرب میں (ہبوط)");
+  if(si===9)bad.push("چاند جدی میں (وبال)");
+  if(sepA(lm-ls,0)<=12)bad.push("چاند سورج کے بہت قریب (تحت الشعاع)");
+  if(lm>=195&&lm<=225)bad.push("طریقِ محترقہ");
+  S.BODIES.forEach(b=>{
+    if(b.sa||b.k==="Moon")return;
+    const d=lm-S.lon(b.k,t);
+    [0,90,180].forEach(a=>{if(sepA(d,a)<=3)bad.push("چاند کی نحس نظر: "+b.n+" "+(a===0?"قران":a===90?"تربیع":"مقابلہ"))});
+  });
+  return bad;
+}
+let GCACHE={h:null,ev:null};
+function scanGood(ms0,days){
+  const bs=S.BODIES.slice(0,7),n=days*24,H=3600000,ev=[];
+  const L=t=>bs.map(b=>S.lon(b.k,t));
+  let t0=ms0,l0=L(t0);
+  const G=[[60,"تسدیس"],[300,"تسدیس"],[120,"تثلیث"],[240,"تثلیث"]];
+  for(let s=1;s<=n;s++){
+    const t1=ms0+s*H,l1=L(t1);
+    for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)G.forEach(([g,nm])=>{
+      const d0=sd(l0[j]-l0[i]-g),d1=sd(l1[j]-l1[i]-g);
+      if(Math.abs(d0)<90&&Math.abs(d1)<90&&((d0<=0&&d1>0)||(d0>=0&&d1<0))){
+        let lo=t0,hi=t1,f=t=>sd(S.lon(bs[j].k,t)-S.lon(bs[i].k,t)-g),flo=f(lo);
+        for(let k=0;k<30;k++){const m=(lo+hi)/2,fm=f(m);if((flo<=0&&fm<=0)||(flo>=0&&fm>=0)){lo=m;flo=fm}else hi=m}
+        const t=(lo+hi)/2;
+        if(t>=ms0)ev.push({t,a:bs[i],b:bs[j],nm,bad:moonCheck(t)});
+      }
+    });
+    t0=t1;l0=l1;
+  }
+  ev.sort((x,y)=>x.t-y.t);
+  return ev;
+}
+function renderGood(){
+  const ms=nowMs(),h=Math.floor(ms/3600000);
+  if(GCACHE.h!==h){GCACHE={h,ev:scanGood(h*3600000<ms?ms:ms,7)}}
+  const only=$("onlyok").checked;
+  let ev=GCACHE.ev.filter(e=>!only||!e.bad.length),out="",day="";
+  if(!ev.length)out='<div class="mute">اس مدت میں ایسا کوئی وقت نہیں ملا؛ اوپر کا ڈبہ ہٹا کر سب دیکھ لیں۔</div>';
+  ev.forEach(e=>{
+    const d=new Date(e.t),dk=d.toLocaleDateString("ur-PK",{weekday:"long",day:"numeric",month:"long"});
+    if(dk!==day){day=dk;out+=`<div style="margin-top:8px;color:var(--gold,#e8c36a)"><b>${dk}</b></div>`}
+    out+=`<div class="asp"><b class="sa">${fHM(e.t)} — ${e.a.n} ⟷ ${e.b.n}: ${e.nm}</b><span class="tag sa">${e.nm==="تثلیث"?"کامل دوستی":"سعدِ اصغر"}</span><br>`+
+      (e.bad.length?`<span class="mute">⚠ ${e.bad.join("؛ ")}</span>`:`<span class="mute">✔ چاند کی شرطیں پوری</span>`)+`</div>`;
+  });
+  $("goodl").innerHTML=out;
+}
+$("onlyok").onchange=renderGood;
 $("orb").onchange=render;$("outer").onchange=render;
 $("live").onclick=()=>{OVR=null;render()};
 $("dtgo").onclick=()=>{const v=$("dt").value;if(v){OVR=new Date(v).getTime();render()}};
