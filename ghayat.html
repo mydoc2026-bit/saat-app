@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<title>غایۃ الحکیم (Picatrix)</title>
+<style>
+@font-face{font-family:"NQ";src:url(lib/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"NQ";src:url(lib/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format("woff2");font-weight:700}
+:root{--bg:#0f1420;--card:#18202f;--ink:#eef1f7;--mute:#9aa6bd;--gold:#e8c26a;--line:#2a3550}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"NQ",system-ui,sans-serif}
+body{display:flex;flex-direction:column;line-height:2}
+.top{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);background:#0f1420;flex:none}
+.top a,.top button{font-family:inherit;font-size:.85rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;text-decoration:none;cursor:pointer}
+.top button.gold{background:#6b5520;border-color:var(--gold)}
+.top .t{flex:1;font-size:.82rem;color:var(--gold);line-height:1.7}
+.src{padding:4px 10px;font-size:.74rem;color:var(--mute);border-bottom:1px solid var(--line);flex:none;line-height:1.8}
+#toc{display:none;position:fixed;inset:0;z-index:30;background:#0f1420;overflow:auto;padding:10px 12px 40px}
+#toc.on{display:block}
+#toc h2{color:var(--gold);font-size:1rem;margin:12px 0 4px}
+#toc button.row{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:right;font-family:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;cursor:pointer;line-height:1.8}
+#toc .pg{color:var(--gold);white-space:nowrap}
+#st{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center}
+#st img{display:block;margin:0 auto;max-width:none;background:#fff}
+.bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-top:1px solid var(--line);background:#0f1420;flex:none}
+.bar button{font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px;cursor:pointer}
+.bar input[type=number]{width:62px;font-family:inherit;font-size:.95rem;text-align:center;background:#101726;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px}
+.bar .m{flex:1;text-align:center;font-size:.78rem;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="library.html">← لائبریری</a>
+  <div class="t">غایۃ الحکیم (Picatrix)</div>
+  <button class="gold" id="bToc">📑 فہرست</button>
+  <button id="bZ">🔍 ×1</button>
+</div>
+<div class="src">حوالہ: غایۃ الحکیم، منسوب بہ مسلمہ المجریطی، ہیلمٹ رِٹر کا عربی تنقیدی ایڈیشن (ہیمبرگ)۔ ہر اسکین صفحے پر کتاب کے دو صفحے ہیں۔</div>
+<div id="st"><img id="im" alt=""></div>
+<div class="bar">
+  <button id="bN">‹ اگلا</button>
+  <input type="number" id="num" min="1" max="218" inputmode="numeric">
+  <button id="bG">جائیں</button>
+  <div class="m" id="mt"></div>
+  <button id="bP">پچھلا ›</button>
+</div>
+<div id="toc"><button class="row" id="tx" style="justify-content:center;background:#6b5520;border-color:#e8c26a">✖ بند کریں</button><div id="tl"></div></div>
+<script>
+const N=218,sc=p=>Math.floor(p/2)+10; // کتاب کا چھپا صفحہ -> اسکین صفحہ
+const PAD=n=>String(n).padStart(3,"0");
+// فہرست: [عنوان، چھپا صفحہ]  (حوالہ: کتاب کی اپنی فہرستِ مقالات و فصول، اسکین صفحہ 3-4)
+const TOC=[
+ ["مقدمہ (بسم اللہ سے)",1,"آغاز"],
+ ["مقالہ ۱ — سات فصول",null],
+ ["۱ شرفِ حکمت",3],["۲ حقیقتِ سحر",6],["۳ حقیقتِ فلک",11],["۴ نسبِ کلیہ اور موضوعاتِ فلکیہ",14],["۵ امثلۃ النسب",26],["۶ انسان عالمِ کبیر کے مشابہ",42],["۷ موجودات",51],
+ ["مقالہ ۲ — بارہ فصول",null],
+ ["۱ علم تک پہنچنے کی جہت",54],["۲ صورِ فلکیہ و رموز",58],["۳ تاثیراتِ کواکبِ علویہ",63],["۴ حرکتِ افلاک",78],["۵ اقوام میں علم کی تقسیم",80],["۶ ماہیتِ خاصیت",86],["۷ اوضاعِ مقولات اور طلسمات",96],["۸ مراتبِ امورِ طبیعیہ",101],["۹ امثلہ از اجتماعِ ثوابت",104],["۱۰ کواکب کے احجار اور رسومِ صور",106],["۱۱ صورِ وجوہِ بروج",124],["۱۲ دریجانات، ہندی مذہب",133],
+ ["مقالہ ۳ — بارہ فصول",null],
+ ["۱ کواکب کے حظوظ",149],["۲ حظوظِ بروج",157],["۳ امثلۃِ کواکب، صور، ملابس، دخن",160],["۴ السر الذی یعلمہ الراسخون",169],["۵ حیوانات کی خواص",177],["۶ استجلابِ روحانیہ بالطباع التام",187],["۷ صابئین کا طریقہ؛ سیاروں کے لوگ اور کام (ص ۱۹۶–۱۹۷)",195],["۸ نبط کی تعظیمِ شمس و زحل",229],["۹ کواکب کی روحانیات، چھ جہات",233],["۱۰ نیرنجی خرز",242],["۱۱ متفرق نیرنجات",264],["۱۲ وصایا و نکت علمیہ",282],
+ ["مقالہ ۴ — نو فصول",null],
+ ["۱ انوار و فیض، جوہر، عقل و نفس",286],["۲ قمر کی روحانیت، قلفطریات",295],["۳ قبط کے اسرار",309],["۴ مبرزین کے کلام کے نکات",319],["۵ دس علوم",333],["۶ دخناتِ کواکب",341],["۷ ابو بکر بن وحشیہ سے نبط کے اعمال",350],["۸ اشیاء کی خواص سے تاثیرات",396],["۹ مرکب طلسمات",405]
+];
+let cur=1,zoom=1;
+const $=id=>document.getElementById(id);
+try{cur=Math.max(1,Math.min(N,+localStorage.getItem("gh_last")||1))}catch(e){}
+function show(p){
+  cur=Math.max(1,Math.min(N,p|0||1));
+  $("im").src="g/g"+PAD(cur)+".webp";$("im").style.width=(100*zoom)+"%";
+  $("num").value=cur;$("st").scrollTop=0;
+  const a=(cur-10)*2,b=a+1;
+  $("mt").textContent="اسکین "+cur+" / "+N+(cur>=10&&a>=0?" · چھپے صفحے "+a+"–"+b:" · ابتدائی صفحے");
+  try{localStorage.setItem("gh_last",cur)}catch(e){}
+  [cur-1,cur+1].forEach(q=>{if(q>=1&&q<=N){const i=new Image();i.src="g/g"+PAD(q)+".webp"}});
+}
+$("bN").onclick=()=>show(cur+1);$("bP").onclick=()=>show(cur-1);
+$("bG").onclick=()=>show(parseInt($("num").value)||cur);
+$("num").addEventListener("keydown",e=>{if(e.key==="Enter")show(parseInt($("num").value)||cur)});
+$("bZ").onclick=()=>{zoom=zoom>=3?1:zoom+1;$("bZ").textContent="🔍 ×"+zoom;$("im").style.width=(100*zoom)+"%"};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur+1);if(e.key==="ArrowRight")show(cur-1)});
+// فہرست بنانا
+const tl=$("tl");
+TOC.forEach(t=>{
+  if(t[1]===null){const h=document.createElement("h2");h.textContent=t[0];tl.appendChild(h);return}
+  const b=document.createElement("button");b.className="row";
+  const sp=sc(t[1]);
+  b.innerHTML="<span>"+t[0]+"</span><span class='pg'>کتاب "+t[1]+" · اسکین "+sp+"</span>";
+  b.onclick=()=>{$("toc").classList.remove("on");show(sp)};
+  tl.appendChild(b);
+});
+$("bToc").onclick=()=>$("toc").classList.add("on");$("tx").onclick=()=>$("toc").classList.remove("on");
+const hs=location.hash.match(/p=(\d+)/);show(hs?+hs[1]:cur);
+</script>
+</body>
+</html>
