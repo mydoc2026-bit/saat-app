@@ -173,18 +173,33 @@ function render(){
     else kind=["نحسِ اکبر","na"];
     const key=a.ai+"-"+a.bi;
     let bk="";
-    if(a.asp.id==="qiran"){const q=B.qir[key];bk=q?`<b>قرانات (کتاب):</b> ${q}`:"قرانات کی کتابی فہرست میں اس جوڑے کا ذکر نہیں۔"}
-    else{const p=B.pair[key];bk=p?`<b>کتاب کے جدول سے:</b> ${good?p[0]:p[1]}`:"کتاب کے جوڑوں والے جدول میں اس جوڑے کا ذکر نہیں۔"}
+    bk="اس جوڑے کے اعمال نیچے \"📋 اس وقت کے اعمال\" میں ہیں؛ کتاب کی پوری جدول صفحے کے بٹن (ص ۱۲۱، ۱۲۲) میں کھلتی ہے۔";
     const when=a.exact==null?"":(a.applying?" · کامل ہو گی: ":" · کامل ہوئی تھی: ")+`<span class="t">${fT(a.exact)}</span>`;
     ah+=`<div class="asp"><b class="${a.a.sa&&a.b.sa?"sa":""}">${a.a.n} ⟷ ${a.b.n}: ${a.asp.n}</b><span class="tag ${kind[1]}">${kind[0]}</span><br>
      <span class="mute">فرق <span class="t">${a.orb.toFixed(2)}°</span> · ${a.orb<0.1?"تقریباً کامل":a.applying?"بن رہی ہے":"ہٹ رہی ہے"}${when}</span>
-     <details><summary>کتاب کا متن</summary><div class="bk">${B.asp[a.asp.n]||""}</div><div class="bk">${bk}</div></details></div>`;
+     <details><summary>کتاب کا متن</summary><div class="bk">${B.asp[a.asp.n]||""}</div><div class="bk">${bk}</div></details>
+     <details><summary>📋 اس وقت کے اعمال (کتاب کے مطابق)</summary>${actHtml(a.asp.id,key)}</details></div>`;
   });
   ah+=`<div class="row" style="margin-top:6px">${pgBtn("n1")}${pgBtn("n2")}${pgBtn("n3")}${pgBtn("n4")}</div>`;
   $("asps").innerHTML=ah;
   renderGood();
 }
 
+
+/* ---- اعمال: کتاب کے جوڑوں والے جدول (قواعدِ عملیات ص ۱۲۱–۱۲۲) سے وہ اندراج جو اپنی حاجت، رزق، شفا، حفاظت وغیرہ کے ہیں۔ جن اندراجات کا ہدف کسی دوسرے شخص کی مرضی دبانا، جدائی یا نقصان ہے وہ جان بوجھ کر شامل نہیں۔ ---- */
+const LAW={"1-4":["حاسدوں سے حفاظت (دفعیہ حاسدان)"],"1-5":["ترقیِ جاہ و جلال","حصولِ زر و مال","کاروبار میں نفع"],"1-6":["ترقیِ زراعت","جائیداد کی بقا"],"2-4":["بیمار کی شفا","قوتِ بدن"],"2-5":["ترقیِ علوم و صنعت و حرفت"],"2-6":["حل المشکلات"],"3-4":["فتنہ و فساد دور کرنا"],"3-5":["حکام و امراء کے غضب سے بچاؤ (دفعِ غضب)"],"3-6":["محبت اور نکاح کے استحکام کے لیے"],"4-5":["حصولِ زر و مال"],"4-6":["ترقیِ زراعت، عمارت و کارخانہ جات"],"0-5":["ترقیِ دولت و عزت نزدیکِ حکام"],"5-6":["سلاطین کے غضب سے بچاؤ (دفعِ غضب)"],"0-6":["حصولِ مدعا و طلبِ حاجات"]};
+const LAWQ={"1-2":["اہلِ قلم، وزراء اور اہلِ صنعت سے ملاقات"],"1-5":["ترقیِ علم","حصولِ زر و مال","ترقیِ تجارت و کاروبار"],"2-3":["حصولِ علمِ موسیقی، ترقیِ اداکاری (کتاب کے الفاظ)"],"0-5":["حصولِ مال و دولت","دور پڑے ہوئے روپے کی وصولی","تبلیغ میں سربلندی"],"0-2":["حصولِ ترقی","درخواست دینا","ترقیِ رزق"],"3-6":["نکاح، ملازمت یا اختیار سے نکل جانے والی چیز کو روکنا"],"2-5":["حصولِ ملازمت","ترقی اور تعلیم","امتحان میں کامیابی"]};
+const GEN={tathlith:["حصولِ مراد","حصولِ رزق اور ترقی","مخالفوں اور دشمنوں میں صلح و ملاپ"],tasdis:["سعد عملیات اور سعد بنیادی امور میں کامیابی"]};
+function actHtml(id,key){
+  if(id==="tarbi"||id==="muqabila")return `<div class="bk">یہ نحس وقت ہے؛ کتاب اسے نحس اعمال کا وقت کہتی ہے۔ سعد کام (رزق، نکاح، سودا، نیا آغاز) اس وقت نہ چھیڑیں، اگلی تثلیث یا تسدیس کا انتظار کریں۔</div>`;
+  const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  let h=`<div class="bk"><b>اس نظر کے عمومی اعمال (کتاب):</b><ul>${li(GEN[id]||[])}</ul>`;
+  const t=id==="qiran"?LAWQ[key]:LAW[key];
+  if(id!=="qiran"||t){
+    h+=t?`<b>اس جوڑے کے لیے کتاب کے جدول سے:</b><ul>${li(t)}</ul>`:`<div class="mute">اس جوڑے کے سارے اندراج کسی دوسرے شخص کو قابو کرنے یا اسے نقصان پہنچانے کے ہیں، اس لیے یہاں خالی رکھے ہیں۔</div>`;
+  }
+  return h+`<div class="mute">کتاب کی جدول کی وہ سطریں جن کا ہدف دوسرے شخص کی مرضی دبانا، جدائی یا نقصان ہے، یہاں نہیں لکھیں۔ پوری جدول صفحے کے بٹن (ص ۱۲۱) میں کھلتی ہے۔ مکمل فہرست نہیں، صرف اس نظر کے اعمال ہیں۔</div></div>`;
+}
 /* ---- سعد اوقات: اگلے ۷ دن ---- */
 const sd=x=>{x=((x%360)+360)%360;return x>180?x-360:x};
 function sepA(c,a){c=((c%360)+360)%360;return a===0?Math.min(c,360-c):a===180?Math.abs(c-180):Math.min(Math.abs(c-a),Math.abs(c-(360-a)))}
@@ -216,7 +231,7 @@ function scanGood(ms0,days){
         let lo=t0,hi=t1,f=t=>sd(S.lon(bs[j].k,t)-S.lon(bs[i].k,t)-g),flo=f(lo);
         for(let k=0;k<30;k++){const m=(lo+hi)/2,fm=f(m);if((flo<=0&&fm<=0)||(flo>=0&&fm>=0)){lo=m;flo=fm}else hi=m}
         const t=(lo+hi)/2;
-        if(t>=ms0)ev.push({t,a:bs[i],b:bs[j],nm,bad:moonCheck(t)});
+        if(t>=ms0)ev.push({t,a:bs[i],b:bs[j],i,j,nm,bad:moonCheck(t)});
       }
     });
     t0=t1;l0=l1;
@@ -234,7 +249,7 @@ function renderGood(){
     const d=new Date(e.t),dk=d.toLocaleDateString("ur-PK",{weekday:"long",day:"numeric",month:"long"});
     if(dk!==day){day=dk;out+=`<div style="margin-top:8px;color:var(--gold,#e8c36a)"><b>${dk}</b></div>`}
     out+=`<div class="asp"><b class="sa">${fHM(e.t)} — ${e.a.n} ⟷ ${e.b.n}: ${e.nm}</b><span class="tag sa">${e.nm==="تثلیث"?"کامل دوستی":"سعدِ اصغر"}</span><br>`+
-      (e.bad.length?`<span class="mute">⚠ ${e.bad.join("؛ ")}</span>`:`<span class="mute">✔ چاند کی شرطیں پوری</span>`)+`</div>`;
+      (e.bad.length?`<span class="mute">⚠ ${e.bad.join("؛ ")}</span>`:`<span class="mute">✔ چاند کی شرطیں پوری</span>`)+`<details><summary>📋 اس وقت کے اعمال (کتاب کے مطابق)</summary>${actHtml(e.nm==="تثلیث"?"tathlith":"tasdis",e.i+"-"+e.j)}</details></div>`;
   });
   $("goodl").innerHTML=out;
 }
