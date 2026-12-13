@@ -872,7 +872,7 @@ window.__SQ={build:buildSq,show:showSq};
  document.getElementById('bkP').onclick=function(){if(i>0){i--;show()}};
  document.getElementById('bkN').onclick=function(){if(i<cur.length-1){i++;show()}};
  document.getElementById('bkX').onclick=function(){v.hidden=true};
- var MAP=[['۱ب',20,22],['۱۔',8,15],['۲۔',8,15],['۳۔',23,27],['۴۔',8,27],['۵۔',8,15],['۶۔',12,29],['۷ب',38,40],['۷۔',20,43],['۸ب',34,34],['۸ج',35,35],['۸۔',34,37],['۹۔',19,19],['۱۰۔',18,19],['۱۱۔',18,19]];
+ var MAP=[['۱ب',20,22],['۱۔',8,15],['۲۔',8,15],['۳۔',23,27],['۴۔',23,25],['۵۔',8,15],['۶۔',12,29],['۷ب',38,40],['۷۔',20,43],['۸ب',34,34],['۸ج',35,35],['۸۔',34,37],['۹۔',19,19],['۱۰۔',18,19],['۱۱۔',18,19]];
  Array.prototype.forEach.call(document.querySelectorAll('section.card > h2'),function(h){
   var t=h.textContent.trim();
   for(var m=0;m<MAP.length;m++){if(t.indexOf(MAP[m][0])===0){(function(r){var b=document.createElement('button');b.type='button';b.textContent='📖 کتاب';b.style.cssText='font-size:13px;padding:0 10px;margin:0 8px;vertical-align:middle';b.title='کتاب کے صفحے '+r[1]+' تا '+r[2];b.onclick=function(){openBk(k(r[1]),k(r[2]))};h.appendChild(b)})(MAP[m]);break}}
@@ -991,6 +991,7 @@ window.__SQ={build:buildSq,show:showSq};
  var T=[
   ['ص۸–۱۰','۲۲۰ کے اجزا کا مجموعہ ۲۸۴ اور ۲۸۴ کے اجزا کا مجموعہ ۲۲۰ (اعدادِ متحابہ)',function(){return [aliq(220)+' اور '+aliq(284),aliq(220)===284&&aliq(284)===220]}],
   ['ص۲۳–۲۷','تیسرا مرتبہ ۱۷۲۹۶ / ۱۸۴۱۶ متحابہ ہے',function(){return [aliq(17296)+' اور '+aliq(18416),aliq(17296)===18416&&aliq(18416)===17296]}],
+  ['ص۲۴','پہلا قاعدہ: فرد اول ۵ اور ۱۱، فرد ثالث ۵۵، مجموعہ ۷۱؛ ۷۱×۴=۲۸۴ اور ۵۵×۴=۲۲۰',function(){var p=5*11,s=5+11+p;return ['فرد ثالث '+p+'، مجموعہ '+s+'، '+(p*4)+' اور '+(s*4),p===55&&s===71&&p*4===220&&s*4===284]}],
   ['ص۹','۲۸ عددِ تام، ۱۲ زائد، ۱۰ ناقص',function(){return [aliq(28)+'، '+aliq(12)+'، '+aliq(10),aliq(28)===28&&aliq(12)>12&&aliq(10)<10]}],
   ['ص۱۰','آدم ۴۵ اور حوا ۱۵: تناسب متداخل (۱۵ سے ۴۵ پورا تقسیم)',function(){var a=ab('ادم'),h=ab('حوا');return ['آدم '+a+'، حوا '+h,a===45&&h===15&&a%h===0]}],
   ['ص۲۰–۲۲','محمود ۹۸ اور محمد ۹۲',function(){var a=ab('محمود'),b=ab('محمد');return [a+' اور '+b,a===98&&b===92]}],
