@@ -61,7 +61,8 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
   <div class="row"><button class="gold" id="gps">📍 میری لوکیشن</button><button id="auto">🔄 خود کار: چالو</button><label>شہر:</label><select id="city"></select>
     <label>عرض</label><input id="lat" inputmode="decimal"><label>طول</label><input id="lon" inputmode="decimal">
     <button id="go">حساب</button></div>
-  <div id="cbtn"></div>
+  <div class="row"><button id="ctog">🏙 شہر بدلیں ▾</button></div>
+  <div id="cbtn" style="display:none"></div>
   <div class="mute" id="locnote">ایپ کھلتے ہی لوکیشن ایک بار لے کر وہیں ٹھہری رہتی ہے، صرف 2 کلومیٹر سے زیادہ سفر پر بدلتی ہے؛ لوکیشن نہ ملے تو آخری محفوظ مقام ہی رہتا ہے؛ ساعات اسی کے مطابق نکلتی ہیں۔ اوپر شہر کے بٹن دبائیں تو وہ شہر لگ جائے گا اور خود کار بند ہو جائے گا؛ دوبارہ «خود کار» یا «میری لوکیشن» دبائیں تو فون کی لوکیشن کے مطابق خود بدلتی رہے گی، اور قریبی شہر کا بٹن جگمگائے گا۔</div>
 </div>
 
@@ -435,10 +436,11 @@ $("topics").innerHTML=TOPICS.map((t,i)=>`<span class="chip" data-i="${i}">${i+1}
 $("topics").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{topicSel=+c.dataset.i;markTopic();drawTopic()});
 $("toc").innerHTML=TOC.map(t=>`<a data-p="${t[1]}">${t[0]}<span class="t">${t[1]}</span></a>`).join("");
 $("toc").querySelectorAll("a").forEach(a=>a.onclick=()=>openViewer(+a.dataset.p,a.firstChild.textContent));
+$("ctog").onclick=()=>{const w=$("cbtn"),o=w.style.display==="none";w.style.display=o?"flex":"none";$("ctog").textContent=o?"🏙 شہر بند کریں ▴":"🏙 شہر بدلیں ▾"};
 $("city").innerHTML=Object.keys(CITIES).map(c=>`<option>${c}</option>`).join("");
 function nearestCity(la,lo){let b=null,d=1e9;for(const k in CITIES){const x=dkm(la,lo,CITIES[k][0],CITIES[k][1]);if(x<d){d=x;b=k}}return [b,d]}
 function buildBtns(){const w=$("cbtn");w.innerHTML=Object.keys(CITIES).map(c=>`<span class="chip" data-c="${c}">${c}</span>`).join("");
-  w.querySelectorAll(".chip").forEach(x=>x.onclick=()=>{const c=x.dataset.c;let o=$("city").querySelector('option[value="'+c+'"]');$("city").value=c;AUTO=false;try{localStorage.setItem("saat_auto","0")}catch(e){}stopAuto();updAuto();setCity()})}
+  w.querySelectorAll(".chip").forEach(x=>x.onclick=()=>{const c=x.dataset.c;let o=$("city").querySelector('option[value="'+c+'"]');$("city").value=c;AUTO=false;try{localStorage.setItem("saat_auto","0")}catch(e){}stopAuto();updAuto();setCity();$("cbtn").style.display="none";$("ctog").textContent="🏙 شہر بدلیں ▾"})}
 function markBtns(){
   const la=parseFloat($("lat").value),lo=parseFloat($("lon").value);if(isNaN(la)||isNaN(lo))return;
   let on=null;try{on=localStorage.getItem("saat_city")}catch(e){}
