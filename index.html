@@ -27,7 +27,7 @@ button.gold{background:#6b5520;border-color:var(--gold)}
 .bar{height:9px;background:#0f1522;border-radius:6px;overflow:hidden;direction:ltr}
 .bar>i{display:block;height:100%;background:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:2px 10px;border-radius:16px;background:#202b44;border:1px solid var(--line);cursor:pointer;font-size:.88rem}
+.chip.on{background:#e8c26a;color:#0f1420;font-weight:bold}.chip.near{border-color:#e8c26a;box-shadow:0 0 0 1px #e8c26a inset}#cbtn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.chip{padding:2px 10px;border-radius:16px;background:#202b44;border:1px solid var(--line);cursor:pointer;font-size:.88rem}
 .chip.on{background:#6b5520;border-color:var(--gold)}
 .chip.na{opacity:.45;cursor:default}
 .chip.todo{border-style:dashed}
@@ -61,7 +61,8 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
   <div class="row"><button class="gold" id="gps">📍 میری لوکیشن</button><button id="auto">🔄 خود کار: چالو</button><label>شہر:</label><select id="city"></select>
     <label>عرض</label><input id="lat" inputmode="decimal"><label>طول</label><input id="lon" inputmode="decimal">
     <button id="go">حساب</button></div>
-  <div class="mute" id="locnote">ایپ کھلتے ہی لوکیشن ایک بار لے کر وہیں ٹھہری رہتی ہے، صرف 2 کلومیٹر سے زیادہ سفر پر بدلتی ہے؛ لوکیشن نہ ملے تو آخری محفوظ مقام ہی رہتا ہے؛ ساعات اسی کے مطابق نکلتی ہیں۔ شہر چنیں گے تو خود کار بند ہو جائے گا۔</div>
+  <div id="cbtn"></div>
+  <div class="mute" id="locnote">ایپ کھلتے ہی لوکیشن ایک بار لے کر وہیں ٹھہری رہتی ہے، صرف 2 کلومیٹر سے زیادہ سفر پر بدلتی ہے؛ لوکیشن نہ ملے تو آخری محفوظ مقام ہی رہتا ہے؛ ساعات اسی کے مطابق نکلتی ہیں۔ اوپر شہر کے بٹن دبائیں تو وہ شہر لگ جائے گا اور خود کار بند ہو جائے گا؛ دوبارہ «خود کار» یا «میری لوکیشن» دبائیں تو فون کی لوکیشن کے مطابق خود بدلتی رہے گی، اور قریبی شہر کا بٹن جگمگائے گا۔</div>
 </div>
 
 <div class="card"><div class="mute">🗺 گوگل میپ سے: میپ میں اپنی جگہ دبا کر «Share» کا لنک یا ہندسے (مثلاً 28.0477, 69.6890) یہاں پیسٹ کریں</div><div class="row"><input id="mapin" class="wide" style="direction:ltr" placeholder="https://maps.app.goo.gl/… یا 28.0477, 69.6890"><button class="gold" id="mapgo">لگائیں</button></div></div>
@@ -191,7 +192,7 @@ const TOC=[
 ["حصہ دوم: ارشاد و فہرست",238],["فہرست عنوانات (31 عنوان)",239],["اخبار و آثار (دیباچہ)",240],
 ["احکام ساعتِ شمس",242],["احکام ساعتِ قمر",258],["احکام ساعتِ عطارد",273],["احکام ساعتِ زہرہ",289],["احکام ساعتِ مریخ",303],["احکام ساعتِ مشتری",316],["احکام ساعتِ زحل",331],
 ["دعائے محی الرفات",346],["منسوباتِ کواکب (جدول)",347]];
-const CITIES={"ڈہرکی":[28.0477,69.689],"گھوٹکی":[28.0,69.32],"سکھر":[27.71,68.86],"لاہور":[31.55,74.34],"اسلام آباد":[33.68,73.05],"پشاور":[34.01,71.58],"کوئٹہ":[30.18,66.99],"ملتان":[30.2,71.47],"فیصل آباد":[31.42,73.08],"حیدرآباد":[25.39,68.37],"مکہ":[21.42,39.83],"دبئی":[25.2,55.27]};
+const CITIES={"ڈہرکی":[28.0477,69.689],"اوباڑو":[28.1648,69.7284],"میرپور ماتھیلو":[28.0167,69.55],"گھوٹکی":[28.0,69.32],"پنو عاقل":[27.8556,69.1119],"سکھر":[27.71,68.86],"روہڑی":[27.6911,68.8962],"خیرپور":[27.5295,68.7592],"صادق آباد":[28.3062,70.1306],"رحیم یار خان":[28.4212,70.2989],"خانپور":[28.6453,70.6622],"لاہور":[31.55,74.34],"اسلام آباد":[33.68,73.05],"پشاور":[34.01,71.58],"کوئٹہ":[30.18,66.99],"ملتان":[30.2,71.47],"فیصل آباد":[31.42,73.08],"حیدرآباد":[25.39,68.37],"مکہ":[21.42,39.83],"دبئی":[25.2,55.27]};
 const R=Math.PI/180,$=id=>document.getElementById(id);
 let DATA={};
 const pn=p=>String(p).padStart(3,"0");
@@ -435,6 +436,18 @@ $("topics").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{topicSel=+c.data
 $("toc").innerHTML=TOC.map(t=>`<a data-p="${t[1]}">${t[0]}<span class="t">${t[1]}</span></a>`).join("");
 $("toc").querySelectorAll("a").forEach(a=>a.onclick=()=>openViewer(+a.dataset.p,a.firstChild.textContent));
 $("city").innerHTML=Object.keys(CITIES).map(c=>`<option>${c}</option>`).join("");
+function nearestCity(la,lo){let b=null,d=1e9;for(const k in CITIES){const x=dkm(la,lo,CITIES[k][0],CITIES[k][1]);if(x<d){d=x;b=k}}return [b,d]}
+function buildBtns(){const w=$("cbtn");w.innerHTML=Object.keys(CITIES).map(c=>`<span class="chip" data-c="${c}">${c}</span>`).join("");
+  w.querySelectorAll(".chip").forEach(x=>x.onclick=()=>{const c=x.dataset.c;let o=$("city").querySelector('option[value="'+c+'"]');$("city").value=c;AUTO=false;try{localStorage.setItem("saat_auto","0")}catch(e){}stopAuto();updAuto();setCity()})}
+function markBtns(){
+  const la=parseFloat($("lat").value),lo=parseFloat($("lon").value);if(isNaN(la)||isNaN(lo))return;
+  let on=null;try{on=localStorage.getItem("saat_city")}catch(e){}
+  if(!(on&&CITIES[on]&&dkm(la,lo,CITIES[on][0],CITIES[on][1])<1))on=null;
+  const [nc,nd]=nearestCity(la,lo);const near=on?null:(nd<=15?nc:null);
+  document.querySelectorAll("#cbtn .chip").forEach(x=>{x.classList.toggle("on",x.dataset.c===on);x.classList.toggle("near",x.dataset.c===near)});
+  return near;
+}
+{const _r0=render;render=function(){_r0();try{markBtns()}catch(e){}}}
 function setCity(){const [a,b]=CITIES[$("city").value];$("lat").value=a;$("lon").value=b;$("locnote").textContent="مقام: "+$("city").value;try{localStorage.setItem("saat_city",$("city").value);localStorage.removeItem("saat_gps")}catch(e){}render()}
 $("city").onchange=setCity;$("go").onclick=render;
 $("gps").onclick=()=>{
@@ -494,6 +507,7 @@ function applyFix0(p){
   $("lat").value=la.toFixed(4);$("lon").value=lo.toFixed(4);
   const accTxt=ac>=1000?"±"+(ac/1000).toFixed(1)+" کلومیٹر":"±"+Math.round(ac)+" میٹر";
   $("locnote").textContent=(ac>5000?"⚠️ تقریبی مقام ("+accTxt+") — فون کی لوکیشن 'درست مقام / GPS' کھولیں یا 'میری لوکیشن' دبائیں · ":"مقام: آپ کی موجودہ لوکیشن ("+accTxt+") · ")+"تازہ کاری "+f(Date.now());
+  {const nc=nearestCity(la,lo);if(nc[1]<=15)$("locnote").textContent+=" · قریبی شہر: "+nc[0]+(nc[1]>=1?" ("+nc[1].toFixed(1)+" کلومیٹر)":"")}
   try{localStorage.setItem("saat_gps",JSON.stringify([la,lo,ac]))}catch(e){}
   render();
 }
@@ -543,7 +557,7 @@ $("offl").onclick=async()=>{
   try{const c=localStorage.getItem("saat_city");if(c&&CITIES[c])$("city").value=c;else if(c){localStorage.setItem("saat_city","ڈہرکی");const g0=JSON.parse(localStorage.getItem("saat_gps")||"null");if(!g0){$("lat").value="";$("lon").value=""}}}catch(e){}
   if(!$("lat").value)setCity();else render();
   
-  updAuto();try{const pn=localStorage.getItem("saat_place");if(pn)showPlace(pn);if(pn&&$("locnote"))$("locnote").textContent="📍 آخری مقام: "+pn}catch(e){}
+  buildBtns();markBtns();updAuto();try{const pn=localStorage.getItem("saat_place");if(pn)showPlace(pn);if(pn&&$("locnote"))$("locnote").textContent="📍 آخری مقام: "+pn}catch(e){}
   if(AUTO){startAuto();setTimeout(ipLoc,4000)}
   setInterval(render,20000);
 })();
