@@ -191,7 +191,7 @@ const TOC=[
 ["حصہ دوم: ارشاد و فہرست",238],["فہرست عنوانات (31 عنوان)",239],["اخبار و آثار (دیباچہ)",240],
 ["احکام ساعتِ شمس",242],["احکام ساعتِ قمر",258],["احکام ساعتِ عطارد",273],["احکام ساعتِ زہرہ",289],["احکام ساعتِ مریخ",303],["احکام ساعتِ مشتری",316],["احکام ساعتِ زحل",331],
 ["دعائے محی الرفات",346],["منسوباتِ کواکب (جدول)",347]];
-const CITIES={"ڈہرکی":[28.03,69.69],"گھوٹکی":[28.0,69.32],"سکھر":[27.71,68.86],"کراچی":[24.86,67.01],"لاہور":[31.55,74.34],"اسلام آباد":[33.68,73.05],"پشاور":[34.01,71.58],"کوئٹہ":[30.18,66.99],"ملتان":[30.2,71.47],"فیصل آباد":[31.42,73.08],"حیدرآباد":[25.39,68.37],"مکہ":[21.42,39.83],"دبئی":[25.2,55.27]};
+const CITIES={"ڈہرکی":[28.0477,69.689],"گھوٹکی":[28.0,69.32],"سکھر":[27.71,68.86],"لاہور":[31.55,74.34],"اسلام آباد":[33.68,73.05],"پشاور":[34.01,71.58],"کوئٹہ":[30.18,66.99],"ملتان":[30.2,71.47],"فیصل آباد":[31.42,73.08],"حیدرآباد":[25.39,68.37],"مکہ":[21.42,39.83],"دبئی":[25.2,55.27]};
 const R=Math.PI/180,$=id=>document.getElementById(id);
 let DATA={};
 const pn=p=>String(p).padStart(3,"0");
@@ -540,7 +540,7 @@ $("offl").onclick=async()=>{
   const done=ORDER.filter(en=>DATA[en]&&DATA[en].complete).length;
   $("stat").textContent="پڑھائی کی حالت: "+ORDER.filter(en=>DATA[en]&&DATA[en].complete).map(e=>NM[e]).join("، ")+" مکمل ("+done+" / 7 ستارے)؛ باقی ستاروں کا درست صفحہ و متن پڑھا جا رہا ہے۔ جہاں ⏳ لکھا ہے وہ ابھی باقی ہے۔";
   try{let g=JSON.parse(localStorage.getItem("saat_gps")||"null");if(g&&!(g.length>=3&&g[2]<=5000)){g=null;localStorage.removeItem("saat_gps");localStorage.removeItem("saat_place")}if(g){$("lat").value=g[0].toFixed(4);$("lon").value=g[1].toFixed(4);$("locnote").textContent="مقام: آپ کی آخری لوکیشن";}}catch(e){}
-  try{const c=localStorage.getItem("saat_city");if(c&&CITIES[c])$("city").value=c}catch(e){}
+  try{const c=localStorage.getItem("saat_city");if(c&&CITIES[c])$("city").value=c;else if(c){localStorage.setItem("saat_city","ڈہرکی");const g0=JSON.parse(localStorage.getItem("saat_gps")||"null");if(!g0){$("lat").value="";$("lon").value=""}}}catch(e){}
   if(!$("lat").value)setCity();else render();
   
   updAuto();try{const pn=localStorage.getItem("saat_place");if(pn)showPlace(pn);if(pn&&$("locnote"))$("locnote").textContent="📍 آخری مقام: "+pn}catch(e){}
