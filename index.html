@@ -499,9 +499,10 @@ let ACC=Infinity;
 function applyFix(p){
   const la=p.coords.latitude,lo=p.coords.longitude,ac=p.coords.accuracy||99999,cl=parseFloat($("lat").value),co=parseFloat($("lon").value);
   const far=!isNaN(cl)&&!isNaN(co)?dkm(cl,co,la,lo):99999;
+  if(ac>1500&&$("lat").value){$("locnote").textContent="⚠️ فون کی لوکیشن موٹی ہے (±"+(ac>=1000?(ac/1000).toFixed(1)+" کلومیٹر":Math.round(ac)+" میٹر")+")، اس لیے مقام نہیں بدلا۔ درست جگہ کے لیے فون میں لوکیشن «درست/GPS» چالو کریں، یا شہر کا بٹن دبائیں۔";return}
   if(GOT&&ac>5000&&ACC<=5000)return; /* موٹی/تقریبی لوکیشن اچھی لوکیشن کو نہ بدلے */
   if(GOT&&far<2&&ac>=ACC*0.9)return;
-  ACC=ac;applyFix0(p);GOT=true;placeName(la,lo,"📍 ")}
+  ACC=ac;applyFix0(p);GOT=true;placeName(la,lo,"📍 (±"+(ac>=1000?(ac/1000).toFixed(1)+" کلومیٹر":Math.round(ac)+" میٹر")+") ")}
 function applyFix0(p){
   const la=p.coords.latitude,lo=p.coords.longitude,ac=p.coords.accuracy||99999;
   $("lat").value=la.toFixed(4);$("lon").value=lo.toFixed(4);
