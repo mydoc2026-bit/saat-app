@@ -75,6 +75,9 @@ const K=[
  ['afsar',/افسر|حاکم|باس|مالک کی مہربانی/],
  ['asbab',/رکا|رکاوٹ|اسباب|کام نہیں بن|مشکل|کامیابی|فتح|مقدمہ/],
  ['rizq',/رزق|روزی|دولت|مال|پیسہ|پیسے|روپی|روپے|آمدن|آمدنی|کاروبار|تجارت|نفع|فراخی|کشائش|ڈالر|ٹریڈ|برکت|منافع/],
+ ['ilm',/تعلیم|پڑھائی|امتحان|علم|ذہن|حافظہ|بچہ|سبق|مقابلہ|تقریر|تحریر/],
+ ['quwwat',/کمزوری|طاقت|خون|نقاہت|قوت|جسم/],
+ ['hifazat',/حفاظت|نظر بد|آسیب|بلا|خوف|ڈر|سفر|امان/],
  ['bad',/حب|محبت|عشق|دشمن|عداوت|جدائی|ہلاک|بیمار کر|بغض|نکاح|زبان بند|قابو|حاضر/]
 ];
 function classify(q){const n=norm(q||'');const hit=[];for(const [k,re] of K){if(re.test(q)||re.test(n))hit.push(k)}return hit}
@@ -166,7 +169,7 @@ function go(){const nm=X('xa').value.trim(),m=X('xm').value.trim(),q=X('xq').val
  const cls=classify(q);let h='';
  if(cls.includes('bad')){h+=`<div class="note bad">یہ مقصد کسی دوسرے شخص کو قابو کرنے، محبت میں باندھنے یا نقصان پہنچانے سے متعلق لگتا ہے۔ ایسے اعمال (باب سوم، باب چہارم، باب ہفتم کے عقود) میں نے جان بوجھ کر اس خودکار حصے میں نہیں ڈالے۔ کتاب کا متن “📖” سے پڑھا جا سکتا ہے۔</div>`}
  const c=cls.filter(x=>x!=='bad');if(cls.includes('bad')&&!c.length){o.innerHTML=h;return}const main=c[0]||'general';
- h+=`<p class="note">مقصد پہچانا: <b>${{rizq:'رزق و دولت',job:'روزگار / ملازمت',debt:'قرض / تنگدستی',tarakki:'ترقی / مرتبہ',afsar:'افسر کی مہربانی',asbab:'رکا ہوا کام / اسباب',shifa:'شفا / صحت',habit:'بری عادت چھڑانا',general:'عام حاجت'}[main]}</b>۔ نیچے کتاب کے متعلقہ اعمال، ہر ایک کا حساب، نقش، عزیمت اور اگلا موزوں وقت۔</p>`;
+ h+=`<p class="note">مقصد پہچانا: <b>${{rizq:'رزق و دولت',job:'روزگار / ملازمت',debt:'قرض / تنگدستی',tarakki:'ترقی / مرتبہ',afsar:'افسر کی مہربانی',asbab:'رکا ہوا کام / اسباب',shifa:'شفا / صحت',habit:'بری عادت چھڑانا',ilm:'علم / پڑھائی / مقابلہ',quwwat:'جسمانی کمزوری / طاقت',hifazat:'حفاظت / خوف سے امن',general:'عام حاجت'}[main]}</b>۔ نیچے کتاب کے متعلقہ اعمال، ہر ایک کا حساب، نقش، عزیمت اور اگلا موزوں وقت۔</p>`;
  const A=[];const add=f=>{try{A.push(f())}catch(e){A.push('<div class="acard pend">خرابی: '+esc(e.message)+'</div>')}};
  add(()=>A10(nm,m,main,q));
  if(main==='rizq'||main==='tarakki'){add(()=>A58(nm,q));add(()=>A56(nm));add(()=>A65(nm,m,q));A.push(pending(63,'فراخیِ رزق و زیادتیِ آمدن',[116,117],'اس عمل کی “ابجدِ قطب” جدول کے کئی حروف کتاب میں دھندلے ہیں؛ صفحہ 117 کی صاف تصویر ملے تو جوڑ دوں گا۔'));A.push(`<div class="acard"><div class="ah">#۲۴ امہاتِ ابجدی اور #۱۶ حروفِ طلسم</div><p>یہ دونوں اسی صفحے پر نیچے پہلے سے بنے ہیں: <a href="#tk">امہات/تکسیر بطنی ↓</a> &nbsp; <a href="#tl">حروفِ طلسم (اپنے رزق کے لیے) ↓</a> (کتاب کی مثال: رزق کے لیے مرتبہ ہنث، مشتری، جمعرات)</p></div>`)}
@@ -175,13 +178,14 @@ function go(){const nm=X('xa').value.trim(),m=X('xm').value.trim(),q=X('xq').val
  if(main==='asbab'||main==='afsar'||main==='general')add(()=>A65(nm,m,q));
  if(main==='shifa'){add(()=>A123());A.push(pending(124,'پیامِ شفا و امید',[185,186],'اس کا “قانون کا عدد” اور ابجدِ شمسی کی مثال کتاب میں دھندلی ہے ([؟])؛ اندازے سے نقش نہیں بنایا۔ صفحہ 185-186 کی صاف تصویر چاہیے۔'));A.push(pending(5,'بیمار کی صحت (سات اسماء)',[22,23],'سات اسماء: یا حفیظ، یا سلام، یا نافع، یا باقی، یا کریم، یا غفور، یا ہادی — مگر ان کے “مؤکلات کے اعداد” کا قاعدہ اس حصے میں صاف نہیں ملا؛ اس لیے نقش ادھورا نہیں دکھایا۔'));A.push(pending(126,'ضعفِ دماغ',[187],'اس کے حروف کتاب میں ہاتھ کی باریک لکھائی میں ہیں، پڑھے نہیں جا سکے؛ صفحہ 187 کی صاف تصویر چاہیے۔'))}
  if(main==='habit')add(()=>A125(nm,m,q));
+ try{if(window.RJB)RJB.more({nm,m,q,amt,main,cls,A,add})}catch(e){A.push('<div class="acard pend">خرابی: '+esc(e.message)+'</div>')}
  h+=A.join('');
  h+=`<div class="note">یہ کتاب کے قاعدوں کا حساب ہے؛ ان اعمال کا اثر کسی تجربے سے ثابت نہیں، اور صحت یا قرض کے معاملے میں ڈاکٹر/عملی تدبیر ساتھ رکھیں۔ وقت ساعات ایپ کے حساب سے آپ کے محفوظ شہر/مقام کے مطابق ہیں۔</div>`;
  o.innerHTML=h;
  try{if(X('n1')&&!X('n1').value){X('n1').value=nm;X('n2').value=m}}catch(e){}
  try{localStorage.setItem('rj_auto',JSON.stringify([nm,m,q,amt]))}catch(e){}
  o.scrollIntoView({behavior:'smooth'})}
-window.RJA={go,sq4,imtA,imtB,L,sum,C4,chk,classify};
+window.RJA={go,sq4,imtA,imtB,L,sum,C4,chk,classify,grid,card,pending,loc,sunUTC,fT,fD,ur,esc,PLN,DR,DN,slots,when,kalim,X};
 document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')init();
 let did=0;function init(){if(did||!X('xgo'))return;did=1;X('xasm').innerHTML='<option value="">خودکار (مقصد سے)</option>'+H10.map((h,i)=>`<option value="${i}">یا ${h[0]} — ${h[1]}</option>`).join('');X('xgo').onclick=go;
  document.querySelectorAll('#auto .chip').forEach(b=>b.onclick=()=>{X('xq').value=b.textContent.trim();go()});
