@@ -366,12 +366,66 @@ function jamali(){const rows=[];for(let i=0;i<5;i++)rows.push(JM.slice(i*9,i*9+9
  `<p>کتاب کہتی ہے یہ اسماء بلندیِ مرتبہ، کشائشِ رزق اور افسروں کے ہاں سرخروئی کے عملیات میں کام آتے ہیں۔ ان میں سے <b>سات اسماء</b> مرتبے اور رزق کے لیے خاص ہیں (سبز رنگ میں): ${J7.map(n=>'یا '+n).join('، ')}۔</p>
  <div style="overflow-x:auto"><table class="nq" dir="rtl">${rows.map(r=>`<tr>${r.map(([n,v])=>`<td${J7.includes(n)?' style="background:#d8f3dc;font-weight:bold"':''}>یا ${n}<br><small>${f(v)}</small></td>`).join('')}</tr>`).join('')}</table></div>
  <p><small>عدد کتاب کی جدول سے جیسے چھپے ہیں ویسے نقل کیے؛ جہاں ہندسہ دھندلا تھا وہاں [؟] ہے۔ کتاب کے اسی صفحے پر تسخیر و محبت کا ذکر بھی ہے، وہ استعمال یہاں نہیں بنایا۔</small></p>`)}
+/* ---------- #16 حروفِ طلسمِ جعفریہ (صفحہ 34 تا 42) — صرف اپنے رزق کے لیے ---------- */
+const TLS16='او عو طو ثا ثو ثی ها هو هی هل'.split(' '),ASM16=['کا','اسم','بسم','اشم','بشم','بیشم'];
+const f10=n=>Math.floor(n/10)+n%10,uq=a=>[...new Set(a)];
+const mdk=N=>{const w=f10(N),s=f10(w);return [N,w,s].map(x=>[x,L(n2l(x))])};
+function mdk3(src){const m1=mdk(sum(src)),sp2=[...src,...m1.flatMap(x=>x[1])].map(c=>MLF[c]||c),b2=L(sp2.join('')),m2=mdk(sum(b2)),
+ l3=uq([...b2,...m2.flatMap(x=>x[1])]),m3=mdk(sum(l3)),kh=uq([...l3,...m3.flatMap(x=>x[1])]);
+ return {src,m1,sp2,b2,m2,l3,m3,kh,nums:[...m1,...m2,...m3].map(x=>x[0])}}
+function ext16(Ls,tl,k){const M=[],Q=[];Ls.forEach((r,ri)=>{tl.forEach(t=>{const a=[...t],n=a.length,rv=a.slice().reverse();
+ for(let i=0;i+n<=r.length;i++){const s=r.slice(i,i+n);
+  if(s.join('')===a.join('')){let g=r.slice(i+n,i+n+k);if(g.length<k&&ri+1<Ls.length)g=g.concat(Ls[ri+1].slice(0,k-g.length));if(g.length)M.push({ri,t,g,q:0})}
+  else if(n>1&&s.join('')===rv.join('')){const g=r.slice(Math.max(0,i-k),i);if(g.length)Q.push({ri,t,g,q:1})}}})});return{M,Q}}
+const pick16=r=>r.M.length>=3?{u:r.M,how:'صرف منسوب (تین یا زیادہ ملے، اس لیے مقلوب بالکل نہیں لیے؛ ہدایت ۶)'}:r.M.length?{u:[...r.M,...r.Q],how:'منسوب کم ملے، اس لیے ہدایت ۶ کے مطابق مقلوب بھی ساتھ لیے'}:{u:r.Q,how:'منسوب نہیں ملے، اس لیے ہدایت ۶ کے مطابق مقلوب لیے'};
+const dbl16=Ls=>{const o=[];Ls.forEach((r,ri)=>{for(let i=0;i+1<r.length;i++)if(r[i]===r[i+1]){const g=r.slice(i+2,i+9);if(g.length)o.push({ri,t:r[i]+r[i],g});break}});return o.slice(0,8)};
+const hit16=(h,suf)=>`سطر ${ur(h.ri+1)} میں “${wd(h.q?[...h.t].reverse().join(''):h.t)}” ${h.q===1?'(“'+wd(h.t)+'” مقلوب، پیچھے کے حرف)':h.q===0?'منسوب':'دہرا حرف'} → ${sp(h.g)} → <b>${wd(h.g.join('')+suf)}</b>`;
+function mdTbl(r,ttl){const row=(nm,x)=>`<tr><td>${nm}</td>${x.map(y=>`<td>${ur(y[0])}<br><b>${sp(y[1])}</b></td>`).join('')}</tr>`;
+ return `<p><b>${ttl}</b></p><table class="grid" style="font-size:13px"><tr><th></th><th>کبیر</th><th>وسیط</th><th>صغیر</th></tr>
+ ${row('مدخلِ اول: '+sp(r.src)+' = '+ur(sum(r.src)),r.m1)}${row('مدخلِ دوم: ملفوظی',r.m2)}${row('مدخلِ سوم: خالص سطر',r.m3)}</table>
+ <p><small>ملفوظی بسط: ${r.sp2.map(wd).join('، ')} = ${ur(sum(r.b2))}<br>خالص سطر (مدخلِ سوم): ${sp(r.l3)} = ${ur(sum(r.l3))}<br><b>تخلیص:</b> ${sp(r.kh)}</small></p>`}
+function A16(nm,m){const tl=mdk3(L(nm+(m||'')));
+ let best=null;for(const w of ['رزق','کشائشرزق','وسعترزق','برکترزق','رزقحلال']){const mt=mdk3(L(w)),line=uq([...tl.kh,...mt.kh]),T1=B.tlLines(line),e=ext16(T1,TLS16,4);
+  const c={w,mt,line,T1,e};if(!best||e.M.length>best.e.M.length)best=c;if(e.M.length>=3)break}
+ const {w,mt,line,T1,e}=best,pk=pick16(e),mk=pk.u.map(h=>h.g.join('')+'ایل'),nums=uq([...tl.nums,...mt.nums]);
+ const ok=x=>{const a=sum(L(x)),b=sum(L(x.replace(/ایل$/,'')));return nums.includes(a)?'✅ '+ur(a):nums.includes(b)?'✅ '+ur(b)+' (ایل کے بغیر)':'✗ '+ur(a)}; 
+ const ml=pk.u.flatMap(h=>h.g),T2=ml.length>1?B.tlLines(ml):[],e2=ext16(T2,TLS16,4),pk2=pick16(e2),aw=pk2.u.map(h=>h.g.join('')+'طیش');
+ const ea=ext16(T1,ASM16,7),pa=pick16(ea),as1=pa.u.map(h=>h.g.join('')),as2=dbl16(T2).map(h=>h.g.join(''));
+ const W=wd(w.replace('کشائش','کشائشِ ').replace('وسعت','وسعتِ ').replace('برکت','برکتِ ').replace('رزقحلال','رزقِ حلال'));
+ const ex=(x,suf)=>suf&&x.endsWith(suf)?erab(x.slice(0,-suf.length))+wd(suf):erab(x);
+ const ya=(a,suf)=>a.map(x=>'یَا '+ex(x,suf)).join('، ');
+ const az=`بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْمِ ۔ عَزَمْتُ عَلَیْکُمْ یَا اَیُّھَا الْاَرْوَاحُ الْعَالِیَاتُ الطَّاهِرَاتُ الْمُوَکَّلَاتُ بِهٰذِهِ الْحُرُوْفِ وَالتَّکْسِیْرِ ${ya(mk,'ایل')}${aw.length?` وَیَا اَیُّھَا الْاَرْوَاحُ الْعَالِیَاتُ الْاَعْوَانُ بِهٰذِهِ الْحُرُوْفِ وَالتَّکْسِیْرِ ${ya(aw,'طیش')}`:''} اَقْسَمْتُ بِحَقِّ الْاِسْمِ الْاَعْظَمِ بِهٰذِهِ الْحُرُوْفِ وَالتَّکْسِیْرِ ${as1.map(erab).join('، ')||'—'} وَبِحَقِّ ${as2.map(erab).join('، ')||'—'} اَنْ تُیَسِّرُوا الرِّزْقَ الْحَلَالَ الطَّیِّبَ لِـ${who(nm,m)} اَلْعَجَلَ اَلْعَجَلَ اَلسَّاعَةَ اَلسَّاعَةَ`;
+ const N1=sum(line),AZ=sum(L(az.replace(/[^\u0600-\u06FF]/g,''))),side=SIDE[elemOf(N1)],r6=N1%6;
+ const PLC=['زمین میں دفن کریں','دائیں بازو پر باندھیں [؟ کتاب میں “سفید” چھپا ہے]','بائیں (الٹے) بازو پر باندھیں','آگ کے نزدیک دفن کریں یا فلیتہ بنائیں','ہوا میں لٹکائیں','پانی کے نزدیک دفن کریں'][r6];
+ const hl=(arr,suf)=>arr.length?arr.map(h=>hit16(h,suf)).join('<br>'):'کوئی نہیں ملا';
+ return card(16,'حروفِ طلسمِ جعفریہ: کشائشِ رزق',[34,35,36,37,38,39,40,41,42],
+ `<p>طالب: ${who(nm,m)} &nbsp; مطلب: <b>${W}</b>${w!=='رزق'?` <small>(لفظ “رزق” سے منسوب حروفِ طلسم کم نکلے، اس لیے ہدایت ۶ کے مطابق مطلب کا لفظ بدلا)</small>`:''} &nbsp; مطلوب: کوئی نہیں (یہ عمل صرف اپنے رزق کے لیے ہے)</p>
+ ${mdTbl(tl,'عملِ طالب')}${mdTbl(mt,'عملِ مطلب')}
+ <p><small>مدخل کا طریقہ کتاب کی مثال (حسن: ۱۱۸، ۱۹، ۱۰) سے لیا: وسیط = عدد کی دہائیاں + اکائی، صغیر = وسیط کا یہی حساب۔ حروف اکائی، دہائی، سینکڑا کی ترتیب سے۔</small></p>
+ <p><b>سطرِ خالص (طالب + مطلب کی تخلیص، مکرر کاٹ کر):</b> ${sp(line)} = ${ur(line.length)} حروف، عدد <b>${ur(N1)}</b></p>
+ <details><summary>تکسیرِ اول (${ur(T1.length)} سطریں) دیکھیں</summary>${grid(T1.map(r=>r.map(c=>c==='ه'?'ہ':c)),true)}</details>
+ <p><b>مؤکلات (تکسیرِ اول سے):</b> حروفِ طلسم ${TLS16.map(wd).join('، ')}۔ منسوب ملے تو آگے کے چار حرف، مقلوب ملے تو پیچھے کے چار حرف۔<br><small>${pk.how}</small><br>${hl(pk.u,'ایل')}</p>
+ <p>${mk.length?mk.map(x=>`<b>یا ${wd(x)}</b> <small>(${ex(x,'ایل')}) ${ok(x)}</small>`).join('<br>'):'کوئی مؤکل نہیں نکلا'}</p>
+ <p><small><b>مقبول یا مردود:</b> مؤکل کا عدد طالب اور مطلب کے مداخل (${nums.map(ur).join('، ')}) میں سے کسی سے ملے تو مقبول (✅)۔ نہ ملے (✗) تو کتاب کہتی ہے کسی حرف کو کم، زیادہ یا اسی عنصر کے حرف سے بدل کر ملا لیں؛ یہ بدلنا آپ کا اپنا فیصلہ ہے، یہاں خودبخود نہیں کیا [؟]۔</small></p>
+ ${T2.length?`<details><summary>تکسیرِ دوم (مؤکلات کے ${ur(ml.length)} حروف، ${ur(T2.length)} سطریں) دیکھیں</summary>${grid(T2.map(r=>r.map(c=>c==='ه'?'ہ':c)),true)}</details>
+ <p><b>اعوان (تکسیرِ دوم سے، آگے “طیش”):</b><br><small>${pk2.how}</small><br>${hl(pk2.u,'طیش')}${aw.length?'':'<br><small>اس نام کی تکسیرِ دوم میں کوئی حرفِ طلسم نہیں آیا، اس لیے عزیمت میں اعوان والا جملہ چھوڑ دیا [؟ کتاب اس صورت کا حکم نہیں بتاتی]۔</small>'}</p>`:''}
+ <p><b>اسمِ اعظم:</b> حروفِ طلسم ${ASM16.map(wd).join('، ')} [؟ آخری لفظ دھندلا]؛ منسوب پر آگے کے سات، مقلوب پر پیچھے کے سات حرف۔<br>${hl(pa.u,'')}<br>
+ <small>دوسرا اسمِ اعظم (کتاب کی مثال کی طرح تکسیرِ دوم میں دہرے حرف، مثلاً ذذ، کے بعد سات حرف):</small><br>${as2.length?as2.map(x=>'<b>'+wd(x)+'</b> ('+erab(x)+')').join('، '):'کوئی نہیں'}</p>
+ <p><b>عزیمت:</b></p><p style="font-size:17px;line-height:2.1">${az}</p>
+ <p><small>⚠ کتاب کی عزیمت کا آخری حصہ “اَنْ تُسَخِّرُوا الْقَلْبَ … اَحْضِرُوْهُ” کسی دوسرے کو قابو کرنے کے لیے ہے، اس لیے جان بوجھ کر ہٹا کر رزقِ حلال کی سادہ دعا رکھی ہے؛ یہ آخری جملہ کتاب کا نہیں۔ اعراب قاعدہ ۲۸ سے لگے ہیں۔ عزیمت کا عدد ${ur(AZ)} [؟ گنتی میں ہمزہ اور اعراب شامل نہیں]۔</small></p>
+ <p><b>نقش (ہدایت ۳):</b> ایک نقش سطرِ خالص کے عدد ${ur(N1)} کا، دوسرا عزیمت کے عدد ${ur(AZ)} کا۔ دونوں کے نیچے عزیمت لکھیں۔</p>
+ ${showSq(f4(N1),'نقشِ تکسیر (آتشی):')}${showSq(f4(AZ),'نقشِ عزیمت (آتشی):')}
+ <p><b>پڑھنا (ہدایت ۴):</b> ایک تعویذ اپنے پاس رکھیں۔ عزیمت سات دن، روزانہ ${ur(N1)} بار [؟ کتاب: سطرِ اول کی تعداد کے مطابق؛ یعنی عدد ${ur(N1)} یا حروف ${ur(line.length)}]، ترکِ حیوانات، روزہ اور نماز کی پابندی کے ساتھ۔ کتاب مطلوب کی طرف منہ کرنے کو کہتی ہے؛ یہاں مطلوب نہیں، اس لیے عنصر کی سمت <b>${side}</b> رکھی ہے (قاعدہ ۲۶) [؟]۔</p>
+ <p><b>دوسرا تعویذ (ہدایت ۵):</b> ${ur(N1)} ÷ ۶ کا باقی ${ur(r6||6)} → <b>${PLC}</b>۔</p>`
+ +when({wax:1,pl:['مشتری'],max:4},'کتاب: حب کے لیے زہرہ مشتری کی تثلیث، “باقی حسبِ مطلب”؛ رزق کے لیے زائد النور میں ساعتِ مشتری لی [؟]۔')
+ +`<p><small>جان بوجھ کر شامل نہیں کیا: مطلوب (کسی دوسرے کا نام)، حب، بغض، تسخیر اور احضار والے حصے، خانہ ۲ یا ۱۵ سے حب کا نقش، اور مقلوب حروف کو بغض کے لیے استعمال۔ کتاب کی مثال کے کئی عدد چھپائی میں غلط یا دھندلے ہیں (مثلاً ۶۴۸ اصل میں ۴۶۸، ۶۲۸ اصل میں ۷۲۸)۔</small></p>`)}
 /* ---------- جوڑ ---------- */
 function more3(o){const {nm,m,q,main,add}=o;
  const G=(k,...f)=>{if(k.includes(main))f.forEach(x=>add(x))};
  add(()=>A11(nm));
  G(['rizq','debt','tarakki'],()=>A3(nm,m));
  G(['rizq','debt','tarakki','asbab'],()=>A22(nm,m));
+ G(['rizq','debt'],()=>A16(nm,m));
  G(['rizq','debt','job','tarakki','afsar','asbab','general','ilm'],()=>A23(nm,m,main));
  G(['rizq','debt','tarakki'],()=>A109());
  G(['rizq','tarakki'],()=>A105());
@@ -389,6 +443,6 @@ function more3(o){const {nm,m,q,main,add}=o;
  add(()=>A134(main));
  add(()=>B.upcoming());
  add(()=>index())}
-window.RJC={asma99,qawaid,planets,A22,jamali,box,j129,more3,A3,A5,A11,A15,A23,A70,A73,A74,A104,A105,A109,A110,A112,A113,A127,A129,A130,A133,A134,tkLutfi,sq3,ascTimes};
+window.RJC={asma99,qawaid,planets,A22,A16,jamali,box,j129,more3,A3,A5,A11,A15,A23,A70,A73,A74,A104,A105,A109,A110,A112,A113,A127,A129,A130,A133,A134,tkLutfi,sq3,ascTimes};
 const old=B.more;B.more=function(o){old(o);more3(o)};
 })();
