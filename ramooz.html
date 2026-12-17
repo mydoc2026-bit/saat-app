@@ -39,14 +39,14 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 <label>آپ کا نام</label><input id="xa" placeholder="مثلاً: احمد">
 <label>والدہ کا نام</label><input id="xm" placeholder="مثلاً: فاطمہ">
 <label>مقصد</label><input id="xq" placeholder="مثلاً: رزق، روزگار، قرض، ترقی، شفا، رکا ہوا کام">
-<div class="chips"><span class="chip">رزق</span><span class="chip">دولت</span><span class="chip">روزگار / ملازمت</span><span class="chip">قرض</span><span class="chip">ترقی</span><span class="chip">رکا ہوا کام</span><span class="chip">شفا</span><span class="chip">بری عادت</span><span class="chip">عام حاجت</span></div>
+<div class="chips"><span class="chip">رزق</span><span class="chip">دولت</span><span class="chip">روزگار / ملازمت</span><span class="chip">قرض</span><span class="chip">ترقی</span><span class="chip">رکا ہوا کام</span><span class="chip">شفا</span><span class="chip">بری عادت</span><span class="chip">عام حاجت</span><span class="chip">اسماء الحسنیٰ (۹۹ نام)</span></div>
 <label>رقم یا مطالبہ (صرف قرض والے عمل کے لیے، اختیاری)</label><input id="xamt" placeholder="مثلاً: پچاس ہزار روپیہ">
 <label>اسم (صفحہ 29 کے دس اسماء میں سے)</label><select id="xasm"></select>
 <button id="xgo">عمل تیار کریں</button>
 <div id="xout"></div>
 </div>
 
-<div class="note">اوپر والا خودکار حصہ کتاب کے رزق، روزگار، قرض، اسباب اور طب الجفر کے اعمال کا حساب، نقش، عزیمت اور اگلا وقت دیتا ہے۔ نیچے پرانے حصے: ابجد/برج/عنصر (صفحہ 12-15)، امہات و تکسیر بطنی، حروفِ طلسم، 99 اسماء۔ باب سوم (حب و تسخیر)، باب چہارم (اعمالِ شر) اور عقود جان بوجھ کر شامل نہیں کیے۔ کتاب کے اعمال کا اثر ثابت نہیں۔</div>
+<div class="note">اوپر والا خودکار حصہ کتاب کے رزق، روزگار، قرض، اسباب اور طب الجفر کے اعمال کا حساب، نقش، عزیمت اور اگلا وقت دیتا ہے۔ نیچے پرانے حصے: ابجد/برج/عنصر (صفحہ 12-15)، امہات و تکسیر بطنی، حروفِ طلسم۔ 99 اسماء اب اوپر “اسماء الحسنیٰ” کے بٹن میں ہیں۔ باب سوم (حب و تسخیر)، باب چہارم (اعمالِ شر) اور عقود جان بوجھ کر شامل نہیں کیے۔ کتاب کے اعمال کا اثر ثابت نہیں۔</div>
 
 <div class="card">
 <label>نام</label><input id="n1" placeholder="مثلاً: احمد">
@@ -120,11 +120,6 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 <table id="chk"><tr><th>اسم</th><th>کتاب میں</th><th>یہاں (بغیر ال)</th><th></th></tr></table>
 </div>
 
-<div class="card">
-<b>دائرہ اسماء اللہ الحسنیٰ (صفحہ 16-20، پورے 99 نام)</b>
-<input id="q" placeholder="نام یا عدد سے تلاش">
-<table id="names"></table>
-</div>
 
 <script>
 const V={'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ک':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
@@ -225,7 +220,7 @@ $('tgo').onclick=runT;
 const nt=$('names');
 const bare=n=>n==='الله'?n:norm(n).replace(/^ال/,'');
 function draw(f){let h='<tr><th>#</th><th>اسم</th><th>بغیر ال (کتاب کی گنتی)</th><th>ال کے ساتھ</th></tr>';NAMES.forEach((n,i)=>{const a=val(bare(n)).t,w=val(n).t;if(!f||n.includes(f)||String(a)===f||String(w)===f)h+=`<tr><td>${i+1}</td><td>${n}</td><td>${a}</td><td>${w}</td></tr>`});nt.innerHTML=h}
-draw('');$('q').oninput=e=>draw(norm(e.target.value.trim()));
+if(nt){draw('');$('q').oninput=e=>draw(norm(e.target.value.trim()))}
 // جانچ: کتاب میں صاف پڑھے گئے اعداد
 const BOOK={'الله':66,'الرحمن':298,'الرحیم':258,'الملک':90,'السلام':131,'الواحد':19,'الاحد':13,'الباقی':113,'الوارث':707,'المقسط':209};
 let ch='<tr><th>اسم</th><th>کتاب میں</th><th>یہاں</th><th></th></tr>';
@@ -295,8 +290,8 @@ $('tlgo').onclick=()=>{
 
 </script>
 <script src="lunar.js"></script>
-<script src="ramooz_auto.js?v=3"></script>
+<script src="ramooz_auto.js?v=4"></script>
 <script src="ramooz_auto2.js?v=2"></script>
-<script src="ramooz_auto3.js?v=1"></script>
+<script src="ramooz_auto3.js?v=2"></script>
 </body>
 </html>

@@ -167,6 +167,7 @@ function card(no,t,pp,body){return `<div class="acard"><div class="ah">#${ur(no)
 function pending(no,t,pp,why){return `<div class="acard pend"><div class="ah">#${ur(no)} ${esc(t)} ${pp.map(pg).join(' ')}</div><p>⏳ ${esc(why)}</p></div>`}
 /* ---------- چلانا ---------- */
 function go(){const nm=X('xa').value.trim(),m=X('xm').value.trim(),q=X('xq').value.trim(),amt=X('xamt').value.trim(),o=X('xout');
+ if(window.RJC&&RJC.asma99&&/اسما|ننانوے|۹۹|99/.test(q)){o.innerHTML=RJC.asma99(nm,m);try{localStorage.setItem('rj_auto',JSON.stringify([nm,m,q,amt]))}catch(e){}o.scrollIntoView({behavior:'smooth'});return}
  if(!nm){o.innerHTML='<p class="bad">پہلے اپنا نام لکھیں۔</p>';return}
  const cls=classify(q);let h='';
  if(cls.includes('bad')){h+=`<div class="note bad">یہ مقصد کسی دوسرے شخص کو قابو کرنے، محبت میں باندھنے یا نقصان پہنچانے سے متعلق لگتا ہے۔ ایسے اعمال (باب سوم، باب چہارم، باب ہفتم کے عقود) میں نے جان بوجھ کر اس خودکار حصے میں نہیں ڈالے۔ کتاب کا متن “📖” سے پڑھا جا سکتا ہے۔</div>`}
