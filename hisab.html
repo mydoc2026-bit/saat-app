@@ -243,6 +243,7 @@ function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
 function aliq(n){var s=1;if(n<2)return 0;for(var d=2;d*d<=n;d++){if(n%d===0){s+=d;if(d*d!==n)s+=n/d}}return s}
 function prime(n){if(n<2)return false;for(var d=2;d*d<=n;d++)if(n%d===0)return false;return true}
 function fmt(n){return '<span class="num">'+n+'</span>'}
+function readPosInt(id,max){var raw=$(id).value.trim();if(!raw)return null;var n=Number(raw);return Number.isSafeInteger(n)&&n>0&&(!max||n<=max)?n:null}
 function rel(a,b){
  if(a===b)return 'متماثل (دونوں برابر)';
  var s=Math.min(a,b),l=Math.max(a,b);
@@ -252,20 +253,20 @@ function rel(a,b){
  return 'متباین (کوئی مشترک عاد نہیں)';
 }
 $('b1').onclick=function(){
- var a=parseInt($('v1').value),b=parseInt($('v2').value),h='';
+ var a=readPosInt('v1'),b=readPosInt('v2'),h='';
  var n1=$('n1').value.trim(),n2=$('n2').value.trim();
  if(n1){a=abjad(n1);$('v1').value=a}
  if(n2){b=abjad(n2);$('v2').value=b}
  var r=$('r1');r.hidden=false;
- if(!a||!b){r.innerHTML='دونوں نام یا دونوں عدد لکھیں۔';return}
+ if(!a||!b){r.innerHTML='دونوں نام درج کریں یا دو مثبت صحیح عدد لکھیں؛ اعشاری عدد قبول نہیں۔';return}
  r.innerHTML='پہلا: '+fmt(a)+' &nbsp; دوسرا: '+fmt(b)+'<br>تناسب: <b>'+rel(a,b)+'</b><br><span class="note">ابجد وہ عام ترتیب ہے (ا=1 ... غ=1000)۔ ٹ، پ، چ جیسے حروف کو ت، ب، ج کی قیمت دی گئی ہے۔ ایک نام کی دو مختلف گنتیاں بھی ہو سکتی ہیں، اس لیے عدد خود بھی لکھ سکتے ہیں۔</span>';
 };
 $('b1b').onclick=function(){
  var n1=$('n1').value.trim(),n2=$('n2').value.trim();
  if(n1)$('v1').value=abjad(n1);
  if(n2)$('v2').value=abjad(n2);
- var a=parseInt($('v1').value),b=parseInt($('v2').value),r=$('r1b');r.hidden=false;
- if(!a||!b){r.innerHTML='پہلے خانہ ۱ میں دونوں نام یا عدد لکھیں۔';return}
+ var a=readPosInt('v1'),b=readPosInt('v2'),r=$('r1b');r.hidden=false;
+ if(!a||!b){r.innerHTML='پہلے خانے میں دونوں نام یا دو مثبت صحیح عدد درج کریں؛ اعشاری عدد قبول نہیں۔';return}
  var ra=a%9,rb=b%9,w,why;
  var da=ra||9,db=rb||9;
  if(ra===0&&rb===0){
@@ -415,8 +416,8 @@ function sqHtml(res,keys){
 }
 var ORD={2:'نصف',3:'تہائی',4:'چوتھائی'};
 $('b5').onclick=function(){
- var n=parseInt($('m5').value),r=$('r5');r.hidden=false;
- if(!n||n<2||n>100000000){r.innerHTML='2 سے بڑا عدد لکھیں۔';return}
+ var n=readPosInt('m5',100000000),r=$('r5');r.hidden=false;
+ if(!n||n<2){r.innerHTML='2 سے 100,000,000 کے درمیان مثبت صحیح عدد لکھیں؛ اعشاری عدد قبول نہیں۔';return}
  var dv=divisors(n),s=aliq(n),cls=s===n?'عددِ تام':(s>n?'عددِ زائد':'عددِ ناقص');
  var h=fmt(n)+' : <b>'+cls+'</b><br><span class="note">کتاب (صفحہ 11) کے مطابق اجزائے صحیحہ کا مجموعہ اس کا "معشوق" ہے: '+fmt(s)+'</span><br>اجزا: '+dv.map(fmt).join(' + ')+' = '+fmt(s)+'<br>';
  if(dv.length>1){
@@ -437,8 +438,8 @@ $('b5b').onclick=function(){
  r.innerHTML=h;
 };
 $('b6').onclick=function(){
- var a=parseInt($('a6').value),b=parseInt($('c6').value),r=$('r6');r.hidden=false;
- if(!a||!b||a<1||b<1){r.innerHTML='دونوں عدد لکھیں۔';return}
+ var a=readPosInt('a6',100000000),b=readPosInt('c6',100000000),r=$('r6');r.hidden=false;
+ if(!a||!b){r.innerHTML='1 سے 100,000,000 کے درمیان دو مثبت صحیح عدد لکھیں؛ اعشاری عدد قبول نہیں۔';return}
  var e=euclid(a,b),h='<table><thead><tr><th>مقسوم</th><th>مقسوم علیہ</th><th>خارجِ قسمت</th><th>باقی</th></tr></thead><tbody>';
  e.steps.forEach(function(s){h+='<tr><td>'+fmt(s[0])+'</td><td>'+fmt(s[1])+'</td><td>'+fmt(s[2])+'</td><td>'+fmt(s[3])+'</td></tr>'});
  h+='</tbody></table>عددِ ثالث (عاد): <b>'+fmt(e.g)+'</b><br>';
