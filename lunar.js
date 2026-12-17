@@ -1,8 +1,8 @@
 /* پاکستان کی قمری تاریخ: ایک ہی ذریعہ، جو ساعات کیلکولیٹر اور آسمان آج دونوں استعمال کرتے ہیں۔ */
 (function(root){
 "use strict";
-/* پاکستان کی مرکزی رویتِ ہلال کمیٹی کے اعلان کردہ مہینوں کے پہلے دن (ویب سے تصدیق شدہ، 12 دسمبر 2026) */
-var AN=[[2026,6,17,"محرم",1448],[2026,8,15,"ربیع الاول",1448],[2026,10,13,"جمادی الاول",1448],[2026,12,11,"رجب",1448]];
+/* پاکستان کی وزارتِ مذہبی امور کے 1448ھ کیلنڈر کے مطابق اعلان شدہ آغاز؛ آئندہ مہینوں کے لیے کمیٹی کے تازہ اعلان کا انتظار لازم ہے۔ */
+var AN=[[2026,6,17,"محرم",1448],[2026,7,16,"صفر",1448],[2026,8,15,"ربیع الاول",1448],[2026,9,14,"ربیع الثانی",1448],[2026,10,13,"جمادی الاول",1448],[2026,11,12,"جمادی الثانی",1448],[2026,12,11,"رجب",1448]];
 function dn(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/86400000)}
 function offset(){try{return parseInt(localStorage.getItem("sky_hoff")||"0")||0}catch(e){return 0}}
 function setOffset(v){try{localStorage.setItem("sky_hoff",String(v))}catch(e){}}
@@ -11,12 +11,13 @@ function base(dt){
   var t=dn(dt.getFullYear(),dt.getMonth()+1,dt.getDate()),best=null;
   AN.forEach(function(a){var diff=t-dn(a[0],a[1],a[2]);if(diff>=0&&diff<=29)best={day:diff+1,mon:a[3],yr:a[4],src:"پاکستان کی رویتِ ہلال کمیٹی کے اعلان کے مطابق"}});
   if(best)return best;
-  var x=0,mn="",yr="";
-  try{new Intl.DateTimeFormat("ur-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).formatToParts(dt).forEach(function(q){if(q.type==="day")x=parseInt(q.value.replace(/[^0-9]/g,""))||x;if(q.type==="month")mn=q.value;if(q.type==="year")yr=q.value})}catch(e){}
-  if(!x){try{new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric"}).formatToParts(dt).forEach(function(q){if(q.type==="day")x=parseInt(q.value)})}catch(e){}}
+  /* اعلان موجود نہ ہو تو ام القریٰ سے ایک دن پہلے کی تاریخ لیں۔
+     پورا Gregorian دن پیچھے کرنے سے مہینے/سال کی حد بھی درست رہتی ہے۔ */
+  var approx=new Date(dt.getTime()-86400000),x=0,mn="",yr="";
+  try{new Intl.DateTimeFormat("ur-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).formatToParts(approx).forEach(function(q){if(q.type==="day")x=parseInt(q.value.replace(/[^0-9]/g,""))||x;if(q.type==="month")mn=q.value;if(q.type==="year")yr=q.value})}catch(e){}
+  if(!x){try{new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric"}).formatToParts(approx).forEach(function(q){if(q.type==="day")x=parseInt(q.value)})}catch(e){}}
   if(!x)return null;
-  x=x-1;if(x<1)x=30;
-  return{day:x,mon:mn,yr:yr,src:"فون کے ام القریٰ کیلنڈر سے، پاکستان کے لیے ایک دن پیچھے (اندازاً، اعلان نہ ملنے پر)"};
+  return{day:x,mon:mn,yr:yr,src:"فون کے ام القریٰ کیلنڈر سے ایک Gregorian دن پہلے؛ پاکستان کے لیے اندازاً، سرکاری اعلان دستیاب نہ ہونے پر"};
 }
 function lunar(dt){
   var b=base(dt);if(!b)return null;
