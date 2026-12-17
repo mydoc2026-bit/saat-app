@@ -652,7 +652,7 @@ var autoT=null;
 function clsOf(n){var sx=aliq(n);return sx===n?'تام':(sx>n?'زائد':'ناقص')}
 function autoAll(){
  $('b1').click();
- var a=parseInt($('v1').value),b=parseInt($('v2').value);
+ var a=readPosInt('v1'),b=readPosInt('v2');
  if(!a||!b)return;
  $('b1b').click();
  $('a').value=a;$('b').value=b;$('b2').click();
