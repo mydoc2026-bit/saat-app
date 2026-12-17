@@ -30,8 +30,9 @@ function dayAt(ms,la,lo){
   var d=new Date(ms),L0=lunar(d),nx=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12),L1=lunar(nx);
   if(!L0)return null;
   var ss=root.SKY&&root.SKY.sunsetMs?root.SKY.sunsetMs(ms,la,lo):null;
-  var ev=ss!=null?ms>ss:d.getHours()>=18;
-  var c=(ev&&L1)?L1:L0;
+  /* غروب کا حقیقی وقت نہ ملے تو 18:00 جیسا مقررہ اندازہ نہ لگائیں؛ اسے نامعلوم رکھیں۔ */
+  var ev=ss!=null?(ms>ss):null;
+  var c=(ev===true&&L1)?L1:L0;
   return{day:c.day,mon:c.mon,yr:c.yr,src:c.src,evening:ev,sunset:ss,dayTime:L0,nextEve:L1};
 }
 root.PKL={lunar:lunar,dayAt:dayAt,offset:offset,setOffset:setOffset,AN:AN};
