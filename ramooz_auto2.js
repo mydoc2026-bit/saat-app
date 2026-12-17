@@ -192,6 +192,6 @@ function more(o){const {nm,m,q,main,A,add}=o;
  if(main==='quwwat'||main==='shifa'){add(()=>A97(nm,m,q))}
  if(main==='ilm'){add(()=>A98(nm,m,q))}
  if(main==='hifazat'){add(()=>A102())}
- add(()=>upcoming())}
-window.RJB={more,plon,atDeg,aspect,asc,fill,CH,asmaFor,A93,A94,A95,A97,A98,A99,A100,A101,A102,tlLines:(l)=>tlLines(l)};
+ if(!window.RJC)add(()=>upcoming())}
+window.RJB={upcoming,degEvt,aspEvt,hoursIn,hrsTxt,at,PKT,showSq,f4,NAMES,BRJ,PK,sgn,WIN,isNur,more,plon,atDeg,aspect,asc,fill,CH,asmaFor,A93,A94,A95,A97,A98,A99,A100,A101,A102,tlLines:(l)=>tlLines(l)};
 })();
