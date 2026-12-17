@@ -16,7 +16,7 @@ button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;pa
 table{border-collapse:collapse;width:100%;font-size:16px}
 td,th{border:1px solid var(--b);padding:4px 6px;text-align:center}
 th{background:#ece7d6}
-.big{font-size:26px;color:var(--g);font-weight:bold}
+.mid{color:#b00020;font-weight:bold}.big{font-size:26px;color:var(--g);font-weight:bold}
 .note{font-size:15px;color:#6b5b2a;background:#fbf3d6;border-radius:8px;padding:6px 10px}
 .ok{color:#0a7a3a}.bad{color:#b00020}
 .fire{background:#fde3d8}.wind{background:#e6f1fa}.water{background:#dff3ee}.earth{background:#efe6d0}
@@ -52,9 +52,27 @@ th{background:#ece7d6}
 <p>کتاب کا طریقہ: مقصد کے مطابق دن، ستارہ اور مرتبہ چنیں؛ اس مرتبے کے اسماء اور طالب و مطلوب کے اعداد ابجد جمع کر کے نقش تیار کریں۔</p>
 <label>مرتبہ چنیں (نام کے حروف سے سب سے زیادہ والا خود چن لیا جاتا ہے)</label>
 <select id="msel" style="width:100%;font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px"></select>
-<table id="mtb"><tr><th>مرتبہ</th><th>اعداد</th><th>کوکب</th><th>دن</th><th>اگلی تاریخ</th></tr></table>
-<p class="note">اسماء، مقاصد اور نقش کی شکلوں کے خانے اسکین میں گھومے ہوئے اور دھندلے ہیں، اس لیے ابھی نہیں ڈالے۔ دن، کوکب اور اعداد صاف پڑھے گئے۔</p>
+<table id="mtb"></table>
+<p class="note">یہ جدول آپ کی صاف تصویر (صفحہ 57) سے پڑھی ہے۔</p>
 <p><b>عمل کی ترتیب (صفحہ 56 کا خلاصہ):</b> عمل کی کل مدت سات دن ہے اور سات دن روزہ رکھنا ہوگا۔ ابتدا اسی دن سے ہوگی جو مرتبے سے متعلق ہے۔ نقش جتنی تعداد میں پُر کیا ہو اسے سات پر تقسیم کر کے روزانہ پڑھائی کی تعداد مقرر کریں؛ باقی بچے تو آخری دن میں شامل کریں۔ عمل کوکب کی ساعت میں شروع کریں، اور ختم ہونے پر نقش بازو پر باندھ لیں۔ (کتاب کا دعویٰ ہے؛ اثر ثابت نہیں کیا جا سکتا۔)</p>
+</div>
+<div class="card" id="tk">
+<b>تکسیرِ بطنی (صفحہ 55-56)</b>
+<p class="note">یہ حصہ صرف اپنے یا اپنے رضامند عزیز کے جائز مقصد کے لیے ہے۔ اوپر والے خانوں میں مقصد والے شخص کا نام اور اس کی والدہ کا نام لکھیں۔ کتاب نے صرف رزق والا جملہ چھاپا ہے؛ باقی مقاصد کے جملے میرے لکھے ہوئے ہیں، اس لیے ان کے حروف کتاب کے نہیں۔</p>
+<label>مقصد</label><select id="aim" style="width:100%;font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px"></select>
+<label>اسمِ الٰہی</label><select id="asm" style="width:100%;font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px"></select>
+<button id="tgo">تکسیر نکالیں</button>
+<div id="tkout" hidden>
+<p>جملہ: <b id="tsent"></b></p>
+<p>حروف: <span id="tn"></span> | کل عدد: <span id="tsum"></span> | غالب عنصر: <span id="tel"></span> <small id="tels"></small></p>
+<div id="tlines" style="direction:rtl;line-height:2.2;letter-spacing:3px;font-size:20px"></div>
+<p>درمیانی حروف: <span class="big" id="tmid"></span></p>
+<p>موکل: <b id="tmk"></b> &nbsp; اعوان: <b id="tau"></b></p>
+<p>عزیمت: <b id="tdua"></b></p>
+<p>اسم کی تعداد (بغیر ال): <span class="big" id="tcnt"></span> مرتبہ</p>
+<p id="tmsg" class="note" hidden></p>
+</div>
+<p><b>کتاب کی ترتیب (صفحہ 56):</b> یہ سب عمل نوچندی بدھ کو طلوعِ آفتاب کے وقت پہلی ساعت میں تیار کریں۔ غالب عنصر کے مطابق دو مربع نقش بھریں؛ نقش کے نیچے عزیمت لکھیں۔ ایک نقش کام میں لائیں، دوسرا بازو پر باندھ لیں۔ عشاء کی نماز کے بعد عزیمت اسم کی تعداد (جیسے یا رزاق = 308) کے مطابق پڑھیں، پڑھتے وقت بخور جلائیں۔ کتاب کا دعویٰ ہے کہ اکیس دن میں کام بنتا ہے؛ یہ دعویٰ ثابت نہیں کیا جا سکتا۔ نقش بھرنے کی "چال" کی ترتیب اس صفحے پر نہیں، اس لیے اسے یہاں نہیں ڈالا۔</p>
 </div>
 <div class="card">
 <b>کتاب کی مثالوں سے جانچ</b>
@@ -101,12 +119,68 @@ function run(){
 }
 $('go').onclick=run;
 
-const MR=[['ایقغ',1111,'شمس','اتوار',0],['بکر',222,'قمر','پیر',1],['جلش',333,'مریخ','منگل',2],['دمت',444,'عطارد','بدھ',3],['هنث',555,'مشتری','جمعرات',4],['وسخ',666,'زہرہ','جمعہ',5],['زعذ',777,'زحل','ہفتہ',6],['حفض',888,'شمس','اتوار',0],['طصظ',999,'قمر','پیر',1]];
+const MR=[
+['ایقغ',1111,'شمس','اتوار',0,'مسدس','حی قیوم','بچے زندہ رہیں، روشنیِ قلب، ترقی (تسخیرِ قلب: صرف میاں بیوی کی باہمی رضامندی سے)'],
+['بکر',222,'قمر','پیر',1,'مثلث','رحمن رحیم','بخار دور کرنا، مقبولیتِ دعا، طلبِ حاجات، حُب'],
+['جلش',333,'مریخ','منگل',2,'مسبع','ملک قدوس','قدر و منزلت، ترقیِ مرتبہ، خوش حالی، امن از فتنہ و فساد اور وسوسہ و واہمہ'],
+['دمت',444,'عطارد','بدھ',3,'مربع','کبیر متعال','ہیبت و دبدبہ، رعب، طلبِ جاہ، مال و روزگار'],
+['هنث',555,'مشتری','جمعرات',4,'مثمن','فتاح رزاق','مشکلیں آسان ہوں، رزق کی فراوانی، طلبِ رزق و روزگار'],
+['وسخ',666,'زہرہ','جمعہ',5,'مخمس','کافی غنی','رفعِ افلاس، حصولِ دولت مندی'],
+['زعذ',777,'زحل','ہفتہ',6,'مسبع','قوی قادر','قوتِ اعضا، رفعِ نحوست'],
+['حفض',888,'شمس','اتوار',0,'مسدس','قہار قاہر','ایمن از اعدا و مظالم (اس خانے کا بقیہ مقصد نہیں دکھایا)'],
+['طصظ',999,'قمر','پیر',1,'مثلث','ذوالقوۃ الشدید','غالب آنا، فتح پانا، سرکش اور جابر حاکم کے شر سے محفوظ رہنا']
+];
 function nextDay(w){const k=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}));let d=(w-k.getDay()+7)%7;k.setDate(k.getDate()+d);return (d===0?'آج':d+' دن بعد')+' — '+k.toLocaleDateString('ur-PK',{day:'numeric',month:'long'})}
-function showM(i){const m=MR[i];$('mtb').innerHTML='<tr><th>مرتبہ</th><th>اعداد</th><th>کوکب</th><th>دن</th><th>اگلی تاریخ</th></tr><tr><td>'+m[0]+'</td><td>'+m[1]+'</td><td>'+m[2]+'</td><td>'+m[3]+'</td><td>'+nextDay(m[4])+'</td></tr>'}
+function showM(i){const m=MR[i];$('mtb').innerHTML='<tr><th>مرتبہ</th><th>اعداد</th><th>کوکب</th><th>دن</th><th>نقش</th><th>اسماء</th></tr><tr><td>'+m[0]+'</td><td>'+m[1]+'</td><td>'+m[2]+'</td><td>'+m[3]+'</td><td>'+m[5]+'</td><td>'+m[6]+'</td></tr><tr><td colspan="6"><b>مقاصد:</b> '+m[7]+'<br><b>اگلی تاریخ:</b> '+nextDay(m[4])+'</td></tr>'}
 $('msel').innerHTML=MR.map((m,i)=>'<option value="'+i+'">'+(i+1)+' — '+m[0]+'</option>').join('');
 $('msel').onchange=e=>showM(+e.target.value);showM(0);
+
+const AIMS=[['رزق میں ترقی','کے رزق میں ترقی ہو','میرے رزق میں کشائش کی صورتیں پیدا کرو'],['رزق میں کشادگی','کے رزق میں کشادگی ہو','میرے رزق میں کشائش کی صورتیں پیدا کرو'],['حصولِ ملازمت','کو ملازمت حاصل ہو','میرے لیے ملازمت کی صورتیں پیدا کرو'],['تجارت میں نفع','کے تجارت میں نفع ہو','میری تجارت میں نفع کی صورتیں پیدا کرو'],['ترقیِ منصب','کے منصب میں ترقی ہو','میرے منصب میں ترقی کی صورتیں پیدا کرو'],['قرض کی ادائیگی','کا قرض ادا ہو','میرے قرض کی ادائیگی کی صورتیں پیدا کرو'],['شفا و صحت','کو صحت اور شفا ہو','مجھے صحت اور شفا عطا کرو'],['حاجت پوری ہو','کی حاجت پوری ہو','میری حاجت پوری کرو'],['امن و حفاظت','کو امن اور حفاظت ہو','مجھے امن اور حفاظت عطا کرو']];
+$('aim').innerHTML=AIMS.map((a,i)=>'<option value="'+i+'">'+a[0]+'</option>').join('');
+const BANNED=/ہلاک|بیمار کر|تباہ|عداوت|بغض|نفاق|بندش|زبان بند/;
+function takseer(sentence,asmName,dua){
+ const L=[...norm(sentence).replace(/\\s/g,'')].filter(c=>V[c]);
+ const n=L.length,r={n,L};
+ if(n%5===0){r.err='حروف کی تعداد '+n+' ہے جو پانچ کا مضرب ہے۔ کتاب کا "چار چھوڑ کر پانچواں" طریقہ اس پر نہیں چلتا، اور کتاب میں اس کا حل نہیں ملتا۔ جملے میں ایک حرف کا فرق (مثلاً دوسرا مقصد یا دوسرا اسم) کر لیں۔';return r}
+ const lines=[L];let cur=L;
+ for(let g=0;g<400;g++){const nx=cur.map((_,j)=>cur[(5*(j+1)-1)%n]);if(nx.join('')===L.join(''))break;lines.push(nx);cur=nx}
+ r.lines=lines;
+ const mids=[];lines.forEach(l=>{if(n%2)mids.push(l[(n-1)/2]);else mids.push(l[n/2-1],l[n/2])});
+ r.mids=mids;const m=mids.length;
+ if(m<3){r.err='درمیانی حروف صرف '+m+' نکلے؛ موکل اور اعوان بنانے کے لیے کم از کم تین چاہئیں۔';return r}
+ const last=m%2?1:2,np=(m-last)/2,mk=[];
+ for(let k=0;k<np;k++)mk.push(mids[2*k]+mids[2*k+1]+'ائیل');
+ r.mk=mk;r.au=mids.slice(m-last).join('')+'یوش';
+ r.sum=L.reduce((a,c)=>a+V[c],0);
+ const ec={fire:0,wind:0,water:0,earth:0};L.forEach(c=>ec[emap[c]]++);r.ec=ec;
+ r.cnt=val(asmName).t;
+ r.dua='عزمت علیکم و اقسمت علیکم یا ملائکۃ الموکل و الاعوان علی الحروف و التکسیر یا '+mk.join(' یا ')+' یا '+r.au+' '+dua+' بحق '+('یا '+asmName+' ').repeat(4).trim();
+ return r}
+const show=c=>c.replace(/ه/g,'ہ');
+function runT(){
+ const a=AIMS[+$('aim').value],asm=NAMES_BARE[+$('asm').value];
+ const n1=$('n1').value.trim(),n2=$('n2').value.trim();
+ if(!n1||!n2){alert_('پہلے اوپر نام اور والدہ کا نام لکھیں');return}
+ const sent=n1+' بن '+n2+' '+a[1]+' یا '+asm;
+ if(BANNED.test(sent)){alert_('یہ جملہ قبول نہیں');return}
+ const r=takseer(sent,asm,a[2]);
+ $('tkout').hidden=false;$('tsent').textContent=sent;$('tn').textContent=r.n;
+ if(r.err){$('tmsg').hidden=false;$('tmsg').textContent=r.err;['tsum','tel','tels','tlines','tmid','tmk','tau','tdua','tcnt'].forEach(i=>$(i).textContent='');return}
+ $('tmsg').hidden=true;
+ $('tsum').textContent=r.sum;
+ let best='fire';for(const k in r.ec)if(r.ec[k]>r.ec[best])best=k;
+ $('tel').textContent=EN[best];$('tels').textContent='(آتش '+r.ec.fire+'، باد '+r.ec.wind+'، آب '+r.ec.water+'، خاک '+r.ec.earth+')';
+ const mid=r.n%2?[(r.n-1)/2]:[r.n/2-1,r.n/2];
+ $('tlines').innerHTML=r.lines.map(l=>'<div>'+l.map((c,i)=>mid.includes(i)?'<span class="mid">'+show(c)+'</span>':show(c)).join(' ')+'</div>').join('');
+ $('tmid').textContent=r.mids.map(show).join(' ');
+ $('tmk').textContent=r.mk.join('، ');$('tau').textContent=r.au;$('tdua').textContent=r.dua;$('tcnt').textContent=r.cnt;
+}
+function alert_(t){$('tmsg').hidden=false;$('tkout').hidden=false;$('tmsg').textContent=t}
 const NAMES='الله الرحمن الرحیم الملک القدوس السلام المؤمن المھیمن العزیز الجبار المتکبر الخالق الباری المصور الغفار القہار الوہاب الرزاق الفتاح العلیم القابض الباسط الخافض الرافع المعز المذل السمیع البصیر الحکم العدل اللطیف الخبیر الحلیم العظیم الغفور الشکور العلی الکبیر الحفیظ المقیت الحسیب الجلیل الکریم الرقیب المجیب الواسع الحکیم الودود المجید الباعث الشہید الحق الوکیل القوی المتین الولی الحمید المحصی المبدی المعید المحیی الممیت الحی القیوم الواجد الماجد الواحد الاحد الصمد القادر المقتدر المقدم المؤخر الاول الآخر الظاہر الباطن الوالی المتعالی البر التواب المنتقم العفو الرؤف مالک_الملک ذوالجلال_والاکرام المقسط الجامع الغنی المغنی المعطی المانع الضار النافع النور الہادی البدیع الباقی الوارث'.split(' ').map(x=>x.replace(/_/g,' '));
+const NAMES_BARE=NAMES.map(n=>n==='الله'?n:norm(n).replace(/^ال/,'').replace(/ه/g,'ہ'));
+NAMES_BARE.forEach((b,i)=>{});
+$('asm').innerHTML=NAMES_BARE.map((b,i)=>'<option value="'+i+'"'+(b==='رزاق'?' selected':'')+'>'+b+'</option>').join('');
+$('tgo').onclick=runT;
 const nt=$('names');
 const bare=n=>n==='الله'?n:norm(n).replace(/^ال/,'');
 function draw(f){let h='<tr><th>#</th><th>اسم</th><th>بغیر ال (کتاب کی گنتی)</th><th>ال کے ساتھ</th></tr>';NAMES.forEach((n,i)=>{const a=val(bare(n)).t,w=val(n).t;if(!f||n.includes(f)||String(a)===f||String(w)===f)h+=`<tr><td>${i+1}</td><td>${n}</td><td>${a}</td><td>${w}</td></tr>`});nt.innerHTML=h}
@@ -116,6 +190,9 @@ const BOOK={'الله':66,'الرحمن':298,'الرحیم':258,'الملک':90,
 let ch='<tr><th>اسم</th><th>کتاب میں</th><th>یہاں</th><th></th></tr>';
 for(const k in BOOK){const v=val(bare(k)).t;ch+=`<tr><td>${k}</td><td>${BOOK[k]}</td><td>${v}</td><td class="${v===BOOK[k]?'ok':'bad'}">${v===BOOK[k]?'✔':'✘'}</td></tr>`}
 $('chk').innerHTML=ch;
+{const r=takseer('احمد بن فاطمہ کے رزق میں ترقی ہو یا رزاق','رزاق','x');const ok=r.n===31&&r.mids.join('')==='قیر'&&r.mk.join()==='قیائیل'&&r.au==='ریوش'&&r.cnt===308;
+ $('chk').insertAdjacentHTML('beforeend','<tr><td>تکسیر بطنی کی کتابی مثال (31 حروف، درمیانی ق ی ر، قیائیل، ریوش، 308)</td><td>ق ی ر / 308</td><td>'+show(r.mids.join(' '))+' / '+r.cnt+'</td><td class="'+(ok?'ok':'bad')+'">'+(ok?'✔':'✘')+'</td></tr>')}
+
 </script>
 </body>
 </html>
