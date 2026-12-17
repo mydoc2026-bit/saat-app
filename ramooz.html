@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رموز الجفر کیلکولیٹر (مرحلہ 1)</title>
+<title>رموز الجفر کیلکولیٹر</title>
 <meta name="claude:search" content="ابجد کا حساب لگانے والا اردو کیلکولیٹر۔ نام اور والدہ کا نام لکھنے پر کتاب کے قاعدوں کے مطابق عدد، برج، ستارہ اور عنصر نکلتا ہے، اور اسمائے حسنیٰ کی ابجد جدول دیکھی جا سکتی ہے۔ سادہ سبز اور سفید اردو صفحہ۔">
 <style>
 :root{--g:#1f5f4a;--bg:#f6f3ea;--c:#fff;--b:#d9d2bf;--t:#222}
@@ -20,13 +20,33 @@ th{background:#ece7d6}
 .note{font-size:15px;color:#6b5b2a;background:#fbf3d6;border-radius:8px;padding:6px 10px}
 .ok{color:#0a7a3a}.bad{color:#b00020}
 .fire{background:#fde3d8}.wind{background:#e6f1fa}.water{background:#dff3ee}.earth{background:#efe6d0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#ece7d6;border:1px solid var(--b);border-radius:14px;padding:2px 12px;cursor:pointer;font-size:15px}
+select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radius:8px;margin:4px 0}
+.acard{border:1px solid var(--b);border-right:5px solid var(--g);border-radius:10px;padding:10px;margin:12px 0;background:#fffdf7}
+.acard.pend{border-right-color:#c9a227;background:#fbf8ee}.ah{font-weight:bold;color:var(--g);margin-bottom:6px}
+.pgl{font-size:14px;background:#ece7d6;border-radius:8px;padding:0 8px;text-decoration:none;color:#3a2f10;margin:0 2px;white-space:nowrap}
+.nq{width:auto;margin:8px auto;font-size:18px}.nq td{min-width:52px;padding:6px 8px;background:#fff}
+.lt{letter-spacing:1px;word-break:break-word}.az{background:#f1f7f3;border-radius:8px;padding:8px;font-size:19px;line-height:2.2}
+.wq{background:#eef4fb;border-radius:8px;padding:8px;margin:8px 0;font-size:16px}.wq ul{margin:4px 0;padding-right:20px}
 </style>
 <style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#faf6ec}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #d9cdb0;background:#fff;color:#2a2418}</style>
 <style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style></head>
 <body>
 <div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="ramooz.html" class="on">🔮 رموز</a></div>
-<h1>رموز الجفر کیلکولیٹر — مرحلہ 1 (باب اول کے قواعد)</h1>
-<div class="note">یہ مرحلہ صرف کتاب کے صفحہ 12 تا 15 کے قاعدے (ابجد، برج، ستارہ، عنصر) اور اسماء کا دائرہ استعمال کرتا ہے۔ تکسیر، نقش اور اوقات کے قاعدے ابھی نہیں ڈالے، کیونکہ وہ صفحات ابھی پڑھے نہیں گئے۔ کتاب کے اعمال کا اثر ثابت نہیں کیا جا سکتا، یہ روایتی دعوے ہیں۔</div>
+<h1>رموز الجفر کیلکولیٹر</h1>
+<div class="card" id="auto">
+<b>🪄 خودکار عمل — نام اور مقصد لکھیں، کتاب کے مطابق سب تیار</b>
+<label>آپ کا نام</label><input id="xa" placeholder="مثلاً: احمد">
+<label>والدہ کا نام</label><input id="xm" placeholder="مثلاً: فاطمہ">
+<label>مقصد</label><input id="xq" placeholder="مثلاً: رزق، روزگار، قرض، ترقی، شفا، رکا ہوا کام">
+<div class="chips"><span class="chip">رزق</span><span class="chip">دولت</span><span class="chip">روزگار / ملازمت</span><span class="chip">قرض</span><span class="chip">ترقی</span><span class="chip">رکا ہوا کام</span><span class="chip">شفا</span><span class="chip">بری عادت</span><span class="chip">عام حاجت</span></div>
+<label>رقم یا مطالبہ (صرف قرض والے عمل کے لیے، اختیاری)</label><input id="xamt" placeholder="مثلاً: پچاس ہزار روپیہ">
+<label>اسم (صفحہ 29 کے دس اسماء میں سے)</label><select id="xasm"></select>
+<button id="xgo">عمل تیار کریں</button>
+<div id="xout"></div>
+</div>
+
+<div class="note">اوپر والا خودکار حصہ کتاب کے رزق، روزگار، قرض، اسباب اور طب الجفر کے اعمال کا حساب، نقش، عزیمت اور اگلا وقت دیتا ہے۔ نیچے پرانے حصے: ابجد/برج/عنصر (صفحہ 12-15)، امہات و تکسیر بطنی، حروفِ طلسم، 99 اسماء۔ باب سوم (حب و تسخیر)، باب چہارم (اعمالِ شر) اور عقود جان بوجھ کر شامل نہیں کیے۔ کتاب کے اعمال کا اثر ثابت نہیں۔</div>
 
 <div class="card">
 <label>نام</label><input id="n1" placeholder="مثلاً: احمد">
@@ -274,5 +294,7 @@ $('tlgo').onclick=()=>{
  $('tlchk').innerHTML='کتاب کی مثال (طالب حسن، مطلب تسخیر، مطلوب علی): <b class="'+(ok?'ok':'bad')+'">'+(ok?'✔ مل گئی':'✘ نہیں ملی')+'</b>';}
 
 </script>
+<script src="lunar.js"></script>
+<script src="ramooz_auto.js?v=1"></script>
 </body>
 </html>
