@@ -43,6 +43,7 @@ th{background:#ece7d6}
 <tr><td>عنصر (نمبر 8)</td><td>4</td><td id="r4"></td><td id="elem"></td></tr>
 </table>
 <p>حروف کے اعتبار سے عنصر (صفحہ 14، نمبر 25): <span id="lc"></span></p>
+<p>نو گروہ (صفحہ 57 کی جدول کے عنوانوں کے مطابق، اکائی/دہائی/سینکڑہ کے حروف): <span id="grp"></span></p>
 <p id="warn" class="note" hidden></p>
 </div>
 
@@ -52,7 +53,7 @@ th{background:#ece7d6}
 </div>
 
 <div class="card">
-<b>دائرہ اسماء اللہ الحسنیٰ (صفحہ 16-19، آخری 20 نام اگلے صفحے سے آئیں گے)</b>
+<b>دائرہ اسماء اللہ الحسنیٰ (صفحہ 16-20، پورے 99 نام)</b>
 <input id="q" placeholder="نام یا عدد سے تلاش">
 <table id="names"></table>
 </div>
@@ -70,6 +71,9 @@ function val(s){let t=0,skipped=[];for(const c of norm(s)){if(V[c])t+=V[c];else 
 function cnt(s){const r={fire:0,wind:0,water:0,earth:0};for(const c of norm(s))if(emap[c])r[emap[c]]++;return r}
 function rem(n,m){const r=n%m;return r===0?m:r}
 const $=i=>document.getElementById(i);
+
+const GR=['ایقغ','بکر','جلش','دمت','هنث','وسخ','زعذ','حفض','طصظ'];
+function grpCount(txt){const n=norm(txt),r=GR.map(()=>0);for(const c of n){const v=V[c];if(!v)continue;let d=v;while(d>=10)d=d/10;r[d-1]++}return r}
 function run(){
  const a=val($('n1').value),b=val($('n2').value),t=a.t+b.t;
  $('a1').textContent=a.t;$('a2').textContent=b.t;$('at').textContent=t;
@@ -80,18 +84,19 @@ function run(){
  const c1=cnt($('n1').value),c2=cnt($('n2').value);let s='';
  for(const k in EN)s+=EN[k]+' '+(c1[k]+c2[k])+' &nbsp; ';
  $('lc').innerHTML=s;
+ const g1=grpCount($('n1').value),g2=grpCount($('n2').value);$('grp').innerHTML=GR.map((g,i)=>g+' '+(g1[i]+g2[i])).join(' &nbsp; ');
  const sk=[...a.skipped,...b.skipped];
  $('warn').hidden=!sk.length;if(sk.length)$('warn').textContent='یہ حروف گنے نہیں گئے: '+sk.join(' ');
  $('out').hidden=false;
 }
 $('go').onclick=run;
-const NAMES='الله الرحمن الرحیم الملک القدوس السلام المؤمن المھیمن العزیز الجبار المتکبر الخالق الباری المصور الغفار القہار الوہاب الرزاق الفتاح العلیم القابض الباسط الخافض الرافع المعز المذل السمیع البصیر الحکم العدل اللطیف الخبیر الحلیم العظیم الغفور الشکور العلی الکبیر الحفیظ المقیت الحسیب الجلیل الکریم الرقیب المجیب الواسع الحکیم الودود المجید الباعث الشہید الحق الوکیل القوی المتین الولی الحمید المحصی المبدی المعید المحیی الممیت الحی القیوم الواجد الماجد الواحد الاحد الصمد القادر المقتدر المقدم المؤخر الاول الآخر'.split(' ');
+const NAMES='الله الرحمن الرحیم الملک القدوس السلام المؤمن المھیمن العزیز الجبار المتکبر الخالق الباری المصور الغفار القہار الوہاب الرزاق الفتاح العلیم القابض الباسط الخافض الرافع المعز المذل السمیع البصیر الحکم العدل اللطیف الخبیر الحلیم العظیم الغفور الشکور العلی الکبیر الحفیظ المقیت الحسیب الجلیل الکریم الرقیب المجیب الواسع الحکیم الودود المجید الباعث الشہید الحق الوکیل القوی المتین الولی الحمید المحصی المبدی المعید المحیی الممیت الحی القیوم الواجد الماجد الواحد الاحد الصمد القادر المقتدر المقدم المؤخر الاول الآخر الظاہر الباطن الوالی المتعالی البر التواب المنتقم العفو الرؤف مالک_الملک ذوالجلال_والاکرام المقسط الجامع الغنی المغنی المعطی المانع الضار النافع النور الہادی البدیع الباقی الوارث'.split(' ').map(x=>x.replace(/_/g,' '));
 const nt=$('names');
 const bare=n=>n==='الله'?n:norm(n).replace(/^ال/,'');
 function draw(f){let h='<tr><th>#</th><th>اسم</th><th>بغیر ال (کتاب کی گنتی)</th><th>ال کے ساتھ</th></tr>';NAMES.forEach((n,i)=>{const a=val(bare(n)).t,w=val(n).t;if(!f||n.includes(f)||String(a)===f||String(w)===f)h+=`<tr><td>${i+1}</td><td>${n}</td><td>${a}</td><td>${w}</td></tr>`});nt.innerHTML=h}
 draw('');$('q').oninput=e=>draw(norm(e.target.value.trim()));
 // جانچ: کتاب میں صاف پڑھے گئے اعداد
-const BOOK={'الله':66,'الرحمن':298,'الرحیم':258,'الملک':90,'السلام':131,'الواحد':19,'الاحد':13};
+const BOOK={'الله':66,'الرحمن':298,'الرحیم':258,'الملک':90,'السلام':131,'الواحد':19,'الاحد':13,'الباقی':113,'الوارث':707,'المقسط':209};
 let ch='<tr><th>اسم</th><th>کتاب میں</th><th>یہاں</th><th></th></tr>';
 for(const k in BOOK){const v=val(bare(k)).t;ch+=`<tr><td>${k}</td><td>${BOOK[k]}</td><td>${v}</td><td class="${v===BOOK[k]?'ok':'bad'}">${v===BOOK[k]?'✔':'✘'}</td></tr>`}
 $('chk').innerHTML=ch;
