@@ -1,4 +1,4 @@
-const CORE="saat-core-v70",IMG="saat-img-v1";
+const CORE="saat-core-v71",IMG="saat-img-v1";
 const FILES=["./","index.html","hisab.html","asman.html","library.html","lib/pdf.min.js","lib/pdf.worker.min.js","lib/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2","lib/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2","lib/fonts/noto-nastaliq-urdu-latin-400-normal.woff2","sky.js","lunar.js","book.js","kam.js?v=33","ghayat.js?v=2","tabi.js?v=2","ghmoon.js?v=1","ghayat.html","gh.json","astronomy.min.js","data.json","stars.json","chap.json","rj.json","manifest.json","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CORE).then(c=>Promise.all(FILES.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("saat-core")&&k!==CORE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -103,7 +103,8 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="row"><button type="button" id="ex1">صفحہ 39: میزان 1195، 5×5، قدم 2 (طرح 120)</button></div>
 <div class="row"><button type="button" id="ex2">صفحہ 40: میزان 580، 4×4، قدم 2 (طرح 60)</button></div>
 <div class="row"><button type="button" id="ex3">صفحہ 40: میزان 624، 4×4، قدم 4 (طرح 120)</button></div>
-<p class="note">کتاب کی چوتھی مثال (میزان 494، فرد الزوج) کی ترتیب اس چال سے مختلف ہے، اس لیے وہ یہاں نہیں ڈالی۔ اعداد کی "قسم" پہچاننے کا قاعدہ بھی کتاب کی مثالوں میں پوری طرح ایک سا نہیں بیٹھتا، اس لیے میں نے اسے خود بنا کر نہیں ڈالا۔</p>
+<div class="row"><button type="button" id="ex4">صفحہ 40: میزان 494، 4×4 (طرح 30)، فرد الزوج — کتاب کا نقش</button></div>
+<p class="note">چوتھی مثال (میزان 494، فرد الزوج) کی ترتیب اوپر والے خانے کی چال سے نہیں بنتی، اس لیے یہ بٹن اسے بنا کر نہیں بلکہ کتاب کا چھپا نقش دکھا کر جانچتا ہے۔ اعداد کی "قسم" پہچاننے کا قاعدہ کتاب کی مثالوں میں پوری طرح ایک سا نہیں بیٹھتا، اس لیے میں نے اسے خود بنا کر نہیں ڈالا۔</p>
 </section>
 <section class="card">
 <h2>۸۔ لوحِ مزدوجات، چار اعداد (صفحہ 34 تا 37)</h2>
@@ -228,6 +229,11 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <p class="note">یہاں کتاب میں چھپی مثالیں اور دعوے الگ سے دوبارہ حساب کر کے ملائے جاتے ہیں۔ ✔ کا مطلب ہے کتاب اور حساب ایک ہیں۔ ✘ آئے تو مجھے بتائیں، وہاں یا کتاب میں چھاپے کی غلطی ہے یا میرے حساب میں۔</p>
 <div class="row"><button type="button" id="chkGo">سب مثالیں جانچیں</button></div>
 <div class="res" id="chkOut" hidden></div>
+</section>
+<section class="card" id="b20">
+<h2>۱۶۔ باب ۲۰: اعداد پر غلبہ و نصرت (صفحہ 45)</h2>
+<p class="note">یہ حساب کا باب نہیں، متنی عمل ہے۔ کتاب کا خلاصہ: فولادی چوکور تختی پر وہی 4×4 "نقشِ ساعات" (24 سے 39، میزان 126، کارڈ ۱۰ دیکھیں) بنایا جائے؛ اس کے خانوں میں "ق" سے شروع ہونے والے دس اسمائے الٰہی لکھے جائیں (کتاب کی مثال: قائم، قدیر، قاہر، قریب، قدیم، قادر، قدوس، قہار، قوی، قیوم — صفحے سے ملا کر دیکھ لیں)؛ اور کتاب کی بتائی ہوئی آیات و بسم اللہ کے خطوط کے ساتھ تختی مکمل ہو۔ کتاب کا دعویٰ ہے کہ اس سے مخالفوں پر رعب اور غلبہ ہوتا ہے۔ ایپ اس کا کوئی اثر پرکھ نہیں سکتی۔ آیات، ترتیب اور شرائط ہاتھ سے نقل نہ کریں، صفحے کی تصویر سے پڑھیں۔</p>
+<div class="row"><button type="button" data-bk="23-23">📖 ص۴۴–۴۵ کی تصویر</button><button type="button" id="b20s">نقشِ ساعات (میزان 126) بنائیں</button></div>
 </section>
 </main>
 <script src="astronomy.min.js"></script><script src="sky.js"></script><script src="lunar.js"></script>
@@ -631,6 +637,17 @@ $('bs').onclick=function(){
 $('ex1').onclick=function(){$('s7').value=1195;$('n7').value='5';$('d7').value='2';$('w7').value='k';$('b7').click()};
 $('ex2').onclick=function(){$('s7').value=580;$('n7').value='4';$('d7').value='2';$('w7').value='k';$('b7').click()};
 $('ex3').onclick=function(){$('s7').value=624;$('n7').value='4';$('d7').value='4';$('w7').value='k';$('b7').click()};
+$('ex4').onclick=function(){
+ var g=[[131,121,126,116],[124,118,129,123],[120,130,117,127],[119,125,122,128]],S=494,n=4,i,j,rs=true,cs=true,d1=0,d2=0,seen={},uq=true;
+ for(i=0;i<n;i++){var a=0,b=0;for(j=0;j<n;j++){a+=g[i][j];b+=g[j][i];if(seen[g[i][j]])uq=false;seen[g[i][j]]=1}if(a!==S)rs=false;if(b!==S)cs=false;d1+=g[i][i];d2+=g[i][n-1-i]}
+ var r=$('r7');r.hidden=false;
+ r.innerHTML='<b>صفحہ 40 (ص41 پر وضاحت): میزان 494</b><br>طالب بدر '+fmt(abjad('بدر'))+' + مطلوب فرح '+fmt(abjad('فرح'))+' = '+fmt(abjad('بدر')+abjad('فرح'))+' ، عددِ طرح '+fmt(30)+' ← باقی '+fmt(494-30)+' ÷ 4 = '+fmt((494-30)/4)+' (پہلا خانہ)'
+ +sqHtml({grid:g,check:{sum:S,ok:{rows:rs,cols:cs,d1:d1===S,d2:d2===S}}},[116])
+ +'<br>سولہ کے سولہ عدد الگ الگ ہیں: '+(uq?'<span class="ok">✔</span>':'<span class="bad">✘</span>')+' (116 سے 131)'
+ +'<p class="note">⚠ کتاب کے چھپے نقش میں اوپر کے دائیں کونے میں 119 چھپا ہے۔ مگر 119 نیچے بائیں کونے میں پہلے سے ہے، کتاب خود لکھتی ہے کہ پہلا خانہ 116 ہے، اور 116 لکھنے سے ہی ہر قطار، ستون اور دونوں قطر 494 بنتے ہیں۔ اس لیے میں نے وہاں 116 لکھا (سبز نشان والا خانہ)۔ یہ میرا نتیجہ ہے جو حساب سے نکلا، بٹن کے پیچھے ایسا کوئی قاعدہ نہیں جو اس نقش کو خود بناتا ہو۔ اپنی تسلی کے لیے "📖 کتاب" بٹن سے ص۴۰–۴۱ کی تصویر دیکھ لیں۔</p>';
+ r.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('b20s').onclick=function(){$('b7s').click();$('r7').scrollIntoView({behavior:'smooth',block:'nearest'})};
 $('b7s').onclick=function(){$('s7').value=126;$('n7').value='4';$('d7').value='0';$('w7').value='k';$('b7').click();$('r7').insertAdjacentHTML('beforeend','<br><span class="note">کتاب صفحہ 44: نقش ساعات کا پہلا خانہ 24 اور آخری 39۔</span>')};
 /* خودکار جائزہ: نام یا عدد لکھتے ہی کارڈ ۱، ۱ب، ۲، ۵، ۶ خود بھر جاتے ہیں */
 var autoT=null;
