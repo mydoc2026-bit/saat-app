@@ -51,9 +51,23 @@ function slots(o){const P=loc(),out=[],now=Date.now();
  return{P,out}}
 const fT=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Karachi'});
 const fD=ms=>new Date(ms).toLocaleDateString('ur-PK',{day:'numeric',month:'long',timeZone:'Asia/Karachi'});
+/* ---------- قواعدِ عملیات (کاش البرنی) سے مدد: صفحہ ۲۳، ۲۵، ۲۶، ۴۷، ۴۸ ----------
+ ہر ستارے کا بخور، رنگ اور مؤکل (ص ۴۸ کی جدول)، خوشبو (ص ۲۵)، سمت (ص ۲۳)؛ دنوں کے مؤکل علوی و سفلی (ص ۴۷)؛ ایامِ ملانہ و فارغہ (ص ۲۵، ۲۶) */
+const QK={'شمس':['سندروس','طلائی','عطرِ مشک','مشرق','کلنبائیل'],'قمر':['لوبان','سفید','کیوڑہ و گلاب','شمال','تخورائیل'],'مریخ':['قسط','سرخ','تیز و تند خوشبو','مغرب','صعائیل'],'عطارد':['گوگل','زرد','مجموعی خوشبو','مغرب','بہرائیل'],'مشتری':['عود','سبز','عطرِ گلاب','مشرق','ارمسائیل'],'زہرہ':['مصطکی','فیروزی','عطرِ سہاگ','مغرب','شموصائیل'],'زحل':['میعہ سائلہ','سیاہ','عطرِ گل','جنوب','اروقلائیل']};
+const QD=[['جبرائیل','روقیائیل','ابو عبداللہ'],['میکائیل','شدحائیل','ابو النور'],['اسرافیل','ممسائیل','ابو محرز'],['جبرائیل','نوائیل','ابو العجائب'],['میکائیل','صرفیائیل','ابو ولید'],['جبرائیل','عینیائیل','ابو الحسن'],['عزرائیل','کسفیائیل','ابو نوح']];
+const MLN=[6,7,8,9,10,15,16,17,18,22,23,24,27,28,30];
+const ayam=ld=>ld?(MLN.includes(ld)?'ایامِ ملانہ':'ایامِ فارغہ'):'';
+function qw(pls,wds,lds){pls=[...new Set(pls||[])].filter(p=>QK[p]);wds=[...new Set(wds||[])].filter(w=>QD[w]);
+ if(!pls.length&&!wds.length)return'';
+ let h=`<div class="qwb"><b>📗 قواعدِ عملیات سے مدد</b> <small>(کاش البرنی؛ جہاں رموز کے عمل میں اپنا بخور یا طریقہ لکھا ہے وہی رکھیں)</small><br>`;
+ h+=pls.map(p=>{const k=QK[p];return `<b>ساعتِ ${p}:</b> بخور ${k[0]}، رنگ ${k[1]}، خوشبو ${k[2]}، منہ ${k[3]} کی طرف، ستارے کا مؤکل ${k[4]}`}).join('<br>');
+ if(wds.length)h+=(pls.length?'<br>':'')+wds.map(w=>`<b>${DN[w]}:</b> فرشتہ ${QD[w][0]}، مؤکل علوی ${QD[w][1]}، سفلی ${QD[w][2]}`).join('<br>');
+ if(lds&&lds.some(x=>x))h+='<br><small>قمری تاریخ کے ساتھ لکھا “ایامِ ملانہ / فارغہ” بھی قواعد سے ہے: اعمالِ جمالی (رزق، شفا، ترقی) ایامِ ملانہ میں بہتر، جلالی ایامِ فارغہ میں۔</small>';
+ return h+'</div>'}
 function when(o,rule){const r=slots(o);let h=`<div class="wq"><b>⏰ کب کریں:</b> ${esc(rule)}<br>`;
  if(!r.out.length)h+='اگلے ڈیڑھ مہینے میں یہ شرط پوری کرنے والی ساعت نہیں ملی۔';
- else h+='<b>اگلے موزوں وقت</b> ('+esc(r.P.n)+'):<ul>'+r.out.map(s=>`<li>${DN[s.wd]} ${fD(s.a)}${s.ld?' (چاند کی '+ur(s.ld)+' تاریخ)':''}: <b>${fT(s.a)} تا ${fT(s.b)}</b> ساعتِ ${s.p}</li>`).join('')+'</ul>';
+ else h+='<b>اگلے موزوں وقت</b> ('+esc(r.P.n)+'):<ul>'+r.out.map(s=>`<li>${DN[s.wd]} ${fD(s.a)}${s.ld?' (چاند کی '+ur(s.ld)+' تاریخ، '+ayam(s.ld)+')':''}: <b>${fT(s.a)} تا ${fT(s.b)}</b> ساعتِ ${s.p}</li>`).join('')+'</ul>';
+ if(r.out.length)h+=qw(r.out.map(s=>s.p),r.out.map(s=>s.wd),r.out.map(s=>s.ld));
  return h+'</div>'}
 /* ---------- امتزاج ---------- */
 /* صفحہ 29: اسم اور نام باری باری، نام ختم ہونے پر اسم کا جاری دور پورا (کتاب کی مثال رزاق + احمد حسن = 787 سے ملایا) */
@@ -199,7 +213,7 @@ function go(){const nm=X('xa').value.trim(),m=X('xm').value.trim(),q=X('xq').val
  try{if(X('n1')&&!X('n1').value){X('n1').value=nm;X('n2').value=m}}catch(e){}
  try{localStorage.setItem('rj_auto',JSON.stringify([nm,m,q,amt]))}catch(e){}
  o.scrollIntoView({behavior:'smooth'})}
-window.RJA={go,sq4,imtA,imtB,L,sum,C4,chk,classify,grid,card,pending,loc,sunUTC,fT,fD,ur,esc,PLN,DR,DN,slots,when,kalim,X};
+window.RJA={qw,QK,QD,ayam,go,sq4,imtA,imtB,L,sum,C4,chk,classify,grid,card,pending,loc,sunUTC,fT,fD,ur,esc,PLN,DR,DN,slots,when,kalim,X};
 document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')init();
 let did=0;function init(){if(did||!X('xgo'))return;did=1;X('xasm').innerHTML='<option value="">خودکار (مقصد سے)</option>'+H10.map((h,i)=>`<option value="${i}">یا ${h[0]} — ${h[1]}</option>`).join('');X('xgo').onclick=go;
  document.querySelectorAll('#auto .chip').forEach(b=>b.onclick=()=>{X('xq').value=b.textContent.trim();go()});

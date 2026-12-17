@@ -88,10 +88,10 @@ function degEvt(p,b,dg,yrs,pl,note){const t=atDeg(p,b*30+dg,now(),yrs,2);
  h+=`<b>اگلی بار ${PK[p]} ${BRJ[b]} ${ur(dg)}° پر:</b> ${at(t[0])}`;
  if(t[1]&&p!=='sun'&&p!=='moon'&&t[1]-t[0]<300*864e5)h+=`، پھر ${at(t[1])} (اُلٹی چال کی وجہ سے دوبارہ)`;
  const w=WIN[p],hs=hoursIn(t[0]-w,t[0]+w,pl||[PK[p]]);
- h+=`<br><b>اس وقت کے آس پاس ساعتِ ${(pl||[PK[p]]).join('/')}</b> (${esc(loc().n)}):<br>${hrsTxt(hs,4,t[0])}</div>`;return h}
+ h+=`<br><b>اس وقت کے آس پاس ساعتِ ${(pl||[PK[p]]).join('/')}</b> (${esc(loc().n)}):<br>${hrsTxt(hs,4,t[0])}`+(R.qw?R.qw(pl||[PK[p]],[]):'')+'</div>';return h}
 function aspEvt(p,q,ang,days,pl,note){const t=aspect(p,q,ang,now(),days,2),AN={0:'قران',60:'تسدیس',90:'تربیع',120:'تثلیث',180:'مقابلہ'}[ang];
  let h=`<div class="wq"><b>⏰ کب کریں:</b> ${esc(note)}<br>`;if(!t.length)return h+`اگلے ${ur(days)} دن میں ${PK[p]} و ${PK[q]} کی ${AN} نہیں ملی۔</div>`;
- h+=t.map((x,i)=>{const w=Math.min(WIN[p],WIN[q]),hs=hoursIn(x-w,x+w,pl);return `<b>${i?'پھر':'اگلی'} ${AN} ${PK[p]} و ${PK[q]}:</b> ${at(x)}<br><small>ساعتیں (${esc(loc().n)}):<br>${hrsTxt(hs,3,x)}</small>`}).join('<br>');return h+'</div>'}
+ h+=t.map((x,i)=>{const w=Math.min(WIN[p],WIN[q]),hs=hoursIn(x-w,x+w,pl);return `<b>${i?'پھر':'اگلی'} ${AN} ${PK[p]} و ${PK[q]}:</b> ${at(x)}<br><small>ساعتیں (${esc(loc().n)}):<br>${hrsTxt(hs,3,x)}</small>`}).join('<br>');return h+(R.qw&&pl?R.qw(pl,[]):'')+'</div>'}
 const SGN={sun:[0,19],moon:[1,3],mars:[9,28],mercury:[5,15],jupiter:[3,15],venus:[11,27],saturn:[6,21]};
 const AUJ={sun:[3,20],mars:[4,19],mercury:[7,5],jupiter:[6,2],venus:[2,22],saturn:[8,12]};
 /* ---------- #93 شرفِ شمس (صفحہ 147-151) ---------- */
@@ -182,7 +182,7 @@ function A102(){const N=1302+17+10,s=fill(N,CH.n9,360,9,[0,73,64,55,46,37,28,19,
 function upcoming(){const r=[];for(const p in SGN){const [b,d]=SGN[p],t=atDeg(p,b*30+d,now(),40,1)[0];r.push([PK[p],'شرف '+BRJ[b]+' '+ur(d)+'°',t])}
  for(const p in AUJ){const [b,d]=AUJ[p],t=atDeg(p,b*30+d,now(),40,1)[0];r.push([PK[p],'اوج '+BRJ[b]+' '+ur(d)+'°',t])}
  r.sort((a,b)=>(a[2]||9e15)-(b[2]||9e15));
- return `<div class="acard"><div class="ah">سیاروں کے اگلے شرف و اوج (صفحہ 143 کی جدول سے)</div><table class="nq" dir="rtl">${r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]?PKT(x[2])+'، '+fT(x[2]):'۴۰ سال میں نہیں'}</td></tr>`).join('')}</table><p><small>اوجِ قمر کا درجہ کتاب میں صاف نہیں، اس لیے شامل نہیں۔ مقام سیاروں کے مداری حساب سے نکالا ہے، چند منٹ کا فرق ممکن ہے۔</small></p></div>`}
+ return `<div class="acard"><div class="ah">سیاروں کے اگلے شرف و اوج (صفحہ 143 کی جدول سے)</div><table class="nq" dir="rtl">${r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]?PKT(x[2])+'، '+fT(x[2]):'۴۰ سال میں نہیں'}</td></tr>`).join('')}</table><p><small>📗 قواعدِ عملیات (ص ۸۳، ۸۴) سے ملایا: شرف کے ساتوں درجے اور اوج کے پانچ درجے بالکل یہی ہیں۔ فرق صرف اوجِ زحل میں ہے: رموز میں قوس ۱۲°، قواعد میں قوس ۱۳°؛ یہاں رموز والا رکھا ہے، ایک دن آگے پیچھے سمجھ لیں۔ اوجِ قمر قواعد میں برجِ سنبلہ لکھا ہے مگر درجہ وہاں بھی نہیں، اس لیے شامل نہیں۔ مقام سیاروں کے مداری حساب سے نکالا ہے، چند منٹ کا فرق ممکن ہے۔</small></p></div>`}
 /* ---------- جوڑ ---------- */
 function more(o){const {nm,m,q,main,A,add}=o;
  if(main==='tarakki'){add(()=>A93(nm,m));add(()=>A100(nm,m,q));add(()=>A95(nm,m,main,q));add(()=>A101());add(()=>A99())}
