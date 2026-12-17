@@ -292,8 +292,8 @@ $('b1b').onclick=function(){
  r.innerHTML=h;
 };
 $('b2').onclick=function(){
- var a=parseInt($('a').value),b=parseInt($('b').value),r=$('r2');r.hidden=false;
- if(!a||!b||a<2||b<2){r.innerHTML='دو عدد لکھیں۔';return}
+ var a=Number($('a').value),b=Number($('b').value),r=$('r2');r.hidden=false;
+ if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<2||b<2||a>100000000||b>100000000){r.innerHTML='دو صحیح عدد لکھیں؛ ہر عدد 2 سے 100,000,000 کے درمیان ہو۔';return}
  var sa=aliq(a),sb=aliq(b);
  var ok=(sa===b&&sb===a&&a!==b);
  r.innerHTML=fmt(a)+' کے اجزا کا مجموعہ: '+fmt(sa)+'<br>'+fmt(b)+' کے اجزا کا مجموعہ: '+fmt(sb)+'<br>'+(ok?'<span class="ok">✔ یہ جوڑا متحابہ ہے</span>':'<span class="bad">✘ یہ جوڑا متحابہ نہیں</span>');
