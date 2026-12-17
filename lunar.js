@@ -6,7 +6,6 @@ var AN=[[2026,6,17,"محرم",1448],[2026,7,16,"صفر",1448],[2026,8,15,"ربی
 function dn(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/86400000)}
 function offset(){try{return parseInt(localStorage.getItem("sky_hoff")||"0")||0}catch(e){return 0}}
 function setOffset(v){try{localStorage.setItem("sky_hoff",String(v))}catch(e){}}
-function wrap(d,o){return((d-1+o)%30+30)%30+1}
 function base(dt){
   var t=dn(dt.getFullYear(),dt.getMonth()+1,dt.getDate()),best=null;
   AN.forEach(function(a){var diff=t-dn(a[0],a[1],a[2]);if(diff>=0&&diff<=29)best={day:diff+1,mon:a[3],yr:a[4],src:"پاکستان کی رویتِ ہلال کمیٹی کے اعلان کے مطابق"}});
@@ -20,9 +19,11 @@ function base(dt){
   return{day:x,mon:mn,yr:yr,src:"فون کے ام القریٰ کیلنڈر سے ایک Gregorian دن پہلے؛ پاکستان کے لیے اندازاً، سرکاری اعلان دستیاب نہ ہونے پر"};
 }
 function lunar(dt){
-  var b=base(dt);if(!b)return null;
-  var o=offset();
-  if(o)return{day:wrap(b.day,o),mon:b.mon,yr:b.yr,src:b.src+" · آپ کا ہاتھ سے فرق: "+(o>0?"+":"")+o+" دن"};
+  var o=offset(),target=dt;
+  /* دستی ± دن کو صرف عددِ دن پر modulo نہ کریں؛ اصل Gregorian تاریخ آگے/پیچھے کرنے سے 29/30 روزہ مہینوں کی حد درست رہتی ہے۔ */
+  if(o)target=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+o,12);
+  var b=base(target);if(!b)return null;
+  if(o)return{day:b.day,mon:b.mon,yr:b.yr,src:b.src+" · آپ کا ہاتھ سے فرق: "+(o>0?"+":"")+o+" دن"};
   return b;
 }
 /* ms پر قمری تاریخ؛ غروبِ آفتاب کے بعد اگلی تاریخ شروع مانی جاتی ہے */
