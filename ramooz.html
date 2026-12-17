@@ -74,6 +74,27 @@ th{background:#ece7d6}
 </div>
 <p><b>کتاب کی ترتیب (صفحہ 56):</b> یہ سب عمل نوچندی بدھ کو طلوعِ آفتاب کے وقت پہلی ساعت میں تیار کریں۔ غالب عنصر کے مطابق دو مربع نقش بھریں؛ نقش کے نیچے عزیمت لکھیں۔ ایک نقش کام میں لائیں، دوسرا بازو پر باندھ لیں۔ عشاء کی نماز کے بعد عزیمت اسم کی تعداد (جیسے یا رزاق = 308) کے مطابق پڑھیں، پڑھتے وقت بخور جلائیں۔ کتاب کا دعویٰ ہے کہ اکیس دن میں کام بنتا ہے؛ یہ دعویٰ ثابت نہیں کیا جا سکتا۔ نقش بھرنے کی "چال" کی ترتیب اس صفحے پر نہیں، اس لیے اسے یہاں نہیں ڈالا۔</p>
 </div>
+<div class="card" id="tl">
+<b>حروفِ طلسم جعفریہ (نمبر 16، صفحہ 34-40)</b>
+<p class="note">کتاب کا یہ عمل "جمیع امور و مطالب" کے لیے ہے۔ یہاں اسے صرف آپ کے اپنے جائز مقصد کے لیے رکھا ہے: طالب آپ خود (اوپر نام اور والدہ کا نام)، مطلب "تسخیر"، اور مطلوب نیچے سے چنا ہوا لفظ (رزق، مال وغیرہ)۔ کسی انسان کا نام مطلوب کی جگہ نہیں ڈالا جا سکتا۔</p>
+<label>مطلوب (جس چیز کی تسخیر چاہیے)</label><select id="tlm" style="width:100%;font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px"></select>
+<button id="tlgo">طلسم نکالیں</button>
+<div id="tlout" hidden>
+<table id="tlmud"></table>
+<p>تینوں کی تلخیص سے سطر (<span id="tlN"></span> حروف):</p>
+<div id="tlU" style="direction:rtl;letter-spacing:3px;font-size:20px"></div>
+<p><b>تکسیر اول</b> (ہر سطر پچھلی کی ترتیب بدلی ہوئی؛ سرخ = حرفِ طلسم کا جوڑا):</p>
+<div id="tl1" style="direction:rtl;line-height:2.2;letter-spacing:3px;font-size:18px"></div>
+<p>موکل: <b id="tlmk"></b></p>
+<p>تکسیر دوم کی سطر اول (موکلات کے <span id="tlG"></span> حروف): <span id="tlg2" style="letter-spacing:3px"></span></p>
+<details><summary>تکسیر دوم کی سطریں دیکھیں</summary><div id="tl2" style="direction:rtl;line-height:2;letter-spacing:3px;font-size:17px"></div></details>
+<p>اعوان: <b id="tlau"></b></p>
+<p>عزیمت: <b id="tldua"></b></p>
+<p id="tlmsg" class="note" hidden></p>
+</div>
+<p class="note"><b>جانچ:</b> کتاب کی مثال (طالب حسن، مطلب تسخیر، مطلوب علی) پر 25 حروف کی سطر، تکسیر اول کی آٹھوں سطریں، پانچوں موکل اور تکسیر دوم کی سطریں کتاب سے مل گئیں۔ مطلب کے حساب میں کتاب نے خود لکھا ہے کہ "طا" کی جگہ "طی" غلطی سے چھپ گیا اور مثال اسی پر حل ہوئی؛ جانچ میں وہی غلطی دہرائی گئی ہے، آپ کے حساب میں صحیح "طا" ہی لگتا ہے۔ حروف کے نام (الف، با، جیم...) وہی ہیں جو کتاب کی مثالوں میں نظر آئے؛ جن کی مثال نہیں آئی (جیسے ج، د، ص، ض) ان میں معروف ہجے رکھے ہیں۔ اعوان کی گیارہ سطروں میں سے دس کتاب سے ہو بہ ہو مل گئیں۔ سطر 13 میں دو جوڑے بنتے ہیں اور کتاب نے دوسرا جوڑا (ش ش) لیا ہے جبکہ میں پہلا لیتی ہوں؛ اس فرق کی وجہ کتاب میں نہیں ملی، اس لیے اس سطر کا اعوان کتاب سے مختلف نکل سکتا ہے۔ اسمِ اعظم کا حصہ (صفحہ 38) نہیں ڈالا، کیونکہ کتاب کی مثال میں کچھ نہیں نکلتا اور میں اسے جانچ نہیں سکی۔ عزیمت کی عربی کتاب (صفحہ 40) سے ایک بار ضرور ملا لیں۔ اثر کا دعویٰ کتاب کا ہے، ثابت نہیں کیا جا سکتا۔</p>
+<p id="tlchk" class="note"></p>
+</div>
 <div class="card">
 <b>کتاب کی مثالوں سے جانچ</b>
 <table id="chk"><tr><th>اسم</th><th>کتاب میں</th><th>یہاں (بغیر ال)</th><th></th></tr></table>
@@ -192,6 +213,65 @@ for(const k in BOOK){const v=val(bare(k)).t;ch+=`<tr><td>${k}</td><td>${BOOK[k]}
 $('chk').innerHTML=ch;
 {const r=takseer('احمد بن فاطمہ کے رزق میں ترقی ہو یا رزاق','رزاق','x');const ok=r.n===31&&r.mids.join('')==='قیر'&&r.mk.join()==='قیائیل'&&r.au==='ریوش'&&r.cnt===308;
  $('chk').insertAdjacentHTML('beforeend','<tr><td>تکسیر بطنی کی کتابی مثال (31 حروف، درمیانی ق ی ر، قیائیل، ریوش، 308)</td><td>ق ی ر / 308</td><td>'+show(r.mids.join(' '))+' / '+r.cnt+'</td><td class="'+(ok?'ok':'bad')+'">'+(ok?'✔':'✘')+'</td></tr>')}
+
+// ---- حروف طلسم جعفریہ (نمبر 16) ----
+const SPN={'ا':'الف','ب':'با','ج':'جیم','د':'دال','ه':'ها','و':'واو','ز':'زا','ح':'حا','ط':'طا','ی':'یا','ک':'کاف','ل':'لام','م':'میم','ن':'نون','س':'سین','ع':'عین','ف':'فا','ص':'صاد','ق':'قاف','ر':'را','ش':'شین','ت':'تا','ث':'ثا','خ':'خا','ذ':'ذال','ض':'ضاد','ظ':'ظا','غ':'غین'};
+const TLP=["او","عو","طو","تا","ثو","ثی","ها","هو","هی","هل"];
+const tlAb=a=>a.reduce((t,c)=>t+V[c],0);
+function tlLet(n){const o=[];Object.entries(V).sort((a,b)=>b[1]-a[1]).forEach(([c,v])=>{while(n>=v){o.push(c);n-=v}});return o.reverse()}
+const tlRed=c=>V[c]<10?V[c]:V[c]/10;
+const tlSum=l=>l.reduce((t,c)=>t+tlRed(c),0);
+const uq=a=>[...new Set(a)];
+function tlMids(n){const k=tlLet(n),w=tlLet(tlSum(k)),s=tlLet(tlSum(w));return{k,w,s}}
+function tlMud(word,sp){
+ const w=[...word],n=tlAb(w),a=tlMids(n);
+ const spell=l=>l.map(c=>sp[c]).join('').split('');
+ const S2=[...spell(w),...spell(a.k),...spell(a.w),...spell(a.s)];
+ const t2=tlAb(S2),b=tlMids(t2);
+ const U=uq([...S2,...b.k,...b.w,...b.s]),t3=tlAb(U),c=tlMids(t3);
+ return{word,n,k:a.k,w:a.w,s:a.s,t2,k2:b.k,t3,F:uq([...U,...c.k,...c.w,...c.s])};
+}
+function tlZ(l){const n=l.length,o=[];let a=n-1,b=0;for(let i=0;i<n;i++){o.push(i%2===0?l[a--]:l[b++])}return o}
+function tlLines(l){const L=[l.slice()];for(let g=0;g<400;g++){const x=tlZ(L[L.length-1]);if(x.join('')===L[0].join(''))break;L.push(x)}return L}
+function tlFind(s){for(let i=0;i<s.length-1;i++){const p=s[i]+s[i+1];for(const t of TLP){if(p===t)return[i,'n'];if(p===t[1]+t[0])return[i,'m']}}return null}
+function tlMoakil(L){return L.map((l,k)=>{const s=l.join(''),f=tlFind(s);if(!f)return null;const[i,t]=f;if(t==='m')return s.slice(Math.max(0,i-4),i);let x=s.slice(i+2,i+6);if(x.length<4&&k+1<L.length)x+=L[k+1].join('').slice(0,4-x.length);return x})}
+function tlAwan(L2){return L2.map(l=>{const s=l.join('');let r=null;for(let i=0;i<s.length-1;i++){if(s[i]===s[i+1]&&i+2<s.length){r=s.slice(i+2,i+9);break}}return r})}
+function tlRun(parts,fix){
+ const M=parts.map((p,i)=>{const sp=Object.assign({},SPN);if(fix&&fix[i])sp['ط']='طی';return tlMud(p,sp)});
+ const U=uq(M.flatMap(m=>m.F)),L=tlLines(U),mk=tlMoakil(L),g=mk.filter(Boolean).join('').split('');
+ const L2=g.length>1?tlLines(g):[],au=L2.length?tlAwan(L2):[];
+ return{M,U,L,mk,g,L2,au};
+}
+const tlHit=l=>{const f=tlFind(l.join(''));return f?[f[0],f[0]+1]:[]};
+function tlShow(l,hit){return l.map((c,i)=>hit.includes(i)?'<span class="mid">'+show(c)+'</span>':show(c)).join(' ')}
+const TLM=['رزق','مال','دولت','روزگار','ملازمت','تجارت','حاجت','شفا','حفاظت'];
+$('tlm').innerHTML=TLM.map(x=>'<option>'+x+'</option>').join('');
+function tlMsg(t){$('tlmsg').hidden=false;$('tlout').hidden=false;$('tlmsg').textContent=t}
+const tlL=s=>norm(s).replace(/\s/g,'').split('').filter(c=>V[c]);
+$('tlgo').onclick=()=>{
+ const n1=$('n1').value.trim(),n2=$('n2').value.trim();
+ if(!n1){tlMsg('پہلے اوپر اپنا نام لکھیں (والدہ کا نام لکھیں تو بہتر)');return}
+ const tal=tlL(n1+(n2?' بن '+n2:'')),mat=tlL($('tlm').value),mtl=tlL('تسخیر');
+ if(tal.length<2){tlMsg('نام میں پہچانے جانے والے حروف کم ہیں');return}
+ const r=tlRun([tal,mtl,mat]);
+ $('tlout').hidden=false;$('tlmsg').hidden=true;
+ $('tlmud').innerHTML='<tr><th></th><th>عدد</th><th>کبیر</th><th>وسیط</th><th>صغیر</th><th>دوم</th><th>سوم</th><th>تلخیص</th></tr>'+
+  ['طالب','مطلب','مطلوب'].map((t,i)=>{const m=r.M[i];return '<tr><td>'+t+'</td><td>'+m.n+'</td><td>'+m.k.map(show).join(' ')+'</td><td>'+m.w.map(show).join(' ')+'</td><td>'+m.s.map(show).join(' ')+'</td><td>'+m.t2+'</td><td>'+m.t3+'</td><td>'+m.F.map(show).join(' ')+'</td></tr>'}).join('');
+ $('tlN').textContent=r.U.length;$('tlU').textContent=r.U.map(show).join(' ');
+ $('tl1').innerHTML=r.L.map(l=>'<div>'+tlShow(l,tlHit(l))+'</div>').join('');
+ const mk=r.mk.filter(Boolean),mkw=mk.map(x=>[...x].map(show).join('')+'ئیل');
+ $('tlmk').textContent=mk.length?mkw.join('، '):'کوئی نہیں نکلا';
+ $('tlG').textContent=r.g.length;$('tlg2').textContent=r.g.map(show).join(' ');
+ $('tl2').innerHTML=r.L2.map(l=>'<div>'+l.map(show).join(' ')+'</div>').join('');
+ const au=r.au.filter(Boolean),auw=au.map(x=>[...x].map(show).join(''));
+ $('tlau').textContent=au.length?auw.join('، '):'کوئی نہیں نکلا';
+ const nm=n1+(n2?' بن '+n2:''),mo=$('tlm').value;
+ $('tldua').textContent=mk.length?('بسم اللہ الرحمن الرحیم۔ عزمت علیکم یا ایھا الارواح العالیات الطاہرات الموکلات بھذہ الحروف والتکسیر '+mkw.map(x=>'یا '+x).join(' ')+' و یا ایھا الارواح العالیات الاعوان ھذہ الحروف والتکسیر '+auw.map(x=>'یا '+x).join(' ')+' اقسمت بحق الاسم الاعظم بھذہ الحروف والتکسیر '+mkw.map(x=>'یا '+x).join(' ')+' مسخر ('+mo+') فی حق ('+nm+') احضروا ('+mo+') العجل العجل الساعۃ الساعۃ الوحا الوحا'):'';
+ if(!mk.length)tlMsg('اس نام پر تکسیر اول میں کوئی حرفِ طلسم نہیں ملا، اس لیے موکل نہیں بنے۔ کتاب میں ایسی صورت کا حل نہیں ملا۔');
+};
+{const r=tlRun([[...'حسن'],[...'تسخیر'],[...'علی']],[0,1,0]);
+ const ok=r.U.join('')==='حاسینوقفطتدکذخرعغزهمشلبظث'&&r.L.length===8&&r.mk.filter(Boolean).join()==='یشنم,نزمق,هذ,ذشلخ,لزخت'&&r.L2.length===18&&['شلخلزخت','منخ','زم','هلشخنذش','تقنخشیذ','قشمذزله','یشنقذخخ','زلیخمشه','ذتذشزخل','ذهمننی'].every(x=>r.au.includes(x))&&r.M[1].t2===3045;
+ $('tlchk').innerHTML='کتاب کی مثال (طالب حسن، مطلب تسخیر، مطلوب علی): <b class="'+(ok?'ok':'bad')+'">'+(ok?'✔ مل گئی':'✘ نہیں ملی')+'</b>';}
 
 </script>
 </body>
