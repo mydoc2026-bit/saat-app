@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رموز الجفر کیلکولیٹر (مرحلہ 1)</title>
+<meta name="claude:search" content="ابجد کا حساب لگانے والا اردو کیلکولیٹر۔ نام اور والدہ کا نام لکھنے پر کتاب کے قاعدوں کے مطابق عدد، برج، ستارہ اور عنصر نکلتا ہے، اور اسمائے حسنیٰ کی ابجد جدول دیکھی جا سکتی ہے۔ سادہ سبز اور سفید اردو صفحہ۔">
+<style>
+:root{--g:#1f5f4a;--bg:#f6f3ea;--c:#fff;--b:#d9d2bf;--t:#222}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:18px/1.9 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;padding:12px}
+h1{font-size:22px;color:var(--g);margin:6px 0}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;margin:10px 0}
+input{width:100%;font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px;margin:4px 0}
+button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 18px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{border:1px solid var(--b);padding:4px 6px;text-align:center}
+th{background:#ece7d6}
+.big{font-size:26px;color:var(--g);font-weight:bold}
+.note{font-size:15px;color:#6b5b2a;background:#fbf3d6;border-radius:8px;padding:6px 10px}
+.ok{color:#0a7a3a}.bad{color:#b00020}
+.fire{background:#fde3d8}.wind{background:#e6f1fa}.water{background:#dff3ee}.earth{background:#efe6d0}
+</style>
+<style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#faf6ec}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #d9cdb0;background:#fff;color:#2a2418}</style>
+</head>
+<body>
+<div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a></div>
+<h1>رموز الجفر کیلکولیٹر — مرحلہ 1 (باب اول کے قواعد)</h1>
+<div class="note">یہ مرحلہ صرف کتاب کے صفحہ 12 تا 15 کے قاعدے (ابجد، برج، ستارہ، عنصر) اور اسماء کا دائرہ استعمال کرتا ہے۔ تکسیر، نقش اور اوقات کے قاعدے ابھی نہیں ڈالے، کیونکہ وہ صفحات ابھی پڑھے نہیں گئے۔ کتاب کے اعمال کا اثر ثابت نہیں کیا جا سکتا، یہ روایتی دعوے ہیں۔</div>
+
+<div class="card">
+<label>نام</label><input id="n1" placeholder="مثلاً: احمد">
+<label>والدہ کا نام (کتاب کا قاعدہ نام معہ والدہ ہے)</label><input id="n2" placeholder="مثلاً: فاطمہ">
+<button id="go">حساب کریں</button>
+</div>
+
+<div class="card" id="out" hidden>
+<div>نام کا عدد: <span class="big" id="a1"></span> &nbsp; والدہ کا عدد: <span class="big" id="a2"></span> &nbsp; کل: <span class="big" id="at"></span></div>
+<table id="tb">
+<tr><th>حساب</th><th>تقسیم</th><th>باقی</th><th>نتیجہ</th></tr>
+<tr><td>برج (صفحہ 12، نمبر 6)</td><td>12</td><td id="r12"></td><td id="burj"></td></tr>
+<tr><td>ستارہ (نمبر 7)</td><td>7</td><td id="r7"></td><td id="star"></td></tr>
+<tr><td>عنصر (نمبر 8)</td><td>4</td><td id="r4"></td><td id="elem"></td></tr>
+</table>
+<p>حروف کے اعتبار سے عنصر (صفحہ 14، نمبر 25): <span id="lc"></span></p>
+<p id="warn" class="note" hidden></p>
+</div>
+
+<div class="card">
+<b>کتاب کی مثالوں سے جانچ</b>
+<table id="chk"><tr><th>اسم</th><th>کتاب میں</th><th>یہاں (بغیر ال)</th><th></th></tr></table>
+</div>
+
+<div class="card">
+<b>دائرہ اسماء اللہ الحسنیٰ (صفحہ 16-19، آخری 20 نام اگلے صفحے سے آئیں گے)</b>
+<input id="q" placeholder="نام یا عدد سے تلاش">
+<table id="names"></table>
+</div>
+
+<script>
+const V={'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ک':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+const E={fire:'ا ه ط م ف ش ذ',wind:'ی ن ص ب و ت ض',water:'ک س ق ج ز ث ظ',earth:'ح ل ع ر د خ غ'};
+const EN={fire:'آتش',wind:'باد',water:'آب',earth:'خاک'};
+const emap={};for(const k in E)E[k].split(' ').forEach(c=>emap[c]=k);
+const BURJ=['حمل','ثور','جوزا','سرطان','اسد','سنبلہ','میزان','عقرب','قوس','جدی','دلو','حوت'];
+const STAR=['قمر','عطارد','زہرہ','شمس','مریخ','مشتری','زحل'];
+const ELEM=['آتش','باد','آب','خاک'];
+function norm(s){return s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[يىےۓ]/g,'ی').replace(/ك/g,'ک').replace(/[ہھۃةەۂ]/g,'ه').replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ی').replace(/ڈ/g,'د').replace(/ٹ/g,'ت').replace(/ڑ/g,'ر').replace(/ں/g,'ن').replace(/پ/g,'ب').replace(/چ/g,'ج').replace(/ژ/g,'ز').replace(/گ/g,'ک')}
+function val(s){let t=0,skipped=[];for(const c of norm(s)){if(V[c])t+=V[c];else if(c!==' '&&c!=='ء'&&c!=='ّ')skipped.push(c)}return{t,skipped}}
+function cnt(s){const r={fire:0,wind:0,water:0,earth:0};for(const c of norm(s))if(emap[c])r[emap[c]]++;return r}
+function rem(n,m){const r=n%m;return r===0?m:r}
+const $=i=>document.getElementById(i);
+function run(){
+ const a=val($('n1').value),b=val($('n2').value),t=a.t+b.t;
+ $('a1').textContent=a.t;$('a2').textContent=b.t;$('at').textContent=t;
+ const r12=rem(t,12),r7=rem(t,7),r4=rem(t,4);
+ $('r12').textContent=r12;$('burj').textContent=BURJ[r12-1];
+ $('r7').textContent=r7;$('star').textContent=STAR[r7-1];
+ $('r4').textContent=r4;$('elem').textContent=ELEM[r4-1];
+ const c1=cnt($('n1').value),c2=cnt($('n2').value);let s='';
+ for(const k in EN)s+=EN[k]+' '+(c1[k]+c2[k])+' &nbsp; ';
+ $('lc').innerHTML=s;
+ const sk=[...a.skipped,...b.skipped];
+ $('warn').hidden=!sk.length;if(sk.length)$('warn').textContent='یہ حروف گنے نہیں گئے: '+sk.join(' ');
+ $('out').hidden=false;
+}
+$('go').onclick=run;
+const NAMES='الله الرحمن الرحیم الملک القدوس السلام المؤمن المھیمن العزیز الجبار المتکبر الخالق الباری المصور الغفار القہار الوہاب الرزاق الفتاح العلیم القابض الباسط الخافض الرافع المعز المذل السمیع البصیر الحکم العدل اللطیف الخبیر الحلیم العظیم الغفور الشکور العلی الکبیر الحفیظ المقیت الحسیب الجلیل الکریم الرقیب المجیب الواسع الحکیم الودود المجید الباعث الشہید الحق الوکیل القوی المتین الولی الحمید المحصی المبدی المعید المحیی الممیت الحی القیوم الواجد الماجد الواحد الاحد الصمد القادر المقتدر المقدم المؤخر الاول الآخر'.split(' ');
+const nt=$('names');
+const bare=n=>n==='الله'?n:norm(n).replace(/^ال/,'');
+function draw(f){let h='<tr><th>#</th><th>اسم</th><th>بغیر ال (کتاب کی گنتی)</th><th>ال کے ساتھ</th></tr>';NAMES.forEach((n,i)=>{const a=val(bare(n)).t,w=val(n).t;if(!f||n.includes(f)||String(a)===f||String(w)===f)h+=`<tr><td>${i+1}</td><td>${n}</td><td>${a}</td><td>${w}</td></tr>`});nt.innerHTML=h}
+draw('');$('q').oninput=e=>draw(norm(e.target.value.trim()));
+// جانچ: کتاب میں صاف پڑھے گئے اعداد
+const BOOK={'الله':66,'الرحمن':298,'الرحیم':258,'الملک':90,'السلام':131,'الواحد':19,'الاحد':13};
+let ch='<tr><th>اسم</th><th>کتاب میں</th><th>یہاں</th><th></th></tr>';
+for(const k in BOOK){const v=val(bare(k)).t;ch+=`<tr><td>${k}</td><td>${BOOK[k]}</td><td>${v}</td><td class="${v===BOOK[k]?'ok':'bad'}">${v===BOOK[k]?'✔':'✘'}</td></tr>`}
+$('chk').innerHTML=ch;
+</script>
+</body>
+</html>
