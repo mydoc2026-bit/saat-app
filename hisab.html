@@ -310,16 +310,16 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <p class="note">یہ حصہ صرف چار ناموں کے ابجدی مجموعے، متعلقہ مطبوعہ صفحے اور کتابی عنوان کی شناخت دکھاتا ہے۔ یہ نقش، موکل، عزیمت یا کسی شخص پر اثراندازی کی ہدایات نہیں بناتا۔</p>
 <div class="row"><label>طالب کا نام <input id="auditTalib" value="احمد" autocomplete="off"></label><label>طالب کی والدہ کا نام <input id="auditTalibMother" value="فاطمہ" autocomplete="off"></label></div>
 <div class="row"><label>مطلوب کا نام <input id="auditMatloob" value="زینب" autocomplete="off"></label><label>مطلوب کی والدہ کا نام <input id="auditMatloobMother" value="عائشہ" autocomplete="off"></label></div>
-<div class="row"><label>کتابی موضوع منتخب کریں <select id="auditPurpose">
-<option value="29">حاضریِ مطلوب — عمل ۲۹، صفحات ۵۶–۵۸</option>
-<option value="27">طلسمِ اعدادِ متحابہ — عمل ۲۷، صفحہ ۵۲</option>
-<option value="25">لوحِ جذبِ محبت — عمل ۲۵، صفحات ۴۹–۵۰</option>
-<option value="23">لوحِ محبت — عمل ۲۳، صفحہ ۴۸</option>
-<option value="28">مخمسِ خالی القلب — عمل ۲۸، صفحات ۵۳–۵۵</option>
-<option value="26">لوحِ زوج الزوج — عمل ۲۶، صفحات ۵۱–۵۲</option>
-<option value="tas">تسخیرِ مطلوب — الگ عنوان کی تصدیق درکار</option>
-<option value="jalb">جلبِ قلب — صفحہ ۵۸ میں اصطلاح/مثال؛ مستقل عمل کی نسبت زیرِ تحقیق</option>
-</select></label></div>
+<div class="row"><button type="button" id="auditPurposeToggle" aria-expanded="false" aria-controls="auditPurposeList">کتاب میں موجود اعمال کی فہرست کھولیں ▼</button><span id="auditPurposeChosen" class="note">منتخب عمل: حاضریِ مطلوب — عمل ۲۹</span></div>
+<div id="auditPurposeList" class="res" hidden>
+<p class="note">فہرست میں اس وقت کتاب کے اشاریے میں شناخت شدہ اعمال ۲۲ تا ۲۹ شامل ہیں۔ مزید صفحات کی پڑتال کے ساتھ فہرست مکمل کی جائے گی۔</p>
+<div class="row"><button type="button" class="audit-purpose-option" data-value="22">عمل ۲۲ — عملِ زحل، صفحہ ۳۷</button><button type="button" class="audit-purpose-option" data-value="23">عمل ۲۳ — لوحِ محبت، صفحہ ۴۸</button></div>
+<div class="row"><button type="button" class="audit-purpose-option" data-value="24">عمل ۲۴ — لوحِ انموذج، صفحات ۴۸–۴۹</button><button type="button" class="audit-purpose-option" data-value="25">عمل ۲۵ — لوحِ جذبِ محبت، صفحات ۴۹–۵۰</button></div>
+<div class="row"><button type="button" class="audit-purpose-option" data-value="26">عمل ۲۶ — لوحِ زوج الزوج، صفحات ۵۱–۵۲</button><button type="button" class="audit-purpose-option" data-value="27">عمل ۲۷ — طلسمِ اعدادِ متحابہ، صفحہ ۵۲</button></div>
+<div class="row"><button type="button" class="audit-purpose-option" data-value="28">عمل ۲۸ — مخمسِ خالی القلب، صفحات ۵۳–۵۵</button><button type="button" class="audit-purpose-option" data-value="29">عمل ۲۹ — حاضریِ مطلوب، صفحات ۵۶–۵۸</button></div>
+<p class="note">“تسخیرِ مطلوب” اور “جلبِ قلب” کو الگ مستقل عمل کے بٹن کے طور پر شامل نہیں کیا گیا، کیونکہ موجودہ اشاریے میں ان کی الگ عمل/صفحہ شناخت ثابت نہیں۔</p>
+</div>
+<select id="auditPurpose" hidden><option value="22">عملِ زحل</option><option value="23">لوحِ محبت</option><option value="24">لوحِ انموذج</option><option value="25">لوحِ جذبِ محبت</option><option value="26">لوحِ زوج الزوج</option><option value="27">طلسمِ اعدادِ متحابہ</option><option value="28">مخمسِ خالی القلب</option><option value="29" selected>حاضریِ مطلوب</option></select>
 <div class="row"><button type="button" id="auditCalculate">فرضی حساب اور کتابی رپورٹ تیار کریں</button><button type="button" id="auditPrint">رپورٹ پرنٹ کریں</button><button type="button" id="auditWhatsApp">رپورٹ واٹس ایپ پر شیئر کریں</button></div>
 <div id="auditReport" class="res" aria-live="polite">فرضی نام درج کرکے رپورٹ تیار کریں۔</div><div id="heartTestResult" aria-live="polite"></div>
 </div>
@@ -1321,6 +1321,8 @@ window.__SQ={build:buildSq,show:showSq};
 (function(){
  var V={'ا':1,'آ':1,'أ':1,'إ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'ة':5,'و':6,'ؤ':6,'ز':7,'ح':8,'ط':9,'ی':10,'ئ':10,'ى':10,'ے':10,'ک':20,'گ':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
  var info={
+ '22':{title:'عملِ زحل',pages:'مطبوعہ صفحہ ۳۷',status:'اشاریے میں عنوان شناخت شدہ؛ مکمل عبارت اور حسابی قاعدے کی مزید پڑتال باقی ہے۔'},
+ '24':{title:'لوحِ انموذج',pages:'مطبوعہ صفحات ۴۸–۴۹؛ PDF اسکین ۹۸، ۱۰۰',status:'عنوان اور صفحاتی تسلسل شناخت شدہ؛ عددی جدول کی مکمل آزاد جانچ باقی ہے۔'},
  '29':{title:'حاضریِ مطلوب',pages:'مطبوعہ ۵۶–۵۸؛ PDF اسکین ۱۱۴، ۱۱۶، ۱۱۸',status:'عنوان اور صفحات کی شناخت تصدیق شدہ؛ صفحہ ۵۸ کی مثال میں جلبِ قلب کی اصطلاح بھی آتی ہے۔ تمام اعداد اور مربع کی آزاد جانچ باقی ہے۔'},
  '27':{title:'طلسمِ اعدادِ متحابہ',pages:'مطبوعہ ۵۲؛ PDF اسکین ۱۰۶',status:'عنوان اور صفحہ شناخت شدہ؛ عددی مثالوں کی آزاد جانچ باقی ہے۔'},
  '25':{title:'لوحِ جذبِ محبت',pages:'مطبوعہ ۴۹–۵۰؛ PDF اسکین ۱۰۰، ۱۰۲',status:'عنوان/صفحہ شناخت شدہ؛ عددی نقشوں کی خانہ وار تصدیق باقی ہے۔'},
@@ -1333,6 +1335,9 @@ window.__SQ={build:buildSq,show:showSq};
  function sum(s){var n=0,unknown=[];Array.from(s||'').forEach(function(ch){if(!ch.trim())return;if(V[ch])n+=V[ch];else unknown.push(ch)});return {n:n,unknown:unknown}}
  function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
  function reportText(){var id=document.getElementById('auditPurpose').value, d=info[id];var fields=[['طالب', 'auditTalib'],['والدہِ طالب','auditTalibMother'],['مطلوب','auditMatloob'],['والدہِ مطلوب','auditMatloobMother']];var lines=['جذب القلوب — فرضی حسابی و کتابی رپورٹ','منتخب موضوع: '+d.title,'حوالہ: '+d.pages,'تحقیقی کیفیت: '+d.status];fields.forEach(function(f){var name=document.getElementById(f[1]).value.trim(),s=sum(name);lines.push(f[0]+': '+name+' — ابجدی مجموعہ '+s.n+(s.unknown.length?'؛ غیر شناخت شدہ حروف: '+s.unknown.join('، '):''))});lines.push('نوٹ: یہ صرف ابجدی جمع اور کتابی حوالہ ہے؛ کسی نقش، عزیمت، موکل یا اثراندازی کا نسخہ نہیں۔ ابجدی مجموعہ کتابی تاثیر یا ۱۰۰ فیصد نتیجے کا ثبوت نہیں۔');return lines}
+ var purposeSelect=document.getElementById('auditPurpose'), purposeList=document.getElementById('auditPurposeList'), purposeToggle=document.getElementById('auditPurposeToggle'), purposeChosen=document.getElementById('auditPurposeChosen');
+ purposeToggle.addEventListener('click',function(){var open=purposeList.hidden;purposeList.hidden=!open;purposeToggle.setAttribute('aria-expanded',String(open));});
+ document.querySelectorAll('.audit-purpose-option').forEach(function(btn){btn.addEventListener('click',function(){purposeSelect.value=btn.getAttribute('data-value');purposeChosen.textContent='منتخب عمل: '+btn.textContent;purposeList.hidden=true;purposeToggle.setAttribute('aria-expanded','false');});});
  document.getElementById('auditCalculate').addEventListener('click',function(){var id=document.getElementById('auditPurpose').value,d=info[id],lines=reportText(),html='<h4>'+esc(d.title)+'</h4><p><b>حوالہ:</b> '+esc(d.pages)+'</p><p><b>تحقیقی کیفیت:</b> '+esc(d.status)+'</p><table><thead><tr><th>اندراج</th><th>نام</th><th>ابجدی مجموعہ</th></tr></thead><tbody>';[['طالب','auditTalib'],['والدہِ طالب','auditTalibMother'],['مطلوب','auditMatloob'],['والدہِ مطلوب','auditMatloobMother']].forEach(function(f){var n=document.getElementById(f[1]).value.trim(),s=sum(n);html+='<tr><td>'+esc(f[0])+'</td><td>'+esc(n||'—')+'</td><td>'+s.n+(s.unknown.length?'؛ نامعلوم حروف: '+esc(s.unknown.join('، ')):'')+'</td></tr>'});html+='</tbody></table><p class="note">یہ چار الگ ابجدی مجموعے ہیں۔ کتاب میں کسی مخصوص فارمولے کے طور پر ان چاروں کو جمع/تفریق کرنے کی تصدیق نہیں کی گئی، اس لیے کوئی اخذ کردہ عمل یا میزان نہیں بنایا گیا۔</p><p class="note">صرف حسابی مطالعہ؛ کسی دوسرے شخص کی مرضی یا جذبات پر اثراندازی کی ہدایات شامل نہیں۔</p>';document.getElementById('auditReport').innerHTML=html;document.getElementById('auditReport').dataset.share=lines.join('\n')});
  document.getElementById('auditPrint').addEventListener('click',function(){window.print()});
  document.getElementById('auditWhatsApp').addEventListener('click',function(){var t=document.getElementById('auditReport').dataset.share||reportText().join('\n');window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
