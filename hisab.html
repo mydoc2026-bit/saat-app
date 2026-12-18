@@ -245,6 +245,31 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 </details>
 <p class="note">کتاب کے اعمال کا حساب اور صفحہ حوالہ اوپر دستیاب ہیں۔ یہ حساب کسی عمل کی تاثیر یا کسی دوسرے شخص کے جذبات پر اثر کی ضمانت نہیں۔ عزیمت کی عربی عبارت کتاب کے اصل صفحے سے ہی پڑھیں۔</p>
 </section>
+<section class="card" id="heartBookCalc">
+<h2>تسخیرِ قلب، جلبِ قلب اور حاضریِ مطلوب — خودکار عددی مطالعہ</h2>
+<p class="note">کتاب کے متعلقہ ابواب کے لیے ناموں کے ابجدی اعداد خودکار نکالیں۔ یہ حسابی مطالعہ ہے؛ کسی دوسرے شخص کے جذبات، مرضی یا حاضری پر اثر ڈالنے کا ثابت شدہ طریقہ نہیں۔</p>
+<div class="row"><select id="heartTopic"><option value="tas">تسخیرِ قلب — کتابی عنوان کی تحقیق</option><option value="jalb">جلبِ قلب — کتابی عنوان کی تحقیق</option><option value="haz">حاضریِ مطلوب — عمل نمبر ۲۹، صفحات ۵۶–۵۷</option></select></div>
+<div class="row"><input id="heartNameA" placeholder="طالب کا نام لکھیں"><input id="heartNameB" placeholder="مطلوب کا نام لکھیں"></div>
+<button type="button" id="heartCalcBtn">ابجدی حساب نکالیں</button>
+<div id="heartCalcOut" class="res" hidden></div>
+<p class="note">حوالہ جاتی اشاریہ: فصل ۵، صفحہ ۳۳؛ لوحِ محبت، ص۴۸؛ لوحِ انموذج، ص۴۸–۴۹؛ مخمسِ خالی القلب، ص۵۳؛ حاضریِ مطلوب، ص۵۶–۵۷۔ ہر عمل کے مخصوص نقش یا عددی قاعدے کو اسی وقت شامل کیا جائے گا جب اصل صفحے سے تمام اعداد صاف طور پر پڑھ کر تصدیق ہو جائے۔</p>
+</section>
+<script>
+(function(){
+ var V={'ا':1,'آ':1,'أ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ے':10,'ک':20,'گ':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+ function calc(t){var parts=Array.from(t).map(function(c){return [c,V[c]||0]});return {parts:parts,total:parts.reduce(function(a,x){return a+x[1]},0)}}
+ function render(){
+  var a=document.getElementById('heartNameA').value.trim(),b=document.getElementById('heartNameB').value.trim(),out=document.getElementById('heartCalcOut');
+  out.hidden=false;
+  if(!a||!b){out.textContent='براہِ کرم دونوں نام درج کریں۔';return}
+  var x=calc(a),y=calc(b),topic=document.getElementById('heartTopic'),label=topic.options[topic.selectedIndex].text;
+  function detail(n,r){return '<p><b>'+n+'</b> — '+r.parts.filter(function(p){return p[1]!==0}).map(function(p){return p[0]+'='+p[1]}).join('، ')+'<br>مجموعہ: <b class="num">'+r.total+'</b></p>'}
+  out.innerHTML='<p><b>'+label+'</b></p>'+detail('طالب: '+a,x)+detail('مطلوب: '+b,y)+'<hr><p>دونوں ناموں کا مجموعہ: <b class="num">'+(x.total+y.total)+'</b></p><p class="note">یہ صرف درج شدہ حروف کے ابجدی اعداد اور ان کا جمع ہے۔ املائی صورت، اضافی القاب اور ہمزہ/ی کی مختلف شکلیں نتیجہ بدل سکتی ہیں۔ کتاب کے کسی مخصوص عمل کا نقش یا طریقہ اس مجموعے سے خود بخود اخذ نہیں کیا گیا۔</p>';
+ }
+ document.getElementById('heartCalcBtn').addEventListener('click',render);
+ ['heartNameA','heartNameB'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')render()})});
+})();
+</script>
 <section class="card" id="haajat">
 <h2>۱۳۔ اپنی حاجت کا عمل — اسمائے حسنیٰ سے (رموزُ الجعفر، باب ۲، نمبر ۱۰ اور ۱۱)</h2>
 <p class="note">کتاب نے یہ طریقہ حاجت مند کے اپنے لیے لکھا ہے: اپنا نام اور ایک اسمِ الٰہی۔ کسی دوسرے کا نام اس میں نہیں آتا، اس لیے یہاں صرف اپنا نام لکھیں۔</p>
