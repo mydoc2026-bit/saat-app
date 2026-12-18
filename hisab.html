@@ -56,9 +56,9 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <p class="note">مستند معلوم جوڑے: 220/284، 1184/1210، 2620/2924، 5020/5564، 6232/6368، 10744/10856، 12285/14595، 17296/18416۔</p>
 </section>
 <section class="card">
-<h2>۳۔ کتاب کے تین "مراتب" کی جانچ</h2>
-<table id="t3"><thead><tr><th>مرتبہ</th><th>زائد</th><th>ناقص</th><th>نتیجہ</th></tr></thead><tbody></tbody></table>
-<p class="note">کتاب میں دوسرا مرتبہ غلط چھپا تھا، اس لیے یہاں اس کی جگہ درست جوڑے دیے ہیں: 1184/1210 (220/284 کے بعد سب سے چھوٹا) اور اس کے بعد 2620/2924۔ سوم مرتبہ 17296/18416 ٹھیک ہے۔</p>
+<h2>۳۔ متحابہ جوڑوں کی حسابی تصدیق</h2>
+<table id="t3"><thead><tr><th>جوڑا</th><th>زائد کا اجزاء کا مجموعہ</th><th>ناقص کا اجزاء کا مجموعہ</th><th>حسابی نتیجہ</th></tr></thead><tbody></tbody></table>
+<p class="note">یہاں ہر جوڑے کے لیے دونوں سمتوں میں اپنے سوا تمام صحیح مقسوم علیہ کا مجموعہ دکھایا جاتا ہے۔ دونوں مجموعے دوسرے عدد کے برابر ہوں تو جوڑا ریاضیاتی طور پر متحابہ ہے۔ یہ جدول حسابی تصدیق ہے؛ کتاب میں درج "مراتب" کی ترتیب یا مطبوعہ دعوے کی توثیق نہیں۔</p>
 </section>
 <section class="card">
 <h2>۴۔ ثابت بن قرہ کا کلیہ</h2>
@@ -310,12 +310,12 @@ $('b2').onclick=function(){
  var ok=(sa===b&&sb===a&&a!==b);
  r.innerHTML=fmt(a)+' کے اجزا کا مجموعہ: '+fmt(sa)+'<br>'+fmt(b)+' کے اجزا کا مجموعہ: '+fmt(sb)+'<br>'+(ok?'<span class="ok">✔ یہ جوڑا متحابہ ہے</span>':'<span class="bad">✘ یہ جوڑا متحابہ نہیں</span>');
 };
-var rows=[['اول',220,284],['دوم (درست)',1184,1210],['تیسرا اصل جوڑا (شاید مصنف کا مراد)',2620,2924],['سوم',17296,18416]];
+var rows=[[220,284],[1184,1210],[2620,2924],[17296,18416]];
 var tb=document.querySelector('#t3 tbody');
 rows.forEach(function(x){
- var ok=aliq(x[1])===x[2]&&aliq(x[2])===x[1];
+ var sa=aliq(x[0]),sb=aliq(x[1]),ok=sa===x[1]&&sb===x[0];
  var tr=document.createElement('tr');
- tr.innerHTML='<td>'+x[0]+'</td><td>'+fmt(x[1])+'</td><td>'+fmt(x[2])+'</td><td>'+(ok?'<span class="ok">✔</span>':'<span class="bad">✘</span>')+'</td>';
+ tr.innerHTML='<td>'+fmt(x[0])+' / '+fmt(x[1])+'</td><td>'+fmt(sa)+'</td><td>'+fmt(sb)+'</td><td>'+(ok?'<span class="ok">✔ متحابہ</span>':'<span class="bad">✘ غیر متحابہ</span>')+'</td>';
  tb.appendChild(tr);
 });
 $('b4').onclick=function(){
