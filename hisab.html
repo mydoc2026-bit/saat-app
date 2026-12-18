@@ -1494,7 +1494,7 @@ window.__SQ={build:buildSq,show:showSq};
  document.querySelectorAll('.quick-purpose-option').forEach(function(option){
   option.addEventListener('click',function(){
    var value=document.getElementById('purposeTop').value;
-   var match=value.match(/عمل\\s*([0-9۰-۹]+)/);
+   var match=value.match(/عمل\s*([0-9۰-۹]+)/);
    if(match){
     var map={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
     var id=Array.from(match[1]).map(function(ch){return map[ch]||ch}).join('');
