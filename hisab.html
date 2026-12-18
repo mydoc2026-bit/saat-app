@@ -1383,7 +1383,7 @@ window.__SQ={build:buildSq,show:showSq};
   out.appendChild(node('p','اس پرنٹ رپورٹ میں صرف کتابی حوالہ، ابجدی حساب اور تحقیقی حیثیت شامل ہے۔ یہ کسی عمل کی تاثیر، کسی موکل کی حاضری، یا کسی شخص کے جذبات و فیصلے پر اثر کا ثبوت نہیں۔'));
   var printBtn=node('button','صرف اس رپورٹ کو پرنٹ کریں');printBtn.type='button';printBtn.id='quickReportPrint';out.appendChild(printBtn);
   printBtn.addEventListener('click',function(){document.body.classList.add('quick-report-print');window.print();setTimeout(function(){document.body.classList.remove('quick-report-print')},1200)});
-  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(!btn.dataset.autoRun)out.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
 })();
 </script>
@@ -1477,7 +1477,7 @@ window.__SQ={build:buildSq,show:showSq};
    if(auditBtn && pairs.every(function(ids){return !!document.getElementById(ids[0]).value.trim()}))auditBtn.click();
    if(allReady){
     var reportBtn=document.getElementById('quickReportBtn');
-    if(reportBtn)reportBtn.click();
+    if(reportBtn){reportBtn.dataset.autoRun='1';reportBtn.click();delete reportBtn.dataset.autoRun;}
     if(status)status.textContent='خودکار نظام فعال ہے: چاروں نام تینوں متعلقہ حصوں میں ہم آہنگ، اور منتخب عمل کی تحقیقی رپورٹ تازہ کر دی گئی ہے۔';
    }else if(status){
     status.textContent='خودکار ہم آہنگی فعال ہے۔ رپورٹ خود بننے کے لیے چاروں نام اور کتابی مقصد مکمل کریں۔';
