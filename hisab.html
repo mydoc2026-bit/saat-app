@@ -271,7 +271,32 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <tr><td>۲۹ — حاضریِ مطلوب</td><td>۵۶–۵۸</td><td>صرف ابجدی مجموعہ بطور مطالعہ</td><td>صفحہ ۵۶–۵۸ میں ناموں کے اعداد اور مربع کی مثال؛ عملی ترتیب/عزیمت کو خودکار نہیں بنایا جائے گا</td></tr>
 </tbody></table>
 <p class="note">اس جدول میں "اضافی جانچ" کا مطلب ہے کہ کتابی قاعدہ ابھی مکمل طور پر پروگرام میں منتقل اور تصدیق نہیں ہوا۔ کوئی عددی خانہ یا فارمولا اندازے سے نہیں بھرا جائے گا۔</p>
+<hr>
+<div id="heartSandbox" class="res">
+<h3>فرضی آزمائشی موڈ — خودکار جانچ</h3>
+<p class="note"><b>صرف سافٹ ویئر ٹیسٹ:</b> نیچے فرضی نام استعمال کریں۔ یہ ماڈیول ابجدی جمع، صفحہ حوالہ، input validation اور نتیجے کی رپورٹ جانچتا ہے۔ حقیقی نقش، عزیمت یا کسی دوسرے شخص کی مرضی/جذبات پر اثرانداز ہونے والا عملی مواد تیار نہیں کرتا۔</p>
+<div class="row"><label>آزمائشی عمل <select id="heartTestAct"><option value="23">عمل ۲۳ — لوحِ محبت (ص۴۸)</option><option value="24">عمل ۲۴ — لوحِ انموذج (ص۴۸–۴۹)</option><option value="25">عمل ۲۵ — لوحِ جذبِ محبت (ص۴۹–۵۰)</option><option value="26">عمل ۲۶ — لوحِ زوج الزوج (ص۵۱)</option><option value="27">عمل ۲۷ — طلسمِ اعدادِ متحابہ (ص۵۲)</option><option value="28">عمل ۲۸ — مخمسِ خالی القلب (ص۵۳–۵۵)</option><option value="29">عمل ۲۹ — حاضریِ مطلوب (ص۵۶–۵۸)</option></select></label></div>
+<div class="row"><input id="heartTestA" value="احمد" placeholder="فرضی پہلا نام"><input id="heartTestB" value="زینب" placeholder="فرضی دوسرا نام"></div>
+<div class="row"><button type="button" id="heartTestRun">فرضی جانچ چلائیں</button><button type="button" id="heartTestReset">نمونہ نام بحال کریں</button></div>
+<div id="heartTestResult" aria-live="polite"></div>
+</div>
 </section>
+<script>
+(function(){
+ var values={'ا':1,'آ':1,'أ':1,'إ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'ة':5,'و':6,'ؤ':6,'ز':7,'ح':8,'ط':9,'ی':10,'ئ':10,'ى':10,'ے':10,'ک':20,'گ':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+ var pages={'23':'۴۸','24':'۴۸–۴۹','25':'۴۹–۵۰','26':'۵۱','27':'۵۲','28':'۵۳–۵۵','29':'۵۶–۵۸'};
+ function sumName(s){var total=0,rows=[],unknown=[];Array.from(s).forEach(function(ch){if(!ch.trim())return;var n=values[ch];if(n){total+=n;rows.push(ch+'='+n)}else{unknown.push(ch)}});return {total:total,rows:rows,unknown:unknown}}
+ function safe(s){return String(s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+ var act=document.getElementById('heartTestAct'),a=document.getElementById('heartTestA'),b=document.getElementById('heartTestB'),out=document.getElementById('heartTestResult');
+ function run(){var id=act.value,x=sumName(a.value.trim()),y=sumName(b.value.trim());if(!a.value.trim()||!b.value.trim()){out.innerHTML='<p>دونوں فرضی نام درج کریں۔</p>';return}
+ var bad=x.unknown.concat(y.unknown);var h='<h4>آزمائشی نتیجہ</h4><p><b>منتخب عمل:</b> '+safe(act.options[act.selectedIndex].text)+'</p><p><b>ماخذ:</b> جذب القلوب، مطبوعہ صفحہ '+pages[id]+'</p><table><thead><tr><th>فرضی نام</th><th>حرف بہ حرف ابجد</th><th>مجموعہ</th></tr></thead><tbody><tr><td>'+safe(a.value.trim())+'</td><td>'+safe(x.rows.join('، ')||'—')+'</td><td>'+x.total+'</td></tr><tr><td>'+safe(b.value.trim())+'</td><td>'+safe(y.rows.join('، ')||'—')+'</td><td>'+y.total+'</td></tr></tbody></table><p><b>دونوں مجموعوں کا مجموعہ:</b> '+(x.total+y.total)+'　 <b>فرق:</b> '+Math.abs(x.total-y.total)+'</p>';
+ h+='<h4>خودکار جانچ کی رپورٹ</h4><ul><li>دو فرضی نام وصول ہوئے: کامیاب</li><li>ابجدی جمع اور مجموعی حساب: '+(bad.length?'جزوی — نامعلوم حروف کی جانچ درکار':'کامیاب')+'</li><li>کتابی صفحہ حوالہ: '+pages[id]+'</li><li>نقش/عزیمت کی قابلِ استعمال تیاری: آزمائشی موڈ میں شامل نہیں</li><li>کسی شخص پر اثر یا نتیجے کی تصدیق: اس حساب سے ممکن نہیں</li></ul>';
+ if(bad.length)h+='<p class="note">غیر شناخت شدہ حروف: '+safe(Array.from(new Set(bad)).join('، '))+'۔ املا/ابجدی جدول کی تصدیق کریں۔</p>';
+ h+='<p class="note">یہ فرضی ڈیٹا اور حسابی سافٹ ویئر ٹیسٹ ہے؛ کتابی عمل کی تاثیر یا کسی دوسرے شخص کی مرضی/جذبات پر اثر کا ثبوت نہیں۔</p>';out.innerHTML=h}
+ document.getElementById('heartTestRun').addEventListener('click',run);
+ document.getElementById('heartTestReset').addEventListener('click',function(){a.value='احمد';b.value='زینب';act.value='23';out.innerHTML='';});
+})();
+</script>
 <script>
 (function(){
  var V={'ا':1,'آ':1,'أ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ے':10,'ک':20,'گ':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
