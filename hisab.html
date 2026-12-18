@@ -93,6 +93,7 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <p class="note">طالب، مطلوب اور مقصد درج کرکے ایک ہی تحقیقی رپورٹ تیار کریں۔ رپورٹ میں ابجدی حساب، کتابی اشاریہ اور صفحات شامل ہوں گے؛ غیر مصدقہ طریقہ یا کسی دوسرے شخص کی مرضی پر اثراندازی کی ہدایات خودکار نہیں بنیں گی۔</p>
 <button type="button" id="quickReportBtn">ایک مکمل تحقیقی رپورٹ بنائیں</button>
 <div id="quickReportOut" class="res" hidden aria-live="polite"></div>
+<p id="quickAutoStatus" class="note" aria-live="polite">خودکار ہم آہنگی: فعال ہونے کی تیاری۔ چاروں نام اور مقصد منتخب ہوتے ہی رپورٹ خود تازہ ہوگی۔</p>
 </section>
 <main>
 <section class="card">
@@ -1432,5 +1433,80 @@ window.__SQ={build:buildSq,show:showSq};
  document.getElementById('auditWhatsApp').addEventListener('click',function(){var t=document.getElementById('auditReport').dataset.share||reportText().join('\n');window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
 })();
 </script>
+
+<script>
+/* Unified name-entry automation: quick form is the master; existing calculators remain intact. */
+(function(){
+ var pairs=[
+  ['quickTalibName','heartTalibName','auditTalib'],
+  ['quickTalibMother','heartTalibMother','auditTalibMother'],
+  ['quickMatloobName','heartMatloobName','auditMatloob'],
+  ['quickMatloobMother','heartMatloobMother','auditMatloobMother']
+ ];
+ var busy=false, timer=null;
+ var status=document.getElementById('quickAutoStatus');
+ function syncAndRefresh(source){
+  if(busy)return;
+  busy=true;
+  var allReady=true;
+  pairs.forEach(function(ids){
+   var master=document.getElementById(ids[0]);
+   if(!master)return;
+   var value=master.value;
+   ids.slice(1).forEach(function(id){
+    var target=document.getElementById(id);
+    if(target && target.value!==value){
+     target.value=value;
+     target.dispatchEvent(new Event('input',{bubbles:true}));
+     target.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+   });
+   if(!value.trim())allReady=false;
+  });
+  var purpose=document.getElementById('purposeTop');
+  if(!purpose || !purpose.value.trim())allReady=false;
+  busy=false;
+  if(timer)clearTimeout(timer);
+  timer=setTimeout(function(){
+   var heartNames=pairs.every(function(ids){return !!document.getElementById(ids[0]).value.trim()});
+   if(heartNames){
+    var heartOut=document.getElementById('heartCalcOut');
+    if(heartOut)heartOut.hidden=false;
+   }
+   var auditBtn=document.getElementById('auditCalculate');
+   if(auditBtn && pairs.every(function(ids){return !!document.getElementById(ids[0]).value.trim()}))auditBtn.click();
+   if(allReady){
+    var reportBtn=document.getElementById('quickReportBtn');
+    if(reportBtn)reportBtn.click();
+    if(status)status.textContent='خودکار نظام فعال ہے: چاروں نام تینوں متعلقہ حصوں میں ہم آہنگ، اور منتخب عمل کی تحقیقی رپورٹ تازہ کر دی گئی ہے۔';
+   }else if(status){
+    status.textContent='خودکار ہم آہنگی فعال ہے۔ رپورٹ خود بننے کے لیے چاروں نام اور کتابی مقصد مکمل کریں۔';
+   }
+  },180);
+ }
+ pairs.forEach(function(ids){
+  var master=document.getElementById(ids[0]);
+  if(master){
+   master.addEventListener('input',function(){syncAndRefresh(master)});
+   master.addEventListener('change',function(){syncAndRefresh(master)});
+  }
+ });
+ document.querySelectorAll('.quick-purpose-option').forEach(function(option){
+  option.addEventListener('click',function(){
+   var value=document.getElementById('purposeTop').value;
+   var match=value.match(/عمل\\s*([0-9۰-۹]+)/);
+   if(match){
+    var map={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+    var id=Array.from(match[1]).map(function(ch){return map[ch]||ch}).join('');
+    var audit=document.getElementById('auditPurpose');
+    if(audit && audit.querySelector('option[value="'+id+'"]'))audit.value=id;
+   }
+   syncAndRefresh();
+  });
+ });
+ if(status)status.textContent='خودکار ہم آہنگی فعال ہے۔ نام درج کریں؛ متعلقہ تحقیقی حصے خود تازہ ہوں گے۔';
+})();
+</script>
+
 </body>
 </html>
