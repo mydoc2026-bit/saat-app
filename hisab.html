@@ -29,7 +29,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq U
 .quick-name-field input{display:block;width:100%;box-sizing:border-box;margin-top:5px}
 @media(max-width:520px){#quickNameFields{grid-template-columns:1fr}}
 </style>
-<style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style><style>.swb{background:#faf6ec}.swb a{background:#fff;color:#2a2418;border-color:#d9cdb0}.swb a.on{background:#8a5a16;color:#fff}</style><style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style></head>
+<style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style><style>.swb{background:#faf6ec}.swb a{background:#fff;color:#2a2418;border-color:#d9cdb0}.swb a.on{background:#8a5a16;color:#fff}</style><style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style>
+<style>
+@media print{
+ body.quick-report-print *{visibility:hidden!important}
+ body.quick-report-print #quickReportOut,
+ body.quick-report-print #quickReportOut *{visibility:visible!important}
+ body.quick-report-print #quickReportOut{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:12mm!important;background:#fff!important;color:#000!important;box-shadow:none!important;border:0!important}
+ body.quick-report-print #quickReportPrint{display:none!important}
+ body.quick-report-print #quickReportOut table{width:100%;border-collapse:collapse}
+ body.quick-report-print #quickReportOut th,body.quick-report-print #quickReportOut td{border:1px solid #777;padding:5px;text-align:right}
+}
+</style>
+</head>
 <body><div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html" class="on">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="aamaal.html">📜 اعمال</a><a href="ramooz.html">🔮 رموز</a></div>
 <style>
 #quickFields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1336,20 +1348,40 @@ window.__SQ={build:buildSq,show:showSq};
   var p=document.getElementById('purposeTop').value.trim();
   var out=document.getElementById('quickReportOut');out.replaceChildren();out.hidden=false;
   if(!a||!am||!b||!bm||!p){out.textContent='براہِ کرم طالب، طالب کی والدہ، مطلوب اور مطلوب کی والدہ کے نام درج کرکے کتابی مقصد منتخب کریں۔';return}
-  out.appendChild(node('h3','تحقیقی رپورٹ'));
-  out.appendChild(node('p','مقصد: '+p));
-  out.appendChild(node('p','طالب: '+a+' — ابجد: '+ab(a)+' | والدہِ طالب: '+am+' — ابجد: '+ab(am)));
-  out.appendChild(node('p','مطلوب: '+b+' — ابجد: '+ab(b)+' | والدہِ مطلوب: '+bm+' — ابجد: '+ab(bm)));
-  out.appendChild(node('p','چاروں ناموں کے ابجدی مجموعے الگ الگ دکھائے گئے ہیں؛ کتاب میں ان چاروں کو ملانے والا کوئی مخصوص فارمولا ابھی ثابت نہیں کیا گیا۔'));
-  out.appendChild(node('h4','کتاب جذب القلوب — متعلقہ اشاریہ'));
-  out.appendChild(node('p','فصل ۵ میں درج اعمال ۲۲ تا ۲۹ بطور مکمل متعلقہ اشاریہ نیچے دیے جا رہے ہیں۔ مقصد رپورٹ میں محفوظ ہے، مگر ہر عمل کی مخصوص مقصد سے مطابقت کی خودکار درجہ بندی ابھی مکمل نہیں؛ اسے اصل صفحات سے الگ جانچنا ہوگا۔ یہ فہرست اثر یا عمل کی ضمانت نہیں۔'));
-  var table=document.querySelector('#heartBookCalc table');
-  if(table){var copy=table.cloneNode(true);copy.removeAttribute('id');out.appendChild(copy)}
-  else out.appendChild(node('p','اشاریہ اس وقت دستیاب نہیں۔'));
-  var ledger=document.querySelector('#researchLedger table');
-  if(ledger){out.appendChild(node('h4','موکل، عزیمت اور شرائط — تحقیقی حیثیت'));var lc=ledger.cloneNode(true);lc.removeAttribute('id');out.appendChild(lc)}
-  out.appendChild(node('p','حسابی اصول: حروف کے روایتی ابجدی اعداد جمع کیے گئے ہیں۔ املائی اختلاف، اضافی حروف اور کتاب کے مخصوص قواعد الگ تصدیق طلب ہیں۔'));
-  out.appendChild(node('p','اس رپورٹ میں اصل عزیمت، موکل طلب کرنے کے طریقے، مخصوص شخص کے لیے نقش یا کسی کی مرضی/جذبات بدلنے کی عملی ہدایات شامل نہیں ہیں۔ کتابی دعووں کو تاریخی متن سمجھیں، ثابت شدہ اثر نہیں۔'));
+  var actMap={
+   '22':{title:'عملِ زحل',pages:'مطبوعہ ص ۳۷',status:'عنوان شناخت شدہ؛ مکمل عبارت اور عددی قاعدے کی تصدیق باقی۔'},
+   '23':{title:'لوحِ محبت',pages:'مطبوعہ ص ۴۸؛ PDF اسکین ۹۸',status:'عنوان/صفحہ شناخت شدہ؛ نقش کی خانہ وار آزاد جانچ باقی۔'},
+   '24':{title:'لوحِ انموذج',pages:'مطبوعہ ص ۴۸–۴۹؛ PDF اسکین ۹۸، ۱۰۰',status:'عنوان اور صفحاتی تسلسل شناخت شدہ؛ عددی جدول کی آزاد جانچ باقی۔'},
+   '25':{title:'لوحِ جذبِ محبت',pages:'مطبوعہ ص ۴۹–۵۰؛ PDF اسکین ۱۰۰، ۱۰۲',status:'عنوان/صفحہ شناخت شدہ؛ نقشوں کی خانہ وار تصدیق باقی۔'},
+   '26':{title:'لوحِ زوج الزوج',pages:'مطبوعہ ص ۵۱–۵۲؛ PDF اسکین ۱۰۴، ۱۰۶',status:'عنوان/صفحاتی تسلسل شناخت شدہ؛ جدول کی خانہ وار جانچ باقی۔'},
+   '27':{title:'طلسمِ اعدادِ متحابہ',pages:'مطبوعہ ص ۵۲؛ PDF اسکین ۱۰۶',status:'عنوان شناخت شدہ؛ عددی مثالوں کی آزاد جانچ باقی۔'},
+   '28':{title:'مخمسِ خالی القلب',pages:'مطبوعہ ص ۵۳–۵۵؛ PDF اسکین ۱۰۸، ۱۱۰، ۱۱۲',status:'عنوان/صفحات شناخت شدہ؛ جدولوں کی مکمل نقل و جانچ باقی۔'},
+   '29':{title:'حاضریِ مطلوب',pages:'مطبوعہ ص ۵۶–۵۸؛ PDF اسکین ۱۱۴، ۱۱۶، ۱۱۸',status:'عنوان/صفحات شناخت شدہ؛ صفحہ ۵۸ کی مثال اور مربع کی حسابی پڑتال جاری۔'}
+  };
+  var match=p.match(/عمل\\s*([۲۳۴۵۶۷۸۹0-9]+)/),digits=match?match[1]:'';
+  var urMap={'۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','۰':'0'};
+  digits=Array.from(digits).map(function(ch){return urMap[ch]||ch}).join('');
+  var act=actMap[digits]||{title:p,pages:'اشاریہ میں درج حوالہ',status:'اس انتخاب کی الگ صفحہ وار تصدیق درکار ہے۔'};
+  function breakdown(label,value){
+   var row=node('tr');row.appendChild(node('td',label));row.appendChild(node('td',value));
+   row.appendChild(node('td',Array.from(value).map(function(ch){return ch+': '+(V[ch]||0)}).join('، ')));
+   return row;
+  }
+  out.appendChild(node('h2','کتاب جذب القلوب — منتخب عمل کی تحقیقی پرنٹ رپورٹ'));
+  out.appendChild(node('p','منتخب عنوان: '+act.title+' ('+p+')'));
+  out.appendChild(node('p','کتابی حوالہ: '+act.pages));
+  out.appendChild(node('p','ماخذی حیثیت: '+act.status));
+  out.appendChild(node('h3','درج کردہ نام اور ابجدی تفصیل'));
+  var nt=node('table');var nh=node('tr');['شخص/خانہ','نام','حرف بہ حرف ابجد'].forEach(function(x){nh.appendChild(node('th',x))});nt.appendChild(nh);
+  nt.appendChild(breakdown('طالب',a));nt.appendChild(breakdown('والدہِ طالب',am));nt.appendChild(breakdown('مطلوب',b));nt.appendChild(breakdown('والدہِ مطلوب',bm));out.appendChild(nt);
+  out.appendChild(node('h3','چار الگ ابجدی مجموعے'));
+  out.appendChild(node('p','طالب: '+ab(a)+'؛ والدہِ طالب: '+ab(am)+'؛ مطلوب: '+ab(b)+'؛ والدہِ مطلوب: '+ab(bm)));
+  out.appendChild(node('p','چاروں مجموعوں کو ملانے والا مخصوص فارمولا اصل کتاب سے ثابت نہیں؛ اس لیے کوئی مشترک میزان فرض نہیں کی گئی۔'));
+  out.appendChild(node('h3','متن، نقش، عزیمت اور موکل سے متعلق جانچ'));
+  out.appendChild(node('p','کتاب میں مذکور نقش، عبارت، موکل کے نام اور شرائط کے لیے اصل صفحہ اور املا کی تصدیق الگ درکار ہے۔ غیر واضح یا غیر مصدقہ چیز کو خالی/غیر مصدقہ ہی رکھا جائے گا؛ اندازے سے نام، عبارت یا اعداد نہیں بھرے جائیں گے۔'));
+  out.appendChild(node('p','اس پرنٹ رپورٹ میں صرف کتابی حوالہ، ابجدی حساب اور تحقیقی حیثیت شامل ہے۔ یہ کسی عمل کی تاثیر، کسی موکل کی حاضری، یا کسی شخص کے جذبات و فیصلے پر اثر کا ثبوت نہیں۔'));
+  var printBtn=node('button','صرف اس رپورٹ کو پرنٹ کریں');printBtn.type='button';printBtn.id='quickReportPrint';out.appendChild(printBtn);
+  printBtn.addEventListener('click',function(){document.body.classList.add('quick-report-print');window.print();setTimeout(function(){document.body.classList.remove('quick-report-print')},1200)});
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
 })();
