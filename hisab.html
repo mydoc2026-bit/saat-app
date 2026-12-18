@@ -23,9 +23,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq U
 .toolFold>.card{border:0;border-radius:0;margin:0;box-shadow:none}
 
 
-#quickNameFields{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0}
+#quickNameFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0}
+.quick-person-fields{display:flex;flex-direction:column;gap:10px;min-width:0}
 .quick-name-field{display:block;font-weight:600;text-align:right}
 .quick-name-field input{display:block;width:100%;box-sizing:border-box;margin-top:5px}
+@media(max-width:520px){#quickNameFields{grid-template-columns:1fr}}
 </style>
 <style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style><style>.swb{background:#faf6ec}.swb a{background:#fff;color:#2a2418;border-color:#d9cdb0}.swb a.on{background:#8a5a16;color:#fff}</style><style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style></head>
 <body><div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html" class="on">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="aamaal.html">📜 اعمال</a><a href="ramooz.html">🔮 رموز</a></div>
@@ -55,10 +57,14 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <h2>اپنا نام اور مقصد</h2>
 <div id="quickFields">
 <div id="quickNameFields" class="quick-name-fields">
-<label class="quick-name-field" for="quickTalibName">۱۔ طالب کا نام<input id="quickTalibName" placeholder="طالب کا نام درج کریں" autocomplete="off"></label>
-<label class="quick-name-field" for="quickTalibMother">۲۔ طالب کی والدہ کا نام<input id="quickTalibMother" placeholder="طالب کی والدہ کا نام درج کریں" autocomplete="off"></label>
-<label class="quick-name-field" for="quickMatloobName">۳۔ مطلوب کا نام<input id="quickMatloobName" placeholder="مطلوب کا نام درج کریں" autocomplete="off"></label>
-<label class="quick-name-field" for="quickMatloobMother">۴۔ مطلوب کی والدہ کا نام<input id="quickMatloobMother" placeholder="مطلوب کی والدہ کا نام درج کریں" autocomplete="off"></label>
+<div class="quick-person-fields" id="quickTalibFields">
+<label class="quick-name-field" for="quickTalibName">طالب کا نام<input id="quickTalibName" placeholder="طالب کا نام درج کریں" autocomplete="off"></label>
+<label class="quick-name-field" for="quickTalibMother">طالب کی والدہ کا نام<input id="quickTalibMother" placeholder="طالب کی والدہ کا نام درج کریں" autocomplete="off"></label>
+</div>
+<div class="quick-person-fields" id="quickMatloobFields">
+<label class="quick-name-field" for="quickMatloobName">مطلوب کا نام<input id="quickMatloobName" placeholder="مطلوب کا نام درج کریں" autocomplete="off"></label>
+<label class="quick-name-field" for="quickMatloobMother">مطلوب کی والدہ کا نام<input id="quickMatloobMother" placeholder="مطلوب کی والدہ کا نام درج کریں" autocomplete="off"></label>
+</div>
 </div>
 <button type="button" id="quickPurposeToggle" aria-expanded="false" aria-controls="quickPurposeList">کتاب کے اعمال کی فہرست کھولیں ▼</button>
 <div id="quickPurposeList" class="res" hidden>
