@@ -1,4 +1,4 @@
-const CORE="saat-core-v88",IMG="saat-img-v1";
+const CORE="saat-core-v89",IMG="saat-img-v1";
 const FILES=["./","index.html","hisab.html","ramooz.html","ramooz_auto.js?v=8","ramooz_auto2.js?v=3","ramooz_auto3.js?v=8","asman.html","library.html","lib/pdf.min.js","lib/pdf.worker.min.js","lib/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2","lib/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2","lib/fonts/noto-nastaliq-urdu-latin-400-normal.woff2","sky.js","lunar.js","book.js","kam.js?v=33","ghayat.js?v=2","tabi.js?v=2","ghmoon.js?v=1","ghayat.html","gh.json","astronomy.min.js","data.json","stars.json","chap.json","rj.json","manifest.json","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CORE).then(c=>Promise.all(FILES.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("saat-core")&&k!==CORE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
