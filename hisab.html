@@ -1358,7 +1358,7 @@ window.__SQ={build:buildSq,show:showSq};
    '28':{title:'مخمسِ خالی القلب',pages:'مطبوعہ ص ۵۳–۵۵؛ PDF اسکین ۱۰۸، ۱۱۰، ۱۱۲',status:'عنوان/صفحات شناخت شدہ؛ جدولوں کی مکمل نقل و جانچ باقی۔'},
    '29':{title:'حاضریِ مطلوب',pages:'مطبوعہ ص ۵۶–۵۸؛ PDF اسکین ۱۱۴، ۱۱۶، ۱۱۸',status:'عنوان/صفحات شناخت شدہ؛ صفحہ ۵۸ کی مثال اور مربع کی حسابی پڑتال جاری۔'}
   };
-  var match=p.match(/عمل\\s*([۲۳۴۵۶۷۸۹0-9]+)/),digits=match?match[1]:'';
+  var digits=p.split('—')[0].replace('عمل','').trim();
   var urMap={'۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','۰':'0'};
   digits=Array.from(digits).map(function(ch){return urMap[ch]||ch}).join('');
   var act=actMap[digits]||{title:p,pages:'اشاریہ میں درج حوالہ',status:'اس انتخاب کی الگ صفحہ وار تصدیق درکار ہے۔'};
