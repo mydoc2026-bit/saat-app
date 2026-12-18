@@ -11,6 +11,17 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",system-ui,sans-serif;line-height:2.1;font-size:17px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* آسان مطالعہ: اوپر نام و مقصد، باقی حصے پڑھیں بٹن کے اندر */
+#quickStart{margin:14px auto;max-width:900px}
+#quickFields input{width:100%;box-sizing:border-box}
+.toolFold{max-width:900px;margin:10px auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card,transparent)}
+.toolFold>summary{list-style:none;cursor:pointer;padding:13px 15px;font-weight:700;background:var(--acc);color:#fff;display:flex;align-items:center;gap:10px}
+.toolFold>summary::-webkit-details-marker{display:none}
+.toolFold>summary:before{content:"پڑھیں";font-size:13px;border:1px solid currentColor;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.toolFold[open]>summary:before{content:"بند کریں"}
+.toolFold>.card{border:0;border-radius:0;margin:0;box-shadow:none}
+
 </style>
 <style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style><style>.swb{background:#faf6ec}.swb a{background:#fff;color:#2a2418;border-color:#d9cdb0}.swb a.on{background:#8a5a16;color:#fff}</style><style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style></head>
 <body><div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html" class="on">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="aamaal.html">📜 اعمال</a><a href="ramooz.html">🔮 رموز</a></div>
@@ -32,6 +43,11 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 .note{font-size:14px;color:var(--mut)}.sq{width:auto;margin:6px auto;direction:ltr}.sq td{border:1px solid var(--line);padding:4px 8px;min-width:44px}.sq td.key{background:rgba(138,90,20,.22);font-weight:bold}select{font:inherit;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);width:100%;margin:4px 0}hr{border:0;border-top:1px solid var(--line);margin:8px 0}
 </style>
 <header><h1>اعدادِ متحابہ کیلکولیٹر</h1><p>کتاب "جذب القلوب" کے حساب والے حصے پر</p></header>
+<section class="card" id="quickStart">
+<h2>اپنا نام اور مقصد</h2>
+<div class="row" id="quickFields"><input id="purposeTop" placeholder="اپنا مقصد لکھیں (مثلاً حساب، وضاحت، کتابی حوالہ)" autocomplete="off"></div>
+<p class="note">نیچے مطلوبہ موضوع کے سامنے "پڑھیں" دبائیں؛ اسی موضوع کی تفصیل کھل جائے گی۔</p>
+</section>
 <main>
 <section class="card">
 <h2>۱۔ دو ناموں کا ابجد اور تناسب</h2>
@@ -1055,6 +1071,36 @@ window.__SQ={build:buildSq,show:showSq};
 </tbody></table>
 <p class="note"><b>تصدیق کا اصول:</b> خودکار حساب یا موضوعی درجہ بندی کو اصل کتاب سے ملائے بغیر حتمی نہیں سمجھا جائے گا۔ کتابی دعوے بذاتِ خود کسی دوسرے شخص کے جذبات یا ارادوں پر اثراندازی کا ثابت شدہ ثبوت نہیں ہیں۔</p>
 </section>
+
+
+<script>
+(function(){
+ function setupReadButtons(){
+  var name=document.getElementById('n1');
+  var fields=document.getElementById('quickFields');
+  if(name&&fields&&!fields.contains(name)){
+   name.placeholder='اپنا نام لکھیں';
+   name.setAttribute('aria-label','اپنا نام لکھیں');
+   fields.insertBefore(name,fields.firstChild);
+  }
+  var cards=Array.from(document.querySelectorAll('section.card')).filter(function(card){return card.id!=='quickStart';});
+  cards.forEach(function(card){
+   if(card.parentElement&&card.parentElement.classList.contains('toolFold'))return;
+   var h=card.querySelector(':scope > h2');
+   if(!h)return;
+   var title=h.textContent.trim();
+   var fold=document.createElement('details');
+   fold.className='toolFold';
+   var summary=document.createElement('summary');
+   summary.textContent=title;
+   fold.appendChild(summary);
+   card.parentNode.insertBefore(fold,card);
+   fold.appendChild(card);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupReadButtons);else setupReadButtons();
+})();
+</script>
 
 </body>
 </html>
