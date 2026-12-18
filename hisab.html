@@ -213,11 +213,11 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <div class="row"><button type="button" id="mlNisf">مربعِ نصفی بنائیں</button><button type="button" id="mlNisfBoth">دونوں طرف (پہلا←دوسرا اور دوسرا←پہلا)</button><button type="button" id="mlNisfEx">کتاب کی مثال (محمود / محمد)</button></div>
 <div class="res" id="mlNisfOut" hidden></div>
 <hr><p><b>💞 دونوں کے لیے محبت کا عمل</b> (کارڈ ۱۳ اور ۱۴ کے ذریعے)</p>
-<p class="note">کتاب میں "ہم دونوں" والا عمل نہیں لکھا، اس لیے کتاب کا طریقہ جوں کا توں رکھا ہے: ہر شخص اپنا نام لے کر دوسرے کے لیے الگ عمل کرتا ہے۔ <b>عمل ۱:</b> پہلا شریک کرے، دوسرے کے لیے۔ <b>عمل ۲:</b> دوسرا شریک کرے، پہلے کے لیے۔ دونوں الگ الگ بنتے ہیں۔ اسم آپ کی مرضی سے: "ودود" (کتاب کی جدول میں محبت و دوستی کا اسم، میزان ۲۰) یا "بدوح" (یہ نام کتاب کی جدول میں نہیں، آپ کی اپنی مرضی کا اختیار ہے؛ ابجد میں بھی ۲۰ بنتا ہے)۔ بٹن دبائیں؛ کارڈ ۱۴ میں عزیمت بھر جاتی ہے، اور "ودود" ہو تو کارڈ ۱۳ بھی۔</p>
-<div class="row"><select id="mlNiyat"><option value="m">نیت: محبت</option><option value="j">نیت: جلبِ قلب (دل کھنچ آئے)</option><option value="t">نیت: تسخیر (گرویدہ و مسخر ہو)</option><option value="q">نیت: قرب و ملاپ (دوری نہ ہو، ملاقات آسان ہو)</option></select><select id="mlIsm"><option value="ودود">اسم: یا ودود (کتاب کی جدول)</option><option value="بدوح">اسم: یا بدوح (آپ کی مرضی)</option></select></div>
-<div class="row"><button type="button" id="mlLoveA">عمل ۱: پہلا شریک کرے (دوسرے کے لیے)</button><button type="button" id="mlLoveB">عمل ۲: دوسرا شریک کرے (پہلے کے لیے)</button></div>
+<p class="note">اس حصے میں کتابی دعووں اور اصطلاحات کا تحقیقی مطالعہ رکھا گیا ہے۔ ناموں سے کسی مخصوص شخص کے لیے جلبِ قلب، تسخیر، موکل طلبی یا عزیمت کا خودکار شخصی کارڈ فی الحال غیر فعال ہے۔ اصل کتابی عبارت، صفحہ حوالہ اور حسابی جانچ تحقیقی اشاریے میں درج کیے جائیں گے۔</p>
+<div class="row"><select id="mlNiyat" disabled aria-disabled="true"><option value="m">نیت: محبت</option><option value="j">نیت: جلبِ قلب (دل کھنچ آئے)</option><option value="t">نیت: تسخیر (گرویدہ و مسخر ہو)</option><option value="q">نیت: قرب و ملاپ (دوری نہ ہو، ملاقات آسان ہو)</option></select><select id="mlIsm"><option value="ودود">اسم: یا ودود (کتاب کی جدول)</option><option value="بدوح">اسم: یا بدوح (آپ کی مرضی)</option></select></div>
+<div class="row"><button type="button" id="mlLoveA" disabled aria-disabled="true">عمل ۱: شخصی ترکیب فی الحال غیر فعال</button><button type="button" id="mlLoveB" disabled aria-disabled="true">عمل ۲: شخصی ترکیب فی الحال غیر فعال</button></div>
 <div class="res" id="mlLoveOut" hidden></div>
-<div class="row"><button type="button" id="mlCardB">📄 ایک صفحے کا کارڈ (ہر شریک کا الگ صفحہ)</button><button type="button" id="mlCardP" hidden>🖨 پرنٹ / PDF</button></div>
+<div class="row"><button type="button" id="mlCardB" disabled aria-disabled="true">شخصی عملی کارڈ فی الحال غیر فعال</button><button type="button" id="mlCardP" hidden>🖨 پرنٹ / PDF</button></div>
 <style>#mlCard .pg{border:1px solid #d9cdb0;border-radius:10px;padding:10px;margin:8px 0;background:#fff}#mlCard h3{margin:0 0 6px}#mlCard h4{margin:10px 0 4px;border-bottom:1px solid #d9cdb0}@media print{body.pcard *{visibility:hidden}body.pcard #mlCard,body.pcard #mlCard *{visibility:visible}body.pcard #mlCard{position:absolute;top:0;left:0;width:100%}body.pcard #mlCard .pg{page-break-after:always;border:0}}</style>
 <div id="mlCard" hidden></div>
 <hr><p><b>لوحِ محبت</b> (نمبر ۲۳، صفحہ ۴۸): کتاب کہتی ہے کہ ۲۲۰ کا مربع نقش طالب کے لیے اور ۲۸۴ کا مطلوب کے لیے، "مخصوص چال" سے۔</p><div class="row"><button type="button" id="mlLoh">لوحِ محبت بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlLohOut" hidden></div><hr><p><b>لوحِ انموذج</b> (نمبر ۲۴، صفحہ ۴۸–۴۹): کتاب کے مطابق طالب کی لوح کا میزان ۲۲۰ اور مطلوب کی ۲۸۴ ہوتا ہے؛ ۹ خانوں کے اندرونی نقش کے ساتھ چار گوشے اور چار سرے۔</p><div class="row"><button type="button" id="mlAnm">لوحِ انموذج بنائیں (۲۲۰ اور ۲۸۴)</button></div><div class="res" id="mlAnmOut" hidden></div><hr><p><b>طلسمِ اعدادِ متحابہ</b> (نمبر ۲۷، صفحہ ۵۲) — کتاب کے الفاظ کا خلاصہ، میرے اپنے الفاظ میں</p>
@@ -1195,6 +1195,8 @@ window.__SQ={build:buildSq,show:showSq};
   var table=document.querySelector('#heartBookCalc table');
   if(table){var copy=table.cloneNode(true);copy.removeAttribute('id');out.appendChild(copy)}
   else out.appendChild(node('p','اشاریہ اس وقت دستیاب نہیں۔'));
+  var ledger=document.querySelector('#researchLedger table');
+  if(ledger){out.appendChild(node('h4','موکل، عزیمت اور شرائط — تحقیقی حیثیت'));var lc=ledger.cloneNode(true);lc.removeAttribute('id');out.appendChild(lc)}
   out.appendChild(node('p','حسابی اصول: حروف کے روایتی ابجدی اعداد جمع کیے گئے ہیں۔ املائی اختلاف، اضافی حروف اور کتاب کے مخصوص قواعد الگ تصدیق طلب ہیں۔'));
   out.appendChild(node('p','اس رپورٹ میں اصل عزیمت، موکل طلب کرنے کے طریقے، مخصوص شخص کے لیے نقش یا کسی کی مرضی/جذبات بدلنے کی عملی ہدایات شامل نہیں ہیں۔ کتابی دعووں کو تاریخی متن سمجھیں، ثابت شدہ اثر نہیں۔'));
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -1202,5 +1204,24 @@ window.__SQ={build:buildSq,show:showSq};
 })();
 </script>
 
+
+<section class="card" id="researchLedger">
+<h2>کتابی اعمال کا تحقیقی رجسٹر — موکل، عزیمت، شرائط</h2>
+<p class="note">یہ رجسٹر اصل کتاب کے متن کو حرف بہ حرف درج کرنے، مطبوعہ صفحہ ملانے اور حساب کی آزاد جانچ کے لیے ہے۔ نیچے دیے گئے عنوانات اور صفحات ابتدائی اشاریہ ہیں؛ موکلوں کے نام، عربی عزیمت اور مکمل شرائط اصل اسکین سے نقل اور دوبارہ جانچ کے بعد ہی درج ہوں گے۔ کوئی نام یا عبارت اندازے سے نہیں بھری جائے گی۔</p>
+<table>
+<thead><tr><th>عمل</th><th>عنوان / کتابی صفحہ</th><th>موکلوں کا اندراج</th><th>عزیمت</th><th>شرائط</th><th>موجودہ حیثیت</th></tr></thead>
+<tbody>
+<tr><td>۲۲</td><td>عملِ زحل — مطبوعہ ص ۳۷</td><td>اصل عبارت کی نقل باقی</td><td>عربی متن کی حرف بہ حرف پڑتال باقی</td><td>اصل صفحے سے استخراج باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+<tr><td>۲۳</td><td>لوحِ محبت — ص ۴۸</td><td>اصل عبارت کی نقل باقی</td><td>اصل متن کی پڑتال باقی</td><td>نقش، مواد اور اوقات کی الگ پڑتال باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+<tr><td>۲۴</td><td>لوحِ انموذج — ص ۴۸–۴۹</td><td>اصل عبارت کی نقل باقی</td><td>اصل متن کی پڑتال باقی</td><td>۹ خانوں، گوشوں اور سروں کی ساخت کی پڑتال باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+<tr><td>۲۵</td><td>لوحِ جذبِ محبت — ص ۴۹–۵۰</td><td>اصل عبارت کی نقل باقی</td><td>اصل متن کی پڑتال باقی</td><td>تمام اجزاء اور ترتیب کی پڑتال باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+<tr><td>۲۶</td><td>لوحِ زوج الزوج — ص ۵۱</td><td>اصل عبارت کی نقل باقی</td><td>اصل متن کی پڑتال باقی</td><td>نقش اور اعداد کی خانہ وار پڑتال باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+<tr><td>۲۷</td><td>طلسمِ اعدادِ متحابہ — ص ۵۲</td><td>اصل عبارت کی نقل باقی</td><td>اصل متن کی پڑتال باقی</td><td>اوقات، مواد اور ترتیب کی پڑتال باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+<tr><td>۲۸</td><td>مخمسِ خالی القلب — ص ۵۳</td><td>اصل عبارت کی نقل باقی</td><td>اصل متن کی پڑتال باقی</td><td>مخمس اور متعلقہ حساب کی پڑتال باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+<tr><td>۲۹</td><td>حاضریِ مطلوب — ص ۵۶–۵۷</td><td>اصل عبارت کی نقل باقی</td><td>اصل متن کی پڑتال باقی</td><td>شرائط اور تمام ضمنی حوالوں کی پڑتال باقی</td><td><span class="bad">مزید تصدیق درکار</span></td></tr>
+</tbody></table>
+<p class="note"><b>تصدیقی معیار:</b> "درست" صرف اس وقت ہوگا جب اصل عبارت/نقش اسکین سے مل جائے اور متعلقہ حساب دوبارہ درست نکلے۔ "جزوی درست" اس وقت جب کچھ اجزاء کی تصدیق ہو اور کچھ باقی ہوں۔ فی الحال اس ابتدائی رجسٹر کی تمام آٹھ سطریں "مزید تصدیق درکار" ہیں؛ یہ عدمِ صحت کا فیصلہ نہیں بلکہ نقل و پڑتال مکمل نہ ہونے کا نشان ہے۔</p>
+<p class="note">موکلوں کے نام، عزیمتیں اور شرائط کتابی/تاریخی متن کے طور پر محفوظ کیے جائیں گے۔ انہیں کسی مخصوص فرد پر اثر ڈالنے کے لیے خودکار شخصی ہدایات میں تبدیل نہیں کیا جائے گا۔</p>
+</section>
 </body>
 </html>
