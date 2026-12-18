@@ -50,6 +50,8 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <section class="card" id="quickStart">
 <h2>اپنا نام اور مقصد</h2>
 <div id="quickFields">
+<div class="row" id="quickTalibFields"><input id="quickTalibName" placeholder="طالب کا نام" autocomplete="off"><input id="quickTalibMother" placeholder="طالب کی والدہ کا نام" autocomplete="off"></div>
+<div class="row" id="quickMatloobFields"><input id="quickMatloobName" placeholder="مطلوب کا نام" autocomplete="off"><input id="quickMatloobMother" placeholder="مطلوب کی والدہ کا نام" autocomplete="off"></div>
 <button type="button" id="quickPurposeToggle" aria-expanded="false" aria-controls="quickPurposeList">کتاب کے اعمال کی فہرست کھولیں ▼</button>
 <div id="quickPurposeList" class="res" hidden>
 <p class="note">کتاب کے اشاریے میں شناخت شدہ اعمال میں سے اپنا مطلوبہ موضوع منتخب کریں۔</p>
@@ -1291,14 +1293,18 @@ window.__SQ={build:buildSq,show:showSq};
  var btn=document.getElementById('quickReportBtn');
  if(!btn)return;
  btn.addEventListener('click',function(){
-  var a=document.getElementById('n1').value.trim();
-  var b=document.getElementById('n2').value.trim();
+  var a=document.getElementById('quickTalibName').value.trim();
+  var am=document.getElementById('quickTalibMother').value.trim();
+  var b=document.getElementById('quickMatloobName').value.trim();
+  var bm=document.getElementById('quickMatloobMother').value.trim();
   var p=document.getElementById('purposeTop').value.trim();
   var out=document.getElementById('quickReportOut');out.replaceChildren();out.hidden=false;
-  if(!a||!p){out.textContent='براہِ کرم طالب کا نام اور مقصد ضرور لکھیں؛ مطلوب کا نام اختیاری ہے۔';return}
+  if(!a||!am||!b||!bm||!p){out.textContent='براہِ کرم طالب، طالب کی والدہ، مطلوب اور مطلوب کی والدہ کے نام درج کرکے کتابی مقصد منتخب کریں۔';return}
   out.appendChild(node('h3','تحقیقی رپورٹ'));
   out.appendChild(node('p','مقصد: '+p));
-  out.appendChild(node('p','طالب: '+a+' — ابجد: '+ab(a)+(b?' | مطلوب: '+b+' — ابجد: '+ab(b)+' | دونوں کا مجموعہ: '+(ab(a)+ab(b)):'')));
+  out.appendChild(node('p','طالب: '+a+' — ابجد: '+ab(a)+' | والدہِ طالب: '+am+' — ابجد: '+ab(am)));
+  out.appendChild(node('p','مطلوب: '+b+' — ابجد: '+ab(b)+' | والدہِ مطلوب: '+bm+' — ابجد: '+ab(bm)));
+  out.appendChild(node('p','چاروں ناموں کے ابجدی مجموعے الگ الگ دکھائے گئے ہیں؛ کتاب میں ان چاروں کو ملانے والا کوئی مخصوص فارمولا ابھی ثابت نہیں کیا گیا۔'));
   out.appendChild(node('h4','کتاب جذب القلوب — متعلقہ اشاریہ'));
   out.appendChild(node('p','فصل ۵ میں درج اعمال ۲۲ تا ۲۹ بطور مکمل متعلقہ اشاریہ نیچے دیے جا رہے ہیں۔ مقصد رپورٹ میں محفوظ ہے، مگر ہر عمل کی مخصوص مقصد سے مطابقت کی خودکار درجہ بندی ابھی مکمل نہیں؛ اسے اصل صفحات سے الگ جانچنا ہوگا۔ یہ فہرست اثر یا عمل کی ضمانت نہیں۔'));
   var table=document.querySelector('#heartBookCalc table');
