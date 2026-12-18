@@ -77,6 +77,12 @@ tr.now td{background:#2b3a1f;color:#d6f5a0}
   </div>
   <div class="mute" id="abnote" style="margin:6px 0"></div>
   <div id="abbody"></div>
+  <div class="row" style="margin-top:8px">
+    <label for="saatBookPage">کتاب الساعات کا صفحہ (75 تا 350):</label>
+    <input id="saatBookPage" inputmode="numeric" type="number" min="75" max="350" value="75" style="width:82px">
+    <button class="gold" id="saatBookOpen">📖 صفحہ کھولیں</button>
+  </div>
+  <div class="mute">یہ صفحہ نمبر ڈیجیٹل اسکین نمبر ہے؛ اصل کتاب پر چھپا ہوا صفحہ نمبر مختلف ہو سکتا ہے۔ اصل اسکین ہی بنیادی حوالہ ہے۔</div>
 </div>
 
 <div class="card">
@@ -590,6 +596,19 @@ if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").c
   }
   document.querySelectorAll("#abtabs button").forEach(x=>x.onclick=()=>pick(cur===x.dataset.b?null:x.dataset.b));
   pick(null);
+})();
+(function(){
+  const input=document.getElementById("saatBookPage");
+  const open=document.getElementById("saatBookOpen");
+  if(!input||!open)return;
+  function go(){
+    const p=Number.parseInt(input.value,10);
+    if(!Number.isInteger(p)||p<75||p>350){input.setCustomValidity("صفحہ 75 سے 350 کے درمیان درج کریں۔");input.reportValidity();return;}
+    input.setCustomValidity("");
+    openViewer(p,"کتاب الساعات");
+  }
+  open.addEventListener("click",go);
+  input.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
 })();
 </script>
 </body>
