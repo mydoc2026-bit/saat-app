@@ -274,19 +274,34 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <script>
 (function(){
  var V={'ا':1,'آ':1,'أ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ے':10,'ک':20,'گ':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
- function calc(t){var parts=Array.from(t).map(function(c){return [c,V[c]||0]});return {parts:parts,total:parts.reduce(function(a,x){return a+x[1]},0)}}
+ function calc(t){
+  var parts=Array.from(t).map(function(ch){
+   var key=({'آ':'ا','أ':'ا','إ':'ا','ٱ':'ا','ء':'ا','ؤ':'و','ئ':'ی','ى':'ی','ے':'ی','ۃ':'ہ','ة':'ہ','ھ':'ہ','ۂ':'ہ'})[ch]||ch;
+   return {char:ch,value:V[key]||0};
+  });
+  return {parts:parts,total:parts.reduce(function(sum,p){return sum+p.value},0),ignored:parts.filter(function(p){return p.value===0&&p.char.trim()!==''}).map(function(p){return p.char})};
+ }
+ function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+ function detail(title,name,r){
+  var rows=r.parts.filter(function(p){return p.char.trim()!==''}).map(function(p){return '<tr><td>'+esc(p.char)+'</td><td>'+(p.value||'—')+'</td></tr>'}).join('');
+  var warning=r.ignored.length?'<p class="note">غیر شمار شدہ حروف: '+esc(Array.from(new Set(r.ignored)).join('، '))+'۔ ان کے لیے اس جدول میں عدد مقرر نہیں؛ اپنی کتابی املا/قاعدہ دیکھیں۔</p>':'';
+  return '<h3>'+title+': '+esc(name)+'</h3><table><thead><tr><th>حرف</th><th>ابجدی عدد</th></tr></thead><tbody>'+rows+'</tbody></table><p>مجموعۂ ابجد: <b class="num">'+r.total+'</b></p>'+warning;
+ }
  function render(){
   var a=document.getElementById('heartNameA').value.trim(),b=document.getElementById('heartNameB').value.trim(),out=document.getElementById('heartCalcOut');
   out.hidden=false;
   var topic=document.getElementById('heartTopic'),label=topic.options[topic.selectedIndex].text;
-  if(!a&&!b){out.textContent='ایک نام لکھتے ہی اس کا ابجدی حساب یہاں خود ظاہر ہوگا۔';return}
-  var h='<p><b>'+label+'</b></p>';
-  function detail(n,r){return '<p><b>'+n+'</b> — '+r.parts.filter(function(p){return p[1]!==0}).map(function(p){return p[0]+'='+p[1]}).join('، ')+'<br>مجموعہ: <b class="num">'+r.total+'</b></p>'}
+  if(!a&&!b){out.textContent='حساب کے لیے کم از کم ایک نام لکھیے۔';return}
+  var h='<p><b>'+esc(label)+'</b></p>';
   var x=a?calc(a):null,y=b?calc(b):null;
-  if(x)h+=detail('طالب / پہلا نام: '+a,x);
-  if(y)h+=detail('مطلوب / دوسرا نام: '+b,y);
-  if(x&&y)h+='<hr><p>دونوں ناموں کا مجموعہ: <b class="num">'+(x.total+y.total)+'</b></p>';
-  h+='<p class="note">یہ حروف کے روایتی ابجدی اعداد کا حساب ہے۔ یہ خودکار عدد کسی مخصوص عمل کا مکمل نقش نہیں بنتا جب تک اس عمل کا اصل قاعدہ، اضافی شرائط اور کتابی مثال سے تصدیق نہ ہو۔ املائی صورت اور حروف کی مختلف شکلیں نتیجہ بدل سکتی ہیں۔</p>';
+  if(x)h+=detail('طالب / پہلا نام',a,x);
+  if(y)h+=detail('دوسرا نام',b,y);
+  if(x&&y){
+   h+='<hr><p>دونوں ناموں کا مجموعہ: <b class="num">'+(x.total+y.total)+'</b></p>';
+   h+='<p>دونوں مجموعوں کا فرق (بڑا منفی چھوٹا): <b class="num">'+Math.abs(x.total-y.total)+'</b></p>';
+  }
+  h+='<p class="note"><b>حسابی اصول:</b> اعدادِ ابجدِ کبیر کے معروف جدول کے مطابق ہیں۔ آ/أ/إ/ء کو ا، ؤ کو و، ئ/ى/ے کو ی، اور ة/ۃ/ھ کو ہ شمار کیا گیا ہے۔ یہ املا کی قابلِ نظرثانی یکسانیت ہے، کتاب کے ہر عمل کا فارمولا نہیں۔ غیر درج حروف کو صفر سمجھ کر خاموشی سے شامل نہیں کیا جاتا بلکہ الگ دکھایا جاتا ہے۔</p>';
+  h+='<p class="note">یہ مطالعہ صرف عددی مجموعہ اور اس کی شفاف تقسیم دکھاتا ہے۔ اس سے کسی شخص کے دل، ارادے یا حاضری پر اثر ثابت نہیں ہوتا؛ کسی عمل کا الگ عددی قاعدہ صرف اصل عبارت اور مثال سے تصدیق کے بعد شامل کیا جائے گا۔</p>';
   out.innerHTML=h;
  }
  ['heartNameA','heartNameB'].forEach(function(id){document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render)});
