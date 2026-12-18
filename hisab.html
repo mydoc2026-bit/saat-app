@@ -26,6 +26,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq U
 <style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#0f1420}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #2a3550;background:#18202f;color:#eef1f7}.swb a.on{background:#e8c26a;color:#0f1420;font-weight:bold}</style><style>.swb{background:#faf6ec}.swb a{background:#fff;color:#2a2418;border-color:#d9cdb0}.swb a.on{background:#8a5a16;color:#fff}</style><style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style></head>
 <body><div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html" class="on">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="aamaal.html">📜 اعمال</a><a href="ramooz.html">🔮 رموز</a></div>
 <style>
+#quickFields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#quickFields #purposeTop{grid-column:1/-1}
+#quickReportBtn{width:100%;margin-top:10px}
+#quickReportOut{margin-top:10px}
 header{padding:18px 16px 4px;text-align:center}
 h1{margin:0;font-size:24px;color:var(--acc)}
 header p{margin:4px 0 0;color:var(--mut);font-size:14px}
@@ -46,7 +50,9 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
 <section class="card" id="quickStart">
 <h2>اپنا نام اور مقصد</h2>
 <div class="row" id="quickFields"><input id="purposeTop" placeholder="اپنا مقصد لکھیں (مثلاً حساب، وضاحت، کتابی حوالہ)" autocomplete="off"></div>
-<p class="note">نیچے مطلوبہ موضوع کے سامنے "پڑھیں" دبائیں؛ اسی موضوع کی تفصیل کھل جائے گی۔</p>
+<p class="note">طالب، مطلوب اور مقصد درج کرکے ایک ہی تحقیقی رپورٹ تیار کریں۔ رپورٹ میں ابجدی حساب، کتابی اشاریہ اور صفحات شامل ہوں گے؛ غیر مصدقہ طریقہ یا کسی دوسرے شخص کی مرضی پر اثراندازی کی ہدایات خودکار نہیں بنیں گی۔</p>
+<button type="button" id="quickReportBtn">ایک مکمل تحقیقی رپورٹ بنائیں</button>
+<div id="quickReportOut" class="res" hidden aria-live="polite"></div>
 </section>
 <main>
 <section class="card">
@@ -1136,12 +1142,17 @@ window.__SQ={build:buildSq,show:showSq};
 <script>
 (function(){
  function setupReadButtons(){
-  var name=document.getElementById('n1');
+  var name=document.getElementById('n1'), second=document.getElementById('n2');
   var fields=document.getElementById('quickFields');
   if(name&&fields&&!fields.contains(name)){
-   name.placeholder='اپنا نام لکھیں';
-   name.setAttribute('aria-label','اپنا نام لکھیں');
+   name.placeholder='طالب کا نام';
+   name.setAttribute('aria-label','طالب کا نام');
    fields.insertBefore(name,fields.firstChild);
+  }
+  if(second&&fields&&!fields.contains(second)){
+   second.placeholder='مطلوب کا نام';
+   second.setAttribute('aria-label','مطلوب کا نام');
+   fields.insertBefore(second,name?name.nextSibling:fields.firstChild);
   }
   var cards=Array.from(document.querySelectorAll('section.card')).filter(function(card){return card.id!=='quickStart';});
   cards.forEach(function(card){
@@ -1159,6 +1170,35 @@ window.__SQ={build:buildSq,show:showSq};
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupReadButtons);else setupReadButtons();
+})();
+</script>
+
+
+<script>
+(function(){
+ var V={'ا':1,'آ':1,'أ':1,'ء':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'ة':5,'و':6,'ز':7,'ژ':7,'ح':8,'ط':9,'ی':10,'ے':10,'ي':10,'ئ':10,'ک':20,'ك':20,'گ':20,'ل':30,'م':40,'ن':50,'ں':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ڑ':200,'ش':300,'ت':400,'ٹ':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+ function ab(t){return Array.from(t).reduce(function(n,c){return n+(V[c]||0)},0)}
+ function node(tag,txt){var e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
+ var btn=document.getElementById('quickReportBtn');
+ if(!btn)return;
+ btn.addEventListener('click',function(){
+  var a=document.getElementById('n1').value.trim();
+  var b=document.getElementById('n2').value.trim();
+  var p=document.getElementById('purposeTop').value.trim();
+  var out=document.getElementById('quickReportOut');out.replaceChildren();out.hidden=false;
+  if(!a||!p){out.textContent='براہِ کرم طالب کا نام اور مقصد ضرور لکھیں؛ مطلوب کا نام اختیاری ہے۔';return}
+  out.appendChild(node('h3','تحقیقی رپورٹ'));
+  out.appendChild(node('p','مقصد: '+p));
+  out.appendChild(node('p','طالب: '+a+' — ابجد: '+ab(a)+(b?' | مطلوب: '+b+' — ابجد: '+ab(b)+' | دونوں کا مجموعہ: '+(ab(a)+ab(b)):'')));
+  out.appendChild(node('h4','کتاب جذب القلوب — متعلقہ اشاریہ'));
+  out.appendChild(node('p','فصل ۵ میں درج اعمال ۲۲ تا ۲۹ نیچے دیے جا رہے ہیں۔ یہ عنوانی/تحقیقی حوالہ ہے؛ مقصد کے لفظی تعلق کی بنیاد پر فہرست دکھائی جاتی ہے، اثر یا عمل کی ضمانت نہیں۔'));
+  var table=document.querySelector('#heartBookCalc table');
+  if(table){var copy=table.cloneNode(true);copy.removeAttribute('id');out.appendChild(copy)}
+  else out.appendChild(node('p','اشاریہ اس وقت دستیاب نہیں۔'));
+  out.appendChild(node('p','حسابی اصول: حروف کے روایتی ابجدی اعداد جمع کیے گئے ہیں۔ املائی اختلاف، اضافی حروف اور کتاب کے مخصوص قواعد الگ تصدیق طلب ہیں۔'));
+  out.appendChild(node('p','اس رپورٹ میں اصل عزیمت، موکل طلب کرنے کے طریقے، مخصوص شخص کے لیے نقش یا کسی کی مرضی/جذبات بدلنے کی عملی ہدایات شامل نہیں ہیں۔ کتابی دعووں کو تاریخی متن سمجھیں، ثابت شدہ اثر نہیں۔'));
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
 })();
 </script>
 
