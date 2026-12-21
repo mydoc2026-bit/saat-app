@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔎 سب کتابوں میں تلاش</title>
+<style>
+:root{--bg:#faf6ec;--card:#fff;--ink:#2a2418;--mut:#756b58;--acc:#8a5a14;--line:#e4dac2;--hl:#ffe08a}
+@media(prefers-color-scheme:dark){:root{--bg:#181510;--card:#241f16;--ink:#f1e8d2;--mut:#b5a888;--acc:#e0b060;--line:#3b3325;--hl:#6b5200}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",system-ui,sans-serif;line-height:2}
+.swb{position:sticky;top:0;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--card);border-bottom:1px solid var(--line)}
+.swb a{white-space:nowrap;padding:4px 12px;border-radius:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);font-size:14px}
+.swb a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:6px 0}
+.box{display:flex;gap:6px}
+input[type=search]{flex:1;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;padding:6px 14px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips label{border:1px solid var(--line);border-radius:14px;padding:0 10px;font-size:13px;background:var(--card);cursor:pointer}
+.chips input{margin-left:4px}
+.mut{color:var(--mut);font-size:13px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.res b{color:var(--acc)}
+.res mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+.snip{font-size:14px;white-space:pre-wrap}
+.act{display:flex;gap:8px;margin-top:4px}
+.act a,.act button{font-size:13px;padding:0 10px;border-radius:10px;border:1px solid var(--acc);background:none;color:var(--acc);text-decoration:none;cursor:pointer}
+#viewer{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);display:none;flex-direction:column}
+#viewer .top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#fff}
+#viewer .img{flex:1;overflow:auto;text-align:center}
+#viewer img{max-width:none;width:160%;background:#fff}
+</style>
+</head>
+<body>
+<div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="aamaal.html">📜 اعمال</a><a href="ramooz.html">🔮 رموز</a><a href="talash.html" class="on">🔎 تلاش</a></div>
+<main>
+<h1>🔎 سب کتابوں میں ایک ساتھ تلاش</h1>
+<div class="box"><input type="search" id="q" placeholder="لفظ لکھیں، مثلاً: رزق، زہرہ، عقرب، ودود" autocomplete="off"><button id="go">تلاش</button></div>
+<div class="chips" id="chips"></div>
+<div class="mut" id="stat">پہلی تلاش پر کتابیں فون میں کھلیں گی (کچھ سیکنڈ)، اس کے بعد آف لائن بھی چلے گی۔</div>
+<div id="out"></div>
+</main>
+<div id="viewer"><div class="top"><span id="vt"></span><button id="vc">✕ بند</button></div><div class="img"><img id="vi" alt=""></div></div>
+<script>
+// ہر کتاب: نام، فائل، صفحے نکالنے کا طریقہ
+const pad=n=>String(n).padStart(3,"0");
+const BOOKS=[
+ {id:"alsaat",name:"الساعات",file:"data.json",pages:d=>{const o=[];for(const [k,pl] of Object.entries(d)){for(const [tk,t] of Object.entries(pl.topics||{})){o.push({page:t.p,label:pl.name+" — "+t.title,text:(t.title||"")+"\n"+(t.text||""),img:"i/p"+pad(t.p)+".webp",link:"index.html"})}if(pl.intro)o.push({page:pl.introPage,label:pl.name+" — تعارف",text:pl.intro,img:"i/p"+pad(pl.introPage)+".webp",link:"index.html"})}return o}},
+ {id:"chap",name:"قواعدِ عملیات (باب 4-8)",file:"chap.json",pages:d=>d.pages.map(p=>({page:"چھپا "+p.pr,label:"باب 4-8",text:p.text,img:"q/q"+pad(p.q)+".webp",link:"index.html"}))},
+ {id:"stars",name:"قواعدِ عملیات (ستارے)",file:"stars.json",pages:d=>d.pages.map(p=>({page:"چھپا "+p.pr,label:"ستارے",text:p.text,img:"q/q"+pad(p.q)+".webp",link:"index.html"}))},
+ {id:"rj",name:"رموز الجفر",file:"rj.json",pages:d=>d.pages.map(p=>({page:"چھپا "+p.pr,label:"رموز الجفر",text:p.text,img:"r/r"+pad(p.r)+".webp",link:"index.html"}))},
+ {id:"gh",name:"غایۃ الحکیم",file:"gh.json",pages:d=>d.pages.map(p=>({page:p.pr,label:"غایۃ الحکیم",text:(p.ur||"")+"\n"+(p.ar||""),img:"g/g"+pad(p.s)+".webp",link:"ghayat.html#p="+p.s}))}
+];
+// عربی/اردو حروف کی یکسانی تاکہ ی/ي، ک/ك، ہ/ة وغیرہ سے تلاش نہ رکے
+function norm(s){return (s||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[يىیۓ]/g,"ی").replace(/[كک]/g,"ک").replace(/[ةۃہھ]/g,"ہ").replace(/[أإآٱ]/g,"ا").replace(/ۂ/g,"ہ").replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).toLowerCase()}
+const chipBox=document.getElementById("chips");
+BOOKS.forEach(b=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox" checked data-b="'+b.id+'">'+b.name;chipBox.appendChild(l)});
+const cache={};
+async function load(b){if(cache[b.id])return cache[b.id];const r=await fetch(b.file);const d=await r.json();const pg=b.pages(d).map(p=>(p.n=norm(p.text),p));cache[b.id]=pg;return pg}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function snippet(text,words){
+  const n=norm(text);let at=-1;for(const w of words){const i=n.indexOf(w);if(i>=0){at=i;break}}
+  if(at<0)return "";
+  // norm بعض حروف کی لمبائی نہیں بدلتی مگر حرکات ہٹا دیتا ہے؛ اس لیے متن میں حرکات ہوں تو جگہ تھوڑی کھسک سکتی ہے
+  const a=Math.max(0,at-60),b=Math.min(text.length,at+140);
+  let t=esc(text.slice(a,b));
+  words.forEach(w=>{try{const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g");t=t.replace(re,m=>"<mark>"+m+"</mark>")}catch(e){}});
+  return (a>0?"… ":"")+t+(b<text.length?" …":"");
+}
+async function run(){
+  const q=document.getElementById("q").value.trim();const out=document.getElementById("out"),st=document.getElementById("stat");
+  if(q.length<2){st.textContent="کم از کم دو حرف لکھیں۔";return}
+  const words=norm(q).split(/\s+/).filter(Boolean);
+  const on=[...chipBox.querySelectorAll("input:checked")].map(i=>i.dataset.b);
+  st.textContent="تلاش ہو رہی ہے…";out.innerHTML="";
+  let total=0,shown=0;const parts=[];
+  for(const b of BOOKS){
+    if(!on.includes(b.id))continue;
+    let pg;try{pg=await load(b)}catch(e){parts.push('<div class="mut">'+b.name+": فائل نہیں کھلی (انٹرنیٹ یا آف لائن محفوظ نہیں)</div>");continue}
+    const hits=pg.filter(p=>words.every(w=>p.n.includes(w)));
+    total+=hits.length;
+    if(!hits.length)continue;
+    parts.push('<h3>'+b.name+' — '+hits.length+' جگہ</h3>');
+    hits.slice(0,25).forEach(p=>{shown++;
+      parts.push('<div class="res"><b>'+esc(p.label)+'</b> <span class="mut">صفحہ '+esc(String(p.page))+'</span><div class="snip">'+snippet(p.text,words)+'</div><div class="act"><button data-img="'+p.img+'" data-t="'+esc(b.name+" — "+p.label)+'">📷 صفحے کی تصویر</button>'+(p.link.includes("#")?'<a href="'+p.link+'">📖 کتاب میں کھولیں</a>':"")+'</div></div>')});
+    if(hits.length>25)parts.push('<div class="mut">… اور '+(hits.length-25)+' جگہیں؛ لفظ بڑھا کر تلاش تنگ کریں۔</div>');
+  }
+  out.innerHTML=parts.join("")||"";
+  st.textContent=total?("کل "+total+" صفحے/عنوان ملے"):"کچھ نہیں ملا۔ لفظ کا دوسرا املا (جیسے ی/ي) بھی آزما لیا گیا؛ چھوٹا لفظ لکھ کر دیکھیں۔";
+}
+document.getElementById("go").onclick=run;
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+const v=document.getElementById("viewer");
+document.getElementById("out").addEventListener("click",e=>{const b=e.target.closest("button[data-img]");if(!b)return;document.getElementById("vi").src=b.dataset.img;document.getElementById("vt").textContent=b.dataset.t;v.style.display="flex"});
+document.getElementById("vc").onclick=()=>{v.style.display="none"};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
