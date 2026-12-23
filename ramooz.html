@@ -20,7 +20,7 @@ th{background:#ece7d6}
 .note{font-size:15px;color:#6b5b2a;background:#fbf3d6;border-radius:8px;padding:6px 10px}
 .ok{color:#0a7a3a}.bad{color:#b00020}
 .fire{background:#fde3d8}.wind{background:#e6f1fa}.water{background:#dff3ee}.earth{background:#efe6d0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#ece7d6;border:1px solid var(--b);border-radius:14px;padding:2px 12px;cursor:pointer;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#rtabs .chip.on{background:var(--g);color:#fff;border-color:var(--g)}.chip{background:#ece7d6;border:1px solid var(--b);border-radius:14px;padding:2px 12px;cursor:pointer;font-size:15px}
 select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radius:8px;margin:4px 0}
 .acard{border:1px solid var(--b);border-right:5px solid var(--g);border-radius:10px;padding:10px;margin:12px 0;background:#fffdf7}
 .acard.pend{border-right-color:#c9a227;background:#fbf8ee}.ah{font-weight:bold;color:var(--g);margin-bottom:6px}
@@ -50,8 +50,9 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 <body>
 <div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="ramooz.html" class="on">🔮 رموز</a><a href="aamil.html">🧿 عامل</a><a href="talash.html">🔎</a></div>
 <h1>رموز الجفر کیلکولیٹر</h1>
-<p class="note" style="margin:4px 0">📚 تینوں کتابوں کے حساب: <a href="ramooz.html">🔮 رموز الجفر</a> · <a href="aamil.html">🧿 عاملِ کامل</a> · <a href="index.html#chapCard">📗 قواعدِ عملیات</a> · <a href="milap.html">⚖️ تینوں کا ملاپ</a></p>
+<p class="note" style="margin:4px 0">📚 تینوں کتابوں کے حساب: <a href="ramooz.html">🔮 رموز الجفر</a> · <a href="aamil.html">🧿 عاملِ کامل</a> · <a href="qawaid.html">📗 قواعدِ عملیات</a> · <a href="milap.html">⚖️ تینوں کا ملاپ</a></p>
 <p class="note">🔢 ہر سائز کا نقش، موکلات، زکات اور اوقات: <a href="aamil.html">عاملِ کامل کیلکولیٹر</a></p>
+<div class="chips" id="rtabs"><span class="chip" data-t="auto">🪄 خودکار عمل</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mar">📊 نو مراتب</span><span class="chip" data-t="tk">🔁 تکسیرِ بطنی</span><span class="chip" data-t="tl">🔠 حروفِ طلسم</span><span class="chip" data-t="chk">✅ کتاب سے جانچ</span><span class="chip" data-t="all">📜 سب ایک ساتھ</span></div>
 <div class="card" id="auto">
 <b>🪄 خودکار عمل — نام اور مقصد لکھیں، کتاب کے مطابق سب تیار</b>
 <label>آپ کا نام</label><input id="xa" placeholder="مثلاً: احمد">
@@ -329,7 +330,7 @@ $('tlgo').onclick=()=>{
 <script src="lunar.js"></script>
 <script src="ramooz_auto.js?v=11"></script>
 <script src="ramooz_auto2.js?v=5"></script>
-<script src="kutub.js?v=1"></script>
+<script src="kutub.js?v=2"></script>
 <script src="ramooz_auto3.js?v=13"></script>
 <script>
 /* نتیجہ: کاپی، واٹس ایپ اور پرنٹ */
@@ -366,6 +367,18 @@ $('xshare').onclick=async()=>{const t=asText();if(navigator.share){try{await nav
 $('xprint').onclick=()=>{$('xphead').innerHTML=head().h;const ds=[...out.querySelectorAll('details:not([open])')];ds.forEach(d=>d.open=true);window.print();setTimeout(()=>ds.forEach(d=>d.open=false),1500)};
 const show=()=>{tools.style.display=out.textContent.trim()?'flex':'none'};new MutationObserver(show).observe(out,{childList:true,subtree:true});show();
 window.RJX={asText};
+})();
+</script>
+<script>
+/* خانے (ٹیب): کچھ ہٹایا نہیں، صرف ایک وقت میں ایک حصہ دکھتا ہے؛ "سب ایک ساتھ" سے پرانی طرح پورا صفحہ */
+(function(){const $=i=>document.getElementById(i),up=(el,sel)=>el&&el.closest(sel);
+ const auto=$('auto'),G={auto:[auto,auto&&auto.nextElementSibling],nm:[up($('n1'),'.card'),$('out')],mar:[$('mar')],tk:[$('tk')],tl:[$('tl')],chk:[up($('chk'),'.card')]};
+ const all=[].concat(...Object.values(G)).filter(Boolean);
+ function show(t){if(!G[t]&&t!=='all')t='auto';all.forEach(e=>{const g=Object.keys(G).find(k=>G[k].includes(e));e.style.display=(t==='all'||g===t)?'':'none'});
+  document.querySelectorAll('#rtabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===t));if(history.replaceState)history.replaceState(null,'','#'+t)}
+ document.querySelectorAll('#rtabs .chip').forEach(c=>c.addEventListener('click',()=>show(c.dataset.t)));
+ const h=location.hash.slice(1);show(G[h]||h==='all'?h:'auto');
+ const go=$('go');if(go)go.addEventListener('click',()=>{const o=$('out');if(o)o.style.display=''});
 })();
 </script>
 </body>
