@@ -567,6 +567,7 @@ function wqRun(){const o=$('wqOut');const S=window.SKY,A=window.Astronomy;
   const qe=BR_EL[moon.west.i],qeH=BR_EL[moon.hind.i];
   h+='<div class="az"><b>لوازمات</b> '+pg('ح۲ ص 11-12')+'<br>ساعت: '+D(task[1])+' کی ساعت، دن '+PL_INFO[task[1]][3]+'۔ موجودہ ساعت <a href="index.html">⏳ ساعات</a> میں دیکھیں۔<br>بخور: '+BUKHUR[task[1]]+'۔ سیاہی: زعفران کی سرخ (خیر کے کام)۔ کاغذ: سفید۔ نقش: مربع (دو چیزوں کا میل، دولت اور دنیا کے کام، ص 12)۔<br>قلم بناتے وقت "یا مستعان اقض حاجتی"، پھر قمر کے برج کے عنصر کے حروف: '+(qe===qeH?qe+' → '+D(ELEM[qe]):'مغربی '+qe+' → '+D(ELEM[qe])+'؛ ہندی '+qeH+' → '+D(ELEM[qeH]))+'۔</div>';
   h+='<p class="note">کتاب کہتی ہے: سب شرطیں پوری نہ ہوں تو جتنی شرطیں ملیں اتنا اثر (ص 9)۔ گرہن اور اپنی پیدائش کا ستارہ یہاں نہیں دیکھا جاتا۔ کتاب کے مطابق کون سا برج (مغربی یا ہندی) مانا جائے، یہ طے نہیں، اس لیے دونوں دکھائے ہیں۔</p></div>';
+  if(typeof GHM!=='undefined')h+=GHM.mini(ms,st,mi,3);
   o.innerHTML=h}
 
 function wqInit(){const t=$('wqTask');Object.keys(WQ_TASKS).forEach(k=>t.add(new Option(WQ_TASKS[k][0],k)));$('wqGo').addEventListener('click',wqRun);$('wqBr').innerHTML=wqBrTable()}

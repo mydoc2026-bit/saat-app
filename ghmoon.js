@@ -12,6 +12,29 @@ const GHM={
  sep(a,b){let d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d},
  tailLon(ms){const T=(ms/864e5+2440587.5-2451545)/36525;const om=125.04452-1934.136261*T;return(((om+180)%360)+360)%360},
  lat(ms){try{return Astronomy.EclipticGeoMoon(Astronomy.MakeTime(new Date(ms))).lat}catch(e){return null}},
+ /* صرف حساب والی شرطیں ایک فہرست میں، تاکہ عاملِ کامل اور قواعد کے اوقات خانے بھی یہی استعمال کریں (ص۶۶–۶۷) */
+ checks(ms,st,mo,orb){
+  const B=k=>st.bodies.find(x=>x.k===k)||{},moon=B("Moon"),mars=B("Mars"),sat=B("Saturn"),R=[];
+  const f2=d=>(+d).toFixed(1)+"°";
+  const sM=GHM.sep(moon.lon,mars.lon),sS=GHM.sep(moon.lon,sat.lon);
+  R.push({t:"نحس ستارے (مریخ یا زحل) سے قران",on:sM<orb||sS<orb,d:"مریخ سے "+f2(sM)+"، زحل سے "+f2(sS)+" (حد "+orb+"°)"});
+  const l0=GHM.lat(ms),l1=GHM.lat(ms+36e5);
+  if(l0!=null&&l1!=null)R.push({t:"جنوب کی طرف اترنا",on:l0<0&&l1<l0,d:"عرض "+l0.toFixed(2)+"° "+(l0<0?"جنوبی":"شمالی")+"، "+(l1<l0?"گھٹ رہا":"بڑھ رہا")});
+  const dw=moon.west.deg,dh=moon.hind.deg;
+  R.push({t:"برج کے آخری درجے میں",on:dw>=29||dh>=29,d:"مغربی "+f2(dw)+"، ہندی "+f2(dh)});
+  R.push({t:"برج کے پہلے درجے میں",on:dw<1||dh<1,d:(dw<1||dh<1)?"ہاں":"نہیں"});
+  R.push({t:"ہبوط: قمر عقرب میں",on:moon.west.name==="عقرب"||moon.hind.name==="عقرب",d:"مغربی "+moon.west.name+"، ہندی "+moon.hind.name});
+  const sT=GHM.sep(moon.lon,GHM.tailLon(ms));
+  R.push({t:"ذنب (جوزہر کی دم) کے ساتھ",on:sT<orb,d:"فاصلہ "+f2(sT)+" (حد "+orb+"°)"});
+  const el=mo.elong;R.push({t:"سورج کے ساتھ اجتماع (کتاب میں اس پر اختلاف ہے)",on:Math.min(el,360-el)<6,d:"سورج سے "+f2(el),info:true});
+  return R},
+ /* چھوٹا خانہ: دوسری کتابوں کے اوقات کے ساتھ چوتھی گواہی */
+ mini(ms,st,mo,orb){orb=orb||3;let R;try{R=GHM.checks(ms,st,mo,orb)}catch(e){return ""}
+  const bad=R.filter(r=>r.on&&!r.info);
+  return '<div class="acard ghm"><div class="ah">🌙 چوتھی گواہی: غایۃ الحکیم میں بگڑے چاند کی شرطیں <span class="pgl">غ مقالہ ۲ فصل ۳، ص۶۶–۶۷</span></div>'+
+   '<p><b>'+(bad.length?'⚠ اس وقت '+bad.length+' شرط لاگو ہے، کتاب کہتی ہے ایسے وقت کام کی ابتدا پائیدار نہیں ہوتی':'✔ اس وقت ان میں سے کوئی شرط لاگو نہیں')+'</b></p>'+
+   '<table><tr><th>شرط</th><th>ابھی</th></tr>'+R.map(r=>'<tr><td>'+(r.info?'ℹ':r.on?'⚠':'✔')+' '+r.t+'</td><td>'+r.d+'</td></tr>').join('')+'</table>'+
+   '<p class="mute">یہ یونانی طرز کی کتاب ہے؛ اوپر والی کتاب کی اپنی شرطیں مقدم ہیں، یہ صرف ساتھ کی گواہی ہے۔ "برج کے آخر/پہلے" کی حد کتاب نہیں بتاتی، یہاں ایک درجہ لیا ہے؛ ساقط ہونا اور مالکِ برج سے خالی ہونا ابھی نہیں جانچا جاتا۔ پوری تفصیل اور کتاب کے صفحے: <a href="asman.html#ghmoon">🌙 آسمان آج</a></p></div>'},
  html(ms,st,mo,orb,fmtDeg){
   const moon=st.bodies[1],mars=st.bodies[4],sat=st.bodies[6];
   const el=mo.elong,i=el<90?0:el<180?1:el<270?2:3,near=Math.min(el,360-el)<6;

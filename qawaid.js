@@ -239,6 +239,7 @@ function wqRun(){const o=$('wqOut'),N=lnow();if(!N){o.innerHTML='<p class="bad">
   const rw=evalC(c,N,false),rh=evalC(c,N,true);
   let h=card(t[0]+' کا وقت: ابھی کی حالت','ق نمبر '+t[1],'<p>'+esc(t[3])+'</p><table><tr><th>شرط</th><th>مغربی برج</th><th>ہندی برج</th></tr>'+rw.map((r,i)=>'<tr><td>'+r[0]+'</td><td>'+ok(r[1])+' '+r[2]+'</td><td>'+ok(rh[i][1])+' '+rh[i][2]+'</td></tr>').join('')+'</table>'+
    '<p class="mute">'+esc(N.pn)+'، '+new Date(N.ms).toLocaleString('ur-PK',{weekday:'long',hour:'numeric',minute:'2-digit'})+'۔ نظر 6° کے اندر مانی گئی۔ کتاب نے یہ نہیں لکھا کہ مغربی برج لیں یا ہندی، اس لیے دونوں دکھائے ہیں۔ عام شرائط (ص 95): طالع ثابت، دن اتوار، بدھ، جمعرات یا جمعہ، قمر سعد نظر میں، سفید لباس، بخور، نیاز، اور عمل کے بعد حسبِ توفیق صدقہ۔</p>');
+  if(typeof GHM!=='undefined')h+=GHM.mini(N.ms,N.st,N.mi,3);
   o.innerHTML=h}
 function nowCard(){const o=$('nowOut'),N=lnow();if(!N){o.innerHTML='';return}
   const hr=N.hr,mo=N.b('قمر'),manz=N.S.MANSIONS?N.S.MANSIONS[Math.floor(mo.lon/(360/28))]:'',fT=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -249,7 +250,8 @@ function nowCard(){const o=$('nowOut'),N=lnow();if(!N){o.innerHTML='';return}
    ['اس ساعت کے لوازم (ص 48)',pl?'بخور '+pl[2].bukhur+'، رنگ '+pl[2].rang+'، دھات '+pl[2].dhat+'، موکل '+pl[2].mu:''],
    ['آج کے موکل (ص 47)','فرشتہ '+K.DAYMU[wd][1]+'، علوی '+K.DAYMU[wd][2]+'، سفلی '+K.DAYMU[wd][3]],
    ['آج کے دن کا کام (ص 101)',WEEKQ[wd]],
-   ['قمر',BURJ[mo.west.i]+' (مغربی)، '+BURJ[mo.hind.i]+' (ہندی)؛ '+(N.mi.elong<180?'بڑھتا ہوا':'گھٹتا ہوا')+(manz?'، منزل '+manz:'')]
+   ['قمر',BURJ[mo.west.i]+' (مغربی)، '+BURJ[mo.hind.i]+' (ہندی)؛ '+(N.mi.elong<180?'بڑھتا ہوا':'گھٹتا ہوا')+(manz?'، منزل '+manz:'')],
+   ['بگڑا چاند (غایۃ الحکیم ص 66-67)',(()=>{try{const r=GHM.checks(N.ms,N.st,N.mi,3).filter(x=>x.on&&!x.info);return r.length?'⚠ '+r.map(x=>x.t).join('، '):'✔ کوئی شرط لاگو نہیں'}catch(e){return '—'}})()]
   ])+'<p class="mute">ساعتیں طلوعِ آفتاب سے: دن کو 12 پر اور رات کو 12 پر تقسیم کر کے، "لی خس ہ د" کی ترتیب (زحل، مشتری، مریخ، شمس، زہرہ، عطارد، قمر) سے (ص 104-105)۔ ہر ساعت کی پوری تاثیر <a href="index.html">⏳ ساعات</a> میں۔</p>')}
 function wqStatic(){$('wqTables').innerHTML=card('اوقاتِ استخارہ','ق ص 118 نمبر 171',tbl(['دن','وقت'],[['ہفتہ','صبح 10 بجے تک، پھر [؟] سے 3 بجے تک'],['اتوار','صبح سے ظہر تک، پھر عصر سے مغرب تک'],['پیر','صبح صادق سے طلوعِ آفتاب تک، پھر 10 سے 1 بجے تک، پھر 4 بجے سے عشاء تک'],['منگل','10 بجے سے ظہر تک، پھر عصر سے عشاء تک'],['بدھ','صبح سے ظہر تک، پھر عصر سے عشاء تک'],['جمعرات','صبح صادق سے طلوعِ آفتاب تک، پھر ظہر سے عشاء تک'],['جمعہ','کتاب کا اگلا صفحہ دیکھیں']]))+
   card('دن اور ساعت کا میل (بھلائی والے)','ق ص 109 نمبر 131',tbl(['کام','دن','ساعت'],[['عام قبولیت (سب لوگوں میں)','جمعہ','عطارد'],['حکام کے سامنے اپنی بزرگی','اتوار','عطارد'],['دو ناراض لوگوں یا میاں بیوی میں صلح','جمعرات','زہرہ'],['گھر یا دکان میں خیر و برکت','پیر','مشتری']]))+
