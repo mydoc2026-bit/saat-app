@@ -162,10 +162,15 @@ function nqRun(){const mode=$('nqMode').value,n=+$('nqSize').value,out=$('nqOut'
   if(!N||N<1){out.innerHTML='<p class="bad">پہلے عدد یا اسم لکھیں۔</p>';return}
   const o={mode,n,g,N,k:+$('nqK').value||1,d:+$('nqD').value||1,grp:+$('nqK').value||1,pieces,last:$('nqLast').checked};
   const mm=mode==='do1'?'dor':mode;if(mode==='do1'){o.k=3;o.mode='dor'}
-  const r=fill(o);if(r.err&&!r.v){out.innerHTML='<p class="bad">'+r.err+'</p>';return}
-  const G=grid(g,r.v),ck=check(G,N),mr=maratib(G,N);lastNaqsh={G,N,src};
+  let r=fill(o);if(r.err&&!r.v){out.innerHTML='<p class="bad">'+r.err+'</p>';return}
+  let G=grid(g,r.v),ck=check(G,N),autoLast='';
+  if(!ck.lines&&o.mode==='dor'&&!o.last){const t=fill(Object.assign({},o,{last:true}));if(t.v){const G2=grid(g,t.v),k2=check(G2,N);if(k2.lines&&!k2.dup){r=t;G=G2;ck=k2;
+    autoLast='اس چال میں کسر کے خانے ایک ہی سطر یا کالم میں جمع ہو جاتے ہیں، اس لیے عام قاعدے (کسر والے خانے سے آخر تک ایک ایک بڑھانا، ح۱ ص 48-49) سے سطریں برابر نہیں بنتیں۔ ایپ نے کتاب ہی کا دوسرا قاعدہ "کسر آخری دور میں" لگایا (ح۲ ص 149، 155، 157)، جس سے نقش پورا اترتا ہے۔';
+    if(n===6&&/نمبر 9/.test(src)&&(N-105)%6===3)autoLast+=' کتاب کی مثال "یا جامع 114" (ح۲ ص 136) میں آخری سطر کے 31 اور 32 آپس میں بدلے ہوئے چھپے ہیں تاکہ کالم پورے ہوں، اسی لیے وہاں ایک وتر 113 رہ جاتا ہے؛ یہاں دونوں وتر بھی پورے ہیں۔'}}}
+  const mr=maratib(G,N);lastNaqsh={G,N,src};
   let h='<div class="acard"><div class="ah">'+SIZE_NAME[n]+'، وفق '+fmt(N)+' '+pg(src)+'</div>'+renderGrid(G);
   h+='<div class="az">'+r.steps.map(esc).join('<br>')+'</div>';
+  if(autoLast)h+='<p class="note">💡 '+autoLast+'</p>';
   if(r.err)h+='<p class="bad">'+r.err+'</p>';
   h+='<p class="'+(ck.lines&&!ck.dup?'ok':'bad')+'">'+(ck.lines?'✓ ہر سطر اور کالم کا جوڑ '+fmt(N):'✗ یہ سطریں/کالم پورے نہیں: '+ck.bad.filter(x=>!/وتر/.test(x[0])).map(x=>x[0]+' = '+fmt(x[1])).join('، '))+'</p>';
   h+='<p class="'+(ck.diag?'ok':'note')+'">'+(ck.diag?'✓ دونوں وتر بھی '+fmt(N):'وتر: '+ck.res.slice(-2).map(x=>x[0]+' '+fmt(x[1])).join('، ')+' (کتاب کے مطابق اس چال یا کسر میں ایک وتر پورا نہ ہونا ممکن ہے)')+'</p>';
