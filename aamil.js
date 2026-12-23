@@ -187,6 +187,13 @@ function nqFacts(N,n){const el=['خاکی','آتشی','بادی','آبی'][N%4],
   const days=digSum(N),per=N/days;
   return '<div class="wq"><b>اس عدد کی پہچان</b> '+pg('ح۲ ص 178-181')+'<ul><li>عنصر: '+el+' (÷4)</li><li>کوکب: '+D(pl)+' (÷7)، اس کی ساعت میں لکھیں</li><li>برج (طالع): '+bj+' (÷12، حمل سے)</li><li>جنس: '+jins+' (÷3)</li><li>دن: '+days+' (ہندسوں کا جوڑ)؛ روزانہ نقش: '+(Number.isInteger(per)?fmt(per):per.toFixed(2)+' (پورا تقسیم نہیں)')+'</li></ul></div>'}
 
+/* ---------- دوسری دو کتابوں (رموز، قواعد) سے ملاپ: kutub.js ---------- */
+const KB=()=>window.KUTUB;
+function kLink(id,t){return KB()?KB().link(id,t):''}
+function kQ(pl){const K=KB();if(!K)return '';const p=K.plOf(pl);return p?'<br><span class="mute">قواعد ص 48: رنگ '+p[2].rang+'، بخور '+p[2].bukhur+'، موکل '+p[2].mu+'</span>':''}
+function kDir(el){const K=KB();if(!K)return '';const q=K.DIR[3].v[el];return q!==EL_INFO[el][1]?'<br><span class="mute">ح۲ ص 39 اور قواعد ص 39 میں '+el+' کی سمت '+q+' ہے</span>':''}
+function kMu(c){const K=KB();if(!K)return '';const r=K.MU.find(x=>x[0]===c);return r&&r[4]>1?'<br><span class="mute">رموز ص 15: '+r[1]+'، قواعد ص 46: '+r[2]+'</span>':''}
+
 /* ---------- نام کا حساب ---------- */
 function nameRun(){const s=$('nmIn').value.trim(),o=$('nmOut');if(!s){o.innerHTML='';return}
   const L=lets(s),q=ab(s),sh=ab(s,VS),mal=L.reduce((a,c)=>a+mv(c),0),ban=mal-q,sk=skipped(s);
@@ -201,11 +208,11 @@ function nameRun(){const s=$('nmIn').value.trim(),o=$('nmOut');if(!s){o.innerHTM
   [['ابجد قمری (جملِ کبیر)',fmt(q),'ح۱ ص 9'],['جملِ صغیر (ایقغ)',digSum(q)+' → '+mufrad(q),'ح۲ ص 14'],['ابجد شمسی',fmt(sh),'ح۱ ص 39'],['ملفوظی',fmt(mal)+' <small>('+L.map(c=>D(MALF[c])).join('، ')+')</small>','ح۱ ص 10، 24'],
    ['زبر',zubr+' = '+fmt(q),'ح۱ ص 17'],['بینات (باطن)',bay+' = '+fmt(ban),'ح۱ ص 17-18'],['بینات کے برابر اسم',namesLine(ban,4),'ح۱ ص 18'],['استنطاق (عدد سے حروف)',sp(D(smallFirst(q))),'ح۱ ص 11'],['مراتب جمع',digSum(q)+' → '+sp(D(smallFirst(digSum(q)))),'ح۱ ص 11'],
    ['نظیرہ',naz,'ح۱ ص 35'],['ترفعِ حرفی',tarfa,'ح۱ ص 36-37'],['بسطِ تضعیف',tad+' = '+fmt(2*q),'ح۱ ص 42'],
-   ['پہلے حرف کا ستارہ',D(pl)+' ('+PL_INFO[pl][3]+')، رنگ '+PL_INFO[pl][1]+'، بخور '+PL_INFO[pl][2],'ح۱ ص 27، 103'],['پہلے حرف کا عنصر',el+'، سمت '+EL_INFO[el][1]+'، فرشتہ '+EL_INFO[el][0],'ح۱ ص 102'],
+   ['پہلے حرف کا ستارہ',D(pl)+' ('+PL_INFO[pl][3]+')، رنگ '+PL_INFO[pl][1]+'، بخور '+PL_INFO[pl][2]+kQ(pl),'ح۱ ص 27، 103'],['پہلے حرف کا عنصر',el+'، سمت '+EL_INFO[el][1]+'، فرشتہ '+EL_INFO[el][0]+kDir(el),'ح۱ ص 102'],['پہلے حرف کا موکل',L_MUAK[f]+kMu(f),'ح۱ ص 96'],
    ['برج (عدد ÷ 12)',b+'، اس کا مالک '+D(BURJ_LORD[BURJ.indexOf(b)]),'ح۱ ص 103'],['نام کے عدد کے برابر اسمائے الٰہی',namesLine(q,6),'ح۱ ص 98']
   ].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+pg(r[2])+'</td></tr>').join('')+'</table>';
   h+='<div class="wq"><b>تکسیر صدر مؤخر</b> '+pg('ح۱ ص 15-16')+'<br>'+[first].concat(tk).map((x,i)=>sp(D(x))+(i===tk.length-1&&tk.length>1?' (پہلی سطر لوٹ آئی)':i===tk.length-2?' ← زمام':'')).join('<br>')+'</div>';
-  h+=moreLetters(L);o.innerHTML=h}
+  h+=moreLetters(L)+kLink('calc','یہی نام رموز اور قواعد کے مطابق');o.innerHTML=h}
 
 /* ---------- حروف کے مزید حساب (ح۱ ص 19-23، 28-29، 44، 46-47، 60؛ ح۲ ص 18) ---------- */
 const BASAT_ADADI={'ا':['احد',13],'ب':['اثنین',611],'ج':['ثلاثہ',1036],'د':['اربعہ',278],'ه':['خمسہ',705],'و':['ستہ',465],'ز':['سبعہ',137],'ح':['ثمانیہ',606],'ط':['تسعہ',535],
@@ -263,7 +270,9 @@ function muRun(fromNaqsh){const o=$('muOut');let h='';const add=+$('muAdd').valu
     rows.push(['تینوں باقی جمع (آسان طریقہ): '+r1+' + '+r2+' + '+r3,D(joinSuf(ORDER[alt-1],'ائیل')),'ح۱ ص 98']);}
   const sq=N*N,dg=String(sq).split('').reverse(),sqL=dg.map(x=>U[+x]).join('');
   rows.push(['آپس میں ضرب ('+fmt(N)+'×'+fmt(N)+' = '+fmt(sq)+')',D(joinSuf(sqL,'ائیل')),'ح۱ ص 25']);
+  if(KB())KB().muakkil(N).filter(r=>r.k==='ق').forEach(r=>rows.push(['قواعدِ عملیات: '+r.how+'<br><span class="mute">'+r.note+'</span>',r.name,r.src.replace('قواعد ','ق ')]));
   h+=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+pg(r[2])+'</td></tr>').join('')+'</table>';
+  h+='<p class="note">⚠ دونوں کتابیں 41 گھٹاتی ہیں مگر حروف کی ترتیب الٹ ہے: جو نام اوپر "روحانی موکل" میں بنتا ہے (بڑا مرتبہ پہلے)، قواعد اسے مقلوب کہتی ہے اور صرف شر کے کاموں میں رکھتی ہے؛ بھلائی کے لیے قواعد منسوب (چھوٹا مرتبہ پہلے) لیتی ہے '+pg('ق ص 50')+'۔</p>'+kLink('banana');
   h+='<p class="note">موکل کے نام کتاب کے قاعدوں سے بنتے ہیں؛ کتاب خود کہتی ہے کہ ہر عمل کا موکل ایک ہی قاعدے سے نہیں آتا '+pg('ح۱ ص 98، ح۲ ص 185')+'۔</p>';
   o.innerHTML=h}
 
@@ -276,6 +285,7 @@ function zkRun(){const s=$('zkIn').value.trim(),o=$('zkOut');if(!s){o.innerHTML=
   h+='<div class="acard"><div class="ah">دوسرا طریقہ '+pg('ح۲ ص 173')+'</div><table><tr><th>نام</th><th>تعداد</th></tr>'+
   [['کبیر (اصل × حروف)',kb],['اکبر (×3)',kb*3],['کبائر (×3)',kb*9],['اکبر کبائر (×3)',kb*27],['صغیر (اصل)',N],['اصغر (آدھا)',h2(N)],['صغائر (آدھا)',h2(h2(N))],['اصغر صغائر (آدھا)',h2(h2(h2(N)))]].map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td></tr>').join('')+'</table><p class="note">آدھا پورا نہ ہو تو کتاب اوپر والا (زائد) لیتی ہے۔</p></div>';
   h+='<div class="acard"><div class="ah">زکاتِ اصغر '+pg('ح۱ ص 95')+'</div>عمل کے ابجد اعداد جتنی بار: <b>'+fmt(N)+'</b> مرتبہ۔</div>';
+  const K=KB();if(K){h+='<div class="acard"><div class="ah">📗 قواعدِ عملیات میں '+pg('ق ص 70-74')+'</div><p class="ok">اوپر کے دونوں طریقے قواعد ص 70-71 میں بھی یہی ہیں (طریقہ دوم اور سوم)؛ کتاب کی مثال حسن 118 کے حظ 117، کفو 235، ختم 27730 اسی حساب سے نکلتے ہیں۔</p><b>طریقہ اول (صرف قواعد میں) '+pg('ق ص 70')+'</b><table><tr><th>نام</th><th>تعداد</th></tr>'+K.zakatQ1(L).map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td></tr>').join('')+'</table><table><tr><th>زکات</th><th>طریقہ</th><th>صفحہ</th></tr>'+K.ZAKAT_Q.map(r=>'<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+pg(r[2])+'</td></tr>').join('')+'</table>'+K.link('zakat')+'</div>'}
   o.innerHTML=h}
 function splitRun(){const T=Math.floor(+$('spT').value),d=Math.floor(+$('spD').value),o=$('spOut');if(!T||!d){o.innerHTML='';return}
   const q=Math.floor(T/d),r=T%d;o.innerHTML='<p>'+(r?'پہلے '+r+' دن روزانہ <b>'+fmt(q+1)+'</b>، باقی '+(d-r)+' دن روزانہ <b>'+fmt(q)+'</b>':'ہر دن <b>'+fmt(q)+'</b>')+'۔ کل '+fmt(T)+' '+pg('ح۱ ص 116، ح۲ ص 75')+'</p>'}
@@ -294,11 +304,12 @@ function idRun(){const s=$('idIn').value.trim(),o=$('idOut');if(!s){o.innerHTML=
 /* ---------- حروف کا جدول ---------- */
 function lettersTable(){let h='<table><tr><th>حرف</th><th>قمری</th><th>شمسی</th><th>ملفوظی</th><th>عنصر</th><th>ستارہ</th><th>قمری منزل</th><th>نظیرہ</th><th>موکل</th></tr>';
   ORDER.forEach((c,i)=>{h+='<tr><td><b>'+D(c)+'</b></td><td>'+V[c]+'</td><td>'+VS[c]+'</td><td>'+D(MALF[c])+' '+mv(c)+'</td><td>'+elemOf(c)+'</td><td>'+D(planetOf(c))+'</td><td>'+(i+1)+'. '+MANZIL[i]+'</td><td>'+D(ORDER[(i+14)%28])+'</td><td>'+L_MUAK[c]+'</td></tr>'});
-  $('ltOut').innerHTML=h+'</table><p class="note">'+pg('ح۱ ص 9، 13، 24، 27، 35، 39، 96، 97، 102، 103')+' "؟" والے نام کتاب میں دھندلے ہیں۔ ح۱ ص 46 پر ستاروں کے حروف کی ایک اور ترتیب بھی ہے؛ یہاں ص 27 والی ہے۔</p>'}
+  $('ltOut').innerHTML=h+'</table><p class="note">'+pg('ح۱ ص 9، 13، 24، 27، 35، 39، 96، 97، 102، 103')+' "؟" والے نام کتاب میں دھندلے ہیں۔ ح۱ ص 46 پر ستاروں کے حروف کی ایک اور ترتیب بھی ہے؛ یہاں ص 27 والی ہے۔ رموز ص 15 اور قواعد ص 46 میں یہی موکل جدول ہے؛ جن حروف میں فرق ہے وہ ملاپ صفحے پر ہیں۔</p>'+kLink('muakkil','موکلوں کا تینوں کتابوں سے ملاپ')}
 
 /* ---------- وقت ---------- */
 function timeTab(){const now=new Date(),wd=now.getDay(),pl=DAY_PL[wd];
-  let h='<div class="acard"><div class="ah">آج '+DAYS[wd]+': دن کا ستارہ '+D(pl)+' '+pg('ح۱ ص 59')+'</div>رنگ '+PL_INFO[pl][1]+'، بخور '+PL_INFO[pl][2]+'۔ اس وقت کون سی ساعت چل رہی ہے، یہ <a href="index.html">⏳ ساعات</a> صفحہ بتاتا ہے۔</div>';
+  const K=KB(),kp=K&&K.plOf(pl),kd=K&&K.DAYMU[wd];
+  let h='<div class="acard"><div class="ah">آج '+DAYS[wd]+': دن کا ستارہ '+D(pl)+' '+pg('ح۱ ص 59')+'</div>رنگ '+PL_INFO[pl][1]+'، بخور '+PL_INFO[pl][2]+'۔ اس وقت کون سی ساعت چل رہی ہے، یہ <a href="index.html">⏳ ساعات</a> صفحہ بتاتا ہے۔'+(kp?'<div class="wq">📗 <b>قواعدِ عملیات</b> '+pg('ق ص 47-48')+': '+D(pl)+' کا رنگ '+kp[2].rang+'، بخور '+kp[2].bukhur+'، دھات '+kp[2].dhat+'، موکل '+kp[2].mu+'۔ آج کا فرشتہ '+kd[1]+'، موکل علوی '+kd[2]+'، سفلی '+kd[3]+'۔<br><span class="mute">رنگ اور بخور دونوں کتابوں میں مختلف ہیں؛ جس کتاب کا عمل ہو اسی کی بات لیں۔</span></div>'+K.link('sitare'):'')+'</div>';
   h+='<div class="acard"><div class="ah">دن یا ساعت سے مثلث کا پہلا عدد '+pg('ح۲ ص 38')+'</div><table><tr><th>دن / ساعت</th><th>پہلے لکھیں</th></tr>'+[['اتوار / شمس',1],['پیر / قمر',2],['منگل / مریخ',3],['بدھ / عطارد',4],['جمعرات / مشتری',5],['جمعہ / زہرہ',6],['ہفتہ / زحل',7]].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><p class="note">کتاب میں جمعہ اور زحل ایک ہی سطر میں چھپ گئے ہیں؛ خانوں کے کواکب (ص 38) کے حساب سے جمعہ 6 اور ہفتہ 7۔ مثلث کے خانوں کے کواکب: 1 شمس، 2 قمر، 3 مریخ، 4 عطارد، 5 مشتری، 6 زہرہ، 7 زحل، 8 راس، 9 ذنب۔</p></div>';
   h+='<div class="acard"><div class="ah">شرف کے وقت کون سا نقش '+pg('ح۲ ص 170-171')+'</div><table><tr><th>شرف</th><th>نقش</th></tr>'+[['قمر','مثلث'],['زحل (21 درجہ میزان)','مسدس'],['مشتری','مثمن'],['مریخ (زہرہ کی تثلیث کے ساتھ)','مسبع'],['زہرہ (قمر ثور یا سرطان میں)','مخمس'],['عطارد','مسبع'],['آفتاب','مطلوبہ اعداد، سونے کی لوح پر']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><p class="note">نقش اور فرشتے: مثلث عزرائیل (ہفتہ)، مربع اسرافیل (جمعرات)، مسبع جبرائیل (منگل)، مثمن میکائیل (بدھ)۔ بھلائی کے کام بڑھتے چاند اور سعد ساعت میں '+pg('ح۲ ص 171')+'۔ شرف کے درجے اور تاریخیں رموز صفحے کے "سیاروں کے اوقات" میں ہیں۔</p></div>';
   h+='<div class="acard"><div class="ah">کس نقش کا کون سا کوکب '+pg('ح۲ ص 179')+'</div>مشرقی: مثلث قمر، مربع عطارد، مخمس زہرہ، مسدس شمس، مسبع زحل (یوں چھپا)، مثمن مشتری۔<br>مغربی: مثلث زحل، مربع مشتری، مخمس مریخ، مسدس شمس، مسبع زہرہ، مثمن عطارد، متسع قمر۔<br>نقش اسی کوکب کے دن لکھیں۔</div>';
