@@ -30,7 +30,23 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 .wq{background:#eef4fb;border-radius:8px;padding:8px;margin:8px 0;font-size:16px}.wq ul{margin:4px 0;padding-right:20px}.qwb{background:#f1f8ec;border-right:3px solid #5a9b3c;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px;line-height:1.7}
 </style>
 <style>.swb{display:flex;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#faf6ec}.swb a{flex:1;text-align:center;text-decoration:none;font-family:inherit;font-size:.95rem;padding:6px 8px;border-radius:12px;border:1px solid #d9cdb0;background:#fff;color:#2a2418}</style>
-<style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style></head>
+<style>.swb{gap:4px!important}.swb a{flex:1 1 0!important;min-width:0;font-size:.74rem!important;padding:6px 1px!important;white-space:nowrap;overflow:hidden}</style><style>
+#xtools{position:sticky;top:44px;z-index:40;background:#fffdf7;border:1px solid var(--b);border-radius:10px;padding:6px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#xtools button{margin:0;padding:6px 12px;font-size:15px}#xmsg{font-size:14px;color:#0a7a3a}
+#xphead{display:none}
+@media print{
+ body{background:#fff;padding:0;font-size:14px}
+ body>*:not(#auto){display:none!important}
+ #auto{border:0;padding:0;margin:0;box-shadow:none}
+ #auto>*:not(#xout):not(#xphead){display:none!important}
+ #xphead{display:block!important;margin-bottom:8px}
+ #xout button,#xout input,#xout select,#xout .chips,#xout .pgl{display:none!important}
+ .acard{break-inside:avoid;page-break-inside:avoid}
+ table,.nq{break-inside:avoid}
+ a{color:#000;text-decoration:none}
+}
+</style>
+</head>
 <body>
 <div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="ramooz.html" class="on">🔮 رموز</a><a href="talash.html">🔎</a></div>
 <h1>رموز الجفر کیلکولیٹر</h1>
@@ -43,6 +59,8 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 <label>رقم یا مطالبہ (صرف قرض والے عمل کے لیے، اختیاری)</label><input id="xamt" placeholder="مثلاً: پچاس ہزار روپیہ">
 <label>اسم (صفحہ 29 کے دس اسماء میں سے)</label><select id="xasm"></select>
 <button id="xgo">عمل تیار کریں</button>
+<div id="xtools" style="display:none"><button type="button" id="xcopy">📋 سب کاپی کریں</button><button type="button" id="xshare">💬 واٹس ایپ پر بھیجیں</button><button type="button" id="xprint">🖨 پرنٹ / PDF</button><span id="xmsg"></span></div>
+<div id="xphead"></div>
 <div id="xout"></div>
 </div>
 
@@ -310,5 +328,42 @@ $('tlgo').onclick=()=>{
 <script src="ramooz_auto.js?v=10"></script>
 <script src="ramooz_auto2.js?v=5"></script>
 <script src="ramooz_auto3.js?v=12"></script>
+<script>
+/* نتیجہ: کاپی، واٹس ایپ اور پرنٹ */
+(function(){
+const $=id=>document.getElementById(id),out=$('xout'),tools=$('xtools');
+const RLM='\u200F';
+function head(){const nm=$('xa').value.trim(),m=$('xm').value.trim(),q=$('xq').value.trim(),d=new Date();
+ const ds=d.toLocaleDateString('ur-PK',{day:'numeric',month:'long',year:'numeric'});
+ return {t:'*رموز الجفر — کتاب کے مطابق عمل*\n'+(nm?'نام: '+nm+(m?' بن '+m:'')+'\n':'')+(q?'مقصد: '+q+'\n':'')+'تاریخ: '+ds,h:'<h2 style="margin:0">رموز الجفر — کتاب کے مطابق عمل</h2><div>'+[nm?'نام: '+nm+(m?' بن '+m:''):'',q?'مقصد: '+q:'','تاریخ: '+ds].filter(Boolean).join(' &nbsp;|&nbsp; ')+'</div><hr>'}}
+const BLOCK=/^(P|DIV|LI|UL|OL|H1|H2|H3|H4|H5|H6|SECTION|DETAILS|SUMMARY|BLOCKQUOTE|HR)$/;
+const SKIP=/^(SCRIPT|STYLE|BUTTON|INPUT|SELECT|TEXTAREA|SVG|IMG)$/;
+const clean=s=>s.replace(/[ \t\u00a0]+/g,' ').trim();
+function tableText(tb){const de=tb.closest('[dir]'),dir=(de&&de.getAttribute('dir'))||getComputedStyle(tb).direction||'rtl';const lines=[];
+ tb.querySelectorAll('tr').forEach(tr=>{let cells=[...tr.children].map(c=>clean(walk(c).replace(/\n+/g,' '))||'—');if(dir==='ltr')cells.reverse();lines.push(RLM+cells.join('  |  '))});
+ return '\n'+lines.join('\n')+'\n'}
+function walk(n){if(n.nodeType===3)return n.nodeValue;if(n.nodeType!==1)return'';const t=n.tagName;
+ if(SKIP.test(t))return'';if(n.classList.contains('pgl'))return'';
+ if(t==='BR')return'\n';if(t==='TABLE')return tableText(n);
+ let inner='';n.childNodes.forEach(c=>inner+=walk(c));
+ if(n.classList.contains('ah'))return'\n\n━━━━━━━━━━\n*'+clean(inner)+'*\n';
+ if((t==='B'||t==='STRONG')&&clean(inner)&&!/\n/.test(inner))return' *'+clean(inner)+'* ';
+ if(t==='LI')return'\n• '+clean(inner);
+ if(BLOCK.test(t))return'\n'+inner+'\n';
+ return inner}
+function asText(){const h=head();let s=walk(out);
+ s=s.split('\n').map(l=>clean(l)).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+ return h.t+'\n\n'+s+'\n\n— ساعات ایپ، رموز الجفر کیلکولیٹر'}
+function msg(x){$('xmsg').textContent=x;setTimeout(()=>{$('xmsg').textContent=''},4000)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}a.remove();return ok}}
+$('xcopy').onclick=async()=>{const ok=await copy(asText());msg(ok?'✅ کاپی ہو گیا، اب واٹس ایپ میں پیسٹ کریں':'کاپی نہیں ہو سکا')};
+$('xshare').onclick=async()=>{const t=asText();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(t.length<1800){location.href='https://wa.me/?text='+encodeURIComponent(t);return}
+ const ok=await copy(t);msg(ok?'✅ کاپی ہو گیا؛ واٹس ایپ کھول کر چیٹ میں پیسٹ کریں':'کاپی نہیں ہو سکا')};
+$('xprint').onclick=()=>{$('xphead').innerHTML=head().h;const ds=[...out.querySelectorAll('details:not([open])')];ds.forEach(d=>d.open=true);window.print();setTimeout(()=>ds.forEach(d=>d.open=false),1500)};
+const show=()=>{tools.style.display=out.textContent.trim()?'flex':'none'};new MutationObserver(show).observe(out,{childList:true,subtree:true});show();
+window.RJX={asText};
+})();
+</script>
 </body>
 </html>
