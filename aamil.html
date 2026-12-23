@@ -128,7 +128,13 @@ label{font-size:15px;color:#555}
 
 <section class="tab card" id="t-tm" hidden>
 <h2>⏰ اوقات</h2>
+<div class="acard"><div class="ah">🕰 ابھی کا وقت کتاب کے قاعدوں پر <span class="pgl">ح۲ ص 7-13</span></div>
+<label>کام کی قسم</label><select id="wqTask"></select>
+<button id="wqGo">ابھی کا وقت جانچیں</button>
+<div id="wqOut"></div>
+<p class="mute">جگہ ساعات ایپ والی لی جاتی ہے (نہ ہو تو ڈہرکی)۔ جدائی، زبردستی یا نقصان والے کاموں کے اوقات شامل نہیں۔</p></div>
 <div id="tmOut"></div>
+<details class="acard"><summary><b>بارہ برج: ماہیت، عنصر، روزی و لیلی، طلوع</b> <span class="pgl">ح۲ ص 7-10</span></summary><div id="wqBr"></div><p class="mute">کتاب کے دائرۃ البروج (ص 10) کا نچلا آدھا اسکین میں نہیں پڑھا جاتا؛ یہ جدول کتاب کے متن (ص 7-9) کی فہرستوں سے بنی ہے۔</p></details>
 </section>
 
 <section class="tab card" id="t-wz" hidden>
@@ -152,7 +158,9 @@ label{font-size:15px;color:#555}
 <label>اپنا نام، والدہ کا نام اور مقصد</label><input id="elIn" placeholder="مثلاً: احمد بانو ملازمت"><div id="elOut"></div></div>
 </section>
 
+<script src="astronomy.min.js"></script>
+<script src="sky.js"></script>
 <script src="aamil_chals.js?v=2"></script>
-<script src="aamil.js?v=6"></script>
+<script src="aamil.js?v=7"></script>
 </body>
 </html>

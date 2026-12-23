@@ -503,11 +503,67 @@ function mrRun(){const t=$('mrType').value,o=$('mrOut');let h='<div class="acard
   o.innerHTML=h+'</div>';
   const a=$('mrCsv');if(a)a.addEventListener('click',e=>{e.preventDefault();const csv=SAD.map(r=>r.slice().reverse().join(',')).join('\n');const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='sad-dar-sad.csv';document.body.appendChild(l);l.click();l.remove()})}
 
+/* ---------- وقت کے قاعدے (ح۲ ص 7-13) ---------- */
+const BR_TYPE={munqalib:[0,3,6,9],sabit:[1,4,7,10],zujasad:[2,5,8,11]}; /* ح۲ ص 8-9 */
+const BR_MUSTAQIM=[3,4,5,6,7,8]; /* سرطان تا قوس، ح۲ ص 7؛ باقی معوج ص 8 */
+const BR_EL=['آتشی','خاکی','بادی','آبی','آتشی','خاکی','بادی','آبی','آتشی','خاکی','بادی','آبی'];
+const BR_TAB={'آتشی':'گرم خشک','خاکی':'سرد خشک','بادی':'گرم تر','آبی':'سرد تر'};
+const BUKHUR={'زحل':'میعہ','مریخ':'سندروس','مشتری':'حب الغار','شمس':'عود','زهره':'زعفران','عطارد':'مصطگی','قمر':'لوبان'}; /* ح۲ ص 12 */
+const WQ_TASKS={ /* صرف خیر کے کام؛ منسوبی کوکب ح۲ ص 10-11 */
+  sabat:['ثبات و قیام: ملازمت قائم رہے، جائیداد اور روپیہ ٹھہرے، رزق میں کشائش','مشتری','sabit'],
+  daulat:['دولت، کاروبار کی ترقی، مرادیں بر آنا','مشتری','mustaqim'],
+  izzat:['عزت، مرتبہ، ترقی، افسران کے ہاں قدر','شمس','mustaqim'],
+  ilm:['علم، حافظہ، ذہن کی تیزی، وسوسہ دور کرنا','عطارد','mustaqim'],
+  sihat:['صحت و شفا، درد میں سکون، نظرِ بد اور خوف کا دور ہونا','قمر','mustaqim'],
+  mel:['دوستی، رشتہ، شادی، دو لوگوں میں میل (اپنا معاملہ)','زهره','mustaqim']};
+const PL_K={'شمس':'Sun','قمر':'Moon','عطارد':'Mercury','زهره':'Venus','مریخ':'Mars','مشتری':'Jupiter','زحل':'Saturn'};
+function brTypeName(i){return BR_TYPE.munqalib.includes(i)?'منقلب':BR_TYPE.sabit.includes(i)?'ثابت':'ذوجسدین'}
+function wqAsc(ms,lat,lon){const A=window.Astronomy,R=Math.PI/180,t=A.MakeTime(new Date(ms)),ramc=((A.SiderealTime(t)*15+lon)%360+360)%360,e=(23.4392911-0.0130042*t.tt/36525)*R,r=ramc*R;
+  return ((Math.atan2(Math.cos(r),-(Math.sin(r)*Math.cos(e)+Math.tan(lat*R)*Math.sin(e)))/R)+360)%360}
+function wqPlace(){try{const g=JSON.parse(localStorage.getItem('saat_gps')||'null');if(g&&isFinite(g[0])&&isFinite(g[1]))return [+g[0],+g[1],localStorage.getItem('saat_place')||localStorage.getItem('saat_city')||'آپ کی جگہ']}catch(e){}
+  return [28.0477,69.689,'ڈہرکی']}
+function wqBrTable(){return '<table><tr><th>برج</th><th>ستارہ</th><th>ماہیت</th><th>عنصر، طبع</th><th>روزی/لیلی</th><th>طلوع</th></tr>'+BURJ.map((b,i)=>'<tr><td>'+b+'</td><td>'+D(BURJ_LORD[i])+'</td><td>'+brTypeName(i)+'</td><td>'+BR_EL[i]+'، '+BR_TAB[BR_EL[i]]+'</td><td>'+(i%2?'لیلی (مونث)':'روزی (مذکر)')+'</td><td>'+(BR_MUSTAQIM.includes(i)?'مستقیم':'معوج')+'</td></tr>').join('')+'</table>'}
+function wqRun(){const o=$('wqOut');const S=window.SKY,A=window.Astronomy;
+  if(!S||!A){o.innerHTML='<p class="bad">آسمان کا حساب لوڈ نہیں ہوا؛ صفحہ ایک بار انٹرنیٹ کے ساتھ کھولیں۔</p>';return}
+  const task=WQ_TASKS[$('wqTask').value],ms=Date.now(),[lat,lon,pn]=wqPlace(),st=S.state(ms),mi=S.moonInfo(ms),ay=st.ayan;
+  const b=k=>st.bodies.find(x=>x.k===k);const moon=b('Moon'),sun=b('Sun'),obs=new A.Observer(lat,lon,0),tt=A.MakeTime(new Date(ms));
+  const eq=A.Equator('Sun',tt,obs,true,true),alt=A.Horizon(tt,obs,eq.ra,eq.dec,'normal').altitude,isDay=alt>-0.83;
+  const ascW=wqAsc(ms,lat,lon),ascH=S.norm(ascW-ay);
+  const sys=[['مغربی',Math.floor(ascW/30),moon.west.i,moon.lon],['ہندی',Math.floor(ascH/30),moon.hind.i,S.norm(moon.lon-ay)]];
+  const ok=v=>v?'<span class="ok">✓</span> ':'<span class="bad">✗</span> ';
+  const sep=(a,c)=>{let d=Math.abs(S.norm(a-c));return d>180?360-d:d};
+  const asp=k=>{const d=sep(moon.lon,b(k).lon);const f=S.ASP?S.ASP.find(x=>Math.abs(d-x.a)<=6):null;return f?f.n:''};
+  const want=task[2];let h='<div class="acard"><div class="ah">ابھی: '+new Date(ms).toLocaleString('ur-PK',{hour:'numeric',minute:'2-digit',weekday:'long'})+'، '+esc(pn)+' '+pg('ح۲ ص 7-13')+'</div>';
+  h+='<p>'+(isDay?'☀ ابھی دن ہے، اس لیے کتاب کے مطابق طالع اور قمر دونوں روزی برجوں میں ہوں۔':'🌙 ابھی رات ہے، اس لیے کتاب کے مطابق طالع اور قمر دونوں لیلی برجوں میں ہوں۔')+'</p>';
+  h+='<table><tr><th>شرط</th>'+sys.map(s=>'<th>'+s[0]+' برج</th>').join('')+'</tr>';
+  const row=(t,f)=>'<tr><td>'+t+'</td>'+sys.map(f).join('')+'</tr>';
+  h+=row('طالع',s=>'<td>'+BURJ[s[1]]+' ('+brTypeName(s[1])+'، '+(s[1]%2?'لیلی':'روزی')+'، '+(BR_MUSTAQIM.includes(s[1])?'مستقیم':'معوج')+')</td>');
+  h+=row('طالع '+(isDay?'روزی':'لیلی')+' ہو',s=>'<td>'+ok((s[1]%2===0)===isDay)+'</td>');
+  h+=row(want==='sabit'?'طالع برجِ ثابت ہو (ثبات کے کام، ص 9)':'طالع مستقیم الطلوع ہو (سعد کام، ص 7)',s=>'<td>'+ok(want==='sabit'?BR_TYPE.sabit.includes(s[1]):BR_MUSTAQIM.includes(s[1]))+'</td>');
+  h+=row('قمر',s=>'<td>'+BURJ[s[2]]+'</td>');
+  h+=row('قمر بھی '+(isDay?'روزی':'لیلی')+' برج میں ہو (ص 7)',s=>'<td>'+ok((s[2]%2===0)===isDay)+'</td>');
+  h+=row('قمر عقرب (ہبوط) یا جدی (وبال) میں نہ ہو (ص 8)',s=>'<td>'+ok(s[2]!==7&&s[2]!==9)+'</td>');
+  h+='</table>';
+  const el=mi.elong,under=el<17||el>343,comb=moon.lon>=195&&moon.lon<=225,nahs=['Saturn','Mars'].map(k=>[k,asp(k)]).filter(x=>['قران','تربیع','مقابلہ'].includes(x[1]));
+  const pk=PL_K[task[1]],pa=pk==='Moon'?'':asp(pk);
+  h+='<table><tr><th>قمر اور کوکب</th><th>حال</th></tr>'+[
+    ['قمر تحت الشعاع نہ ہو (سورج کے بہت قریب)',ok(!under)+'سورج سے '+Math.round(el)+'°'],
+    ['قمر طریقۂ محترقہ میں نہ ہو',ok(!comb)+(comb?'مغربی میزان 15° سے عقرب 15° کے بیچ':'نہیں')],
+    ['قمر نحس نظر میں نہ ہو (زحل، مریخ)',ok(!nahs.length)+(nahs.length?nahs.map(x=>({Saturn:'زحل',Mars:'مریخ'})[x[0]]+' سے '+x[1]).join('، '):'کوئی نحس نظر نہیں (6° کے اندر)')],
+    ['چاند',(el<180?'بڑھتا ہوا (خیر کے کاموں کے لیے بہتر)':'گھٹتا ہوا')+'، قمری تاریخ تقریباً '+mi.qdate],
+    ['کام کا منسوبی کوکب',D(task[1])+(pk==='Moon'?'':pa?'؛ قمر سے '+pa+(['تسدیس','تثلیث'].includes(pa)?' <span class="ok">سعد</span>':['تربیع','مقابلہ'].includes(pa)?' <span class="bad">نحس</span>':''):'؛ ابھی قمر سے کوئی نظر نہیں')]
+  ].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
+  const qe=BR_EL[moon.west.i],qeH=BR_EL[moon.hind.i];
+  h+='<div class="az"><b>لوازمات</b> '+pg('ح۲ ص 11-12')+'<br>ساعت: '+D(task[1])+' کی ساعت، دن '+PL_INFO[task[1]][3]+'۔ موجودہ ساعت <a href="index.html">⏳ ساعات</a> میں دیکھیں۔<br>بخور: '+BUKHUR[task[1]]+'۔ سیاہی: زعفران کی سرخ (خیر کے کام)۔ کاغذ: سفید۔ نقش: مربع (دو چیزوں کا میل، دولت اور دنیا کے کام، ص 12)۔<br>قلم بناتے وقت "یا مستعان اقض حاجتی"، پھر قمر کے برج کے عنصر کے حروف: '+(qe===qeH?qe+' → '+D(ELEM[qe]):'مغربی '+qe+' → '+D(ELEM[qe])+'؛ ہندی '+qeH+' → '+D(ELEM[qeH]))+'۔</div>';
+  h+='<p class="note">کتاب کہتی ہے: سب شرطیں پوری نہ ہوں تو جتنی شرطیں ملیں اتنا اثر (ص 9)۔ گرہن اور اپنی پیدائش کا ستارہ یہاں نہیں دیکھا جاتا۔ کتاب کے مطابق کون سا برج (مغربی یا ہندی) مانا جائے، یہ طے نہیں، اس لیے دونوں دکھائے ہیں۔</p></div>';
+  o.innerHTML=h}
+
+function wqInit(){const t=$('wqTask');Object.keys(WQ_TASKS).forEach(k=>t.add(new Option(WQ_TASKS[k][0],k)));$('wqGo').addEventListener('click',wqRun);$('wqBr').innerHTML=wqBrTable()}
 /* ---------- ٹیب ---------- */
 function show(id){document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!=='t-'+id);document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===id));if(history.replaceState)history.replaceState(null,'','#'+id)}
 function init(){
   document.querySelectorAll('#tabs .chip').forEach(c=>c.addEventListener('click',()=>show(c.dataset.t)));
-  nqInit();msInit();mrInit();lettersTable();timeTab();wzTab();
+  nqInit();msInit();mrInit();wqInit();lettersTable();timeTab();wzTab();
   $('nmIn').addEventListener('input',nameRun);$('muGo').addEventListener('click',()=>muRun(false));$('muIn').addEventListener('keydown',e=>{if(e.key==='Enter')muRun(false)});
   $('muFromNaqsh').addEventListener('click',()=>muRun(true));$('muAdd').addEventListener('change',()=>{if($('muIn').value.trim())muRun(false)});
   $('zkIn').addEventListener('input',zkRun);['spT','spD'].forEach(i=>$(i).addEventListener('input',splitRun));$('idIn').addEventListener('input',idRun);
