@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عاملِ کامل کیلکولیٹر</title>
+<meta name="claude:search" content="کاش البرنی کی کتاب عاملِ کامل حصہ اول و دوم کے حسابی قاعدے: ہر سائز کا نقش، موکل، زکات، اسمائے الٰہی، عدد کی پہچان، حروف کی نسبتیں، اوقات اور وظائف کی گنتی۔">
+<style>
+:root{--g:#1f5f4a;--bg:#f6f3ea;--c:#fff;--b:#d9d2bf;--t:#222}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:18px/1.9 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;padding:12px}
+h1{font-size:22px;color:var(--g);margin:6px 0}h2{font-size:19px;color:var(--g);margin:4px 0}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;margin:10px 0}
+input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px;margin:4px 0;background:#fff}
+textarea{min-height:70px}
+button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 18px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:6px 0}
+td,th{border:1px solid var(--b);padding:4px 6px;text-align:center}
+th{background:#ece7d6}
+.note{font-size:15px;color:#6b5b2a;background:#fbf3d6;border-radius:8px;padding:6px 10px}
+.ok{color:#0a7a3a}.bad{color:#b00020}.mute{color:#888;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#ece7d6;border:1px solid var(--b);border-radius:14px;padding:2px 12px;cursor:pointer;font-size:15px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.acard{border:1px solid var(--b);border-right:5px solid var(--g);border-radius:10px;padding:10px;margin:12px 0;background:#fffdf7;overflow-x:auto}
+.ah{font-weight:bold;color:var(--g);margin-bottom:6px}
+.pgl{font-size:13px;background:#ece7d6;border-radius:8px;padding:0 8px;color:#3a2f10;margin:0 2px;white-space:nowrap}
+.nq{width:auto;margin:8px auto;font-size:17px;font-family:system-ui,sans-serif}.nq td{min-width:46px;padding:6px 6px;background:#fff}
+.az{background:#f1f7f3;border-radius:8px;padding:8px;font-size:16px;line-height:2}
+.wq{background:#eef4fb;border-radius:8px;padding:8px;margin:8px 0;font-size:16px}.wq ul{margin:4px 0;padding-right:20px}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+label{font-size:15px;color:#555}
+.swb{display:flex;gap:4px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#faf6ec}.swb a{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-family:inherit;font-size:.74rem;padding:6px 1px;border-radius:12px;border:1px solid #d9cdb0;background:#fff;color:#2a2418;white-space:nowrap;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="ramooz.html">🔮 رموز</a><a href="talash.html">🔎</a></div>
+<h1>عاملِ کامل کیلکولیٹر</h1>
+<p class="note">کاش البرنی کی کتاب "عاملِ کامل" حصہ اول و دوم کے حسابی قاعدے۔ ہر نتیجے کے ساتھ کتاب کا صفحہ لکھا ہے (ح۱ = حصہ اول، ح۲ = حصہ دوم)۔ ایپ ہر نقش کو خود جوڑ کر جانچتی ہے۔ جدائی، زبردستی یا کسی کو نقصان والے اعمال اس صفحے میں شامل نہیں۔</p>
+<div class="chips" id="tabs">
+<span class="chip" data-t="nq">🔢 نقش ساز</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mu">👼 موکل</span><span class="chip" data-t="zk">📿 زکات</span><span class="chip" data-t="id">🧭 عدد کی پہچان</span><span class="chip" data-t="lt">🌙 حروف و منازل</span><span class="chip" data-t="tm">⏰ اوقات</span><span class="chip" data-t="wz">📖 وظائف کی گنتی</span><span class="chip" data-t="dh">✨ دعوت و اسماء</span>
+</div>
+
+<section class="tab card" id="t-nq">
+<h2>🔢 نقش ساز</h2>
+<label>اسم، آیت یا نام (اعداد خود گنے جائیں گے)</label><input id="nqText" placeholder="مثلاً: باسط">
+<div id="nqNrow"><label>یا سیدھا عدد (وفق)</label><input id="nqN" type="number" inputmode="numeric" placeholder="مثلاً: 72"></div>
+<div class="row2"><div><label>نقش کا سائز</label><select id="nqSize"></select></div><div><label>قسم</label><select id="nqMode"></select></div></div>
+<label>چال (کتاب سے)</label><select id="nqChal"></select>
+<div id="nqKrow"><label>دور</label><select id="nqK"></select></div>
+<div id="nqDrow"><label>ہر خانے میں اضافہ (صرف دورِ اول؛ ح۲ ص 47، 81)</label><select id="nqD"></select></div>
+<div id="nqLastRow"><label><input type="checkbox" id="nqLast" style="width:auto"> کسر آخری دور میں ڈالیں (ح۲ ص 149، 155، 157)</label></div>
+<div id="nqPieces" hidden><label id="nqPh"></label><textarea id="nqPieceTxt" placeholder="مثلاً: نصر، من، اللہ، وفتح، قریب"></textarea></div>
+<button id="nqGo">نقش بنائیں</button>
+<div id="nqOut"></div>
+<p class="note">کسر کا قاعدہ: خانۂ کسر = کل خانے + 1 − باقی × ایک سطر کے خانے، وہاں سے آخر تک ایک کا اضافہ (ح۱ ص 48-49)۔ دور k: پہلے n(k−1) خانوں میں 1، 2، 3 …، باقی میں حاصلِ قسمت سے (ح۲ ص 79، 124، 136، 143)۔ بڑے نقش (صد در صد) اور 12×12 کی دوسری قسمیں ح۲ ص 162-169 پر ہیں۔</p>
+</section>
+
+<section class="tab card" id="t-nm" hidden>
+<h2>🔤 نام کا حساب</h2>
+<label>نام، اسم یا لفظ</label><input id="nmIn" placeholder="مثلاً: احمد">
+<div id="nmOut"></div>
+<p class="note">اردو کے پ، چ، ٹ، ڈ، ڑ، گ، ں کتاب کے رواج پر ب، ج، ت، د، ر، ک، ن گنے گئے، اور ہمزہ نہیں گنا گیا۔</p>
+</section>
+
+<section class="tab card" id="t-mu" hidden>
+<h2>👼 موکل</h2>
+<label>نام، اسم یا عدد</label><input id="muIn" placeholder="مثلاً: زید یا 72">
+<label>عدد میں اضافہ (ح۲ ص 174، 175، 177)</label><select id="muAdd"><option value="380">380 (مصنف کا عام طریقہ)</option><option value="1440">1440 (حکمائے فلاسفہ)</option><option value="0">کوئی اضافہ نہیں (بڑے عدد کے لیے)</option></select>
+<button id="muGo">موکل نکالیں</button> <button id="muFromNaqsh">نقش ساز والے نقش کے موکلات</button>
+<div id="muOut"></div>
+</section>
+
+<section class="tab card" id="t-zk" hidden>
+<h2>📿 زکات</h2>
+<label>اسم یا عدد</label><input id="zkIn" placeholder="مثلاً: حسن">
+<div id="zkOut"></div>
+<div class="acard"><div class="ah">کل تعداد کو دنوں پر بانٹنا</div>
+<div class="row2"><div><label>کل تعداد</label><input id="spT" type="number" value="125000"></div><div><label>دن</label><input id="spD" type="number" value="40"></div></div><div id="spOut"></div></div>
+<div class="acard"><div class="ah">کتاب کے نصاب</div><ul>
+<li>مثلث طبعی: 45 دن، روزانہ 45 نقش اور 45 بار عزیمت <span class="pgl">ح۲ ص 35</span></li>
+<li>نقش حوا: سوا لاکھ نقش 40 دن میں، چاروں عناصر برابر <span class="pgl">ح۲ ص 35</span></li>
+<li>اسم "ھی" (15): 30,000 <span class="pgl">ح۲ ص 35</span></li>
+<li>نصاب کبیر: 2 لاکھ بار اسم اور 2,000 مثلث؛ نصاب اکبر: 4 لاکھ 50 ہزار بار اسم اور 1 لاکھ 80 ہزار نقش <span class="pgl">ح۲ ص 36</span></li>
+<li>ہفتہ وار: 1,050 بار اسم، پیر سے پیر، عروجِ ماہ میں <span class="pgl">ح۲ ص 36</span></li>
+<li>مربع: سات زکاتیں (زکات، نصاب، دور، بذل، عشر، قفل، ختم)، ہر ایک 136؛ تین دن میں 318، 317، 317؛ یا 34 نقش 34 دن <span class="pgl">ح۲ ص 75</span></li>
+<li>مخمس: ساعتِ زہرہ میں روزانہ 65 نقش، 65 دن <span class="pgl">ح۲ ص 135</span></li>
+<li>حروفِ تہجی: ہر حرف 4444 بار، 28 دن، ہر حرف اپنی قمری منزل میں <span class="pgl">ح۱ ص 95-96</span></li>
+<li>سوا لاکھ کسی بھی عمل کا عام نصاب، عموماً 40 دن <span class="pgl">ح۱ ص 94</span></li>
+</ul></div>
+</section>
+
+<section class="tab card" id="t-id" hidden>
+<h2>🧭 عدد کی پہچان</h2>
+<label>اسم یا عدد</label><input id="idIn" placeholder="مثلاً: 72">
+<div id="idOut"></div>
+</section>
+
+<section class="tab card" id="t-lt" hidden>
+<h2>🌙 حروف و منازل</h2>
+<div id="ltOut"></div>
+</section>
+
+<section class="tab card" id="t-tm" hidden>
+<h2>⏰ اوقات</h2>
+<div id="tmOut"></div>
+</section>
+
+<section class="tab card" id="t-wz" hidden>
+<h2>📖 وظائف کی گنتی</h2>
+<div id="wzStatic"></div>
+<div class="acard"><div class="ah">نام والی گنتیاں</div>
+<label>نام</label><input id="wzName" placeholder="مثلاً: حامد">
+<label>والدہ کا نام (دفعِ نحوست کے لیے)</label><input id="wzMother" placeholder="مثلاً: فاطمہ">
+<div class="row2"><div><label>گم ہونے کی تاریخ</label><input id="wzDate" type="number" placeholder="مثلاً: 12"></div><div><label>ستارے کی نحوست (اختیاری)</label><select id="wzStar"><option value="">نہیں</option><option>زحل</option><option>مریخ</option><option>شمس</option><option>زہرہ</option><option>عطارد</option><option>قمر</option><option>مشتری</option></select></div></div>
+<label><input type="checkbox" id="wzSihr" style="width:auto"> سحر کا شبہ ہو (لفظ "سحر" کے اعداد بھی جمع)</label>
+<div id="wzOut"></div></div>
+</section>
+
+<section class="tab card" id="t-dh" hidden>
+<h2>✨ دعوت و اسماء</h2>
+<div class="acard"><div class="ah">جفر خافیہ <span class="pgl">ح۱ ص 100-101</span></div>
+<label>مقصد ایک لفظ میں</label><input id="jkIn" placeholder="مثلاً: ملازمت"><div id="jkOut"></div></div>
+<div class="acard"><div class="ah">دعوتِ حروف: زبریہ، بینہ، مداریہ، مجموعہ <span class="pgl">ح۱ ص 105-106</span></div>
+<label>حاجت</label><input id="dhIn" placeholder="مثلاً: الفت الٰہی"><div id="dhOut"></div></div>
+<div class="acard"><div class="ah">عناصر کی سطر (ملازمت، ترقی، قرض کا نقش) <span class="pgl">ح۱ ص 102</span></div>
+<label>اپنا نام، والدہ کا نام اور مقصد</label><input id="elIn" placeholder="مثلاً: احمد بانو ملازمت"><div id="elOut"></div></div>
+</section>
+
+<script src="aamil_chals.js?v=1"></script>
+<script src="aamil.js?v=1"></script>
+</body>
+</html>

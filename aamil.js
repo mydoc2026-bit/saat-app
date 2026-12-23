@@ -1,0 +1,326 @@
+/* عاملِ کامل (کاش البرنی) حصہ اول و دوم کے حسابی قاعدے
+   ہر قاعدے کے ساتھ کتاب کا صفحہ لکھا ہے۔ "ح۱" = حصہ اول، "ح۲" = حصہ دوم۔
+   ⚠ والے اعمال (جدائی، زبردستی، دشمن کو نقصان) اس صفحے میں شامل نہیں۔ */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+
+/* ---------- ابجد ---------- */
+const V={'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ک':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+/* ابجدِ شمسی، ح۱ ص 39 */
+const VS={'ا':1,'ب':2,'ت':3,'ث':4,'ج':5,'ح':6,'خ':7,'د':8,'ذ':9,'ر':10,'ز':20,'س':30,'ش':40,'ص':50,'ض':60,'ط':70,'ظ':80,'ع':90,'غ':100,'ف':200,'ق':300,'ک':400,'ل':500,'م':600,'ن':700,'و':800,'ه':900,'ی':1000};
+const ORDER='ابجدهوزحطیکلمنسعفصقرشتثخذضظغ'.split('');
+function norm(s){return String(s||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[يىےۓ]/g,'ی').replace(/ك/g,'ک').replace(/[ہھۃةەۂ]/g,'ه').replace(/[ؤ]/g,'و').replace(/[ئ]/g,'ی').replace(/ڈ/g,'د').replace(/ٹ/g,'ت').replace(/ڑ/g,'ر').replace(/ں/g,'ن').replace(/پ/g,'ب').replace(/چ/g,'ج').replace(/ژ/g,'ز').replace(/گ/g,'ک')}
+function lets(s){return [...norm(s)].filter(c=>V[c])}
+function skipped(s){return [...norm(s)].filter(c=>!V[c]&&!/[\sء\u0651،,.\-]/.test(c))}
+function ab(s,t){t=t||V;return lets(s).reduce((a,c)=>a+(t[c]||0),0)}
+const D=s=>String(s).replace(/ه/g,'ہ');
+const MALF={'ا':'الف','ب':'با','ج':'جیم','د':'دال','ه':'ها','و':'واو','ز':'زا','ح':'حا','ط':'طا','ی':'یا','ک':'کاف','ل':'لام','م':'میم','ن':'نون','س':'سین','ع':'عین','ف':'فا','ص':'صاد','ق':'قاف','ر':'را','ش':'شین','ت':'تا','ث':'ثا','خ':'خا','ذ':'ذال','ض':'ضاد','ظ':'ظا','غ':'غین'};
+const mv=c=>ab(MALF[c]);
+const U=['','ا','ب','ج','د','ه','و','ز','ح','ط'],T=['','ی','ک','ل','م','ن','س','ع','ف','ص'],H=['','ق','ر','ش','ت','ث','خ','ذ','ض','ظ'];
+/* عدد سے حروف: بڑے مرتبے پہلے (ح۲ ص 176 کی طرح)، ہر ہزار کے لیے ایک غ (ح۱ ص 11) */
+function bigFirst(n){n=Math.floor(n);if(n<=0)return '';const k=Math.floor(n/1000),r=n%1000;return (k>9?bigFirst(k)+'غ':'غ'.repeat(k))+H[Math.floor(r/100)]+T[Math.floor(r/10)%10]+U[r%10]}
+/* استنطاق ح۱ ص 11: اکائی پہلے */
+function smallFirst(n){n=Math.floor(n);if(n<=0)return '';const k=Math.floor(n/1000),r=n%1000;return U[r%10]+T[Math.floor(r/10)%10]+H[Math.floor(r/100)]+'غ'.repeat(k)}
+const sp=s=>[...s].join(' ');
+function joinSuf(l,suf){if(suf!=='ائیل')return l+suf;if(l==='ا')return 'آئیل';return l.endsWith('ا')?l+'ئیل':l+suf}
+const digSum=n=>String(Math.abs(Math.floor(n))).split('').reduce((a,b)=>a+ +b,0);
+function mufrad(n){while(n>9)n=digSum(n);return n}
+const fmt=n=>Number(n).toLocaleString('en-US');
+const pg=s=>'<span class="pgl">'+s+'</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- حرفوں کی نسبتیں ---------- */
+const PLANET_LET={'زحل':'ابجد','مشتری':'هوزح','مریخ':'طیکل','شمس':'منسع','زهره':'فصقر','عطارد':'شتثخ','قمر':'ذضظغ'}; /* ح۱ ص 27 و ص 103 */
+const PL_INFO={'زحل':['اصغر نحس','سیاہ','عود، اگر','ہفتہ'],'مشتری':['اکبر سعد','زرد ناری','مشک، عود','جمعرات'],'مریخ':['اکبر نحس','سرخ','عود، کبابہ (؟)','منگل'],'شمس':['اکبر سعد','زرد طلائی','عود، دارچینی','اتوار'],'زهره':['سعد (چھپائی میں اکبر سعد)','سفید','عود، صندل','جمعہ'],'عطارد':['ممتزج','فیروزی آسمانی','عود، صندل سرخ','بدھ'],'قمر':['چھپائی میں اصغر نحس','سبز','عود، کافور','پیر']};
+const ELEM={'آتشی':'اهطمفشذ','بادی':'بوینصتض','آبی':'جزکسقثظ','خاکی':'دحلعرخغ'}; /* ح۱ ص 102 */
+const EL_INFO={'آتشی':['عزرائیل','مشرق','حمل، اسد، قوس'],'بادی':['اسرافیل','مغرب','جوزا، میزان، دلو'],'آبی':['میکائیل','جنوب','سرطان، عقرب، حوت'],'خاکی':['جبرائیل','شمال','ثور، سنبلہ، جدی']};
+const planetOf=c=>Object.keys(PLANET_LET).find(p=>PLANET_LET[p].includes(c));
+const elemOf=c=>Object.keys(ELEM).find(e=>ELEM[e].includes(c));
+const BURJ=['حمل','ثور','جوزا','سرطان','اسد','سنبلہ','میزان','عقرب','قوس','جدی','دلو','حوت'];
+const BURJ_LORD=['مریخ','زهره','عطارد','قمر','شمس','عطارد','زهره','مریخ','مشتری','زحل','زحل','مشتری']; /* ح۱ ص 27 */
+const MANZIL=['شرطین','بطین','ثریا','دبران','ہقعہ','ہنعہ','ذراع','نثرہ','طرفہ','جبہہ','زبرہ','صرفہ','عوا','سماک','غفرہ','زبانا','اکلیل','قلب','شولہ','نعائم','بلدہ','ذابح','بلعہ','سعود','اخبیہ','مقدم','مؤخر','رشا']; /* ح۱ ص 97 */
+/* ح۱ ص 96: حروف کے موکل (؟ = کتاب میں دھندلا) */
+const L_MUAK={'ا':'اسرافیل','ب':'جبرائیل','ت':'عزرائیل','ث':'میکائیل','ج':'کلکائیل','ح':'تنکفیل','خ':'مہکائیل','د':'دردائیل','ذ':'اسرافیل (؟)','ر':'اموائیل (؟)','ز':'شرفائیل','س':'ہموائیل (؟)','ش':'ہمرائیل','ص':'اہجمائیل','ض':'عطکائیل','ط':'اسماعیل','ظ':'لوزائیل','ع':'لومائیل','غ':'لوخائیل','ف':'سرحاکیل','ق':'عطرائیل','ک':'حروزائیل','ل':'طاطائیل','م':'روبائیل','ن':'خولائیل','و':'فتمائیل','ه':'دوریائیل','ی':'سرکیطائیل'};
+const DAY_PL=['شمس','قمر','مریخ','عطارد','مشتری','زهره','زحل'];
+const DAYS=['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
+
+/* ---------- اسمائے الٰہی، ح۱ ص 99 تا 100 (اعداد ایپ خود گنتی ہے) ---------- */
+const NAMES=('اللہ الہ احد اعلی اولی اعلم اکرم اکبر اول آخر اصدق احکم سمیع سید سبحان ستار سبوح شاہد شہید شافی شفیع شکور صبور صمد '+
+'بصیر بدوح باعث باسط بر باری باطن باقی بدیع تواب ثابت جبار جواد غفار غنی غافر فرد فتاح قہار قائم قابض قیوم قادر مقتدر '+
+'جلیل جمیل جامع حی حفیظ حنان حمید حاکم حلیم حکیم حسیب حق معز متعالی مغنی معطی ماجد منعم مجید ملہم مطہر معید محی '+
+'حکم حافظ خبیر خیر خالق دلیل دیان داعی دائم ذاکر مانع نور ناصر نافع نادر نعیم ولی ودود وارث '+
+'رحیم رحمن رقیب رشید رؤف رفیق رب رفیع رزاق رافع زکی سلام واسع وافی والی وہاب واجد واحد وکیل ہادی ہو '+
+'صادق طاہر طبیب طالب ظاہر علیم عظیم عالی علی عزیز عالم عدل عفو غیاث غالب غفور قدوس قریب قوی قاہر قاضی کافی کبیر کریم کفیل لطیف مبدی مومن متکبر مہیمن مالک مجیب محصی مکرم '+
+'منیر مصور مقسط متین مقیت ملک منشی مقدم مؤخر محیط مغیث مخرج').split(' ');
+const NAMES2=['ارحم الراحمین','احکم الحاکمین','ذوالجلال','احسن الخالقین','خیر الناصرین','ذوالجلال والاکرام','حسبنا اللہ ونعم الوکیل','اکرم الاکرمین','مالک الملک','یا حی یا قیوم'];
+const NV=NAMES.map(n=>[n,ab(n)]);
+function namesEq(n,max){max=max||12;const one=NV.filter(x=>x[1]===n).map(x=>[x[0]]),two=[],three=[];
+  if(one.length<3){for(let i=0;i<NV.length&&two.length<max;i++)for(let j=i+1;j<NV.length&&two.length<max;j++)if(NV[i][1]+NV[j][1]===n)two.push([NV[i][0],NV[j][0]]);}
+  if(!one.length&&!two.length){for(let i=0;i<NV.length&&three.length<max;i++)for(let j=i+1;j<NV.length&&three.length<max;j++){const r=n-NV[i][1]-NV[j][1];if(r<=0)continue;for(let k=j+1;k<NV.length&&three.length<max;k++)if(NV[k][1]===r)three.push([NV[i][0],NV[j][0],NV[k][0]])}}
+  return one.concat(two,three)}
+const namesLine=(n,max)=>{const r=namesEq(n,max);return r.length?r.map(g=>g.map(x=>'یا '+x).join(' + ')+' ('+g.map(x=>ab(x)).join('+')+')').join('<br>'):'کتاب کی فہرست میں اس عدد کا اسم یا جوڑا نہیں ملا۔'};
+
+/* ---------- نقش کا انجن ---------- */
+const CH=window.AK_CHALS;
+function ordPos(g){const n=g.length,P={};for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(g[r][c])P[g[r][c]]=[r,c];return P}
+const triSum=k=>k*(k+1)/2;
+/* دور k کا قاعدہ (ح۲ ص 79، 124، 136، 143، 148، 154، 157، 160): خانہ شروع n(k−1)+1، تقسیم n+1−k */
+function dorParams(n,k,d){const s=n*(k-1)+1,cnt=n+1-k,m=n*cnt;const sub=(triSum(n*(k-1))+d*triSum(m-1))/n;return{s,cnt,sub}}
+function fill(o){ /* o: {mode,n,g,N,k,d,grp,pieces} → {v:Map ord→value, steps:[], err} */
+  const n=o.n,N=o.N,steps=[],v={};let err='';
+  const M=n*(n*n+1)/2;
+  if(o.mode==='dor'){const k=o.k||1,d=k===1?(o.d||1):1;const P=dorParams(n,k,d);const rest=N-P.sub;
+    if(rest<=0){return{err:'یہ عدد اس نقش کے لیے بہت چھوٹا ہے: کم از کم '+(P.sub+P.cnt)+' چاہیے۔'}}
+    const a=Math.floor(rest/P.cnt),r=rest%P.cnt;
+    for(let x=1;x<=n*n;x++)v[x]=x<P.s?x:a+(x-P.s)*d;
+    const kc=r?(o.last?n*n-n+1:n*n-r*n+1):0;if(r)for(let x=kc;x<=n*n;x++)v[x]+=o.last?r:1;
+    steps.push(fmt(N)+' − '+fmt(P.sub)+' = '+fmt(rest)+'؛ '+fmt(rest)+' ÷ '+P.cnt+' = '+fmt(a)+(r?'، باقی '+r:'، باقی کچھ نہیں'));
+    if(k>1)steps.push('خانہ 1 سے '+(P.s-1)+' تک 1 سے '+(P.s-1)+'؛ خانہ '+P.s+' میں '+fmt(a)+'، پھر ہر خانے میں ایک بڑھا کر۔');
+    else steps.push('خانہ اول میں '+fmt(a)+'، پھر چال کے مطابق ہر خانے میں '+(d>1?d+' ':'')+(d>1?'بڑھا کر':'ایک بڑھا کر')+'۔');
+    if(r&&!o.last)steps.push('خانۂ کسر = '+n*n+' + 1 − '+r+'×'+n+' = '+kc+'؛ خانہ '+kc+' سے آخر تک ہر خانے میں ایک کا اضافہ۔');
+    if(r&&o.last)steps.push('پوری کسر '+r+' آخری دور میں: خانہ '+kc+' سے آخر تک ہر خانے میں '+r+' کا اضافہ (ح۲ ص 149، 155، 157)۔');
+    if(k>1&&a<=P.s-1)err='اس دور میں بڑا عدد چھوٹے اعداد سے ٹکرا رہا ہے، دوسرا دور چنیں۔';
+  }else if(o.mode==='grp'){const g=o.grp,c=N-M;
+    for(let x=1;x<=n*n;x++)v[x]=x+((Math.ceil(x/n)===g)?c:0);
+    steps.push('بلا کسر: خانہ '+((g-1)*n+1)+' تا '+(g*n)+' میں '+fmt((g-1)*n+1+c)+' سے، باقی خانوں میں طبعی اعداد۔ ('+fmt(N)+' − '+(M-(g-1)*n-1)+' = '+fmt((g-1)*n+1+c)+')');
+    if(c<0)err='یہ عدد نقش کے طبعی عدد '+M+' سے کم ہے۔';
+  }else if(o.mode==='zawj'||o.mode==='fard'){ /* ح۲ ص 114-115 */
+    if(N%2){return{err:'یہ نقش صرف جفت عدد کا بنتا ہے۔'}}
+    const h=N/2,x0=o.mode==='zawj'?h-16:h-15;
+    for(let x=1;x<=16;x++)v[x]=x<=8?(o.mode==='zawj'?2*x:2*x-1):x0+2*(x-9);
+    steps.push(fmt(N)+' کا نصف '+fmt(h)+'؛ خانہ 9 میں '+fmt(h)+' − '+(o.mode==='zawj'?16:15)+' = '+fmt(x0)+'، پھر دو دو بڑھا کر۔ خانہ 1 تا 8 میں '+(o.mode==='zawj'?'2، 4 … 16':'1، 3 … 15')+'۔');
+    if(o.mode==='zawj'&&x0%2)err='سب اعداد جفت بنانے کے لیے عدد کا نصف بھی جفت ہونا چاہیے۔';
+    if(o.mode==='fard'&&x0%2===0)err='سب اعداد طاق بنانے کے لیے عدد کا نصف طاق ہونا چاہیے۔';
+  }else if(o.mode==='jauf306'||o.mode==='jauf308'){const d=Math.floor(N/30),R=N%30;
+    for(let x=1;x<=16;x++){if(o.mode==='jauf306'){v[x]=x===1?null:(x-1)*d+(x>=13?R:0)}else{if(x<=15)v[x]=x*d+(x>=12?R:0)}}
+    steps.push(fmt(N)+' ÷ 30 = '+d+'، باقی '+R+'۔ '+(o.mode==='jauf306'?'خانہ 1 خالی، خانہ k میں (k−1)×'+d+'، خانہ 13 سے '+R+' زیادہ۔':'خانہ k میں k×'+d+'، خانہ 12 سے '+R+' زیادہ، ایک خانہ خالی۔'));
+  }else if(o.mode==='qalb1'||o.mode==='qalb2'){let q=Math.floor(N/60),r=N%60;
+    if(o.mode==='qalb1'){if(r)err='رفتار ۱ صرف اس عدد سے بنتی ہے جو 60 پر پورا تقسیم ہو؛ رفتار ۲ چنیں۔';for(let x=1;x<=24;x++)v[x]=x*q;steps.push(fmt(N)+' ÷ 60 = '+q+'؛ خانہ k میں k×'+q+'۔')}
+    else{if(r>30)q+=1;const R=N-60*q;for(let x=1;x<=24;x++)v[x]=x*q+(x>=20?R:0);steps.push(fmt(N)+' ÷ 60 = '+Math.floor(N/60)+'، باقی '+r+(r>30?' (30 سے زیادہ، اس لیے '+q+')':'')+'؛ خانہ k میں k×'+q+'، خانہ 20 سے '+R+' کا فرق۔')}
+  }else if(o.mode==='dobaya'){const q=Math.floor(N/12),rem=N-12*q;
+    if(rem%3)err='باقی '+rem+' تین پر پورا تقسیم نہیں ہوتا، اس لیے دوبایہ پورا نہیں بنتا (کتاب ص 62 کا دوسرا قاعدہ ایسے عدد کے لیے صاف نہیں)۔';
+    const d=Math.floor(rem/3);for(let x=1;x<=8;x++)v[x]=x*q+(x>=3?d:0)+(x>=6?d:0);
+    steps.push(fmt(N)+' ÷ 12 = '+q+'، باقی '+rem+'؛ خانہ k میں k×'+q+(d?'، تیسرے خانے سے '+d+' اور چھٹے سے مزید '+d:'')+'۔');
+  }else if(o.mode==='kitabat'){const g=o.g,top=[];for(let c=n-1;c>=0;c--)top.push(g[0][c]);
+    const blocks=top.map(t=>Math.ceil(t/n));if(new Set(blocks).size!==n)return{err:'اس چال کی پہلی سطر ذوالکتابت کے لیے موزوں نہیں، دوسری چال چنیں۔'};
+    const off={};top.forEach((t,j)=>off[blocks[j]]=o.pieces[j]-t);
+    for(let x=1;x<=n*n;x++)v[x]=x+off[Math.ceil(x/n)];
+    steps.push('سرِ لوح (دائیں سے بائیں) خانہ '+top.join('، ')+' میں ٹکڑوں کے اعداد؛ ہر دور ('+n+' خانے) اسی ٹکڑے کے حساب سے ایک ایک بڑھا کر۔ میزان = ٹکڑوں کا جوڑ۔');
+  }
+  return{v,steps,err}}
+function grid(g,v){return g.map(r=>r.map(x=>x?v[x]:null))}
+function check(G,N){const n=G.length,res=[],z=x=>x==null?0:x;let ok=true;
+  for(let r=0;r<n;r++){const s=G[r].reduce((a,b)=>a+z(b),0);res.push(['سطر '+(r+1),s]);}
+  for(let c=0;c<n;c++){let s=0;for(let r=0;r<n;r++)s+=z(G[r][c]);res.push(['کالم '+(n-c),s]);}
+  let d1=0,d2=0;for(let i=0;i<n;i++){d1+=z(G[i][i]);d2+=z(G[i][n-1-i]);}res.push(['وتر دایاں',d2],['وتر بایاں',d1]);
+  const all=G.flat().filter(x=>x!=null),dup=all.length!==new Set(all).size,neg=all.some(x=>x<=0);
+  const bad=res.filter(x=>x[1]!==N);return{res,bad,dup,neg,lines:bad.filter(x=>!/وتر/.test(x[0])).length===0,diag:bad.filter(x=>/وتر/.test(x[0])).length===0}}
+function maratib(G,N){const n=G.length,f=G[0][n-1],l=G[n-1][0],all=G.flat().filter(x=>x!=null);return{miftah:f,mighlaq:l,adl:(f||0)+(l||0),wafq:N,masaha:all.reduce((a,b)=>a+b,0)}}
+
+/* ---------- موکل (ح۲ ص 174-185، ح۱ ص 25، 97-98) ---------- */
+const SUF={ail:['ائیل',41],taish:['طیش',319],yush:['یوش',316],hush:['ہوش',311]};
+
+function muak(num,add,kind){const s=SUF[kind];const x=num+add-s[1];return x>0?{n:x,name:D(joinSuf(bigFirst(x),s[0]))}:{n:x,name:'—'}}
+function naqshMuak(G,N,add){const n=G.length,pos=(p)=>{const r=Math.floor((p-1)/n),c=n-1-((p-1)%n);return G[r][c]};
+  const corners=[1,n,n*n-n+1,n*n],mr=maratib(G,N),out={mu:[],awn:[],center:null};
+  corners.forEach((p,i)=>{const val=pos(p);out.mu.push(['زاویہ '+(i+1)+' (خانہ '+p+')',val,muak(val,add,'ail')])});
+  out.mu.push(['عدل',mr.adl,muak(mr.adl,add,'ail')],['وفق',N,muak(N,add,'ail')],['مساحت (ملکِ اعظم)',mr.masaha,muak(mr.masaha,add,'ail')]);
+  const edge=[];for(let p=2;p<n;p++)edge.push(p);for(let r=2;r<n;r++)edge.push(r*n);for(let p=n*n-1;p>n*n-n+1;p--)edge.push(p);for(let r=n-1;r>=2;r--)edge.push((r-1)*n+1);
+  edge.forEach(p=>{const val=pos(p);if(val!=null)out.awn.push(['خانہ '+p,val,muak(val,add,'yush')])});
+  if(n%2){const c=G[(n-1)/2][(n-1)/2];out.center=c}
+  return out}
+
+/* ---------- نقش ساز UI ---------- */
+const MODES=[['dor','دور (طبعی اور وضعی)'],['grp','بلا کسر دور (کبھی کسر نہیں)'],['kitabat','ذوالکتابت (اسم یا آیت کے ٹکڑے سرِ لوح)'],['zawj','مربع مزوج (سب اعداد جفت)'],['fard','مربع مفرد (سب اعداد طاق)'],['jauf306','مربع جوف خالی (ایک خانے میں اسم)'],['jauf308','مربع جوف خالی، چال ۳۰۸'],['do1','مربع دو بہ ایک (احوج زبدہ)'],['dobaya','مثلث دوبایہ (8 خانے)'],['qalb1','مخمس خالی القلب، رفتار ۱'],['qalb2','مخمس خالی القلب، رفتار ۲']];
+const MODE_N={zawj:4,fard:4,jauf306:4,jauf308:4,do1:4,dobaya:3,qalb1:5,qalb2:5};
+const SIZE_NAME={3:'مثلث',4:'مربع',5:'مخمس',6:'مسدس',7:'مسبع',8:'مثمن',9:'متسع',10:'معشر',11:'یازدہ',12:'دوازدہ'};
+const SIZE_PAGE={3:'ح۱ ص 49، ح۲ ص 33-48',4:'ح۱ ص 50، ح۲ ص 79-82',5:'ح۱ ص 51، ح۲ ص 124',6:'ح۲ ص 136',7:'ح۲ ص 143',8:'ح۲ ص 148',9:'ح۲ ص 154',10:'ح۲ ص 157',11:'ح۲ ص 160',12:'ح۲ ص 162'};
+let lastNaqsh=null;
+function nqInit(){const sz=$('nqSize');for(let n=3;n<=12;n++)sz.add(new Option(n+'×'+n+' '+SIZE_NAME[n],n));sz.value=4;
+  const md=$('nqMode');MODES.forEach(m=>md.add(new Option(m[1],m[0])));
+  ['nqSize','nqMode'].forEach(id=>$(id).addEventListener('change',nqOpts));
+  $('nqGo').addEventListener('click',nqRun);$('nqText').addEventListener('input',()=>{const t=$('nqText').value.trim();if(t)$('nqN').value=ab(t)});
+  nqOpts()}
+function nqOpts(){const mode=$('nqMode').value;if(MODE_N[mode])$('nqSize').value=MODE_N[mode];const n=+$('nqSize').value;
+  const ch=$('nqChal');ch.innerHTML='';
+  if(['dor','grp','kitabat','zawj','fard'].includes(mode)){(CH[n]||[]).forEach((c,i)=>ch.add(new Option(c.l+' ('+c.s+')',i)));ch.disabled=false}
+  else{const key=mode==='dobaya'?'dobaya':mode;ch.add(new Option(CH.x[key].l+' ('+CH.x[key].s+')','x'));ch.disabled=true}
+  const k=$('nqK');k.innerHTML='';if(mode==='dor'){for(let i=1;i<=n;i++)k.add(new Option('دور '+i+(i===1?' (طبعی)':''),i));}
+  else if(mode==='grp'){for(let i=1;i<=n;i++)k.add(new Option('خانہ '+((i-1)*n+1)+' تا '+(i*n)+' میں بڑے اعداد',i));}
+  $('nqKrow').hidden=!(mode==='dor'||mode==='grp');
+  $('nqDrow').hidden=!(mode==='dor'&&(n===3||n===4));$('nqLastRow').hidden=mode!=='dor';
+  const d=$('nqD');d.innerHTML='';for(let i=1;i<=8;i++)d.add(new Option(i===1?'ایک ایک (عام)':i+' '+i+' کا اضافہ',i));
+  $('nqPieces').hidden=mode!=='kitabat';$('nqNrow').hidden=mode==='kitabat';
+  if(mode==='kitabat')$('nqPh').textContent='سرِ لوح کے '+n+' ٹکڑے، ہر سطر میں ایک (دائیں والا خانہ پہلا)۔ عربی یا اردو لفظ لکھیں یا عدد۔'}
+function renderGrid(G,kc){return '<table class="nq" dir="ltr">'+G.map(r=>'<tr>'+r.map(x=>'<td>'+(x==null?'<span class="mute">اسم</span>':fmt(x))+'</td>').join('')+'</tr>').join('')+'</table>'}
+function nqRun(){const mode=$('nqMode').value,n=+$('nqSize').value,out=$('nqOut');
+  let g,src;if(['dor','grp','kitabat','zawj','fard'].includes(mode)){const c=CH[n][+$('nqChal').value];g=c.g;src=c.l+'، '+c.s}else{const c=CH.x[mode==='dobaya'?'dobaya':mode];g=c.g;src=c.l+'، '+c.s}
+  let N=Math.floor(+$('nqN').value),pieces=null;
+  if(mode==='kitabat'){pieces=$('nqPieceTxt').value.split(/[،,\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>/^\d+$/.test(s)?+s:ab(s));
+    if(pieces.length!==n){out.innerHTML='<p class="bad">'+n+' ٹکڑے چاہییں، '+pieces.length+' ملے۔ ٹکڑوں کے بیچ کاما لگائیں۔</p>';return}N=pieces.reduce((a,b)=>a+b,0)}
+  if(!N||N<1){out.innerHTML='<p class="bad">پہلے عدد یا اسم لکھیں۔</p>';return}
+  const o={mode,n,g,N,k:+$('nqK').value||1,d:+$('nqD').value||1,grp:+$('nqK').value||1,pieces,last:$('nqLast').checked};
+  const mm=mode==='do1'?'dor':mode;if(mode==='do1'){o.k=3;o.mode='dor'}
+  const r=fill(o);if(r.err&&!r.v){out.innerHTML='<p class="bad">'+r.err+'</p>';return}
+  const G=grid(g,r.v),ck=check(G,N),mr=maratib(G,N);lastNaqsh={G,N,src};
+  let h='<div class="acard"><div class="ah">'+SIZE_NAME[n]+'، وفق '+fmt(N)+' '+pg(src)+'</div>'+renderGrid(G);
+  h+='<div class="az">'+r.steps.map(esc).join('<br>')+'</div>';
+  if(r.err)h+='<p class="bad">'+r.err+'</p>';
+  h+='<p class="'+(ck.lines&&!ck.dup?'ok':'bad')+'">'+(ck.lines?'✓ ہر سطر اور کالم کا جوڑ '+fmt(N):'✗ یہ سطریں/کالم پورے نہیں: '+ck.bad.filter(x=>!/وتر/.test(x[0])).map(x=>x[0]+' = '+fmt(x[1])).join('، '))+'</p>';
+  h+='<p class="'+(ck.diag?'ok':'note')+'">'+(ck.diag?'✓ دونوں وتر بھی '+fmt(N):'وتر: '+ck.res.slice(-2).map(x=>x[0]+' '+fmt(x[1])).join('، ')+' (کتاب کے مطابق اس چال یا کسر میں ایک وتر پورا نہ ہونا ممکن ہے)')+'</p>';
+  if(!ck.lines&&['dor','kitabat'].includes(mode)){const alt=[];(CH[n]||[]).forEach((c,i)=>{const t=fill(Object.assign({},o,{g:c.g}));if(t.v){const k2=check(grid(c.g,t.v),N);if(k2.lines&&!k2.dup)alt.push(c.l)}});
+    let alt2=false;if(mode==='dor'&&!o.last){const t=fill(Object.assign({},o,{last:true}));if(t.v){const k2=check(grid(g,t.v),N);alt2=k2.lines}}
+    h+='<p class="note">'+(alt.length?'اس عدد کے لیے یہ چالیں پوری اترتی ہیں: '+alt.join('، ')+'۔ ':'اس سائز کی کوئی چال اس کسر کے ساتھ پوری نہیں اترتی۔ ')+(alt2?'یا "کسر آخری دور میں" پر نشان لگا کر یہی چال آزمائیں، یہ پوری اترتی ہے۔':'')+'</p>'}
+  if(ck.dup)h+='<p class="bad">✗ کچھ اعداد دہرا گئے ہیں، دوسرا دور یا چال چنیں۔</p>';
+  if(ck.neg)h+='<p class="bad">✗ کچھ خانوں میں صفر یا منفی عدد آ گیا۔</p>';
+  h+='<table><tr><th>مفتاح</th><th>مغلاق</th><th>عدل</th><th>وفق</th><th>مساحت</th></tr><tr><td>'+fmt(mr.miftah)+'</td><td>'+fmt(mr.mighlaq)+'</td><td>'+fmt(mr.adl)+'</td><td>'+fmt(mr.wafq)+'</td><td>'+fmt(mr.masaha)+'</td></tr></table>'+'<p class="note">پانچ مراتب '+pg('ح۲ ص 14، 174')+'۔ مفتاح اوپر دائیں خانہ، مغلاق نیچے بائیں خانہ، جیسے کتاب کی باسط والی مثال میں۔</p>';
+  const nf=nqFacts(N,n);h+=nf;
+  h+='<button id="nqToMu">اس نقش کے موکل نکالیں</button></div>';out.innerHTML=h;
+  $('nqToMu').addEventListener('click',()=>{show('mu');$('muFromNaqsh').click()})}
+function nqFacts(N,n){const el=['خاکی','آتشی','بادی','آبی'][N%4],pl=['زحل','قمر','عطارد','زهره','شمس','مریخ','مشتری'][N%7],bj=BURJ[(N%12||12)-1],jins=['حیوانی','معدنی','نباتاتی'][N%3];
+  const days=digSum(N),per=N/days;
+  return '<div class="wq"><b>اس عدد کی پہچان</b> '+pg('ح۲ ص 178-181')+'<ul><li>عنصر: '+el+' (÷4)</li><li>کوکب: '+D(pl)+' (÷7)، اس کی ساعت میں لکھیں</li><li>برج (طالع): '+bj+' (÷12، حمل سے)</li><li>جنس: '+jins+' (÷3)</li><li>دن: '+days+' (ہندسوں کا جوڑ)؛ روزانہ نقش: '+(Number.isInteger(per)?fmt(per):per.toFixed(2)+' (پورا تقسیم نہیں)')+'</li></ul></div>'}
+
+/* ---------- نام کا حساب ---------- */
+function nameRun(){const s=$('nmIn').value.trim(),o=$('nmOut');if(!s){o.innerHTML='';return}
+  const L=lets(s),q=ab(s),sh=ab(s,VS),mal=L.reduce((a,c)=>a+mv(c),0),ban=mal-q,sk=skipped(s);
+  const zubr=L.map(c=>D(c)).join(' '),bay=L.map(c=>D(MALF[c].slice(1))).join(' ');
+  const naz=L.map(c=>D(ORDER[(ORDER.indexOf(c)+14)%28])).join(' ');
+  const tarfa=L.map(c=>{const x=V[c];if(x<10)return T[x];if(x<100)return H[x/10];if(x<1000)return 'غ';return 'غغ'}).map(D).join(' ');
+  const tad=L.map(c=>D(bigFirst(V[c]*2))).join(' ');
+  const f=L[0],pl=planetOf(f),el=elemOf(f),b=BURJ[(q%12||12)-1];
+  let tk=[];let row=L.slice();const first=row.join('');for(let i=0;i<60;i++){const nr=[];let a=0,z=row.length-1;while(a<=z){nr.push(row[z--]);if(a<=z)nr.push(row[a++])}row=nr;tk.push(row.join(''));if(row.join('')===first)break}
+  let h='';if(sk.length)h+='<p class="note">یہ حروف گنے نہیں گئے: '+sk.join(' ')+'</p>';
+  h+='<table><tr><th>حساب</th><th>نتیجہ</th><th>کتاب</th></tr>'+
+  [['ابجد قمری (جملِ کبیر)',fmt(q),'ح۱ ص 9'],['جملِ صغیر (ایقغ)',digSum(q)+' → '+mufrad(q),'ح۲ ص 14'],['ابجد شمسی',fmt(sh),'ح۱ ص 39'],['ملفوظی',fmt(mal)+' <small>('+L.map(c=>D(MALF[c])).join('، ')+')</small>','ح۱ ص 10، 24'],
+   ['زبر',zubr+' = '+fmt(q),'ح۱ ص 17'],['بینات (باطن)',bay+' = '+fmt(ban),'ح۱ ص 17-18'],['بینات کے برابر اسم',namesLine(ban,4),'ح۱ ص 18'],['استنطاق (عدد سے حروف)',sp(D(smallFirst(q))),'ح۱ ص 11'],['مراتب جمع',digSum(q)+' → '+sp(D(smallFirst(digSum(q)))),'ح۱ ص 11'],
+   ['نظیرہ',naz,'ح۱ ص 35'],['ترفعِ حرفی',tarfa,'ح۱ ص 36-37'],['بسطِ تضعیف',tad+' = '+fmt(2*q),'ح۱ ص 42'],
+   ['پہلے حرف کا ستارہ',D(pl)+' ('+PL_INFO[pl][3]+')، رنگ '+PL_INFO[pl][1]+'، بخور '+PL_INFO[pl][2],'ح۱ ص 27، 103'],['پہلے حرف کا عنصر',el+'، سمت '+EL_INFO[el][1]+'، فرشتہ '+EL_INFO[el][0],'ح۱ ص 102'],
+   ['برج (عدد ÷ 12)',b+'، اس کا مالک '+D(BURJ_LORD[BURJ.indexOf(b)]),'ح۱ ص 103'],['نام کے عدد کے برابر اسمائے الٰہی',namesLine(q,6),'ح۱ ص 98']
+  ].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+pg(r[2])+'</td></tr>').join('')+'</table>';
+  h+='<div class="wq"><b>تکسیر صدر مؤخر</b> '+pg('ح۱ ص 15-16')+'<br>'+[first].concat(tk).map((x,i)=>sp(D(x))+(i===tk.length-1&&tk.length>1?' (پہلی سطر لوٹ آئی)':i===tk.length-2?' ← زمام':'')).join('<br>')+'</div>';
+  o.innerHTML=h}
+
+/* ---------- موکل UI ---------- */
+function muRun(fromNaqsh){const o=$('muOut');let h='';const add=+$('muAdd').value;
+  if(fromNaqsh){if(!lastNaqsh){o.innerHTML='<p class="bad">پہلے نقش ساز میں نقش بنائیں۔</p>';return}
+    const r=naqshMuak(lastNaqsh.G,lastNaqsh.N,add);
+    h+='<div class="acard"><div class="ah">نقش (وفق '+fmt(lastNaqsh.N)+') کے موکلات '+pg('ح۲ ص 174-183')+'</div><p class="note">ہر عدد میں '+(add?add+' جمع کر کے ':'بغیر اضافے ')+'41 نکالے، باقی کے حروف + ائیل۔ اعوان میں 316 نکالے + یوش۔</p>';
+    h+='<table><tr><th>مقام</th><th>عدد</th><th>موکل</th></tr>'+r.mu.map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[1])+'</td><td>'+x[2].name+' <small>('+fmt(x[2].n)+')</small></td></tr>').join('')+'</table>';
+    if(r.awn.length)h+='<table><tr><th>عون</th><th>عدد</th><th>نام</th></tr>'+r.awn.map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[1])+'</td><td>'+x[2].name+' <small>('+fmt(x[2].n)+')</small></td></tr>').join('')+'</table>';
+    if(r.center!=null)h+='<p>بیچ کا خانہ '+fmt(r.center)+'، اس کے برابر اسمِ الٰہی '+pg('ح۲ ص 177')+':<br>'+namesLine(r.center,6)+'</p>';
+    o.innerHTML=h+'</div>';return}
+  const s=$('muIn').value.trim();if(!s){o.innerHTML='';return}
+  const N=/^\d+$/.test(s)?+s:ab(s),L=lets(s);
+  h+='<table><tr><th>طریقہ</th><th>نتیجہ</th><th>کتاب</th></tr>';
+  const rows=[];
+  ['ail','taish','yush'].forEach(k=>{const m=muak(N,add,k);rows.push([(k==='ail'?'روحانی موکل':k==='taish'?'سفلی موکل (کتاب: صرف جلالی کام میں)':'عون')+' ('+fmt(N)+(add?' + '+add:'')+' − '+SUF[k][1]+')',m.name+' <small>('+fmt(m.n)+')</small>','ح۲ ص 174-175']) });
+  rows.push(['جنی اسم (استنطاق، بغیر تفریق)',D(bigFirst(N))+'ہوش','ح۲ ص 175']);
+  rows.push(['مشرقی طریقہ (سیدھے حروف + ائیل)',D(joinSuf(smallFirst(N),'ائیل')),'ح۲ ص 185']);
+  rows.push(['مغربی طریقہ (الٹے حروف + ائیل)',D(joinSuf([...smallFirst(N)].reverse().join(''),'ائیل')),'ح۲ ص 185']);
+  if(!/^\d+$/.test(s)&&L.length){const r1=(()=>{const t=L.reduce((a,c)=>a+mv(c),0);return t%28||28})();
+    const l1=ORDER[r1-1],v2=mv(l1),r2=v2>28?(v2%28||28):v2,l2=ORDER[r2-1],v3=mv(l2),r3=v3>28?(v3%28||28):v3,l3=ORDER[r3-1];
+    const fin=(mv(l1)+mv(l2)+mv(l3))%28||28,alt=(r1+r2+r3)%28||28;
+    rows.push(['ملفوظی ÷ 28 (پہلا طریقہ): '+D(l1+'، '+l2+'، '+l3),D(joinSuf(ORDER[fin-1],'ائیل')),'ح۱ ص 97-98']);
+    rows.push(['تینوں باقی جمع (آسان طریقہ): '+r1+' + '+r2+' + '+r3,D(joinSuf(ORDER[alt-1],'ائیل')),'ح۱ ص 98']);}
+  const sq=N*N,dg=String(sq).split('').reverse(),sqL=dg.map(x=>U[+x]).join('');
+  rows.push(['آپس میں ضرب ('+fmt(N)+'×'+fmt(N)+' = '+fmt(sq)+')',D(joinSuf(sqL,'ائیل')),'ح۱ ص 25']);
+  h+=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+pg(r[2])+'</td></tr>').join('')+'</table>';
+  h+='<p class="note">موکل کے نام کتاب کے قاعدوں سے بنتے ہیں؛ کتاب خود کہتی ہے کہ ہر عمل کا موکل ایک ہی قاعدے سے نہیں آتا '+pg('ح۱ ص 98، ح۲ ص 185')+'۔</p>';
+  o.innerHTML=h}
+
+/* ---------- زکات ---------- */
+function zkRun(){const s=$('zkIn').value.trim(),o=$('zkOut');if(!s){o.innerHTML='';return}
+  const N=/^\d+$/.test(s)?+s:ab(s),L=/^\d+$/.test(s)?String(s).length:lets(s).length,h2=x=>Math.ceil(x/2);
+  const hz=N-1,kf=hz+N,kh=kf*N,kb=N*L;
+  let h='<div class="acard"><div class="ah">سات زکاتیں (اصل '+fmt(N)+'، '+L+' حروف) '+pg('ح۲ ص 173')+'</div><table><tr><th>زکات</th><th>تعداد</th></tr>'+
+  [['صغیر (حروف کی گنتی)',L],['وسیط (×10)',L*10],['کبیر (×100)',L*100],['نصاب (×1000)',L*1000],['حظ (اصل − 1)',hz],['کفو (حظ + اصل)',kf],['خاتم (کفو × اصل)',kh]].map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td></tr>').join('')+'</table><p class="note">کتاب: یہ ساتوں سات دن میں ادا کریں۔</p></div>';
+  h+='<div class="acard"><div class="ah">دوسرا طریقہ '+pg('ح۲ ص 173')+'</div><table><tr><th>نام</th><th>تعداد</th></tr>'+
+  [['کبیر (اصل × حروف)',kb],['اکبر (×3)',kb*3],['کبائر (×3)',kb*9],['اکبر کبائر (×3)',kb*27],['صغیر (اصل)',N],['اصغر (آدھا)',h2(N)],['صغائر (آدھا)',h2(h2(N))],['اصغر صغائر (آدھا)',h2(h2(h2(N)))]].map(r=>'<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td></tr>').join('')+'</table><p class="note">آدھا پورا نہ ہو تو کتاب اوپر والا (زائد) لیتی ہے۔</p></div>';
+  h+='<div class="acard"><div class="ah">زکاتِ اصغر '+pg('ح۱ ص 95')+'</div>عمل کے ابجد اعداد جتنی بار: <b>'+fmt(N)+'</b> مرتبہ۔</div>';
+  o.innerHTML=h}
+function splitRun(){const T=Math.floor(+$('spT').value),d=Math.floor(+$('spD').value),o=$('spOut');if(!T||!d){o.innerHTML='';return}
+  const q=Math.floor(T/d),r=T%d;o.innerHTML='<p>'+(r?'پہلے '+r+' دن روزانہ <b>'+fmt(q+1)+'</b>، باقی '+(d-r)+' دن روزانہ <b>'+fmt(q)+'</b>':'ہر دن <b>'+fmt(q)+'</b>')+'۔ کل '+fmt(T)+' '+pg('ح۱ ص 116، ح۲ ص 75')+'</p>'}
+
+/* ---------- عدد کی پہچان ---------- */
+function idRun(){const s=$('idIn').value.trim(),o=$('idOut');if(!s){o.innerHTML='';return}const N=/^\d+$/.test(s)?+s:ab(s);
+  const pl=['زحل','قمر','عطارد','زهره','شمس','مریخ','مشتری'][N%7];const EAST={'قمر':'مثلث','عطارد':'مربع','زهره':'مخمس','شمس':'مسدس','زحل':'مسبع (کتاب میں یوں چھپا)','مشتری':'مثمن'},WEST={'زحل':'مثلث','مشتری':'مربع','مریخ':'مخمس','شمس':'مسدس','زهره':'مسبع','عطارد':'مثمن','قمر':'متسع'};
+  const days=digSum(N);
+  o.innerHTML='<p>عدد: <b>'+fmt(N)+'</b></p>'+nqFacts(N,0)+'<table><tr><th>بات</th><th>نتیجہ</th><th>کتاب</th></tr>'+
+  [['کوکب کا نقش (مشرقی)',EAST[pl]||'کتاب میں درج نہیں','ح۲ ص 179'],['کوکب کا نقش (مغربی)',WEST[pl],'ح۲ ص 179'],['روزانہ ورد (عدد × روزانہ نقش)',Number.isInteger(N/days)?fmt(N*N/days):'—','ح۲ ص 178'],
+   ['عنصر کے لحاظ سے استعمال',{'خاکی':'پاک زمین یا ریت پر انگلی سے لکھ کر مٹائیں، یا جاری پانی میں ڈالیں','آبی':'جاری پانی میں ڈالیں','بادی':'میوہ دار درخت پر لٹکائیں','آتشی':'آگ یا تیز دھوپ میں رکھیں'}[['خاکی','آتشی','بادی','آبی'][N%4]],'ح۲ ص 180'],
+   ['جلالی یا جمالی','اعداد '+(N%2?'طاق: کتاب کے مطابق جلالی':'جفت: کتاب کے مطابق جمالی، سعد کاموں میں مؤثر'),'ح۲ ص 181'],['جملِ صغیر',mufrad(N)+' ('+['','ایقغ','بکر','جلش','دمت','ہنث','وسخ','زعذ','حفض','طصظ'][mufrad(N)]+')','ح۲ ص 14'],
+   ['روزانہ تعداد (÷12، ÷7، ÷4 کا باقی × مرتبہ)',[12,7,4].map(d=>'÷'+d+' باقی '+(N%d||d)+' → '+[1,10,100,1000].map(m=>fmt((N%d||d)*m)).join('، ')).join('<br>'),'ح۱ ص 104']
+  ].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+pg(r[2])+'</td></tr>').join('')+'</table>'}
+
+/* ---------- حروف کا جدول ---------- */
+function lettersTable(){let h='<table><tr><th>حرف</th><th>قمری</th><th>شمسی</th><th>ملفوظی</th><th>عنصر</th><th>ستارہ</th><th>قمری منزل</th><th>نظیرہ</th><th>موکل</th></tr>';
+  ORDER.forEach((c,i)=>{h+='<tr><td><b>'+D(c)+'</b></td><td>'+V[c]+'</td><td>'+VS[c]+'</td><td>'+D(MALF[c])+' '+mv(c)+'</td><td>'+elemOf(c)+'</td><td>'+D(planetOf(c))+'</td><td>'+(i+1)+'. '+MANZIL[i]+'</td><td>'+D(ORDER[(i+14)%28])+'</td><td>'+L_MUAK[c]+'</td></tr>'});
+  $('ltOut').innerHTML=h+'</table><p class="note">'+pg('ح۱ ص 9، 13، 24، 27، 35، 39، 96، 97، 102، 103')+' "؟" والے نام کتاب میں دھندلے ہیں۔ ح۱ ص 46 پر ستاروں کے حروف کی ایک اور ترتیب بھی ہے؛ یہاں ص 27 والی ہے۔</p>'}
+
+/* ---------- وقت ---------- */
+function timeTab(){const now=new Date(),wd=now.getDay(),pl=DAY_PL[wd];
+  let h='<div class="acard"><div class="ah">آج '+DAYS[wd]+': دن کا ستارہ '+D(pl)+' '+pg('ح۱ ص 59')+'</div>رنگ '+PL_INFO[pl][1]+'، بخور '+PL_INFO[pl][2]+'۔ اس وقت کون سی ساعت چل رہی ہے، یہ <a href="index.html">⏳ ساعات</a> صفحہ بتاتا ہے۔</div>';
+  h+='<div class="acard"><div class="ah">دن یا ساعت سے مثلث کا پہلا عدد '+pg('ح۲ ص 38')+'</div><table><tr><th>دن / ساعت</th><th>پہلے لکھیں</th></tr>'+[['اتوار / شمس',1],['پیر / قمر',2],['منگل / مریخ',3],['بدھ / عطارد',4],['جمعرات / مشتری',5],['جمعہ / زہرہ',6],['ہفتہ / زحل',7]].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><p class="note">کتاب میں جمعہ اور زحل ایک ہی سطر میں چھپ گئے ہیں؛ خانوں کے کواکب (ص 38) کے حساب سے جمعہ 6 اور ہفتہ 7۔ مثلث کے خانوں کے کواکب: 1 شمس، 2 قمر، 3 مریخ، 4 عطارد، 5 مشتری، 6 زہرہ، 7 زحل، 8 راس، 9 ذنب۔</p></div>';
+  h+='<div class="acard"><div class="ah">شرف کے وقت کون سا نقش '+pg('ح۲ ص 170-171')+'</div><table><tr><th>شرف</th><th>نقش</th></tr>'+[['قمر','مثلث'],['زحل (21 درجہ میزان)','مسدس'],['مشتری','مثمن'],['مریخ (زہرہ کی تثلیث کے ساتھ)','مسبع'],['زہرہ (قمر ثور یا سرطان میں)','مخمس'],['عطارد','مسبع'],['آفتاب','مطلوبہ اعداد، سونے کی لوح پر']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><p class="note">نقش اور فرشتے: مثلث عزرائیل (ہفتہ)، مربع اسرافیل (جمعرات)، مسبع جبرائیل (منگل)، مثمن میکائیل (بدھ)۔ بھلائی کے کام بڑھتے چاند اور سعد ساعت میں '+pg('ح۲ ص 171')+'۔ شرف کے درجے اور تاریخیں رموز صفحے کے "سیاروں کے اوقات" میں ہیں۔</p></div>';
+  h+='<div class="acard"><div class="ah">کس نقش کا کون سا کوکب '+pg('ح۲ ص 179')+'</div>مشرقی: مثلث قمر، مربع عطارد، مخمس زہرہ، مسدس شمس، مسبع زحل (یوں چھپا)، مثمن مشتری۔<br>مغربی: مثلث زحل، مربع مشتری، مخمس مریخ، مسدس شمس، مسبع زہرہ، مثمن عطارد، متسع قمر۔<br>نقش اسی کوکب کے دن لکھیں۔</div>';
+  $('tmOut').innerHTML=h}
+
+/* ---------- وظائف کی گنتی ---------- */
+const FATIHA=[['اتوار','الحمد للہ رب العالمین',582],['پیر','الرحمن الرحیم',618],['منگل','ملک یوم الدین',241],['بدھ','ایاک نعبد وایاک نستعین',836],['جمعرات','اہدنا الصراط المستقیم',1073],['جمعہ','صراط الذین انعمت علیہم',null],['ہفتہ','غیر المغضوب علیہم ولا الضالین',4203]];
+const BISM='بسم اللہ الرحمن الرحیم';
+function wzTab(){let h='<div class="acard"><div class="ah">سورۃ فاتحہ: ہر دن ایک آیت، اس کے اعداد جتنی بار '+pg('ح۱ ص 89-90')+'</div><table><tr><th>دن</th><th>آیت</th><th>ایپ کا حساب</th><th>کتاب</th></tr>'+
+  FATIHA.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+fmt(ab(r[1]))+'</td><td>'+(r[2]?fmt(r[2]):'آخری ہندسہ دھندلا')+'</td></tr>').join('')+'</table><p class="note">شروع چاند میں اتوار سے؛ ہر دن اول آخر 7، 7 بار درود (پہلے دن 11)۔ "ملک" قرآنی املا میں الف کے بغیر گنا گیا۔</p></div>';
+  const bl=lets(BISM);h+='<div class="acard"><div class="ah">عمل بسم اللہ، 19 دن '+pg('ح۱ ص 92-93')+'</div><table><tr><th>دن</th><th>حرف</th><th>تعداد</th></tr>'+bl.map((c,i)=>'<tr><td>'+(i+1)+'</td><td>'+D(c)+'</td><td>'+fmt(786+V[c])+'</td></tr>').join('')+'</table><p class="note">ہر دن کی تعداد = 786 + اس دن کے حرف کا عدد (کتاب کی جدول اسی سے بنتی ہے)۔</p></div>';
+  $('wzStatic').innerHTML=h}
+function wzRun(){const name=$('wzName').value.trim(),mother=$('wzMother').value.trim(),o=$('wzOut');if(!name){o.innerHTML='';return}
+  const nv=ab(name),mvv=ab(mother),date=Math.floor(+$('wzDate').value)||0;let h='';
+  h+='<div class="acard"><div class="ah">گم شدہ کی واپسی '+pg('ح۱ ص 90')+'</div>تاریخ '+(date||'—')+' + نام کے اعداد '+nv+' = <b>'+fmt(date+nv)+'</b> بار روزانہ، سورج نکلنے سے پہلے: "انی لاجد ریح یوسف لولا ان تفندون"، اول آخر 3، 3 بار درود، کھلے آسمان تلے۔</div>';
+  let nh=nv+mvv,parts=['نام '+nv,'والدہ '+mvv];const st=$('wzStar').value;if(st){const sv=ab(st);nh+=sv;parts.push(D(st)+' '+sv)}if($('wzSihr').checked){nh+=ab('سحر');parts.push('سحر '+ab('سحر'))}
+  const fpl=planetOf(lets(name)[0]);
+  h+='<div class="acard"><div class="ah">دفعِ نحوست کی تعداد '+pg('ح۱ ص 133-134')+'</div>'+parts.join(' + ')+' = <b>'+fmt(nh)+'</b> مرتبہ روزانہ، 9 دن۔ شروع مریض کے ستارے کے دن سے: '+(fpl?D(fpl)+' ('+PL_INFO[fpl][3]+')':'—')+'۔ بخور تل، گھی، کافور۔</div>';
+  /* اسم عجیب ح۱ ص 101 */
+  const L=lets(name),cand=NAMES.filter(x=>lets(x).length===L.length).sort((a,b)=>(b==='مغنی'?1:0)-(a==='مغنی'?1:0));const pick=$('wzAjib').value&&cand.includes($('wzAjib').value)?$('wzAjib').value:cand[0];
+  if(cand.length){const A=lets(pick),mix=[];for(let i=0;i<L.length;i++){mix.push(A[i],L[i])}
+    const mz=mix.join(''),val=ab(mz),mu=[];for(let i=0;i<mix.length;i+=3){let t=mix.slice(i,i+3);if(t.length<3)t=t.concat(mix.slice(0,3-t.length));mu.push(D(joinSuf(t.join(''),'ائیل')))}
+    h+='<div class="acard"><div class="ah">اسمِ عجیب '+pg('ح۱ ص 101')+'</div>اسم چنیں: <select id="wzAjib">'+cand.map(x=>'<option'+(x===pick?' selected':'')+'>'+x+'</option>').join('')+'</select>سطرِ ممزوجہ: <b>'+sp(D(mz))+'</b> = '+fmt(val)+'<br>موکلات: '+mu.join('، ')+'<br>روزانہ '+fmt(val)+' بار، کل '+mix.length+' دن؛ عروجِ ماہ میں پیر، بدھ، جمعرات یا جمعہ سے، ساعتِ مشتری، قمر یا شمس میں۔ مثلث بادی چال میں '+fmt(val)+' بھریں۔<br>پڑھنے کا صیغہ: اَجیبوا '+mu.map(x=>'یا '+x).join(' ')+' بحقِّ یا '+pick+'</div>'}
+  else h+='<p class="note">اسمِ عجیب کے لیے کتاب کی فہرست میں '+L.length+' حروف والا اسم نہیں ملا۔</p>';
+  o.innerHTML=h;const s=$('wzAjib');if(s)s.addEventListener('change',wzRun)}
+/* جفر خافیہ ح۱ ص 100-101 */
+function jkRun(){const s=$('jkIn').value.trim(),o=$('jkOut');if(!s){o.innerHTML='';return}
+  const L=[...new Set(lets(s))];const prev={};document.querySelectorAll('.jkSel').forEach(e=>prev[e.dataset.c]=e.value);
+  let tot=0,picks=[];let h='<p>مکرر حروف کاٹ کر: <b>'+sp(D(L.join('')))+'</b></p><table><tr><th>حرف</th><th>اسم</th><th>عدد</th></tr>';
+  const PREF=['مومن','لطیف','اللہ','زکی','تواب'];L.forEach(c=>{const cand=NAMES.filter(x=>lets(x)[0]===c).sort((a,b)=>(PREF.includes(b)?1:0)-(PREF.includes(a)?1:0));if(!cand.length){h+='<tr><td>'+D(c)+'</td><td colspan="2">کتاب کی فہرست میں اس حرف سے اسم نہیں</td></tr>';return}
+    const p=prev[c]&&cand.includes(prev[c])?prev[c]:cand[0];tot+=ab(p);picks.push(p);
+    h+='<tr><td>'+D(c)+'</td><td><select class="jkSel" data-c="'+c+'">'+cand.map(x=>'<option'+(x===p?' selected':'')+'>'+x+'</option>').join('')+'</select></td><td>'+ab(p)+'</td></tr>'});
+  h+='</table><p>میزان <b>'+fmt(tot)+'</b>: بعد نمازِ فجر روزانہ '+fmt(tot)+' بار، اول آخر 11 بار درود۔ دن: '+String(tot).split('').join('+')+' = <b>'+digSum(tot)+'</b>۔ قمری مہینے کے شروع سے۔<br>صیغہ: '+picks.map(x=>'یا '+x).join(' ')+'</p>';
+  o.innerHTML=h;document.querySelectorAll('.jkSel').forEach(e=>e.addEventListener('change',jkRun))}
+/* دعوتِ حروف ح۱ ص 105-106 */
+function dhRun(){const s=$('dhIn').value.trim(),o=$('dhOut');if(!s){o.innerHTML='';return}const c=lets(s)[0];if(!c){o.innerHTML='';return}
+  const el=elemOf(c),m=mv(c),md=m<28?m:(m%28||28),ml=ORDER[md-1],mm=mv(ml);
+  o.innerHTML='<table><tr><th>طریقہ</th><th>نتیجہ</th></tr>'+
+  [['پہلا حرف',D(c)+' ('+D(MALF[c])+')، '+el],['طالع (اسی عنصر کے برج)',EL_INFO[el][2]],['زبریہ: روزانہ (40 دن)',[1,10,100,1000].map(x=>fmt(m*x)).join(' یا ')],['موکل',L_MUAK[c]+' اور '+D(joinSuf(c,'ائیل'))],
+   ['بینہ: آخری اسم جس کا عدد '+m+' ہو',namesLine(m,4)],['مداریہ: '+m+(m<28?' (28 سے کم، تقسیم نہیں)':' ÷ 28 باقی '+md)+' → '+D(ml),D(MALF[ml])+' '+mm+' → روزانہ '+[1,10,100,1000].map(x=>fmt(mm*x)).join(' یا ')],
+   ['مجموعہ',fmt(m)+' + '+fmt(mm)+' = '+fmt(m+mm)+' → '+[1,10,100,1000].map(x=>fmt((m+mm)*x)).join(' یا ')]
+  ].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><p class="note">ترتیب: ایک چلہ زبریہ، پھر بینہ، پھر مجموعہ؛ ہر دعوت چار چلّوں پر ختم '+pg('ح۱ ص 105-106')+'۔</p>'}
+/* عناصر کی سطر ح۱ ص 102 */
+function elRun(){const s=$('elIn').value.trim(),o=$('elOut');if(!s){o.innerHTML='';return}const L=lets(s);const g={};Object.keys(ELEM).forEach(e=>g[e]=L.filter(c=>ELEM[e].includes(c)));
+  const tot=e=>g[e].reduce((a,c)=>a+V[c],0),ord=Object.keys(ELEM).filter(e=>g[e].length).sort((a,b)=>tot(b)-tot(a)),line=ord.map(e=>g[e].join('')).join(''),top=ord[0],f=line[0];
+  const nm=NAMES.find(x=>lets(x)[0]===f);
+  o.innerHTML='<table><tr><th>عنصر</th><th>حروف</th><th>اعداد</th></tr>'+ord.map(e=>'<tr><td>'+e+'</td><td>'+sp(D(g[e].join('')))+'</td><td>'+tot(e)+'</td></tr>').join('')+'</table><p>سطر: <b>'+sp(D(line))+'</b> = '+fmt(ab(line))+'<br>غالب عنصر <b>'+top+'</b>: '+top+' نقش، منہ '+EL_INFO[top][1]+' کی طرف، فرشتہ '+EL_INFO[top][0]+'۔<br>پہلا حرف '+D(f)+' → اسم '+(nm?'یا '+nm+' ('+ab(nm)+')':'—')+'۔<br>وقت: عطارد اور مشتری کا قران، یا ان کی تثلیث یا تسدیس۔</p><p class="note">کتاب کی مثال (احمد بن بانو، ملازمت) میں نقش کا عدد 2186 چھپا ہے جبکہ سطر کا جوڑ 630 بنتا ہے؛ یہ فرق کتاب سے صاف نہیں '+pg('ح۱ ص 102')+'۔ نقش ساز میں سطر کا عدد ڈال کر '+top+' چال سے مربع بنا سکتے ہیں۔</p>'}
+
+/* ---------- ٹیب ---------- */
+function show(id){document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!=='t-'+id);document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===id));if(history.replaceState)history.replaceState(null,'','#'+id)}
+function init(){
+  document.querySelectorAll('#tabs .chip').forEach(c=>c.addEventListener('click',()=>show(c.dataset.t)));
+  nqInit();lettersTable();timeTab();wzTab();
+  $('nmIn').addEventListener('input',nameRun);$('muGo').addEventListener('click',()=>muRun(false));$('muIn').addEventListener('keydown',e=>{if(e.key==='Enter')muRun(false)});
+  $('muFromNaqsh').addEventListener('click',()=>muRun(true));$('muAdd').addEventListener('change',()=>{if($('muIn').value.trim())muRun(false)});
+  $('zkIn').addEventListener('input',zkRun);['spT','spD'].forEach(i=>$(i).addEventListener('input',splitRun));$('idIn').addEventListener('input',idRun);
+  ['wzName','wzMother','wzDate','wzStar','wzSihr'].forEach(i=>$(i).addEventListener('input',wzRun));$('wzSihr').addEventListener('change',wzRun);
+  $('jkIn').addEventListener('input',jkRun);$('dhIn').addEventListener('input',dhRun);$('elIn').addEventListener('input',elRun);
+  const h=location.hash.slice(1);show(document.getElementById('t-'+h)?h:'nq');splitRun()}
+window.AK={ab,lets,mv,bigFirst,smallFirst,fill,grid,check,maratib,naqshMuak,muak,namesEq,dorParams,CH,MALF,ORDER,VS,mufrad,digSum};
+if(typeof document!=='undefined'&&document.getElementById('tabs'))document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
