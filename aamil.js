@@ -315,11 +315,81 @@ function elRun(){const s=$('elIn').value.trim(),o=$('elOut');if(!s){o.innerHTML=
   const nm=NAMES.find(x=>lets(x)[0]===f);
   o.innerHTML='<table><tr><th>عنصر</th><th>حروف</th><th>اعداد</th></tr>'+ord.map(e=>'<tr><td>'+e+'</td><td>'+sp(D(g[e].join('')))+'</td><td>'+tot(e)+'</td></tr>').join('')+'</table><p>سطر: <b>'+sp(D(line))+'</b> = '+fmt(ab(line))+'<br>غالب عنصر <b>'+top+'</b>: '+top+' نقش، منہ '+EL_INFO[top][1]+' کی طرف، فرشتہ '+EL_INFO[top][0]+'۔<br>پہلا حرف '+D(f)+' → اسم '+(nm?'یا '+nm+' ('+ab(nm)+')':'—')+'۔<br>وقت: عطارد اور مشتری کا قران، یا ان کی تثلیث یا تسدیس۔</p><p class="note">کتاب کی مثال (احمد بن بانو، ملازمت) میں نقش کا عدد 2186 چھپا ہے جبکہ سطر کا جوڑ 630 بنتا ہے؛ یہ فرق کتاب سے صاف نہیں '+pg('ح۱ ص 102')+'۔ نقش ساز میں سطر کا عدد ڈال کر '+top+' چال سے مربع بنا سکتے ہیں۔</p>'}
 
+/* ---------- مثلث کی خاص قسمیں ---------- */
+const MS_TYPES={
+  harfi:['حرفی مثلث (اعداد کی جگہ حروف)','ح۲ ص 30'],
+  batn:['مثلث خالی البطن (بیچ کا خانہ خالی)','ح۱ ص 118-121'],
+  wast:['مثلث خالی الوسط (8 خانے، ضرب والی چال)','ح۲ ص 65-66'],
+  khatam:['خاتمِ سلیمانی (7 خانے)','ح۲ ص 66-68'],
+  barni:['مثلث برنیہ (اپنا نام اور مقصد نقش کے اندر)','ح۲ ص 59-61'],
+  kit3:['مثلث ذوالکتابہ (اسم کے تین ٹکڑے سرِ لوح)','ح۲ ص 71']};
+function msInit(){const s=$('msType');Object.keys(MS_TYPES).forEach(k=>s.add(new Option(MS_TYPES[k][0],k)));s.value='batn';
+  s.addEventListener('change',msOpts);$('msGo').addEventListener('click',msRun);
+  $('msText').addEventListener('input',()=>{const v=ab($('msText').value);$('msN').value=v||''});msOpts()}
+function msOpts(){const t=$('msType').value;$('msBarni').hidden=t!=='barni';$('msKit').hidden=t!=='kit3';$('msNbox').hidden=t==='kit3';$('msOut').innerHTML=''}
+function msNum(id){const s=$(id).value.trim();return /^\d+$/.test(s)?+s:ab(s)}
+function msCell(x,harf){if(x==null)return '';if(typeof x==='string')return x;return harf?'<b>'+D(bigFirst(x))+'</b><br><span class="mute">'+fmt(x)+'</span>':fmt(x)}
+/* 3×3 grid of chāl positions (visual, left to right), value per position */
+function msGrid(lay,val){return lay.map(r=>r.map(p=>p===0?null:val[p]))}
+function msLines(G,names){const L=[];const v=(r,c)=>G[r][c];
+  const add=(nm,cells)=>{if(cells.some(x=>typeof x!=='number'))return;L.push([nm,cells.reduce((a,b)=>a+b,0)])};
+  if(names.includes('rows'))G.forEach((r,i)=>add('سطر '+(i+1),r));
+  if(names.includes('cols'))for(let c=G[0].length-1;c>=0;c--)add('کالم '+(G[0].length-c),G.map(r=>r[c]));
+  if(names.includes('d1'))add('وتر (اوپر بائیں سے)',[v(0,0),v(1,1),v(2,2)]);
+  if(names.includes('d2'))add('وتر (اوپر دائیں سے)',[v(0,2),v(1,1),v(2,0)]);
+  if(names.includes('sides')){add('اوپر کی طرف',G[0]);add('نیچے کی طرف',G[2]);add('دائیں طرف',G.map(r=>r[2]));add('بائیں طرف',G.map(r=>r[0]))}
+  return L}
+function msReport(L,N){const bad=L.filter(x=>x[1]!==N);return bad.length?'<p class="bad">✗ یہ پورے نہیں: '+bad.map(x=>x[0]+' = '+fmt(x[1])).join('، ')+'</p>':'<p class="ok">✓ '+L.map(x=>x[0]).join('، ')+': سب '+fmt(N)+'</p>'}
+function msDup(vals){const v=vals.filter(x=>typeof x==='number');return new Set(v).size!==v.length||v.some(x=>x<=0)}
+function msTable(G,harf,cls){return '<table class="nq" dir="ltr">'+G.map(r=>'<tr>'+r.map(x=>'<td'+(x==null?' style="background:#f3efe2"':'')+'>'+msCell(x,harf)+'</td>').join('')+'</tr>').join('')+'</table>'}
+function msRun(){const t=$('msType').value,o=$('msOut'),harf=$('msHarf').checked;let N=Math.floor(+$('msN').value);
+  const src=MS_TYPES[t];let h='<div class="acard"><div class="ah">'+src[0]+' '+pg(src[1])+'</div>';
+  const need=()=>{o.innerHTML='<p class="bad">پہلے اسم، آیت یا عدد لکھیں۔</p>'};
+  if(t==='harfi'||t==='batn'){if(!N||N<15){if(!N)return need();o.innerHTML='<p class="bad">مثلث کے لیے عدد کم از کم 15 ہو۔</p>';return}
+    const a=Math.floor((N-12)/3),r=(N-12)%3,from=r?10-3*r:99,val={};for(let k=1;k<=9;k++)val[k]=a+k-1+(k>=from?1:0);
+    const lay=[[4,9,2],[3,t==='batn'?0:5,7],[8,1,6]],G=msGrid(lay,val);
+    if(t==='batn')G[1][1]='<span class="mute">اَجیبوا بما امرتکم بہ<br>+ مطلب</span>';
+    h+=msTable(G,harf||t==='harfi');
+    h+='<div class="az">'+fmt(N)+' − 12 = '+fmt(N-12)+'؛ ÷ 3 = '+fmt(a)+(r?'، باقی '+r+' (خانہ '+from+' سے آخر تک ایک کا اضافہ، ح۱ ص 48-49)':'، باقی کچھ نہیں')+'۔ خانہ اول میں '+fmt(a)+'، پھر ایک ایک بڑھا کر۔'+
+      (t==='batn'?'<br>بیچ کا خانہ (خانہ 5 = '+fmt(val[5])+') نہیں لکھا جاتا؛ وہاں "اَجیبوا بما امرتکم بہ" اور مطلب لکھیں۔ چاروں طرف ضلع "قولہ الحق ولہ الملک" اور فرشتے جبرائیل، میکائیل، اسرافیل، عزرائیل۔ موکل: عدد کے حروف (چھوٹے سے بڑا) + ائیل = <b>'+D(joinSuf(smallFirst(N),'ائیل'))+'</b> (کتاب کی مثال: انار 252 → بنرائیل)۔':
+       '<br>کتاب کی مثال: سورتوں کی تعداد 114 → خانہ اول 34 = ل د؛ ہر عدد اس کے ابجدی حروف میں (بڑا حرف پہلے)۔')+'</div>';
+    const L=msLines(G,t==='batn'?['sides']:['rows','cols','d1','d2']);h+=msReport(L,N);if(msDup(Object.values(val)))h+='<p class="bad">✗ کچھ اعداد دہرا گئے۔</p>'}
+  else if(t==='wast'){if(!N)return need();if(N<12){o.innerHTML='<p class="bad">عدد کم از کم 12 ہو۔</p>';return}
+    const q=Math.floor(N/12),R=N%12,val={};for(let k=1;k<=8;k++)val[k]=k*q+(k>=6?R:0);
+    const G=msGrid([[3,8,1],[7,0,5],[2,4,6]],val);G[1][1]='<span class="mute">اسم یا مطلب</span>';h+=msTable(G,harf);
+    h+='<div class="az">'+fmt(N)+' ÷ 12 = '+fmt(q)+'، باقی '+R+'۔ چال کے ہر مقام k پر k × '+fmt(q)+(R?'، اور مقام 6، 7، 8 میں باقی '+R+' کا اضافہ':'')+'۔ کتاب کی مثالیں: یا وہاب 14 → 3، 10، 1 / 9، 5 / 2، 4، 8؛ لوح بدوح 20 (ح۲ ص 66)۔</div>';
+    h+=msReport(msLines(G,['sides']),N);if(msDup(Object.values(val)))h+='<p class="bad">✗ کچھ اعداد دہرا گئے یا صفر آیا؛ اتنے چھوٹے عدد کے لیے یہ چال کام نہیں کرتی۔</p>'}
+  else if(t==='khatam'){if(!N)return need();if(N<14){o.innerHTML='<p class="bad">خاتمِ سلیمانی کے لیے عدد کم از کم 14 ہو (ح۲ ص 67)۔</p>';return}
+    let p,how;if(N%3===0&&N>=21){const s=N/3;p={1:1,2:2,3:3,7:s-1,6:s-2,5:s-3,4:N-s};how='عدد عدل '+fmt(N)+' ÷ 3 = '+fmt(s)+'؛ باہر کے آمنے سامنے جوڑے (1، '+fmt(s-1)+')، (2، '+fmt(s-2)+')، (3، '+fmt(s-3)+') ہر ایک '+fmt(s)+'؛ مرکز '+fmt(N)+' − '+fmt(s)+' = '+fmt(N-s)+'۔ کتاب کی مثال: آدم 45 → مرکز 30 (ح۲ ص 68)۔'}
+    else{p={1:1,2:2,3:3,5:4,6:5,7:6,4:N-7};how='باہر 1 سے 6 تک، آمنے سامنے جوڑے ہر ایک 7؛ مرکز '+fmt(N)+' − 7 = '+fmt(N-7)+'۔ کتاب کی مثال: 15 → مرکز 8 (ح۲ ص 67، دفعہ 167)۔'}
+    const G=[[null,p[1],null],[p[2],null,p[5]],[null,p[4],null],[p[3],null,p[6]],[null,p[7],null]];
+    h+='<table class="nq" dir="ltr">'+G.map(r=>'<tr>'+r.map(x=>'<td'+(x==null?' style="border:0;background:none"':'')+'>'+msCell(x,harf)+'</td>').join('')+'</tr>').join('')+'</table>';
+    h+='<p class="mute">شکل: دو تکونیں ایک دوسرے میں؛ اوپر، اوپر بائیں، نیچے بائیں، مرکز، اوپر دائیں، نیچے دائیں، نیچے۔ تین سیدھی لکیریں مرکز سے گزرتی ہیں۔</p><div class="az">'+how+'</div>';
+    if(msDup(Object.values(p))){o.innerHTML='<p class="bad">اس عدد سے خانے دہرا جاتے ہیں؛ بڑا عدد لیں۔</p>';return}
+    const L=[['اوپر سے نیچے',p[1]+p[4]+p[7]],['اوپر بائیں سے نیچے دائیں',p[2]+p[4]+p[6]],['نیچے بائیں سے اوپر دائیں',p[3]+p[4]+p[5]]];h+=msReport(L,N)}
+  else if(t==='barni'){if(!N)return need();const tt=msNum('msSelf'),m=msNum('msGoal');if(!tt||!m){o.innerHTML='<p class="bad">اپنا نام اور مقصد کی چیز دونوں لکھیں۔</p>';return}
+    const c8=N-(m+tt);let val={1:m,2:m+1,3:m+2,4:tt-2,5:tt-1,6:tt,8:c8,7:c8-1,9:c8+1},how;
+    if(!msDup(Object.values(val)))how='خانہ 1، 2، 3: مقصد کا عدد '+fmt(m)+' سے؛ خانہ 4، 5، 6: آپ کے نام کا عدد اس طرح کہ '+fmt(tt)+' خانہ 6 میں؛ خانہ 8 = '+fmt(N)+' − ('+fmt(m)+' + '+fmt(tt)+') = '+fmt(c8)+'؛ خانہ 7 ایک کم، خانہ 9 ایک زیادہ۔ اس طریقے میں تقسیم نہیں، اس لیے کسر کا مسئلہ نہیں۔ کتاب کی مثال: احمد 53، زر 207، یا غنی 1060 (ح۲ ص 61، دفعہ 146)۔';
+    else if(tt%3===0&&m%3===0){const a=tt/3,b=m/3,c7=N-(a+1)-(b+2);val={1:a,2:a+1,3:a+2,4:b,5:b+1,6:b+2,7:c7,8:c7+1,9:c7+2};
+      how='پورے اعداد سے خانے دہرا جاتے، اس لیے کتاب کا پہلا طریقہ (دفعہ 144-145) لگایا: آپ کے نام کا ثلث '+fmt(a)+' خانہ 1، 2، 3 میں؛ مقصد کا ثلث '+fmt(b)+' خانہ 4، 5، 6 میں؛ خانہ 7 = '+fmt(N)+' − ('+fmt(a+1)+' + '+fmt(b+2)+') = '+fmt(c7)+'، پھر خانہ 8 اور 9 میں ایک ایک بڑھا کر۔ کتاب کی مثال: لطیف 129، زر 207، یا منعم 200 (ح۲ ص 60)۔'}
+    if(!how||msDup(Object.values(val))){o.innerHTML='<p class="bad">اس عدد کے ساتھ خانے دہرا جاتے ہیں یا منفی آتے ہیں۔ کتاب کے دونوں طریقے نہیں بیٹھتے: یا تو اسم یا آیت کا عدد نام اور مقصد کے جوڑ سے بڑا ہو، یا نام اور مقصد دونوں کے اعداد 3 پر پورے تقسیم ہوں (ح۲ ص 60-61)۔</p>';return}
+    const G=msGrid([[8,1,6],[3,5,7],[4,9,2]],val);h+=msTable(G,harf);
+    h+='<div class="az">'+how+'</div>';
+    h+=msReport(msLines(G,['rows','cols','d1']),N)+'<p class="note">کتاب کے مطابق اس چال میں دوسرا وتر پورا نہیں اترتا۔ یہ نقش صرف اپنے نام اور کسی چیز یا کام (رزق، زر، ملازمت) کے لیے ہے؛ کسی دوسرے شخص کا نام ڈالنے والے حصے ایپ میں شامل نہیں۔</p>'}
+  else if(t==='kit3'){const P=$('msPieces').value.split(/[،,\n]+/).map(s=>s.trim()).filter(Boolean);if(P.length!==3){o.innerHTML='<p class="bad">تین ٹکڑے چاہییں، '+P.length+' ملے۔ ٹکڑوں کے بیچ کاما لگائیں۔</p>';return}
+    const nv=P.map(s=>/^\d+$/.test(s)?+s:ab(s)),a=nv[0],b=nv[1],c=nv[2];N=a+b+c;
+    if(N%3){o.innerHTML='<p class="bad">تینوں ٹکڑوں کا جوڑ '+fmt(N)+' ہے، جو 3 پر پورا تقسیم نہیں ہوتا۔ کتاب کی شرط کے مطابق اس قاعدے سے نقش نہیں بنتا؛ ٹکڑے بدل کر دیکھیں (مثلاً "یا" یا "ال" بڑھا کر، ح۲ ص 72)۔</p>';return}
+    const mm=N/3,bl=N-a-mm,br=N-c-mm,G=[[c,b,a],[N-c-bl,mm,N-a-br],[bl,N-mm-b,br]];
+    h+='<table class="nq" dir="ltr"><tr>'+[2,1,0].map(i=>'<td><b>'+D(P[i])+'</b><br><span class="mute">'+fmt(nv[i])+'</span></td>').join('')+'</tr>'+G.slice(1).map(r=>'<tr>'+r.map(x=>'<td>'+msCell(x,harf)+'</td>').join('')+'</tr>').join('')+'</table>';
+    h+='<div class="az">میزان '+fmt(N)+'؛ ثلث '+fmt(mm)+' بیچ کے خانے میں؛ نیچے بیچ = '+fmt(N)+' − '+fmt(mm)+' − '+fmt(b)+'؛ کونوں اور باقی خانوں میں جو کم ہو وہ '+fmt(N)+' سے نکال کر۔ کتاب کی مثال: مالک، الملک، المجید = 300 (ح۲ ص 71)۔</div>';
+    h+=msReport(msLines(G,['rows','cols','d1','d2']),N);if(msDup(G.flat()))h+='<p class="bad">✗ کچھ اعداد دہرا گئے یا منفی آئے۔</p>'}
+  h+='</div>';o.innerHTML=h}
+
 /* ---------- ٹیب ---------- */
 function show(id){document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!=='t-'+id);document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===id));if(history.replaceState)history.replaceState(null,'','#'+id)}
 function init(){
   document.querySelectorAll('#tabs .chip').forEach(c=>c.addEventListener('click',()=>show(c.dataset.t)));
-  nqInit();lettersTable();timeTab();wzTab();
+  nqInit();msInit();lettersTable();timeTab();wzTab();
   $('nmIn').addEventListener('input',nameRun);$('muGo').addEventListener('click',()=>muRun(false));$('muIn').addEventListener('keydown',e=>{if(e.key==='Enter')muRun(false)});
   $('muFromNaqsh').addEventListener('click',()=>muRun(true));$('muAdd').addEventListener('change',()=>{if($('muIn').value.trim())muRun(false)});
   $('zkIn').addEventListener('input',zkRun);['spT','spD'].forEach(i=>$(i).addEventListener('input',splitRun));$('idIn').addEventListener('input',idRun);

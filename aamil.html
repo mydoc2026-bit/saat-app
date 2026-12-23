@@ -37,7 +37,7 @@ label{font-size:15px;color:#555}
 <h1>عاملِ کامل کیلکولیٹر</h1>
 <p class="note">کاش البرنی کی کتاب "عاملِ کامل" حصہ اول و دوم کے حسابی قاعدے۔ ہر نتیجے کے ساتھ کتاب کا صفحہ لکھا ہے (ح۱ = حصہ اول، ح۲ = حصہ دوم)۔ ایپ ہر نقش کو خود جوڑ کر جانچتی ہے۔ جدائی، زبردستی یا کسی کو نقصان والے اعمال اس صفحے میں شامل نہیں۔</p>
 <div class="chips" id="tabs">
-<span class="chip" data-t="nq">🔢 نقش ساز</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mu">👼 موکل</span><span class="chip" data-t="zk">📿 زکات</span><span class="chip" data-t="id">🧭 عدد کی پہچان</span><span class="chip" data-t="lt">🌙 حروف و منازل</span><span class="chip" data-t="tm">⏰ اوقات</span><span class="chip" data-t="wz">📖 وظائف کی گنتی</span><span class="chip" data-t="dh">✨ دعوت و اسماء</span>
+<span class="chip" data-t="nq">🔢 نقش ساز</span><span class="chip" data-t="ms">🔺 مثلث کی خاص قسمیں</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mu">👼 موکل</span><span class="chip" data-t="zk">📿 زکات</span><span class="chip" data-t="id">🧭 عدد کی پہچان</span><span class="chip" data-t="lt">🌙 حروف و منازل</span><span class="chip" data-t="tm">⏰ اوقات</span><span class="chip" data-t="wz">📖 وظائف کی گنتی</span><span class="chip" data-t="dh">✨ دعوت و اسماء</span>
 </div>
 
 <section class="tab card" id="t-nq">
@@ -53,6 +53,19 @@ label{font-size:15px;color:#555}
 <button id="nqGo">نقش بنائیں</button>
 <div id="nqOut"></div>
 <p class="note">کسر کا قاعدہ: خانۂ کسر = کل خانے + 1 − باقی × ایک سطر کے خانے، وہاں سے آخر تک ایک کا اضافہ (ح۱ ص 48-49)۔ دور k: پہلے n(k−1) خانوں میں 1، 2، 3 …، باقی میں حاصلِ قسمت سے (ح۲ ص 79، 124، 136، 143)۔ بڑے نقش (صد در صد) اور 12×12 کی دوسری قسمیں ح۲ ص 162-169 پر ہیں۔</p>
+</section>
+
+<section class="tab card" id="t-ms" hidden>
+<h2>🔺 مثلث کی خاص قسمیں</h2>
+<label>قسم</label><select id="msType"></select>
+<div id="msNbox"><label>اسم یا آیت (اعداد خود گنے جائیں گے)</label><input id="msText" placeholder="مثلاً: انار، وہاب، آدم">
+<label>یا سیدھا عدد (وفق)</label><input id="msN" type="number" inputmode="numeric" placeholder="مثلاً: 252"></div>
+<div id="msBarni" hidden><div class="row2"><div><label>آپ کا نام</label><input id="msSelf" placeholder="مثلاً: احمد"></div><div><label>جو چیز چاہیے</label><input id="msGoal" placeholder="مثلاً: زر"></div></div></div>
+<div id="msKit" hidden><label>اسم یا آیت کے تین ٹکڑے، دائیں والا پہلے (کاما سے الگ)</label><textarea id="msPieces" placeholder="مثلاً: مالک، الملک، المجید"></textarea></div>
+<label><input type="checkbox" id="msHarf" style="width:auto"> اعداد کو ابجدی حروف میں بھی دکھائیں</label>
+<button id="msGo">نقش بنائیں</button>
+<div id="msOut"></div>
+<p class="note">مثلث ہندی اور صنوبری (تکونی شکلیں، ح۲ ص 69-70) شامل نہیں: کتاب انہیں زیادہ تر جدائی اور باندھنے کے کاموں میں لیتی ہے، اور تکون کے اندر کے چھوٹے ہندسے اسکین میں صاف نہیں پڑھے جاتے۔ مثلث دوبایہ نقش ساز میں موجود ہے۔</p>
 </section>
 
 <section class="tab card" id="t-nm" hidden>
@@ -127,6 +140,6 @@ label{font-size:15px;color:#555}
 </section>
 
 <script src="aamil_chals.js?v=2"></script>
-<script src="aamil.js?v=3"></script>
+<script src="aamil.js?v=4"></script>
 </body>
 </html>
