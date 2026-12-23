@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قواعدِ عملیات کیلکولیٹر</title>
+<meta name="claude:search" content="کاش البرنی کی کتاب قواعدِ عملیات کے حسابی قاعدے: نام سے طبع، برج، موکل اور عزیمت، کسی اسم کا مکمل نقشہ، مثلث اور مربع کی چاروں عنصری چالیں، موکلات، زکات، آفتاب اور قمر کا استخراج، اور بھلائی کے کاموں کے لیے موثر اوقات کی لائیو جانچ۔">
+<style>
+:root{--g:#1f5f4a;--bg:#f6f3ea;--c:#fff;--b:#d9d2bf;--t:#222}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:18px/1.9 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;padding:12px}
+h1{font-size:22px;color:var(--g);margin:6px 0}h2{font-size:19px;color:var(--g);margin:4px 0}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;margin:10px 0}
+input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px;margin:4px 0;background:#fff}
+textarea{min-height:70px}
+button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 18px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:6px 0}
+td,th{border:1px solid var(--b);padding:4px 6px;text-align:center}
+th{background:#ece7d6}
+.note{font-size:15px;color:#6b5b2a;background:#fbf3d6;border-radius:8px;padding:6px 10px}
+.ok{color:#0a7a3a}.bad{color:#b00020}.mute{color:#888;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#ece7d6;border:1px solid var(--b);border-radius:14px;padding:2px 12px;cursor:pointer;font-size:15px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.acard{border:1px solid var(--b);border-right:5px solid var(--g);border-radius:10px;padding:10px;margin:12px 0;background:#fffdf7;overflow-x:auto}
+.ah{font-weight:bold;color:var(--g);margin-bottom:6px}
+.pgl{font-size:13px;background:#ece7d6;border-radius:8px;padding:0 8px;color:#3a2f10;margin:0 2px;white-space:nowrap}
+.nq{width:auto;margin:8px auto;font-size:17px;font-family:system-ui,sans-serif}.nq td{min-width:46px;padding:6px 6px;background:#fff}
+.az{background:#f1f7f3;border-radius:8px;padding:8px;font-size:16px;line-height:2}
+.wq{background:#eef4fb;border-radius:8px;padding:8px;margin:8px 0;font-size:16px}.wq ul{margin:4px 0;padding-right:20px}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+label{font-size:15px;color:#555}
+.swb{display:flex;gap:4px;margin:0 0 8px;position:sticky;top:0;z-index:50;padding:6px 0;background:#faf6ec}.swb a{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-family:inherit;font-size:.74rem;padding:6px 1px;border-radius:12px;border:1px solid #d9cdb0;background:#fff;color:#2a2418;white-space:nowrap;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="ramooz.html">🔮 رموز</a><a href="aamil.html">🧿 عامل</a><a href="talash.html">🔎</a></div>
+<h1>قواعدِ عملیات کیلکولیٹر</h1>
+<p class="note" style="margin:4px 0">📚 تینوں کتابوں کے حساب: <a href="ramooz.html">🔮 رموز الجفر</a> · <a href="aamil.html">🧿 عاملِ کامل</a> · <a href="qawaid.html">📗 قواعدِ عملیات</a> · <a href="milap.html">⚖️ تینوں کا ملاپ</a></p>
+<p class="note">کاش البرنی کی کتاب "قواعدِ عملیات" کے حسابی قاعدے۔ ہر نتیجے کے ساتھ کتاب کا چھپا صفحہ لکھا ہے (ق ص)۔ کتاب کا پورا متن اور صفحوں کی تصویریں <a href="index.html#chapCard">ساعات ایپ کی کتاب</a> میں ہیں۔ جدائی، عداوت، ہلاکت یا کسی دوسرے کو قابو کرنے والے حصے اس صفحے میں شامل نہیں۔</p>
+<div class="chips" id="tabs">
+<span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="tk">🧭 اسم کا نقشہ</span><span class="chip" data-t="nq">🔢 نقش ساز</span><span class="chip" data-t="mu">👼 موکل</span><span class="chip" data-t="zk">📿 زکات</span><span class="chip" data-t="nj">⭐ نجوم</span><span class="chip" data-t="wq">⏰ اوقات</span>
+</div>
+
+<section class="tab card" id="t-nm">
+<h2>🔤 نام کا حساب</h2>
+<label>نام</label><input id="nmN" placeholder="مثلاً: احمد">
+<label>والدہ کا نام (برج کے لیے، کتاب کا قاعدہ نام معہ والدہ ہے)</label><input id="nmM" placeholder="مثلاً: فاطمہ">
+<button id="nmGo">حساب کریں</button>
+<div id="nmOut"></div><div id="nmTables"></div>
+</section>
+
+<section class="tab card" id="t-tk" hidden>
+<h2>🧭 کسی اسم یا عدد کا مکمل نقشہ</h2>
+<p class="mute">کتاب (ص 62): جس اسم، نقش یا عدد کے ساتھ کوئی ہدایت نہ لکھی ہو، اس کا عنصر، کوکب، نقش، طالع، جنس، بخور اور زکات اس قاعدے سے نکالیں۔</p>
+<label>اسمِ الٰہی، آیت یا عدد</label><input id="tkIn" placeholder="مثلاً: باسط یا 72">
+<div id="tkOut"></div>
+</section>
+
+<section class="tab card" id="t-nq" hidden>
+<h2>🔢 نقش ساز (مثلث اور مربع)</h2>
+<label>اسم یا عدد (وفق)</label><input id="nqN" placeholder="مثلاً: 45 یا باسط">
+<div class="row2"><div><label>نقش</label><select id="nqSize"><option value="3">مثلث 3×3</option><option value="4">مربع 4×4</option></select></div>
+<div><label>عنصری چال</label><select id="nqEl"><option value="auto">عدد سے (÷ 4، ص 62)</option><option>آتشی</option><option>بادی</option><option>آبی</option><option>خاکی</option></select></div></div>
+<div id="nqOut"></div><div id="nqTables"></div>
+</section>
+
+<section class="tab card" id="t-mu" hidden>
+<h2>👼 موکلات</h2>
+<div class="acard"><div class="ah">عدد یا اسم سے موکل بنانا <span class="pgl">ق ص 50</span></div>
+<label>اسم یا عدد</label><input id="muIn" placeholder="مثلاً: قہار یا 306"><div id="muOut"></div></div>
+<div id="muTables"></div>
+</section>
+
+<section class="tab card" id="t-zk" hidden>
+<h2>📿 زکات</h2>
+<label>اسم یا عدد</label><input id="zkIn" placeholder="مثلاً: حسن">
+<div id="zkOut"></div><div id="zkTables"></div>
+</section>
+
+<section class="tab card" id="t-nj" hidden>
+<h2>⭐ نجوم: کتاب کے سادہ قاعدے</h2>
+<div class="row2"><div><label>تاریخ</label><input id="njDate" type="date"></div><div><label>ہجری تاریخ (خالی چھوڑیں تو ایپ خود لے گی)</label><input id="njHijri" type="number" inputmode="numeric" min="1" max="30" placeholder="مثلاً: 19"></div></div>
+<label>طلوعِ آفتاب سے کتنے گھنٹے بعد (طالع کے لیے، اختیاری)</label><input id="njHours" type="number" inputmode="decimal" step="0.25" min="0" max="24" placeholder="مثلاً: 8">
+<div id="njOut"></div><div id="njTables"></div>
+</section>
+
+<section class="tab card" id="t-wq" hidden>
+<h2>⏰ اوقات</h2>
+<div id="nowOut"></div>
+<div class="acard"><div class="ah">بھلائی کے کام کا موثر وقت: ابھی کی جانچ <span class="pgl">ق ص 110-118</span></div>
+<label>کام</label><select id="wqTask"></select><button id="wqGo">ابھی کا وقت جانچیں</button><div id="wqOut"></div></div>
+<div id="wqTables"></div>
+<p class="mute">یہی وقت عاملِ کامل کے قاعدوں سے: <a href="aamil.html#tm">عاملِ کامل ⏰ اوقات</a>۔ نظرات کی آنے والی تاریخیں: <a href="asman.html">🌙 آسمان</a>۔</p>
+</section>
+
+<script src="astronomy.min.js"></script>
+<script src="sky.js"></script>
+<script src="lunar.js"></script>
+<script src="kutub.js?v=2"></script>
+<script src="qawaid.js?v=1"></script>
+</body>
+</html>

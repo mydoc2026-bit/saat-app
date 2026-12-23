@@ -15,7 +15,7 @@ function bigFirst(n){n=Math.floor(n);if(n<=0)return '';const k=Math.floor(n/1000
 function smallFirst(n){n=Math.floor(n);if(n<=0)return '';const k=Math.floor(n/1000),r=n%1000;return U[r%10]+T[Math.floor(r/10)%10]+H[Math.floor(r/100)]+'غ'.repeat(k)}
 function ail(l){if(l==='ا')return 'آئیل';return l.endsWith('ا')?l+'ئیل':l+'ائیل'}
 const BK={r:'رموز الجفر',q:'قواعدِ عملیات',a:'عاملِ کامل'};
-const PAGE={r:'ramooz.html',q:'index.html#chapCard',a:'aamil.html'};
+const PAGE={r:'ramooz.html',q:'qawaid.html',a:'aamil.html'};
 
 /* ۱۔ حروف کے عنصر: تینوں کتابوں میں ایک جیسے (ر ص 12-14، ق ص 39 و 43، ح۱ ص 102) */
 const ELEM={'آتشی':'اهطمفشذ','بادی':'بوینصتض','آبی':'جزکسقثظ','خاکی':'دحلعرخغ'};
@@ -90,5 +90,7 @@ const SHARAF=[['شمس','حمل 19°','میزان 19°','سرطان 20°'],['ق�
 /* کسی دوسرے صفحے کے نتیجے کے نیچے چھوٹی سطر: "تینوں کتابوں کا ملاپ" */
 function link(id,txt){return '<p class="mute" style="margin:4px 0">⚖️ '+(txt||'تینوں کتابیں اس بارے میں کیا کہتی ہیں')+': <a href="milap.html#'+id+'">کتابوں کا ملاپ</a></p>'}
 
-window.KUTUB={V,ORDER,norm,lets,ab,D,bigFirst,smallFirst,ail,BK,PAGE,ELEM,elemOf,DIR,MU,MU_NOTE,muOf,PLET,PL,plOf,DAYMU,muakkil,zakatQ1,ZAKAT_Q,kasrCell,BURJ,STAR,ELM4,rem,SHARAF,link};
+/* ۱۲۔ ہر حرف کی قمری منزل، ابجد ترتیب سے: ق ص 72-73 (نمبر 84) */
+const MANZ28=['شرطین','بطین','ثریا','دبران','ہقعہ','ہنعہ','ذراع','نثرہ','طرفہ','جبہہ','زبرہ','صرفہ','عوا','سماک','غفر','زبانا','اکلیل','قلب','شولہ','نعائم','بلدہ','ذابح','بلع','سعود','اخبیہ','مقدم','موخر','رشا'];
+window.KUTUB={MANZ28,V,ORDER,norm,lets,ab,D,bigFirst,smallFirst,ail,BK,PAGE,ELEM,elemOf,DIR,MU,MU_NOTE,muOf,PLET,PL,plOf,DAYMU,muakkil,zakatQ1,ZAKAT_Q,kasrCell,BURJ,STAR,ELM4,rem,SHARAF,link};
 })();
