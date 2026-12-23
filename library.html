@@ -284,6 +284,7 @@ const CATS=[
   {k:'other',n:'دیگر',c:['#3a2e20','#92703a']}
 ];
 const CAT=k=>CATS.find(c=>c.k===k)||CATS[3];
+// 🔒 والی کتابوں کے صفحے مالک کے نجی Claude صفحے میں ہیں، اس پبلک ریپو میں نہیں
 const BUILTIN=[
   {t:'الساعات',s:'حصہ اول و دوم',pg:276,href:'index.html#toc',cat:'nujum'},
   {t:'قواعدِ عملیات',s:'باب ۴ تا ۸',pg:36,href:'index.html#chapCard',cat:'amal'},
@@ -291,7 +292,12 @@ const BUILTIN=[
   {t:'رموزُ الجعفر',s:'کاش البرنی',pg:199,href:'index.html#rjCard',cat:'jafr'},
   {t:'غایۃ الحکیم',s:'پکاٹرکس (المجریطی)',pg:218,href:'ghayat.html',cat:'nujum'},
   {t:'جذب القلوب',s:'کاش البرنی، اعدادِ متحابہ (کیلکولیٹر میں)',pg:62,href:'hisab.html',cat:'jafr'},
-  {t:'رموزُ الجفر کیلکولیٹر',s:'کاش البرنی، نام سے ابجد، برج، ستارہ، عنصر (مرحلہ ۱)',pg:199,href:'ramooz.html',cat:'jafr'}
+  {t:'رموزُ الجفر کیلکولیٹر',s:'کاش البرنی، نام سے ابجد، برج، ستارہ، عنصر (مرحلہ ۱)',pg:199,href:'ramooz.html',cat:'jafr'},
+  {t:'عاملِ کامل، حصہ اول',s:'کاش البرنی 🔒',pg:73,u:'اسکین',href:'https://claude.ai/artifact/2XXYAutix91PTU6FRm7BFT#kamil-1',cat:'amal'},
+  {t:'عاملِ کامل، حصہ دوم',s:'کاش البرنی 🔒',pg:96,u:'اسکین',href:'https://claude.ai/artifact/2XXYAutix91PTU6FRm7BFT#kamil-2',cat:'amal'},
+  {t:'اسباقِ نجوم',s:'کاش البرنی 🔒',pg:51,u:'اسکین',href:'https://claude.ai/artifact/2XXYAutix91PTU6FRm7BFT#nujoom',cat:'nujum'},
+  {t:'عددوں کی حکومت، حصہ اول',s:'کاش البرنی، علم الاعداد 🔒',pg:99,u:'اسکین',href:'https://claude.ai/artifact/2XXYAutix91PTU6FRm7BFT#adad-1',cat:'jafr'},
+  {t:'عددوں کی حکومت، حصہ دوم',s:'کاش البرنی، علم الاعداد 🔒',pg:69,u:'اسکین',href:'https://claude.ai/artifact/2XXYAutix91PTU6FRm7BFT#adad-2',cat:'jafr'}
 ];
 
 /* ---------- IndexedDB ---------- */
@@ -411,8 +417,8 @@ function renderGrid(){
   $('#grid').replaceChildren(...nodes);
 }
 function renderRail(){
-  $('#rail').replaceChildren(...BUILTIN.map(b=>h('a',{class:'book',href:b.href},
-    h('div',{class:'cover'},genCover(b.t,b.cat,ud(b.pg)+' صفحے')),h('div',{class:'bt nq'},b.t),h('div',{class:'bm'},b.s))));
+  $('#rail').replaceChildren(...BUILTIN.map(b=>h('a',{class:'book',href:b.href,target:b.u?'_blank':null,rel:b.u?'noopener':null},
+    h('div',{class:'cover'},genCover(b.t,b.cat,ud(b.pg)+' '+(b.u||'صفحے'))),h('div',{class:'bt nq'},b.t),h('div',{class:'bm'},b.s))));
 }
 function renderAll(){renderStats();renderCont();renderCats();renderGrid()}
 
