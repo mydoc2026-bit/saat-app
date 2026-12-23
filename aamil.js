@@ -417,11 +417,97 @@ function msRun(){const t=$('msType').value,o=$('msOut'),harf=$('msHarf').checked
     h+=msReport(msLines(G,['rows','cols','d1','d2']),N);if(msDup(G.flat()))h+='<p class="bad">✗ کچھ اعداد دہرا گئے یا منفی آئے۔</p>'}
   h+='</div>';o.innerHTML=h}
 
+/* ---------- مربع اور بڑے نقش (ح۲ ص 91-93، 100، 118-120، 162-169) ---------- */
+/* چالیں دائیں سے بائیں (کتاب کی طرح)؛ خانہ [سطر، کالم] بھی دائیں سے */
+const ASMA_KINDS={
+  watri:['اسماء وتری (حروف وتر پر)',[[8,13,3,10],[11,2,16,5],[14,7,9,4],[1,12,6,15]],[[0,0],[1,1],[2,2],[3,3]],'صبور'],
+  sar:['اسماء سرِ لوح (حروف اوپر کی سطر میں)',[[1,14,11,8],[12,7,2,13],[6,9,16,3],[15,4,5,10]],[[0,0],[0,1],[0,2],[0,3]],'ر، ب، ہب، لی'],
+  qalb:['اسماء قلبِ لوح (حروف بیچ کے چار خانوں میں)',[[2,13,12,7],[11,8,1,14],[5,10,15,4],[16,3,6,9]],[[1,1],[1,2],[2,1],[2,2]],'مانع'],
+  zer:['اسماء زیرِ لوح (حروف نیچے کی سطر میں)',[[1,14,11,8],[12,7,2,13],[6,9,16,3],[15,4,5,10]],[[3,0],[3,1],[3,2],[3,3]],'لطیف'],
+  gosha:['اسماء گوشہ ہائے لوح (حروف چاروں کونوں میں)',[[4,15,10,5],[9,6,3,16],[7,12,13,2],[14,1,8,11]],[[0,0],[0,3],[3,0],[3,3]],'وکیل']};
+const MUD_PRESETS=[ /* ح۲ ص 118-120؛ اعداد کتاب کے مطابق */
+  ['حصولِ عزت (شرفِ شمس)',[['و',6],['تعز',477],['من',90],['تشاء',702]]],
+  ['حصولِ دولت (شرفِ مشتری)',[['نغنیہم',1115],['اللہ',66],['من',90],['فضلہ',915]],'نغنیہم کا ابجد 1155 بنتا ہے، کتاب نے 1115 لکھا اور اندر کے اعداد بھی اسی سے بنائے؛ یہاں کتاب کا عدد لیا ہے۔'],
+  ['فتح و نصرت (شرفِ مریخ)',[['نصر',340],['من اللہ',156],['وفتح',494],['قریب',312]]],
+  ['صلح',[['وا',7],['صلحوا',135],['بین',62],['اخویکم',677]]],
+  ['امن و حفاظت',[['وجعلنا',160],['من بین',152],['ایدیہم',70],['سدا',65]]],
+  ['شفائے امراض (شرفِ عطارد)',[['وننزل',143],['من القرآن',472],['ما',41],['ہو شفاء',392]]],
+  ['محافظت',[['وا',7],['نالہ',86],['لحا',39],['فظون',1036]]],
+  ['قضائے حاجت',[['حاجۃ',412],['فی نفس',280],['یعقوب',188],['قضاہا',907]]],
+  ['طلبِ علم',[['تؤتی',816],['الملک',121],['من',90],['تشاء',702]]],
+  ['ادائیگیِ قرض و رزق (دفعہ 260، مربع)',[['ان تقرضوا اللہ قرضا حسنا',2843],['یضعفہ لکم ویغفر لکم',2441],['واللہ شکور حلیم',686],['عالم الغیب والشہادۃ العزیز الحکیم',2164]],'وقت کتاب کے مطابق: ساعتِ مشتری، جمعرات، چاند بڑھتا ہوا (ح۲ ص 93)۔']];
+function mrPieces(txt){return txt.split(/[،,\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>{const m=s.match(/^(.*?)\s*\((\d+)\)\s*$/);if(m)return [m[1].trim()||m[2],+m[2]];return /^\d+$/.test(s)?[s,+s]:[s,ab(s)]})}
+/* ٹکڑے دیے ہوئے خانوں میں؛ ہر دور (4 خانے) میں ایک ٹکڑا؛ باقی خانے اسی ٹکڑے سے ایک ایک بڑھا کر */
+function mrKitab(chal,cells,P){const off={},grp=o=>Math.ceil(o/4);
+  for(let i=0;i<4;i++){const [r,c]=cells[i],o=chal[r][c],g=grp(o);if(off[g]!=null)return null;off[g]=P[i][1]-o}
+  if(Object.keys(off).length!==4)return null;
+  const G=chal.map((row,r)=>row.map((o,c)=>{const k=cells.findIndex(x=>x[0]===r&&x[1]===c);return k>=0?{p:P[k]}:o+off[grp(o)]}));return G}
+function mrShow(G){/* دائیں سے بائیں کو بائیں سے دائیں تصویر میں */
+  return '<table class="nq" dir="ltr">'+G.map(r=>'<tr>'+r.slice().reverse().map(x=>'<td>'+(typeof x==='object'?'<b>'+D(x.p[0])+'</b><br><span class="mute">'+fmt(x.p[1])+'</span>':fmt(x))+'</td>').join('')+'</tr>').join('')+'</table>'}
+function mrNum(G){return G.map(r=>r.map(x=>typeof x==='object'?x.p[1]:x))}
+function mrCheck(G,N){const n=G.length,L=[];for(let i=0;i<n;i++){L.push(['سطر '+(i+1),G[i].reduce((a,b)=>a+b,0)]);L.push(['کالم '+(i+1),G.reduce((a,r)=>a+r[i],0)])}
+  L.push(['وتر',G.reduce((a,r,i)=>a+r[i],0)]);L.push(['دوسرا وتر',G.reduce((a,r,i)=>a+r[n-1-i],0)]);
+  const bad=L.filter(x=>x[1]!==N),dup=new Set(G.flat()).size!==n*n;
+  return (bad.length?'<p class="bad">✗ یہ پورے نہیں: '+bad.map(x=>x[0]+' = '+fmt(x[1])).join('، ')+'</p>':'<p class="ok">✓ ہر سطر، کالم اور دونوں وتر '+fmt(N)+'</p>')+(dup?'<p class="bad">✗ کچھ اعداد دہرا گئے؛ ٹکڑے بدل کر دیکھیں۔</p>':'')}
+function mrRing(G){/* گول لوح: باہر 12، اندر 4 (ح۲ ص 118) */
+  const val=(r,c)=>{const x=G[r][c];return typeof x==='object'?D(x.p[0]):fmt(x)};
+  const outer=[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]],inner=[[1,1],[1,2],[2,2],[2,1]];
+  let s='<svg viewBox="-160 -160 320 320" style="max-width:320px;display:block;margin:8px auto" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle"><circle r="150" fill="#fff" stroke="#1f5f4a"/><circle r="80" fill="#fffdf7" stroke="#1f5f4a"/>';
+  for(let k=0;k<12;k++){const a=(-60+k*30)*Math.PI/180;s+='<line x1="'+(80*Math.cos(a)).toFixed(1)+'" y1="'+(80*Math.sin(a)).toFixed(1)+'" x2="'+(150*Math.cos(a)).toFixed(1)+'" y2="'+(150*Math.sin(a)).toFixed(1)+'" stroke="#d9d2bf"/>';
+    const b=(-45+k*30)*Math.PI/180,[r,c]=outer[k];s+='<text x="'+(115*Math.cos(b)).toFixed(1)+'" y="'+(115*Math.sin(b)+3).toFixed(1)+'">'+val(r,c)+'</text>'}
+  s+='<line x1="-80" y1="0" x2="80" y2="0" stroke="#d9d2bf"/><line x1="0" y1="-80" x2="0" y2="80" stroke="#d9d2bf"/>';
+  [[40,-40],[-40,-40],[-40,40],[40,40]].forEach((p,k)=>{const [r,c]=inner[k];s+='<text x="'+p[0]+'" y="'+(p[1]+3)+'">'+val(r,c)+'</text>'});
+  return s+'</svg><p class="mute">باہر کا حلقہ اوپر دائیں سے گھڑی کی سمت، اندر کے چار خانے بیچ کے۔ ٹکڑوں کی لمبی عبارت لوح پر اوپر کی چار قاشوں میں لکھی جاتی ہے۔</p>'}
+/* صد در صد (نصف الدور، دوازدہ جمالی کی طرح، ح۲ ص 162، 165) */
+function sadGen(n){const S=n*n,B=n/4,P=[[['k',1],['b',6],['b',3],['k',8]],[['b',4],['k',7],['k',2],['b',5]],[['k',6],['b',1],['b',8],['k',3]],[['b',7],['k',4],['k',5],['b',2]]];
+  const G=Array.from({length:n},()=>new Array(n));
+  for(let band=0;band<B;band++)for(let col=0;col<B;col++){const m=band*B+col+1;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const [t,a]=P[i][j];G[band*4+i][col*4+j]=t==='k'?8*(m-1)+a:S-8*m+a}}
+  return G} /* دائیں سے بائیں */
+let SAD=null;
+function sadFind(x){for(let r=0;r<100;r++){const c=SAD[r].indexOf(x);if(c>=0)return [r,c]}return null}
+function sadWhere(x){const p=sadFind(x);if(!p)return '—';const [r,c]=p,m=Math.floor(r/4)*25+Math.floor(c/4)+1;return 'سطر '+(r+1)+'، دائیں سے خانہ '+(c+1)+' (مربع نمبر '+m+')'}
+function mrInit(){const t=$('mrType');[['asma','الواح الاسماء (اسم کے حروف مربع میں)'],['kit','ذوالکتابت مربع اور گول لوحیں (آیت کے ٹکڑے)'],['sad','صد در صد 100×100 (لوحِ کاویانی)']].forEach(x=>t.add(new Option(x[1],x[0])));
+  const k=$('mrKind');Object.keys(ASMA_KINDS).forEach(x=>k.add(new Option(ASMA_KINDS[x][0],x)));
+  const p=$('mrPreset');p.add(new Option('اپنے ٹکڑے لکھیں','-1'));MUD_PRESETS.forEach((x,i)=>p.add(new Option(x[0],i)));
+  t.addEventListener('change',mrOpts);k.addEventListener('change',()=>{$('mrPieces').placeholder='مثلاً: '+ASMA_KINDS[k.value][3]});
+  p.addEventListener('change',()=>{const i=+p.value;if(i>=0)$('mrPieces').value=MUD_PRESETS[i][1].map(x=>x[0]+' ('+x[1]+')').join('، ')});
+  $('mrGo').addEventListener('click',mrRun);mrOpts()}
+function mrOpts(){const t=$('mrType').value;$('mrAsma').hidden=t!=='asma';$('mrKit').hidden=t!=='kit';$('mrPiecesBox').hidden=t==='sad';$('mrSad').hidden=t!=='sad';$('mrOut').innerHTML='';
+  if(t==='asma')$('mrPieces').placeholder='مثلاً: '+ASMA_KINDS[$('mrKind').value][3]}
+function mrRun(){const t=$('mrType').value,o=$('mrOut');let h='<div class="acard">';
+  if(t==='asma'||t==='kit'){let txt=$('mrPieces').value.trim();if(!txt){o.innerHTML='<p class="bad">پہلے اسم یا چار ٹکڑے لکھیں۔</p>';return}
+    let P=mrPieces(txt);if(P.length===1){const L=lets(P[0][0]);if(L.length===4)P=L.map(c=>[c,V[c]])}
+    if(P.length!==4){o.innerHTML='<p class="bad">چار حروف والا اسم، یا کاما سے الگ چار ٹکڑے چاہییں؛ '+P.length+' ملے۔</p>';return}
+    const kind=t==='asma'?ASMA_KINDS[$('mrKind').value]:['ذوالکتابت مربع (آتشی چال، ترفع تنزل)',ASMA_KINDS.sar[1],ASMA_KINDS.sar[2]];
+    const G=mrKitab(kind[1],kind[2],P),N=P.reduce((a,b)=>a+b[1],0);
+    h+='<div class="ah">'+kind[0]+'، وفق '+fmt(N)+' '+pg(t==='asma'?'ح۲ ص 99-100':'ح۲ ص 91-93، 118-120')+'</div>'+mrShow(G);
+    h+='<div class="az">ہر ٹکڑا اپنے دور (چار خانوں) میں بیٹھتا ہے اور اسی دور کے باقی خانے چال کے مطابق ایک ایک بڑھا یا گھٹا کر (ح۲ ص 91، 100)۔ ٹکڑے: '+P.map(x=>D(x[0])+' '+fmt(x[1])).join('، ')+'۔</div>';
+    h+=mrCheck(mrNum(G),N);
+    if(t==='kit'){const i=+$('mrPreset').value;if($('mrRound').checked)h+=mrRing(G);if(i>=0&&MUD_PRESETS[i][2])h+='<p class="note">'+MUD_PRESETS[i][2]+'</p>';
+      h+='<p class="note">گول لوح کتاب کے مطابق کوکب کے شرف میں لکھی جاتی ہے: شمس عزت، مشتری دولت، زہرہ عام مقبولیت، عطارد شفا و علم، مریخ فتح و حفاظت، زحل جائیداد (ح۲ ص 118)۔</p>'}}
+  else{if(!SAD)SAD=sadGen(100);const T=500050;let ok=true;for(let i=0;i<100;i++){let r=0,c=0;for(let j=0;j<100;j++){r+=SAD[i][j];c+=SAD[j][i]}if(r!==T||c!==T)ok=false}
+    let d1=0,d2=0;for(let i=0;i<100;i++){d1+=SAD[i][i];d2+=SAD[i][99-i]}ok=ok&&d1===T&&d2===T;
+    h+='<div class="ah">صد در صد، 1 سے 10,000 تک '+pg('ح۲ ص 162، 165-169')+'</div><p class="'+(ok?'ok':'bad')+'">'+(ok?'✓ ایپ نے پوری لوح بنا کر جانچی: 100 سطریں، 100 کالم اور دونوں وتر سب 500,050':'✗ جانچ پوری نہیں اتری')+'</p>';
+    h+='<div class="az">طریقہ سوم "نصف الدور" (کتاب کے مطابق سب سے بہتر): لوح کو 625 مربعوں (4×4) میں بانٹ کر ہر مربع کے پہلے 8 خانے 1، 2، 3 … سے بھرے، آخری مربع سے لوٹ کر باقی 8 خانے؛ بالکل دوازدہ جمالی کی طرح (ح۲ ص 162)۔ مربع نمبر دائیں سے بائیں، اوپر سے نیچے۔</div>';
+    const bm=Math.min(625,Math.max(1,Math.floor(+$('mrBlock').value)||1)),br=Math.floor((bm-1)/25)*4,bc=((bm-1)%25)*4,bg=[0,1,2,3].map(i=>SAD[br+i].slice(bc,bc+4));
+    h+='<p><b>مربع نمبر '+bm+'</b> (سطریں '+(br+1)+' تا '+(br+4)+'، دائیں سے خانے '+(bc+1)+' تا '+(bc+4)+'):</p>'+mrShow(bg);
+    const x=Math.floor(+$('mrX').value);
+    if(x>=1&&x<=10000){h+='<p>عدد <b>'+fmt(x)+'</b> لوح میں: '+sadWhere(x)+'۔</p>';
+      const g=CH[4][0].g,N2=2*x;let r=fill({mode:'dor',n:4,g,N:N2,k:1,d:2});let G2=r.v?grid(g,r.v):null,k2=G2?check(G2,N2):null,how='('+fmt(N2)+' − 60) ÷ 4، دو دو کے فرق سے';
+      if(!k2||!k2.lines||k2.dup){r=fill({mode:'dor',n:4,g,N:N2,k:1,d:1});G2=r.v?grid(g,r.v):null;k2=G2?check(G2,N2):null;how='('+fmt(N2)+' − 30) ÷ 4، کسر کے ساتھ'}
+      if(G2){h+='<div class="wq"><b>مقصدِ معین کا مربع</b> '+pg('ح۲ ص 168-169')+'<br>اس خانے کا عدد '+fmt(x)+' دو بار = وفق '+fmt(N2)+'؛ '+how+'۔ یہ مربع لوح میں اسی خانے کے ساتھ لکھا جاتا ہے۔ کتاب کی مثال: محمد 92 + دولت 440 = 532 → وفق 1064 → 251 سے شروع۔'+renderGrid(G2)+'<span class="'+(k2.lines?'ok':'bad')+'">'+(k2.lines?'✓ سطریں اور کالم '+fmt(N2):'✗ پورا نہیں اترا')+'</span></div>'}}
+    else if($('mrX').value)h+='<p class="bad">عدد 1 سے 10,000 کے بیچ ہو۔</p>';
+    const SP=[['حی',18],['عزیز',94],['نافع',201],['شافی',391],['رحیم',258],['عظیم',1020],['غنی',1060],['آخری مربع کا خانہ 9 (دوسرا دور شروع)',5001],['پہلے مربع کا خانہ 16 (لوح کا آخری عدد)',10000]];
+    h+='<details><summary>کتاب کے خاص اعداد لوح میں کہاں آتے ہیں (ح۲ ص 167-168)</summary><table><tr><th>اسم یا مقام</th><th>عدد</th><th>جگہ</th></tr>'+SP.map(s=>'<tr><td>'+s[0]+'</td><td>'+fmt(s[1])+'</td><td>'+sadWhere(s[1])+'</td></tr>').join('')+'</table><p class="mute">"شافی" کا عدد کتاب میں نہیں لکھا، ابجد سے 391۔ "وسطِ حقیقی" (بیچ کے مربع کا خانہ 16) کی جگہ کتاب سے پوری طرح صاف نہیں۔</p></details>';
+    h+='<p><a id="mrCsv" href="#">پوری لوح فائل (CSV) میں لیں</a></p>'}
+  o.innerHTML=h+'</div>';
+  const a=$('mrCsv');if(a)a.addEventListener('click',e=>{e.preventDefault();const csv=SAD.map(r=>r.slice().reverse().join(',')).join('\n');const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='sad-dar-sad.csv';document.body.appendChild(l);l.click();l.remove()})}
+
 /* ---------- ٹیب ---------- */
 function show(id){document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!=='t-'+id);document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===id));if(history.replaceState)history.replaceState(null,'','#'+id)}
 function init(){
   document.querySelectorAll('#tabs .chip').forEach(c=>c.addEventListener('click',()=>show(c.dataset.t)));
-  nqInit();msInit();lettersTable();timeTab();wzTab();
+  nqInit();msInit();mrInit();lettersTable();timeTab();wzTab();
   $('nmIn').addEventListener('input',nameRun);$('muGo').addEventListener('click',()=>muRun(false));$('muIn').addEventListener('keydown',e=>{if(e.key==='Enter')muRun(false)});
   $('muFromNaqsh').addEventListener('click',()=>muRun(true));$('muAdd').addEventListener('change',()=>{if($('muIn').value.trim())muRun(false)});
   $('zkIn').addEventListener('input',zkRun);['spT','spD'].forEach(i=>$(i).addEventListener('input',splitRun));$('idIn').addEventListener('input',idRun);

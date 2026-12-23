@@ -37,7 +37,7 @@ label{font-size:15px;color:#555}
 <h1>عاملِ کامل کیلکولیٹر</h1>
 <p class="note">کاش البرنی کی کتاب "عاملِ کامل" حصہ اول و دوم کے حسابی قاعدے۔ ہر نتیجے کے ساتھ کتاب کا صفحہ لکھا ہے (ح۱ = حصہ اول، ح۲ = حصہ دوم)۔ ایپ ہر نقش کو خود جوڑ کر جانچتی ہے۔ جدائی، زبردستی یا کسی کو نقصان والے اعمال اس صفحے میں شامل نہیں۔</p>
 <div class="chips" id="tabs">
-<span class="chip" data-t="nq">🔢 نقش ساز</span><span class="chip" data-t="ms">🔺 مثلث کی خاص قسمیں</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mu">👼 موکل</span><span class="chip" data-t="zk">📿 زکات</span><span class="chip" data-t="id">🧭 عدد کی پہچان</span><span class="chip" data-t="lt">🌙 حروف و منازل</span><span class="chip" data-t="tm">⏰ اوقات</span><span class="chip" data-t="wz">📖 وظائف کی گنتی</span><span class="chip" data-t="dh">✨ دعوت و اسماء</span>
+<span class="chip" data-t="nq">🔢 نقش ساز</span><span class="chip" data-t="ms">🔺 مثلث کی خاص قسمیں</span><span class="chip" data-t="mr">🔲 مربع اور بڑے نقش</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mu">👼 موکل</span><span class="chip" data-t="zk">📿 زکات</span><span class="chip" data-t="id">🧭 عدد کی پہچان</span><span class="chip" data-t="lt">🌙 حروف و منازل</span><span class="chip" data-t="tm">⏰ اوقات</span><span class="chip" data-t="wz">📖 وظائف کی گنتی</span><span class="chip" data-t="dh">✨ دعوت و اسماء</span>
 </div>
 
 <section class="tab card" id="t-nq">
@@ -66,6 +66,19 @@ label{font-size:15px;color:#555}
 <button id="msGo">نقش بنائیں</button>
 <div id="msOut"></div>
 <p class="note">مثلث ہندی اور صنوبری (تکونی شکلیں، ح۲ ص 69-70) شامل نہیں: کتاب انہیں زیادہ تر جدائی اور باندھنے کے کاموں میں لیتی ہے، اور تکون کے اندر کے چھوٹے ہندسے اسکین میں صاف نہیں پڑھے جاتے۔ مثلث دوبایہ نقش ساز میں موجود ہے۔</p>
+</section>
+
+<section class="tab card" id="t-mr" hidden>
+<h2>🔲 مربع اور بڑے نقش</h2>
+<label>قسم</label><select id="mrType"></select>
+<div id="mrAsma"><label>اسم کس جگہ لکھا جائے</label><select id="mrKind"></select></div>
+<div id="mrKit" hidden><label>کتاب کی لوح چنیں</label><select id="mrPreset"></select>
+<label><input type="checkbox" id="mrRound" style="width:auto" checked> گول (مدور) لوح کی شکل بھی دکھائیں</label></div>
+<div id="mrPiecesBox"><label>چار حروف والا اسم، یا کاما سے الگ چار ٹکڑے (دائیں والا پہلے؛ عدد قوسین میں دے سکتے ہیں)</label><textarea id="mrPieces"></textarea></div>
+<div id="mrSad" hidden><div class="row2"><div><label>مربع نمبر (1 تا 625)</label><input id="mrBlock" type="number" inputmode="numeric" value="1"></div><div><label>عدد تلاش کریں (1 تا 10,000)</label><input id="mrX" type="number" inputmode="numeric" placeholder="مثلاً: 532"></div></div></div>
+<button id="mrGo">نقش بنائیں</button>
+<div id="mrOut"></div>
+<p class="note">ترفع تنزل کی چال کتاب کی مثالوں (ح۲ ص 92-93) سے جانچنے پر مربع آتشی کی چال ہی نکلی، اس لیے یہاں وہی ہے۔ دوازدہ (12×12) کی جمالی اور جلالی قسمیں نقش ساز میں موجود ہیں۔ مربع ذوالاضلاع (ح۲ ص 96) کی شکل اسکین میں بہت باریک ہے، اس لیے شامل نہیں۔</p>
 </section>
 
 <section class="tab card" id="t-nm" hidden>
@@ -140,6 +153,6 @@ label{font-size:15px;color:#555}
 </section>
 
 <script src="aamil_chals.js?v=2"></script>
-<script src="aamil.js?v=5"></script>
+<script src="aamil.js?v=6"></script>
 </body>
 </html>
