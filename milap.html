@@ -33,7 +33,7 @@ label{font-size:15px;color:#555}
 <h1>⚖️ تینوں کتابوں کا ملاپ</h1>
 <p class="note" style="margin:4px 0">📚 تینوں کتابوں کے حساب: <a href="ramooz.html">🔮 رموز الجفر</a> · <a href="aamil.html">🧿 عاملِ کامل</a> · <a href="qawaid.html">📗 قواعدِ عملیات</a> · <a href="milap.html">⚖️ تینوں کا ملاپ</a></p>
 <p class="note">کاش البرنی کی تین کتابیں: <a href="ramooz.html">رموز الجفر</a> (ر)، <a href="aamil.html">عاملِ کامل</a> (ح۱، ح۲) اور <a href="qawaid.html">قواعدِ عملیات</a> (ق)۔ جو قاعدہ ایک سے زیادہ کتابوں میں ہے وہ یہاں ایک جگہ ہے۔ 🟩 تینوں ایک جیسی، 🟨 صرف ہجے کا فرق، 🟥 بات ہی مختلف۔ جہاں کتابیں مختلف ہیں، ایپ نے کسی کو بدلا نہیں: ہر کیلکولیٹر اپنی کتاب کی بات لیتا ہے اور یہاں دوسری کتاب کی بات ساتھ دکھتی ہے۔ [؟] = لکھائی صاف نہیں۔</p>
-<div class="chips"><a href="#calc">🔤 اپنا نام</a><a href="#anasir">🔥 عنصر اور سمت</a><a href="#nisbat">🤝 عناصر کا میل</a><a href="#muakkil">👼 حروف کے موکل</a><a href="#banana">🛠 موکل بنانا</a><a href="#zakat">📿 زکات</a><a href="#kasr">🔢 کسر کا خانہ</a><a href="#sitare">🪐 سیارے</a><a href="#din">📅 دنوں کے موکل</a><a href="#sharaf">⭐ شرف و ہبوط</a><a href="#jaanch">✅ کتاب کی مثالیں</a></div>
+<div class="chips"><a href="#calc">🔤 اپنا نام</a><a href="#anasir">🔥 عنصر اور سمت</a><a href="#nisbat">🤝 عناصر کا میل</a><a href="#muakkil">👼 حروف کے موکل</a><a href="#banana">🛠 موکل بنانا</a><a href="#zakat">📿 زکات</a><a href="#kasr">🔢 کسر کا خانہ</a><a href="#sitare">🪐 سیارے</a><a href="#din">📅 دنوں کے موکل</a><a href="#sharaf">⭐ شرف و ہبوط</a><a href="#basat">🧮 بسط کی گیارہ قسمیں</a><a href="#jaanch">✅ کتاب کی مثالیں</a></div>
 
 <section class="card" id="calc">
 <h2>🔤 اپنا نام: تینوں کتابوں کے مطابق</h2>
@@ -62,10 +62,18 @@ label{font-size:15px;color:#555}
 <section class="card" id="sitare"><h2>🪐 سیاروں کے حروف اور لوازم</h2><div id="plOut"></div></section>
 <section class="card" id="din"><h2>📅 دنوں کے موکل</h2><div id="dinOut"></div></section>
 <section class="card" id="sharaf"><h2>⭐ شرف، ہبوط اور اوج</h2><div id="shOut"></div></section>
+<section class="card" id="basat"><h2>🧮 مداخل اور بسط کی گیارہ قسمیں <small class="mute">(کتاب المداخل فی علم الجفر)</small></h2>
+<p class="note">یہ قاعدے «کتاب المداخل فی علم الجفر» سے ہیں (جعفر صادق سے منسوب، عربی، بمبئی ۱۳۰۴ھ)؛ صفحے اسی کتاب کے ہیں۔ یہاں صرف حروف اور اعداد کا حساب ہے، کوئی عمل یا عزیمت نہیں۔ [؟] = کتاب میں صاف نہیں یا ایپ نے قیاس کیا۔</p>
+<label>پہلا نام یا لفظ (طالب)</label><input id="bs1" placeholder="مثلاً: محمد">
+<label>دوسرا نام یا لفظ (مطلوب، صرف جوڑے والی قسموں کے لیے، اختیاری)</label><input id="bs2" placeholder="مثلاً: جعفر">
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bs3" style="width:auto"> دوسرا لفظ اسمائے حسنیٰ میں سے ہے (تو ادب کے لیے وہ پہلے آئے، ص ۲۶)</label>
+<button id="bsgo">حساب دیکھیں</button>
+<div id="bsOut"></div><div id="bsChk"></div></section>
 <section class="card" id="jaanch"><h2>✅ کتاب کی مثالیں: ایپ کا حساب بمقابلہ کتاب</h2><div id="chkOut"></div></section>
 
 <script src="kutub.js?v=2"></script>
 <script src="ghayat.js?v=2"></script>
+<script src="basat.js?v=1"></script>
 <script>
 (function(){
 const K=window.KUTUB,$=i=>document.getElementById(i),D=K.D,pg=s=>'<span class="pgl">'+s+'</span>',fmt=n=>Number(n).toLocaleString('en-US');
@@ -174,6 +182,38 @@ function nRun(){const a=$('n1').value.trim(),b=$('n2').value.trim(),o=$('nres');
  h+='<p class="mute">یہ صرف کتابوں کی رائے ہے، کسی رشتے یا شراکت کا فیصلہ نہیں؛ آخری فیصلہ لوگوں کے اپنے حالات اور مشورے سے ہوتا ہے۔ ایپ کسی کے بیچ بغض یا جدائی کا کوئی عمل نہیں دیتی۔</p>';
  o.innerHTML=h}
 $('ngo').onclick=nRun;
+
+/* مداخل اور بسط کی گیارہ قسمیں (کتاب المداخل) */
+const BS=window.BASAT,spc=a=>D(a.join(' ')),nums=a=>a.map(fmt).join('، ');
+function bsRun(){const s1=$('bs1').value.trim(),s2=$('bs2').value.trim(),o=$('bsOut');if(!s1){o.innerHTML='';return}
+ let a=K.lets(s1),b=K.lets(s2);if(!a.length){o.innerHTML='<p class="mute">عربی یا اردو حروف لکھیں۔</p>';return}
+ const hus=$('bs3').checked&&b.length;
+ const mdRow=(t,x)=>'<tr><td>'+t+'</td>'+BS.madakhil(x).map(y=>'<td>'+fmt(y[0])+'<br><b>'+spc(y[1])+'</b></td>').join('')+'</tr>';
+ const ml=[...BS.malfuzi(a),...BS.madakhil(a).flatMap(y=>y[1])];
+ let h='<h3>مداخل '+pg('ص ۲، ۱۰، ۱۴')+'</h3><table><tr><th></th><th>کبیر</th><th>وسیط</th><th>صغیر</th></tr>'+mdRow(D(s1)+' ('+spc(a)+')',a)
+  +mdRow('عددی بسط: '+D(a.map(c=>BS.NW[K.V[c]]).join(' '))+' <small>[؟ سینکڑوں کے ہجے]</small>',BS.adadi(a))+mdRow('ملفوظی بسط، مداخل کے حروف سمیت',ml)+'</table>'
+  +'<p class="mute">کبیر = جملِ کبیر (ابجد)۔ وسیط = ہر حرف کو اکائی بنا کر جمع (ح ۸، س ۶، ن ۵ = ۱۹)۔ صغیر = وسیط کے ہندسے جمع کرتے جائیں جب تک ایک ہندسہ رہ جائے (۱۹ → ۱۰ → ۱)۔ رموز الجفر کا طریقہ اس سے تھوڑا مختلف ہے، فرق <a href="ramooz.html">رموز</a> کے عمل ۱۶ میں لکھا ہے۔</p>';
+ const R=(no,nm,res,pgs,nt)=>'<tr><td>'+no+'</td><td><b>'+nm+'</b>'+(nt?'<br><small class="mute">'+nt+'</small>':'')+'</td><td>'+res+'</td><td>'+pg(pgs)+'</td></tr>';
+ const W=(x)=>(x.n?'<small>'+nums(x.n)+'</small><br>':'')+'<b>'+spc(x.r)+'</b>';
+ h+='<h3>بسط کی گیارہ قسمیں</h3><table><tr><th>#</th><th>قسم</th><th>نتیجہ</th><th>صفحہ</th></tr>';
+ h+=R('۱','بسطِ عددی','<small>'+fmt(BS.sum(a))+'</small><br><b>'+spc(BS.t1(a).r)+'</b><br><small>ملفوظی: '+spc(BS.malfuzi(a))+'</small>','ص ۲۲','کلمے کا عدد، پھر اس عدد کے حروف (استنطاق)۔ ملفوظی (لفظی) بسط میں ہر حرف کا پورا نام۔ کتاب کی دونوں ذیلی قسمیں (حرفی اور ترکیبی) لکھائی میں ایک جیسی لگتی ہیں [؟]');
+ h+=R('۲','بسطِ مُربّی و مُقوّی','<span class="mute">کتاب نے مثال نہیں دی</span>','ص ۲۲','ہوائی حروف آتشی کو پالتے ہیں اور آتشی ہوائی کو طاقت دیتے ہیں؛ خاکی آبی کو پالتے ہیں اور آبی خاکی کو۔ درجے کے حساب سے یہ وہی حروف دیتا ہے جو غریزی (۳) [؟]');
+ h+=R('۳','بسطِ غریزی',W(BS.t3(a)),'ص ۲۲-۲۳','آتشی کے لیے اسی درجے کا ہوائی، آبی کے لیے اسی درجے کا خاکی (ا → ب، ج → د)؛ ہوائی اور خاکی کے لیے الٹا «اسی پر قیاس» [؟]');
+ h+=R('۴','بسطِ ترفع (تین قسمیں)','عددی: '+W(BS.t4a(a))+'<br>حرفی: <b>'+spc(BS.t4b(a).r)+'</b><br>طبیعی: <b>'+spc(BS.t4c(a).r)+'</b>','ص ۲۳-۲۴','عددی: ہر حرف ایک مرتبہ اوپر (اکائی سے دہائی، دہائی سے سینکڑا)۔ حرفی: ابجد میں اگلا حرف۔ طبیعی: خاکی → آبی → ہوائی → آتشی، آتشی اپنی جگہ۔ عاملِ کامل جسے «ترفعِ حرفی» کہتی ہے وہ یہاں کا «ترفعِ عددی» ہے');
+ if(b.length){const t5=BS.t5(a,b),t6=BS.t6(a,b),rs=x=>x.rest.length?'<br><small class="mute">بچے ہوئے حروف ویسے ہی آخر میں [؟]: '+spc(x.rest)+'</small>':'';
+  h+=R('۵','بسطِ تجمیع',W(t5)+rs(t5)+'<br><small>لطیفہ (پورا عدد × پورا عدد): '+fmt(BS.t5L(a,b).n[0])+' → '+spc(BS.t5L(a,b).r)+'</small>','ص ۲۴','طالب کا پہلا حرف مطلوب کے پہلے حرف کے ساتھ جمع، اور اسی طرح');
+  h+=R('۶','بسطِ تضارب',W(t6)+rs(t6),'ص ۲۴','طالب کا ہر حرف مطلوب کے اسی جگہ والے حرف میں ضرب');}
+ else h+=R('۵، ۶','تجمیع اور تضارب','<span class="mute">دوسرا نام لکھیں</span>','ص ۲۴','');
+ h+=R('۷','بسطِ تشابہ',W(BS.t7(a)),'ص ۲۴-۲۵','ملتی جلتی شکل کے حروف سے بدلنا (ح → ج خ، د → ذ)؛ م جیسے اکیلے حروف اپنی جگہ۔ ب ت ث، ر ز، س ش وغیرہ کے گروہ لکھائی کی شکل سے لیے [؟]');
+ h+=R('۸','بسطِ تقوی (تین قسمیں)','باطن×باطن: '+W(BS.t8(a,1))+'<br>ظاہر×ظاہر: '+W(BS.t8(a,2))+'<br>باطن×ظاہر: '+W(BS.t8(a,3)),'ص ۲۵-۲۶','باطن = حرف کا ابجد عدد، ظاہر = ابجد میں حرف کا نمبر (م تیرہواں)');
+ h+=R('۹','بسطِ تضاعف',W(BS.t9(a)),'ص ۲۶','ہر حرف کا عدد دگنا');
+ h+=R('۱۰','بسطِ تکسیر','<b>'+BS.t10(a).g.map(g=>D(g.flatMap(n=>[...K.bigFirst(n)]).join(' '))||'—').join(' / ')+'</b>','ص ۲۶','ہر حرف کے عدد کا آدھا، تہائی، چوتھائی … دسواں؛ جو پورا عدد بنے وہی حرف');
+ h+=R('۱۱','بسطِ تمازج',b.length?W(hus?BS.t11(b,a):BS.t11(a,b)):'<span class="mute">دوسرا نام لکھیں</span>','ص ۲۶','ایک حرف طالب کا، ایک مطلوب کا۔ کتاب: یہ بسط کی سب سے اچھی قسم ہے۔ طالب ہمیشہ پہلے، سوائے اسمائے حسنیٰ کے'+(hus?' (یہاں اسمِ الٰہی پہلے رکھا ہے)':''));
+ h+='</table><p class="note">📖 کتاب ص ۲۷ کہتی ہے: تقوی حال کی قوت اور امیدوں کے پورا ہونے کے لیے، تضاعف علم و حکمت کی زیادتی کے لیے، اور تکسیر حالات کو سمجھنے کے لیے ہے۔ تجمیع، تضارب اور تمازج کو کتاب دو آدمیوں کے تعلق کے عمل میں بتاتی ہے؛ وہ عمل یہاں نہیں بنایا، صرف حروف کا حساب ہے۔ یہ کتاب کی بات ہے، ایپ اس کا دعویٰ نہیں کرتی۔</p>';
+ o.innerHTML=h}
+$('bsgo').onclick=bsRun;[ 'bs1','bs2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')bsRun()}));$('bs3').onchange=bsRun;
+{const c=BS.checks(),n=c.filter(x=>x[0]).length;
+ $('bsChk').innerHTML='<h3>✅ کتاب کی مثالیں: ایپ کا حساب بمقابلہ کتاب ('+c.length+' میں سے '+n+' ملتی ہیں)</h3><table><tr><th>مثال</th><th>نتیجہ</th></tr>'+c.map(x=>'<tr><td>'+x[1]+' '+pg(x[2])+'</td><td class="'+(x[0]?'ok':'bad')+'">'+(x[0]?'✓ ملتا ہے':'✗ نہیں ملتا')+'</td></tr>').join('')+'</table>'}
 
 
 /* کتاب کی مثالیں */
