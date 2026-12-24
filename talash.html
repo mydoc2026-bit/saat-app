@@ -27,6 +27,12 @@ button{font:inherit;padding:6px 14px;border-radius:10px;border:1px solid var(--a
 .snip{font-size:14px;white-space:pre-wrap}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .more{margin:4px 0 12px}
+.qw{position:relative;flex:1;display:flex}
+.sugg{position:absolute;top:100%;right:0;left:0;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.18);display:none;max-height:60vh;overflow:auto}
+.sugg div{padding:6px 12px;cursor:pointer;border-bottom:1px solid var(--line);font-size:15px;line-height:1.9}
+.sugg div:last-child{border-bottom:0}
+.sugg div.on,.sugg div:hover{background:var(--hl)}
+.sugg small{color:var(--mut);font-size:12px;margin-right:6px}
 .lock{font-size:12px;color:var(--mut)}
 h3{font-size:17px;margin:14px 0 2px;color:var(--acc)}
 .chips button.sm{font-size:13px;padding:0 10px;border-radius:14px;background:none;color:var(--acc)}
@@ -41,9 +47,9 @@ h3{font-size:17px;margin:14px 0 2px;color:var(--acc)}
 <div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="aamaal.html">📜 اعمال</a><a href="ramooz.html">🔮 رموز</a><a href="aamil.html">🧿 عامل</a><a href="talash.html" class="on">🔎 تلاش</a></div>
 <main>
 <h1>🔎 سب کتابوں میں ایک ساتھ تلاش</h1>
-<div class="box"><input type="search" id="q" placeholder="لفظ لکھیں، مثلاً: رزق، زہرہ، عقرب، موکل، زکات" autocomplete="off"><button id="go">تلاش</button></div>
+<div class="box"><div class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="لفظ لکھیں، مثلاً: رزق، زہرہ، عقرب، موکل، زکات" autocomplete="off" autocorrect="off" spellcheck="false"><div class="sugg" id="sug"></div></div><button id="go">تلاش</button></div>
 <div class="chips" id="chips"></div>
-<div class="mut" id="stat">ایک یا دو لفظ لکھ کر تلاش دبائیں۔ ی/ي، ک/ك، ہ/ة، ھ، ہمزہ اور زیر زبر کا فرق خود نظر انداز ہو جاتا ہے۔ پہلی بار کتابیں فون میں محفوظ ہوں گی، پھر آف لائن بھی چلے گی۔</div>
+<div class="mut" id="stat">لکھنا شروع کریں: لکھتے لکھتے نیچے لفظوں کی تجاویز اور سب کتابوں کے نتیجے خود آتے جائیں گے۔ ی/ي، ک/ك، ہ/ة، ھ، ہمزہ اور زیر زبر کا فرق خود نظر انداز ہو جاتا ہے۔ پہلی بار کتابیں فون میں محفوظ ہوں گی، پھر آف لائن بھی چلے گی۔</div>
 <div id="out"></div>
 <p class="mut">یہ تلاش ایپ والی کتابوں اور کیلکولیٹروں میں ہے اور آف لائن چلتی ہے۔ 🔒 نجی کتابوں کی تلاش ان کے اپنے صفحے پر ہے (انٹرنیٹ چاہیے)، نتیجوں کے آخر میں اس کا بٹن آتا ہے۔ دوسروں پر قابو یا نقصان والے اعمال اس تلاش میں نہیں دکھائے جاتے، جیسے ایپ کے باقی حصوں میں۔</p>
 </main>
@@ -92,7 +98,9 @@ function card(b,p,words){const priv=p.u&&p.u.startsWith("https://claude.ai");
  '<div class="act">'+(p.img?'<button data-img="'+esc(p.img)+'" data-t="'+esc(b.name+": "+p.t+(p.p?" (صفحہ "+ud(p.p)+")":""))+'">📷 صفحے کی تصویر</button>':'')+
  (p.u?'<a href="'+esc(p.u)+'">'+(priv?'🔒 نجی صفحے پر کھولیں':'📖 کھولیں')+'</a>':'')+'</div></div>'}
 const SHOW=20;let LAST=[];
+let RUN=0;
 async function run(){
+  const my=++RUN;
   const q=document.getElementById("q").value.trim();const out=document.getElementById("out"),st=document.getElementById("stat");
   if(norm(q).replace(/\s/g,"").length<2){st.textContent="کم از کم دو حرف لکھیں۔";return}
   const words=norm(q).split(/\s+/).filter(Boolean),alts=words.map(syn);
@@ -103,7 +111,7 @@ async function run(){
   let total=0,books=0;const parts=[];LAST=[];
   for(const b of SRC){
     if(!on.has(b.id))continue;
-    let pg=b.list;if(!pg){try{pg=await loadText(b)}catch(e){parts.push('<div class="mut">'+esc(b.name)+": فائل نہیں کھلی (انٹرنیٹ نہیں اور ابھی فون میں محفوظ نہیں)</div>");continue}}
+    let pg=b.list;if(!pg){try{pg=await loadText(b);if(my!==RUN)return}catch(e){parts.push('<div class="mut">'+esc(b.name)+": فائل نہیں کھلی (انٹرنیٹ نہیں اور ابھی فون میں محفوظ نہیں)</div>");continue}}
     const has=(n,i)=>alts[i].some(w=>n.includes(w));
     const hits=pg.filter(p=>words.every((w,i)=>has(p.n,i)));
     hits.sort((a,c)=>(words.every((w,i)=>has(c.nt,i))?1:0)-(words.every((w,i)=>has(a.nt,i))?1:0));
@@ -113,11 +121,50 @@ async function run(){
       (hits.length>SHOW?'<button class="sm more" data-k="'+k+'">باقی '+ud(hits.length-SHOW)+' جگہیں دکھائیں</button>':''));
   }
   parts.push('<div class="res"><b>🔒 نجی کتابیں</b><div class="snip">عاملِ کامل، عددوں کی حکومت، حل المقاصد، اسباقِ نجوم اور رمل آپ کے نجی صفحے پر ہیں، ان کی تلاش وہیں ہے۔</div><div class="act"><a href="https://claude.ai/artifact/2XXYAutix91PTU6FRm7BFT#q='+encodeURIComponent(q)+'">🔒 یہی لفظ نجی کتابوں میں تلاش کریں</a></div></div>');
+  if(my!==RUN)return;
   out.innerHTML=parts.join("");
   st.textContent=total?("کل "+ud(total)+" جگہیں، "+ud(books)+" کتابوں اور حصوں میں۔ ہر نتیجے میں صفحہ نمبر لکھا ہے۔"):"کچھ نہیں ملا۔ چھوٹا لفظ لکھ کر دیکھیں، یا اوپر کی کتابیں سب چنی ہوئی ہوں۔";
 }
-document.getElementById("go").onclick=run;
-document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+// گوگل کی طرح: لکھتے لکھتے تجاویز اور نتیجے
+const qi=document.getElementById("q"),sug=document.getElementById("sug");
+let VOC=null,VOCB=false,tS=0,tR=0,SI=-1;
+const LET=/[\u0621-\u064A\u066E-\u06D3\u06D5\u06FA-\u06FF\u064B-\u065F\u0670\u0640a-zA-Z0-9۰-۹٠-٩]+/g;
+async function buildVoc(){if(VOC||VOCB)return;VOCB=true;
+ try{await loadIdx()}catch(e){}
+ for(const b of TEXT){try{await loadText(b)}catch(e){}}
+ const m=new Map(),addW=(t,k)=>{const ws=String(t||"").match(LET);if(!ws)return;for(const w of ws){if(w.length<2)continue;const n=norm(w);if(n.length<2)continue;let o=m.get(n);if(!o){o={w,c:0,t:0};m.set(n,o)}o.c+=k}};
+ for(const b of SRC){const L=b.list||cache[b.id]||[];for(const p of L){addW(p.t,5);addW(p.x,1)}}
+ VOC=[...m.entries()].map(([n,o])=>({n,w:o.w,c:o.c})).sort((a,b)=>b.c-a.c);
+ if(qi.value.trim())showSug();}
+function showSug(){const raw=qi.value;SI=-1;
+ if(!VOC||!raw.trim()){sug.style.display="none";return}
+ const parts=raw.replace(/\s+$/,"").split(/\s+/),last=norm(parts[parts.length-1]||""),pre=parts.slice(0,-1).join(" "),endsSp=/\s$/.test(raw);
+ if(!last||endsSp){sug.style.display="none";return}
+ let out=[];for(const v of VOC){if(v.n.length>=3&&v.n.startsWith(last)&&v.n!==last){out.push(v);if(out.length>=(pre?60:8))break}}
+ if(pre&&out.length){// پچھلے لفظوں کے ساتھ جو لفظ کتابوں میں سب سے زیادہ آتا ہے، وہ پہلے
+  const pw=norm(pre).split(/\s+/).filter(Boolean),pg=[];for(const b of SRC){const L=b.list||cache[b.id]||[];for(const p of L)if(pw.every(w=>p.n.includes(w)))pg.push(p.n)}
+  out.forEach(v=>{v.k=0;for(const n of pg)if(n.includes(v.n))v.k++});out=out.filter(v=>v.k>0).sort((x,y)=>y.k-x.k||y.c-x.c).slice(0,8)}
+ const full=norm(raw.trim()),tit=[];
+ if(full.replace(/\s/g,"").length>=2&&IDX){for(const b of SRC){if(!b.list)continue;for(const e of b.list){if(e.nt.includes(full)){tit.push({b,e});if(tit.length>=4)break}}if(tit.length>=4)break}}
+ if(!out.length&&!tit.length){sug.style.display="none";return}
+ sug.innerHTML=out.map(v=>'<div data-w="'+esc((pre?pre+" ":"")+v.w)+'">🔎 '+esc((pre?pre+" ":""))+'<b>'+esc(v.w)+'</b></div>').join("")+
+  tit.map((x,i)=>'<div data-t="'+i+'">📖 '+esc(x.e.t)+'<small>'+esc(x.b.name)+(x.e.p?'، صفحہ '+esc(ud(x.e.p)):'')+'</small></div>').join("");
+ sug._tit=tit;sug.style.display="block"}
+function pick(d){if(!d)return;sug.style.display="none";
+ if(d.dataset.w!==undefined){qi.value=d.dataset.w;run();return}
+ const x=sug._tit[+d.dataset.t];if(!x)return;
+ if(x.e.u)location.href=x.e.u;else if(x.e.img){document.getElementById("vi").src=x.e.img;document.getElementById("vt").textContent=x.b.name+": "+x.e.t;v.style.display="flex"}}
+sug.addEventListener("mousedown",e=>e.preventDefault());
+sug.addEventListener("click",e=>pick(e.target.closest("div[data-w],div[data-t]")));
+qi.addEventListener("focus",()=>{buildVoc();showSug()});
+qi.addEventListener("blur",()=>setTimeout(()=>sug.style.display="none",150));
+qi.addEventListener("input",()=>{buildVoc();clearTimeout(tS);clearTimeout(tR);tS=setTimeout(showSug,120);
+ tR=setTimeout(()=>{const n=norm(qi.value).replace(/\s/g,"");if(n.length>=2)run();else{document.getElementById("out").innerHTML=""}},450)});
+qi.addEventListener("keydown",e=>{const it=[...sug.querySelectorAll("div[data-w],div[data-t]")];
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!it.length||sug.style.display==="none")return;e.preventDefault();SI=(SI+(e.key==="ArrowDown"?1:-1)+it.length)%it.length;it.forEach((d,i)=>d.classList.toggle("on",i===SI));return}
+ if(e.key==="Escape"){sug.style.display="none";return}
+ if(e.key==="Enter"){e.preventDefault();if(SI>=0&&it[SI]){pick(it[SI]);return}sug.style.display="none";clearTimeout(tR);run();qi.blur()}});
+document.getElementById("go").onclick=()=>{sug.style.display="none";run()};
 const v=document.getElementById("viewer");
 document.getElementById("out").addEventListener("click",e=>{
   const m=e.target.closest("button.more");if(m){const g=LAST[+m.dataset.k];document.getElementById("g"+m.dataset.k).innerHTML=g.hits.map(p=>card(g.b,p,g.words)).join("");m.remove();return}
