@@ -209,6 +209,7 @@ a{color:inherit;text-decoration:none}
 
 <section class="tools">
   <div class="sbox"><span>🔎</span><input id="sq" type="search" placeholder="کتاب، مصنف یا اپنی نشانی کا نام تلاش کریں…" autocomplete="off"></div>
+  <a id="inbooks" href="talash.html" style="display:inline-block;margin:6px 0;font-size:14px;color:inherit">🔎 کتابوں کے اندر ہر صفحے میں تلاش کریں (سب کتابیں اور کیلکولیٹر ایک ساتھ) ←</a>
   <div class="cats" id="cats"></div>
 </section>
 
@@ -741,7 +742,7 @@ $('#rds').onclick=()=>{
 };
 
 /* ---------- search box, buttons ---------- */
-$('#sq').addEventListener('input',e=>{query=e.target.value;renderGrid()});
+$('#sq').addEventListener('input',e=>{query=e.target.value;renderGrid();const a=document.getElementById('inbooks');if(a)a.href='talash.html'+(query.trim()?'?q='+encodeURIComponent(query.trim()):'')});
 $('#addBtn').onclick=pick;
 $('#persist').onclick=()=>askPersist(true);
 addEventListener('pagehide',()=>{if(R)dbPut('books',R.book).catch(()=>{})});

@@ -25,7 +25,11 @@ button{font:inherit;padding:6px 14px;border-radius:10px;border:1px solid var(--a
 .res b{color:var(--acc)}
 .res mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .snip{font-size:14px;white-space:pre-wrap}
-.act{display:flex;gap:8px;margin-top:4px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.more{margin:4px 0 12px}
+.lock{font-size:12px;color:var(--mut)}
+h3{font-size:17px;margin:14px 0 2px;color:var(--acc)}
+.chips button.sm{font-size:13px;padding:0 10px;border-radius:14px;background:none;color:var(--acc)}
 .act a,.act button{font-size:13px;padding:0 10px;border-radius:10px;border:1px solid var(--acc);background:none;color:var(--acc);text-decoration:none;cursor:pointer}
 #viewer{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);display:none;flex-direction:column}
 #viewer .top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#fff}
@@ -37,64 +41,90 @@ button{font:inherit;padding:6px 14px;border-radius:10px;border:1px solid var(--a
 <div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="aamaal.html">📜 اعمال</a><a href="ramooz.html">🔮 رموز</a><a href="aamil.html">🧿 عامل</a><a href="talash.html" class="on">🔎 تلاش</a></div>
 <main>
 <h1>🔎 سب کتابوں میں ایک ساتھ تلاش</h1>
-<div class="box"><input type="search" id="q" placeholder="لفظ لکھیں، مثلاً: رزق، زہرہ، عقرب، ودود" autocomplete="off"><button id="go">تلاش</button></div>
+<div class="box"><input type="search" id="q" placeholder="لفظ لکھیں، مثلاً: رزق، زہرہ، عقرب، موکل، زکات" autocomplete="off"><button id="go">تلاش</button></div>
 <div class="chips" id="chips"></div>
-<div class="mut" id="stat">پہلی تلاش پر کتابیں فون میں کھلیں گی (کچھ سیکنڈ)، اس کے بعد آف لائن بھی چلے گی۔</div>
+<div class="mut" id="stat">ایک یا دو لفظ لکھ کر تلاش دبائیں۔ ی/ي، ک/ك، ہ/ة، ھ، ہمزہ اور زیر زبر کا فرق خود نظر انداز ہو جاتا ہے۔ پہلی بار کتابیں فون میں محفوظ ہوں گی، پھر آف لائن بھی چلے گی۔</div>
 <div id="out"></div>
+<p class="mut">یہ تلاش ایپ والی کتابوں اور کیلکولیٹروں میں ہے اور آف لائن چلتی ہے۔ 🔒 نجی کتابوں کی تلاش ان کے اپنے صفحے پر ہے (انٹرنیٹ چاہیے)، نتیجوں کے آخر میں اس کا بٹن آتا ہے۔ دوسروں پر قابو یا نقصان والے اعمال اس تلاش میں نہیں دکھائے جاتے، جیسے ایپ کے باقی حصوں میں۔</p>
 </main>
 <div id="viewer"><div class="top"><span id="vt"></span><button id="vc">✕ بند</button></div><div class="img"><img id="vi" alt=""></div></div>
 <script>
-// ہر کتاب: نام، فائل، صفحے نکالنے کا طریقہ
 const pad=n=>String(n).padStart(3,"0");
-const BOOKS=[
- {id:"alsaat",name:"الساعات",file:"data.json",pages:d=>{const o=[];for(const [k,pl] of Object.entries(d)){for(const [tk,t] of Object.entries(pl.topics||{})){o.push({page:t.p,label:pl.name+" — "+t.title,text:(t.title||"")+"\n"+(t.text||""),img:"i/p"+pad(t.p)+".webp",link:"index.html"})}if(pl.intro)o.push({page:pl.introPage,label:pl.name+" — تعارف",text:pl.intro,img:"i/p"+pad(pl.introPage)+".webp",link:"index.html"})}return o}},
- {id:"chap",name:"قواعدِ عملیات (باب 4-8)",file:"chap.json",pages:d=>d.pages.map(p=>({page:"چھپا "+p.pr,label:"باب 4-8",text:p.text,img:"q/q"+pad(p.q)+".webp",link:"index.html"}))},
- {id:"stars",name:"قواعدِ عملیات (ستارے)",file:"stars.json",pages:d=>d.pages.map(p=>({page:"چھپا "+p.pr,label:"ستارے",text:p.text,img:"q/q"+pad(p.q)+".webp",link:"index.html"}))},
- {id:"rj",name:"رموز الجفر",file:"rj.json",pages:d=>d.pages.map(p=>({page:"چھپا "+p.pr,label:"رموز الجفر",text:p.text,img:"r/r"+pad(p.r)+".webp",link:"index.html"}))},
- {id:"gh",name:"غایۃ الحکیم",file:"gh.json",pages:d=>d.pages.map(p=>({page:p.pr,label:"غایۃ الحکیم",text:(p.ur||"")+"\n"+(p.ar||""),img:"g/g"+pad(p.s)+".webp",link:"ghayat.html#p="+p.s}))}
+let RJHIDE=new Set();
+// پورے متن والی کتابیں
+const TEXT=[
+ {id:"alsaat",name:"الساعات (متن)",file:"data.json",pages:d=>{const o=[];for(const [k,pl] of Object.entries(d)){for(const [tk,t] of Object.entries(pl.topics||{})){o.push({p:t.p,t:pl.name+": "+t.title,x:(t.title||"")+"\n"+(t.text||""),img:"i/p"+pad(t.p)+".webp",u:"index.html"})}if(pl.intro)o.push({p:pl.introPage,t:pl.name+": تعارف",x:pl.intro,img:"i/p"+pad(pl.introPage)+".webp",u:"index.html"})}return o}},
+ {id:"chap",name:"قواعدِ عملیات، باب 4 تا 8 (متن)",file:"chap.json",pages:d=>d.pages.map(p=>({p:p.pr,t:"قواعدِ عملیات، باب 4 تا 8",x:p.text,img:"q/q"+pad(p.q)+".webp",u:"qawaid.html"}))},
+ {id:"stars",name:"قواعدِ عملیات، ستارے (متن)",file:"stars.json",pages:d=>d.pages.map(p=>({p:p.pr,t:"قواعدِ عملیات، باب 9 تا 11",x:p.text,img:"q/q"+pad(p.q)+".webp",u:"qawaid.html"}))},
+ {id:"rj",name:"رموز الجفر (متن)",file:"rj.json",pages:d=>d.pages.filter(p=>!RJHIDE.has(p.r)).map(p=>({p:p.pr,t:"رموز الجفر",x:p.text,img:"r/r"+pad(p.r)+".webp",u:"index.html"}))},
+ {id:"gh",name:"غایۃ الحکیم (ترجمہ اور عربی متن)",file:"gh.json",pages:d=>d.pages.map(p=>({p:p.pr,t:"غایۃ الحکیم",x:(p.ur||"")+"\n"+(p.ar||""),img:"g/g"+pad(p.s)+".webp",u:"ghayat.html#p="+p.s}))}
 ];
-// عربی/اردو حروف کی یکسانی تاکہ ی/ي، ک/ك، ہ/ة وغیرہ سے تلاش نہ رکے
-function norm(s){return (s||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[يىیۓ]/g,"ی").replace(/[كک]/g,"ک").replace(/[ةۃہھ]/g,"ہ").replace(/[أإآٱ]/g,"ا").replace(/ۂ/g,"ہ").replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).toLowerCase()}
-const chipBox=document.getElementById("chips");
-BOOKS.forEach(b=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox" checked data-b="'+b.id+'">'+b.name;chipBox.appendChild(l)});
+// ی/ي، ک/ك، ہ/ة، ھ، ہمزہ، زیر زبر اور ہندسوں کا فرق مٹانا
+function norm(s){return (s||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200C\u200D\u200F]/g,"").replace(/ء/g,"").replace(/[ئيىیۓ]/g,"ی").replace(/ؤ/g,"و").replace(/[كک]/g,"ک").replace(/[ةۃہھۂ]/g,"ہ").replace(/[أإآٱ]/g,"ا").replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).toLowerCase()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const U="۰۱۲۳۴۵۶۷۸۹",ud=n=>String(n).replace(/\d/g,d=>U[d]);
+let IDX=null,SRC=[];
+async function loadIdx(){if(IDX)return IDX;const r=await fetch("talash.json");IDX=await r.json();RJHIDE=new Set(IDX.rjhide||[]);
+ const by={};for(const e of IDX.e){(by[e.b]=by[e.b]||[]).push(e);e.n=norm(e.t+" "+(e.x||""));e.nt=norm(e.t)}
+ SRC=IDX.books.map(([id,name])=>({id,name,list:by[id]||[]})).concat(TEXT);return IDX}
+// واحد اور جمع، اور ایک ہی لفظ کے دو املا: کوئی ایک لکھیں تو دونوں ملیں
+const SYN=[["زکات","زکوہ","زکاہ"],["نقش","نقوش"],["حرف","حروف"],["وقت","اوقات"],["ساعت","ساعات"],["برج","بروج"],["کوکب","کواکب"],["منزل","منازل"],["لوح","الواح"],["عنصر","عناصر"],["سیارہ","سیارے","سیارگان"],["ستارہ","ستارے","ستاروں"],["طلسم","طلسمات"],["دائرہ","دوائر"]].map(a=>a.map(norm));
+function syn(w){for(const a of SYN)if(a.includes(w))return a;return [w]}
 const cache={};
-async function load(b){if(cache[b.id])return cache[b.id];const r=await fetch(b.file);const d=await r.json();const pg=b.pages(d).map(p=>(p.n=norm(p.text),p));cache[b.id]=pg;return pg}
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+async function loadText(b){if(cache[b.id])return cache[b.id];const r=await fetch(b.file);const d=await r.json();const pg=b.pages(d).map(p=>(p.n=norm(p.x),p.nt=norm(p.t),p));cache[b.id]=pg;return pg}
+function mark(text,words){let t=esc(text);for(const w of words){const re=new RegExp([...w].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("[\\u064B-\\u065F\\u0670\\u0640\\u200C]*").replace(/ی/g,"[ئيىیۓ]").replace(/ک/g,"[كک]").replace(/ہ/g,"[ةۃہھۂ]").replace(/ا/g,"[اأإآٱ]"),"g");try{t=t.replace(re,m=>"<mark>"+m+"</mark>")}catch(e){}}return t}
 function snippet(text,words){
-  const n=norm(text);let at=-1;for(const w of words){const i=n.indexOf(w);if(i>=0){at=i;break}}
-  if(at<0)return "";
-  // norm بعض حروف کی لمبائی نہیں بدلتی مگر حرکات ہٹا دیتا ہے؛ اس لیے متن میں حرکات ہوں تو جگہ تھوڑی کھسک سکتی ہے
-  const a=Math.max(0,at-60),b=Math.min(text.length,at+140);
-  let t=esc(text.slice(a,b));
-  words.forEach(w=>{try{const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g");t=t.replace(re,m=>"<mark>"+m+"</mark>")}catch(e){}});
-  return (a>0?"… ":"")+t+(b<text.length?" …":"");
+  if(!text)return "";const n=norm(text);let at=-1;for(const w of words){const i=n.indexOf(w);if(i>=0){at=i;break}}
+  // norm حرکات ہٹاتا ہے، اس لیے اصل متن میں جگہ تھوڑی آگے ہو سکتی ہے
+  if(at<0)at=0;const a=Math.max(0,at-50),b=Math.min(text.length,at+170);
+  return (a>0?"… ":"")+mark(text.slice(a,b),words)+(b<text.length?" …":"");
 }
+const chipBox=document.getElementById("chips");
+function chips(){const off=new Set(JSON.parse(localStorage.getItem("talash_off")||"[]"));
+ chipBox.innerHTML='<button class="sm" id="all">✔ سب</button><button class="sm" id="none">✖ کوئی نہیں</button>'+SRC.map(b=>'<label><input type="checkbox" data-b="'+b.id+'"'+(off.has(b.id)?"":" checked")+'>'+esc(b.name)+'</label>').join("");
+ const save=()=>localStorage.setItem("talash_off",JSON.stringify([...chipBox.querySelectorAll("input:not(:checked)")].map(i=>i.dataset.b)));
+ chipBox.onchange=save;
+ document.getElementById("all").onclick=()=>{chipBox.querySelectorAll("input").forEach(i=>i.checked=true);save()};
+ document.getElementById("none").onclick=()=>{chipBox.querySelectorAll("input").forEach(i=>i.checked=false);save()};}
+function card(b,p,words){const priv=p.u&&p.u.startsWith("https://claude.ai");
+ return '<div class="res"><b>'+mark(p.t,words)+'</b>'+(p.p!==undefined&&p.p!==""?' <span class="mut">صفحہ '+esc(ud(p.p))+'</span>':'')+
+ (p.x&&p.x!==p.t?'<div class="snip">'+snippet(p.x,words)+'</div>':'')+
+ '<div class="act">'+(p.img?'<button data-img="'+esc(p.img)+'" data-t="'+esc(b.name+": "+p.t+(p.p?" (صفحہ "+ud(p.p)+")":""))+'">📷 صفحے کی تصویر</button>':'')+
+ (p.u?'<a href="'+esc(p.u)+'">'+(priv?'🔒 نجی صفحے پر کھولیں':'📖 کھولیں')+'</a>':'')+'</div></div>'}
+const SHOW=20;let LAST=[];
 async function run(){
   const q=document.getElementById("q").value.trim();const out=document.getElementById("out"),st=document.getElementById("stat");
-  if(q.length<2){st.textContent="کم از کم دو حرف لکھیں۔";return}
-  const words=norm(q).split(/\s+/).filter(Boolean);
-  const on=[...chipBox.querySelectorAll("input:checked")].map(i=>i.dataset.b);
+  if(norm(q).replace(/\s/g,"").length<2){st.textContent="کم از کم دو حرف لکھیں۔";return}
+  const words=norm(q).split(/\s+/).filter(Boolean),alts=words.map(syn);
+  if(history.replaceState)history.replaceState(null,"","?q="+encodeURIComponent(q));
   st.textContent="تلاش ہو رہی ہے…";out.innerHTML="";
-  let total=0,shown=0;const parts=[];
-  for(const b of BOOKS){
-    if(!on.includes(b.id))continue;
-    let pg;try{pg=await load(b)}catch(e){parts.push('<div class="mut">'+b.name+": فائل نہیں کھلی (انٹرنیٹ یا آف لائن محفوظ نہیں)</div>");continue}
-    const hits=pg.filter(p=>words.every(w=>p.n.includes(w)));
-    total+=hits.length;
-    if(!hits.length)continue;
-    parts.push('<h3>'+b.name+' — '+hits.length+' جگہ</h3>');
-    hits.slice(0,25).forEach(p=>{shown++;
-      parts.push('<div class="res"><b>'+esc(p.label)+'</b> <span class="mut">صفحہ '+esc(String(p.page))+'</span><div class="snip">'+snippet(p.text,words)+'</div><div class="act"><button data-img="'+p.img+'" data-t="'+esc(b.name+" — "+p.label)+'">📷 صفحے کی تصویر</button>'+(p.link.includes("#")?'<a href="'+p.link+'">📖 کتاب میں کھولیں</a>':"")+'</div></div>')});
-    if(hits.length>25)parts.push('<div class="mut">… اور '+(hits.length-25)+' جگہیں؛ لفظ بڑھا کر تلاش تنگ کریں۔</div>');
+  try{await loadIdx()}catch(e){st.textContent="فہرست کی فائل نہیں کھلی۔ انٹرنیٹ سے ایک بار ایپ کھولیں، پھر آف لائن بھی چلے گی۔";return}
+  const on=new Set([...chipBox.querySelectorAll("input:checked")].map(i=>i.dataset.b));
+  let total=0,books=0;const parts=[];LAST=[];
+  for(const b of SRC){
+    if(!on.has(b.id))continue;
+    let pg=b.list;if(!pg){try{pg=await loadText(b)}catch(e){parts.push('<div class="mut">'+esc(b.name)+": فائل نہیں کھلی (انٹرنیٹ نہیں اور ابھی فون میں محفوظ نہیں)</div>");continue}}
+    const has=(n,i)=>alts[i].some(w=>n.includes(w));
+    const hits=pg.filter(p=>words.every((w,i)=>has(p.n,i)));
+    hits.sort((a,c)=>(words.every((w,i)=>has(c.nt,i))?1:0)-(words.every((w,i)=>has(a.nt,i))?1:0));
+    if(!hits.length)continue;total+=hits.length;books++;
+    const k=LAST.push({b,hits,words:alts.flat()})-1;
+    parts.push('<h3>'+esc(b.name)+': '+ud(hits.length)+' جگہ</h3><div id="g'+k+'">'+hits.slice(0,SHOW).map(p=>card(b,p,alts.flat())).join("")+'</div>'+
+      (hits.length>SHOW?'<button class="sm more" data-k="'+k+'">باقی '+ud(hits.length-SHOW)+' جگہیں دکھائیں</button>':''));
   }
-  out.innerHTML=parts.join("")||"";
-  st.textContent=total?("کل "+total+" صفحے/عنوان ملے"):"کچھ نہیں ملا۔ لفظ کا دوسرا املا (جیسے ی/ي) بھی آزما لیا گیا؛ چھوٹا لفظ لکھ کر دیکھیں۔";
+  parts.push('<div class="res"><b>🔒 نجی کتابیں</b><div class="snip">عاملِ کامل، عددوں کی حکومت، حل المقاصد، اسباقِ نجوم اور رمل آپ کے نجی صفحے پر ہیں، ان کی تلاش وہیں ہے۔</div><div class="act"><a href="https://claude.ai/artifact/2XXYAutix91PTU6FRm7BFT#q='+encodeURIComponent(q)+'">🔒 یہی لفظ نجی کتابوں میں تلاش کریں</a></div></div>');
+  out.innerHTML=parts.join("");
+  st.textContent=total?("کل "+ud(total)+" جگہیں، "+ud(books)+" کتابوں اور حصوں میں۔ ہر نتیجے میں صفحہ نمبر لکھا ہے۔"):"کچھ نہیں ملا۔ چھوٹا لفظ لکھ کر دیکھیں، یا اوپر کی کتابیں سب چنی ہوئی ہوں۔";
 }
 document.getElementById("go").onclick=run;
 document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 const v=document.getElementById("viewer");
-document.getElementById("out").addEventListener("click",e=>{const b=e.target.closest("button[data-img]");if(!b)return;document.getElementById("vi").src=b.dataset.img;document.getElementById("vt").textContent=b.dataset.t;v.style.display="flex"});
+document.getElementById("out").addEventListener("click",e=>{
+  const m=e.target.closest("button.more");if(m){const g=LAST[+m.dataset.k];document.getElementById("g"+m.dataset.k).innerHTML=g.hits.map(p=>card(g.b,p,g.words)).join("");m.remove();return}
+  const b=e.target.closest("button[data-img]");if(!b)return;document.getElementById("vi").src=b.dataset.img;document.getElementById("vt").textContent=b.dataset.t;v.style.display="flex"});
 document.getElementById("vc").onclick=()=>{v.style.display="none"};
+(async()=>{try{await loadIdx()}catch(e){SRC=TEXT}chips();
+ const q=new URLSearchParams(location.search).get("q");if(q){document.getElementById("q").value=q;run()}})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
