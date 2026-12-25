@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>رتی رہسیَم — مطالعہ و تقابلی تجزیہ</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f32;--panel2:#1b2941;--line:#30405c;--ink:#f4f0e5;--muted:#aab6ca;--gold:#e8c26a;--green:#7bd6a0;--blue:#8dc8ff;--rose:#f0a4a4}
+*{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:760px;background:radial-gradient(800px 350px at 50% -120px,#26375b,transparent 65%),var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2}
+nav{display:flex;gap:5px;overflow:auto;margin:0 -4px 14px}nav a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:.82rem}
+header{text-align:center;padding:12px 4px 16px}h1{font-size:1.55rem;color:var(--gold);margin:0}header p{color:var(--muted);margin:0;font-size:.9rem}
+.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:13px;margin:12px 0}
+h2{font-size:1.08rem;color:var(--gold);margin:0 0 7px}h3{font-size:.95rem;margin:0 0 4px;color:var(--blue)}
+label{display:block;color:var(--muted);font-size:.86rem;margin:7px 0 3px}
+input,select,textarea{width:100%;background:#0d1728;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:.92rem}
+textarea{min-height:105px;resize:vertical}
+button{font:inherit;border:1px solid #8c7134;background:#59471f;color:#fff1c9;border-radius:11px;padding:7px 14px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row button{flex:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;background:#26334c;color:var(--blue);font-size:.78rem;margin:2px}
+.muted{color:var(--muted);font-size:.82rem}.cols{display:grid;grid-template-columns:1fr;gap:9px}@media(min-width:600px){.cols{grid-template-columns:1fr 1fr}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:10px;background:#101a2b}.panel p{margin:3px 0}.result{white-space:pre-wrap;line-height:2.1}
+.notice{border-right:3px solid var(--gold);padding:7px 10px;background:#242316;border-radius:8px;font-size:.85rem}
+a{color:#9ecfff}.foot{font-size:.78rem;color:var(--muted);text-align:center;padding:12px}
+</style></head>
+<body>
+<nav><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="rati.html">📖 رتی رہسیَم</a></nav>
+<header><h1>رتی رہسیَم</h1><p>قدیم متن، آسان اردو مفہوم، اور جدید تحقیق سے تقابل</p><span class="pill">مطالعہ گاہ</span><span class="pill">تقابلی تجزیہ</span><span class="pill">حوالہ لازمی</span></header>
+<section class="card">
+<h2>اس ٹول کا طریقۂ کار</h2>
+<div class="notice">یہ صفحہ کتابی عبارت کو خود سے گھڑ کر ترجمہ نہیں کرتا۔ اصل سنسکرت عبارت، اس کا قابلِ اعتماد ترجمہ یا صفحے کی تصویر شامل کریں؛ تجزیہ اسی فراہم کردہ مواد تک محدود رہے گا۔ کتاب کے دعوے اور جدید سائنسی شواہد الگ رکھے جائیں گے۔</div>
+<div class="cols" style="margin-top:10px">
+<div class="panel"><h3>① قدیم متن</h3><p>اصل عبارت، لفظی معنی، سیاق، تاریخی و ثقافتی پس منظر۔</p></div>
+<div class="panel"><h3>② جدید تحقیق</h3><p>نفسیات، تعلقات، جنسی صحت اور انسانی رویّوں پر موجودہ شواہد۔</p></div>
+<div class="panel"><h3>③ تقابل</h3><p>اتفاق، اختلاف، جزوی تائید اور غیر ثابت شدہ دعوے۔</p></div>
+<div class="panel"><h3>④ نتیجہ</h3><p>ثبوت کی مضبوطی، حدودِ تحقیق اور محتاط خلاصہ۔</p></div>
+</div></section>
+<section class="card">
+<h2>عبارت یا صفحے کا تجزیہ تیار کریں</h2>
+<label for="topic">موضوع</label><select id="topic"><option>محبت اور جذبات</option><option>کشش اور رغبت</option><option>عورت و مرد کے تصورات</option><option>ازدواجی تعلقات</option><option>قربت اور جنسی خواہش</option><option>جسمانی و نفسیاتی فرق</option><option>معاشرتی اور تاریخی تصورات</option><option>دیگر</option></select>
+<div class="cols"><div><label for="page">کتاب کا صفحہ / باب</label><input id="page" placeholder="مثلاً حصہ اول، صفحہ 25"></div><div><label for="language">متن کی نوعیت</label><select id="language"><option>اصل سنسکرت</option><option>رومن نقلِ حرفی</option><option>اردو ترجمہ</option><option>انگریزی ترجمہ</option><option>اپنی عبارت / خلاصہ</option></select></div></div>
+<label for="source">اصل عبارت یا مستند ترجمہ</label><textarea id="source" placeholder="یہاں کتاب کی عبارت یا ترجمہ پیسٹ کریں…"></textarea>
+<label for="claim">مصنف کا بنیادی دعویٰ (اگر معلوم ہو)</label><textarea id="claim" placeholder="مصنف اس عبارت میں کیا بات کہہ رہا ہے؟ (اختیاری)" style="min-height:70px"></textarea>
+<div class="row" style="margin-top:10px"><button id="make">تجزیے کا خاکہ بنائیں</button><button id="copy" type="button">خاکہ کاپی کریں</button></div>
+<div id="out" class="card" style="display:none;margin-bottom:0"><h2>تجزیے کا خاکہ</h2><div id="result" class="result"></div></div>
+</section>
+<section class="card">
+<h2>جدید تحقیق کے لیے جانچ کے اصول</h2>
+<ul>
+<li>جنسی خواہش ہر فرد میں مختلف ہوتی ہے؛ اسے کسی ایک مستقل نسخے یا عمومی صنفی قاعدے سے نہیں سمجھا جا سکتا۔</li>
+<li>خواہش پر جسمانی صحت، ذہنی کیفیت، تعلقات، ماحول، عمر، ادویات اور زندگی کے حالات اثر انداز ہو سکتے ہیں۔</li>
+<li>قدیم متن کا بیان تاریخی تصور کا ثبوت ہے، لازماً جدید حیاتیاتی یا نفسیاتی حقیقت کا نہیں۔</li>
+<li>ایک مطالعہ یا ذاتی مشاہدہ کسی دعوے کو قطعی سائنسی قانون ثابت نہیں کرتا۔</li>
+</ul>
+<p class="muted">معتبر عمومی مطالعہ: <a href="https://www.who.int/health-topics/sexual-health" target="_blank" rel="noopener">WHO — Sexual health</a> · <a href="https://www.nhs.uk/conditions/loss-of-libido/" target="_blank" rel="noopener">NHS — Libido</a> · <a href="https://www.apa.org/topics/relationships" target="_blank" rel="noopener">APA — Relationships</a></p>
+</section>
+<section class="card">
+<h2>ثبوت کی درجہ بندی</h2>
+<p><span class="pill">مضبوط شواہد</span> متعدد معیاری مطالعات یا معتبر طبی رہنمائی سے تائید۔</p>
+<p><span class="pill">محدود / ملے جلے شواہد</span> کچھ تحقیق تائید کرتی ہے مگر نتائج یکساں نہیں۔</p>
+<p><span class="pill">تاریخی تصور</span> قدیم معاشرتی یا فلسفیانہ خیال؛ جدید تجرباتی ثبوت لازم نہیں۔</p>
+<p><span class="pill">غیر ثابت شدہ</span> قابلِ اعتماد شواہد ناکافی یا دعوے کی تائید موجود نہیں۔</p>
+</section>
+<section class="card">
+<h2>کتاب کی فائل اور حوالہ</h2>
+<p>اس وقت ایپ کے GitHub ذخیرے میں Rati Rahasyam کی اصل PDF یا اس کے صفحات کا قابلِ تلاش متن نہیں ملا۔ اس لیے یہ ابتدائی مطالعہ گاہ ہے؛ اصل صفحہ وار ترجمہ اور مکمل خودکار تلاش کتاب کی فائل شامل ہونے کے بعد جوڑی جائے گی۔</p>
+<p class="muted">پچھلے منصوبے میں کتاب کو دو حصوں میں تقسیم کیا گیا تھا: صفحات 1–98 اور 99–196۔ اس صفحے میں ابھی ان صفحات کا متن شامل نہیں کیا گیا۔</p>
+</section>
+<div class="foot">رتی رہسیَم — علمی مطالعہ، تاریخی سیاق اور جدید شواہد میں واضح فرق</div>
+<script>
+const $=id=>document.getElementById(id);
+let draft="";
+$("make").addEventListener("click",()=>{
+ const topic=$("topic").value,page=$("page").value.trim()||"صفحہ درج نہیں",lang=$("language").value,src=$("source").value.trim(),claim=$("claim").value.trim();
+ if(!src){$("out").style.display="block";$("result").textContent="براہِ کرم پہلے کتاب کی اصل عبارت یا مستند ترجمہ درج کریں۔";return}
+ draft="رتی رہسیَم — تقابلی تجزیہ\nموضوع: "+topic+"\nحوالہ: "+page+"\nمتن کی نوعیت: "+lang+"\n\nاصل عبارت / ترجمہ:\n"+src+"\n\nمصنف کا دعویٰ:\n"+(claim||"عبارت سے الگ طور پر متعین کرنا باقی ہے۔")+"\n\n1) آسان اردو مفہوم:\nعبارت کے ہر جملے کا سادہ ترجمہ کریں؛ غیر واضح الفاظ کو [غیر واضح] لکھیں، قیاس سے پُر نہ کریں۔\n\n2) تاریخی سیاق:\nمصنف کے زمانے، زبان، صنفی و معاشرتی تصورات کو الگ بیان کریں۔\n\n3) جدید نفسیات / صحت سے تقابل:\nمتعلقہ جدید تحقیق اور معتبر ماخذ کے ساتھ دعوے کو جانچیں؛ تحقیق نہ ملے تو صاف لکھیں کہ شواہد ناکافی ہیں۔\n\n4) اتفاق اور اختلاف:\nاتفاق: ___\nاختلاف: ___\nجزوی تائید: ___\n\n5) ثبوت کی درجہ بندی:\nمضبوط / محدود یا ملے جلے / تاریخی تصور / غیر ثابت شدہ — وجہ اور حوالہ درج کریں۔\n\n6) محتاط نتیجہ:\nقدیم مصنف کا نظریہ جدید سائنسی حقیقت کے برابر نہیں سمجھا جائے گا۔\n\nنوٹ: کتاب کا اصل صفحہ یا مستند ترجمہ بطور حوالہ محفوظ رکھیں۔";
+ $("result").textContent=draft;$("out").style.display="block";$("out").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("copy").addEventListener("click",async()=>{if(!draft){$("make").click();if(!draft)return}try{await navigator.clipboard.writeText(draft);$("copy").textContent="کاپی ہوگیا ✓"}catch(e){$("copy").textContent="کاپی دستیاب نہیں"}});
+</script></body></html>
