@@ -52,7 +52,7 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 <h1>رموز الجفر کیلکولیٹر</h1>
 <p class="note" style="margin:4px 0">📚 تینوں کتابوں کے حساب: <a href="ramooz.html">🔮 رموز الجفر</a> · <a href="aamil.html">🧿 عاملِ کامل</a> · <a href="qawaid.html">📗 قواعدِ عملیات</a> · <a href="milap.html">⚖️ تینوں کا ملاپ</a></p>
 <p class="note">🔢 ہر سائز کا نقش، موکلات، زکات اور اوقات: <a href="aamil.html">عاملِ کامل کیلکولیٹر</a></p>
-<div class="chips" id="rtabs"><span class="chip" data-t="auto">🪄 خودکار عمل</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mar">📊 نو مراتب</span><span class="chip" data-t="tk">🔁 تکسیرِ بطنی</span><span class="chip" data-t="tl">🔠 حروفِ طلسم</span><span class="chip" data-t="chk">✅ کتاب سے جانچ</span><span class="chip" data-t="all">📜 سب ایک ساتھ</span></div>
+<div class="chips" id="rtabs"><span class="chip" data-t="auto">🪄 خودکار عمل</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mar">📊 نو مراتب</span><span class="chip" data-t="tk">🔁 تکسیرِ بطنی</span><span class="chip" data-t="tl">🔠 حروفِ طلسم</span><span class="chip" data-t="chk">✅ کتاب سے جانچ</span><span class="chip" data-t="uqa">🧿 محفوظ حسابِ عقود</span><span class="chip" data-t="all">📜 سب ایک ساتھ</span></div>
 <div class="card" id="auto">
 <b>🪄 خودکار عمل — نام اور مقصد لکھیں، کتاب کے مطابق سب تیار</b>
 <label>آپ کا نام</label><input id="xa" placeholder="مثلاً: احمد">
@@ -98,6 +98,28 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 </div>
 
 
+
+<div class="card" id="uqa">
+<b>🧿 خودکار حسابِ عقود — محفوظ مقاصد</b>
+<p class="note">یہ حصہ صرف اپنے جائز معاملات اور اپنی حفاظت کے لیے ہے۔ کسی دوسرے شخص کی زبان، مرضی، رشتے، نقل و حرکت یا فیصلے پر بندش لگانے کے لیے حساب، نقش یا وقت تیار نہیں کیا جائے گا۔ سیاروی ساعات روایتی نجومی تقسیم ہیں؛ ان کی تاثیر سائنسی طور پر ثابت نہیں۔</p>
+<label for="uqan">اپنا نام</label><input id="uqan" placeholder="مثلاً احمد">
+<label for="uqam">والدہ کا نام</label><input id="uqam" placeholder="مثلاً فاطمہ">
+<label for="uqag">مقصد منتخب کریں</label>
+<select id="uqag">
+<option value="protect">اپنے گھر، دکان یا سامان کی حفاظت</option>
+<option value="stability">اپنے جائز کام، ملازمت یا کاروبار میں استحکام</option>
+<option value="dues">اپنے واجب الادا مالی حق کی وصولی</option>
+<option value="habit">اپنی بری عادت کی اصلاح</option>
+<option value="wellbeing">اپنی عمومی بھلائی اور سکون</option>
+</select>
+<label for="uqap">روایتی ساعت کا سیارہ (اختیاری)</label>
+<select id="uqap">
+<option value="">خود منتخب نہیں — عمومی حساب</option>
+<option value="مشتری">مشتری</option><option value="شمس">شمس</option><option value="زہرہ">زہرہ</option><option value="عطارد">عطارد</option><option value="قمر">قمر</option><option value="مریخ">مریخ</option><option value="زحل">زحل</option>
+</select>
+<button type="button" id="uqago">حساب اور اوقات دکھائیں</button>
+<div id="uqao" aria-live="polite"></div>
+</div>
 <div class="card">
 <label>نام</label><input id="n1" placeholder="مثلاً: احمد">
 <label>والدہ کا نام (کتاب کا قاعدہ نام معہ والدہ ہے)</label><input id="n2" placeholder="مثلاً: فاطمہ">
@@ -402,7 +424,7 @@ window.RJX={asText};
 <script>
 /* خانے (ٹیب): کچھ ہٹایا نہیں، صرف ایک وقت میں ایک حصہ دکھتا ہے؛ "سب ایک ساتھ" سے پرانی طرح پورا صفحہ */
 (function(){const $=i=>document.getElementById(i),up=(el,sel)=>el&&el.closest(sel);
- const auto=$('auto'),G={auto:[auto,auto&&auto.nextElementSibling],nm:[up($('n1'),'.card'),$('out')],mar:[$('mar')],tk:[$('tk')],tl:[$('tl')],chk:[up($('chk'),'.card')]};
+ const auto=$('auto'),G={auto:[auto,auto&&auto.nextElementSibling],nm:[up($('n1'),'.card'),$('out')],mar:[$('mar')],tk:[$('tk')],tl:[$('tl')],chk:[up($('chk'),'.card')],uqa:[$('uqa')]};
  const all=[].concat(...Object.values(G)).filter(Boolean);
  function show(t){if(!G[t]&&t!=='all')t='auto';all.forEach(e=>{const g=Object.keys(G).find(k=>G[k].includes(e));e.style.display=(t==='all'||g===t)?'':'none'});
   document.querySelectorAll('#rtabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===t));if(history.replaceState)history.replaceState(null,'','#'+t)}
@@ -423,5 +445,39 @@ window.RJX={asText};
 })();
 </script>
 
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id), out=$('uqao');
+ if(!$('uqago')||!out)return;
+ const vals={'ا':1,'آ':1,'أ':1,'إ':1,'ء':1,'ب':2,'ج':3,'د':4,'ه':5,'ة':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ي':10,'ک':20,'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+ function ab(s){let n=0,letters=[];for(const ch of (s||'').replace(/[\sـ]/g,'')){if(vals[ch]){n+=vals[ch];letters.push(ch)}}return {n,letters};}
+ const goals={
+  protect:{title:'حفاظتِ ذاتی و املاک',desc:'اپنے گھر یا دکان کی عملی حفاظت کے لیے تالے، روشنی، نگرانی، انشورنس اور ضروری رابطوں کی فہرست بھی بنائیں۔'},
+  stability:{title:'اپنے کام میں استحکام',desc:'اپنے کام کے اہداف، آمدن و خرچ، معاہدوں اور روزمرہ معمول کی جانچ کریں۔'},
+  dues:{title:'واجب الادا رقم کی وصولی',desc:'رسیدیں، مزدوری، سامان، کرایہ، معاہدہ اور بقایا رقم کا تحریری حساب مرتب کریں؛ پھر تحریری مطالبہ اور قانونی راستہ اختیار کریں۔'},
+  habit:{title:'اپنی عادت کی اصلاح',desc:'اپنی عادت کے محرکات نوٹ کریں اور ایک چھوٹا، قابلِ پیمائش روزانہ قدم مقرر کریں۔'},
+  wellbeing:{title:'عمومی بھلائی اور سکون',desc:'آرام، معمول، دعا/توجہ اور قابلِ عمل ذاتی اہداف پر توجہ دیں۔'}
+ };
+ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+ $('uqago').addEventListener('click',()=>{
+  const n=$('uqan').value.trim(),m=$('uqam').value.trim(),g=goals[$('uqag').value],p=$('uqap').value;
+  if(!n||!m){out.innerHTML='<p class="note bad">براہِ کرم اپنا نام اور والدہ کا نام دونوں درج کریں۔</p>';return;}
+  const a=ab(n),b=ab(m),total=a.n+b.n;
+  let h='<div class="acard"><div class="ah">'+g.title+'</div><p>'+g.desc+'</p><p>نام کا ابجدی عدد: <b>'+a.n+'</b>؛ والدہ کے نام کا عدد: <b>'+b.n+'</b>؛ مجموعہ: <b>'+total+'</b></p><p class="note">یہ صرف روایتی ابجدی جمع ہے؛ اس سے کسی عمل کی کامیابی، قسمت یا کسی شخص پر اثر ثابت نہیں ہوتا۔</p></div>';
+  if(p){
+   try{
+    if(!window.RJA||typeof RJA.slots!=='function')throw new Error('ساعات کا حساب دستیاب نہیں');
+    const r=RJA.slots({pl:[p],max:3});
+    h+='<div class="wq"><b>اگلی روایتی ساعتِ '+esc(p)+'</b><br>مقام: '+esc(r.P.n)+'<ul>';
+    if(!r.out.length)h+='<li>اگلے ۴۶ دن میں اس سیارے کی کوئی آئندہ ساعت نہیں ملی۔</li>';
+    else h+=r.out.map(s=>'<li>'+esc(RJA.DN[s.wd])+'، '+esc(RJA.fD(s.a))+' — '+esc(RJA.fT(s.a))+' تا '+esc(RJA.fT(s.b))+'</li>').join('');
+    h+='</ul><small>یہ طلوع و غروبِ آفتاب کے بارہ دن اور بارہ رات کے حصوں سے نکلی روایتی سیاروی ساعت ہے، قطعی یا سائنسی طور پر مؤثر وقت نہیں۔</small></div>';
+   }catch(e){h+='<p class="note">ساعت کا حساب اس وقت دستیاب نہیں؛ '+esc(e.message)+'</p>'}
+  }else h+='<p class="note">آپ نے کوئی سیارہ منتخب نہیں کیا؛ اس لیے صرف ابجدی حساب دکھایا گیا ہے۔ سیاروی ساعتیں دیکھنے کے لیے اوپر ایک سیارہ منتخب کریں۔</p>';
+  out.innerHTML=h;
+ });
+})();
+</script>
 </body>
 </html>
