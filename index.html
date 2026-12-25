@@ -258,7 +258,7 @@ function render(){
   const cur=H.list.find(h=>now>=h.a&&now<h.b)||H.list[0],fr=(now-cur.a)/(cur.b-cur.a);
   CUR=cur;curP=PL[cur.p][1];
   const kz=KAM.get(H.wd,cur.night,cur.k%12);
-  box.innerHTML=`<div class="mute">${DAYN[H.wd]} · دن کا مالک: ${PL[DAYRULER[H.wd]][0]} · ${cur.night?"رات":"دن"} کی ساعت ${cur.k%12+1}</div>
+  box.innerHTML=`<div class="mute">${DAYN[H.wd]} · دن کا مالک: ${PL[DAYRULER[H.wd]][0]} · ${cur.night?"رات (شبِ "+DAYN[(H.wd+1)%7]+")":"دن"} کی ساعت ${cur.k%12+1}</div>
   <div class="big">${PL[cur.p][0]} <span class="kslash">/</span> <span class="k-${kz.tone}">${kz.name}</span></div>
   <div class="kbox k-b${kz.tone}"><b>${kz.name}:</b> ${kz.txt}<div style="margin-top:6px"><b>عمل کے لیے (ص ۹۶):</b> <span class="k-y">${act(H.wd,cur.night,cur.k%12)}</span></div><div style="margin-top:6px"><button class="gold" data-kp="166">📖 صفحہ ۹۴</button> <button class="gold" data-kp="167">📖 صفحہ ۹۵ (جدول)</button> <button class="gold" data-kp="168">📖 صفحہ ۹۶</button></div></div>${GH.html(PL[cur.p][0])}${TB.html(PL[cur.p][0])}<div class="t">${f(cur.a)} – ${f(cur.b)}</div>
   <div class="bar"><i style="width:${Math.min(100,Math.max(0,fr*100)).toFixed(0)}%"></i></div>
