@@ -222,12 +222,13 @@ function pending(no,t,pp,why){return `<div class="acard pend"><div class="ah">#$
 /* ---------- چلانا ---------- */
 function go(){const nm=X('xa').value.trim(),m=X('xm').value.trim(),q=X('xq').value.trim(),amt=X('xamt').value.trim(),o=X('xout');
  const qb=nm&&/قیام|بقا|استحکام|جائیداد|جائداد/.test(q)&&!classify(q).includes('bad');
- const tp=window.RJC&&(qb?()=>RJC.A83(nm,m,/قیام و بقا \(/.test(q)?null:/مال|روپ|پیس|آمدن/.test(q)?['mal']:/جائ|مکان|دکان|زمین/.test(q)?['jaidad']:/ملازمت|نوکری|عہدہ/.test(q)?['job']:null):/قواعد/.test(q)?()=>RJC.qawaid(nm,m):/سیار|ہبوط|هبوط|نظرات/.test(q)?()=>RJC.planets():null);
+ const qh=/(مکان|دکان|گھر|صندوق|تجوری).*(حفاظت|چوری|آگ)|(حفاظت|چوری|آگ).*(مکان|دکان|گھر|صندوق|تجوری)/.test(q)&&!classify(q).includes('bad');
+ const tp=window.RJC&&(qh?()=>RJC.A80():qb?()=>RJC.A83(nm,m,/قیام و بقا \(/.test(q)?null:/مال|روپ|پیس|آمدن/.test(q)?['mal']:/جائ|مکان|دکان|زمین/.test(q)?['jaidad']:/ملازمت|نوکری|عہدہ/.test(q)?['job']:null):/قواعد/.test(q)?()=>RJC.qawaid(nm,m):/سیار|ہبوط|هبوط|نظرات/.test(q)?()=>RJC.planets():null);
  if(tp){try{o.innerHTML=tp()}catch(e){o.innerHTML='<p class="bad">خرابی: '+esc(e.message)+'</p>'}try{localStorage.setItem('rj_auto',JSON.stringify([nm,m,q,amt]))}catch(e){}o.scrollIntoView({behavior:'smooth'});return}
  if(window.RJC&&RJC.asma99&&/اسما|ننانوے|۹۹|99/.test(q)){o.innerHTML=RJC.asma99(nm,m);try{localStorage.setItem('rj_auto',JSON.stringify([nm,m,q,amt]))}catch(e){}o.scrollIntoView({behavior:'smooth'});return}
  if(!nm){o.innerHTML='<p class="bad">پہلے اپنا نام لکھیں۔</p>';return}
  const cls=classify(q);let h='';
- if(cls.includes('bad')){h+=`<div class="note bad">یہ مقصد کسی دوسرے شخص کو قابو کرنے، محبت میں باندھنے یا نقصان پہنچانے سے متعلق لگتا ہے۔ ایسے اعمال (باب سوم، باب چہارم، باب ہفتم کے عقود، سوائے عمل ۸۳ کے جو اپنی چیز کے لیے ہے) میں نے جان بوجھ کر اس خودکار حصے میں نہیں ڈالے۔ کتاب کا متن “📖” سے پڑھا جا سکتا ہے۔</div>`}
+ if(cls.includes('bad')){h+=`<div class="note bad">یہ مقصد کسی دوسرے شخص کو قابو کرنے، محبت میں باندھنے یا نقصان پہنچانے سے متعلق لگتا ہے۔ ایسے اعمال (باب سوم، باب چہارم، باب ہفتم کے عقود، سوائے عمل ۸۰ اور ۸۳ کے جو اپنی چیز کے لیے ہیں) میں نے جان بوجھ کر اس خودکار حصے میں نہیں ڈالے۔ کتاب کا متن “📖” سے پڑھا جا سکتا ہے۔</div>`}
  const c=cls.filter(x=>x!=='bad');if(cls.includes('bad')&&!c.length){o.innerHTML=h;return}const main=c[0]||'general';
  h+=`<p class="note">مقصد پہچانا: <b>${{rizq:'رزق و دولت',job:'روزگار / ملازمت',debt:'قرض / تنگدستی',tarakki:'ترقی / مرتبہ',afsar:'افسر کی مہربانی',asbab:'رکا ہوا کام / اسباب',shifa:'شفا / صحت',habit:'بری عادت چھڑانا',ilm:'علم / پڑھائی / مقابلہ',quwwat:'جسمانی کمزوری / طاقت',hifazat:'حفاظت / خوف سے امن',khwab:'مرحوم سے خواب میں ملاقات',faal:'فال / خواب میں رہنمائی',general:'عام حاجت'}[main]}</b>۔ نیچے کتاب کے متعلقہ اعمال، ہر ایک کا حساب، نقش، عزیمت اور اگلا موزوں وقت۔</p>`;
  const A=[];const add=f=>{try{A.push(f())}catch(e){A.push('<div class="acard pend">خرابی: '+esc(e.message)+'</div>')}};
