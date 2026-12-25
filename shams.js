@@ -251,7 +251,9 @@ function selfTaba(){return Object.keys(TABA).every((k,i)=>TABA[k]===K.ELEM[['آ�
 
 /* ---------- ٹیب ۲: اسماء ---------- */
 function asRun(){const q=K.norm($('asQ').value.trim()).replace(/\s+/g,''),o=$('asOut');
-  const L=AS.filter(a=>!q||K.norm(a[0]).replace(/\s+/g,'').includes(q.replace(/^ال/,''))||K.norm(a[4]).includes(q));
+  if(!q){o.innerHTML='<p class="mute">'+PROF+'</p>'+tbl(['#','اسم','ابجد','نقش','فائدہ'],AS.map((a,i)=>[i+1,'<a href="#as" class="asPick" data-i="'+i+'">'+D(a[0])+'</a>',ab(a[0]),a[2],a[4].length>60?a[4].slice(0,58)+'…':a[4]]))+'<p class="mute">کسی اسم پر دبائیں یا اوپر لکھیں تو پوری تفصیل اور نقش آئے گا۔ کتاب میں 62 اسماء کا عدد ابجد سے حرف بہ حرف ملتا ہے؛ باقی میں کتاب نے لفظی یا رقمی گنتی لکھی ہے یا عدد صاف نہیں۔</p>';
+   o.querySelectorAll('.asPick').forEach(x=>x.onclick=e=>{e.preventDefault();$('asQ').value=AS[+x.dataset.i][0];asRun();$('asQ').scrollIntoView()});return}
+  let L=AS.filter(a=>K.norm(a[0]).replace(/\s+/g,'')===q.replace(/^ال/,''));if(!L.length)L=AS.filter(a=>K.norm(a[0]).replace(/\s+/g,'').includes(q.replace(/^ال/,''))||K.norm(a[4]).includes(q));L=L.slice(0,12);
   o.innerHTML=L.length?L.map(a=>{const N=ab(a[0]),bad=a[4].startsWith('⛔');
    const n=+(a[2].match(/^(\d)×/)||[])[1]||0;
    return '<div class="acard"><div class="ah">'+D(a[0])+' '+pg(a[6])+'</div>'+tbl(['بات','کتاب'],[
