@@ -5,74 +5,121 @@
 <meta name="theme-color" content="#0b1220"><title>رتی رہسیَم — مطالعہ و تقابلی تجزیہ</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f32;--panel2:#1b2941;--line:#30405c;--ink:#f4f0e5;--muted:#aab6ca;--gold:#e8c26a;--green:#7bd6a0;--blue:#8dc8ff;--rose:#f0a4a4}
-*{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:760px;background:radial-gradient(800px 350px at 50% -120px,#26375b,transparent 65%),var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2}
+*{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:780px;background:radial-gradient(800px 350px at 50% -120px,#26375b,transparent 65%),var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2}
 nav{display:flex;gap:5px;overflow:auto;margin:0 -4px 14px}nav a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:.82rem}
 header{text-align:center;padding:12px 4px 16px}h1{font-size:1.55rem;color:var(--gold);margin:0}header p{color:var(--muted);margin:0;font-size:.9rem}
 .card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:13px;margin:12px 0}
 h2{font-size:1.08rem;color:var(--gold);margin:0 0 7px}h3{font-size:.95rem;margin:0 0 4px;color:var(--blue)}
 label{display:block;color:var(--muted);font-size:.86rem;margin:7px 0 3px}
 input,select,textarea{width:100%;background:#0d1728;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:.92rem}
-textarea{min-height:105px;resize:vertical}
+input[type=file]{font-size:.8rem}textarea{min-height:105px;resize:vertical}
 button{font:inherit;border:1px solid #8c7134;background:#59471f;color:#fff1c9;border-radius:11px;padding:7px 14px;cursor:pointer}
+button.secondary{background:#1d2b43;border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row button{flex:1}
 .pill{display:inline-block;padding:2px 9px;border-radius:20px;background:#26334c;color:var(--blue);font-size:.78rem;margin:2px}
 .muted{color:var(--muted);font-size:.82rem}.cols{display:grid;grid-template-columns:1fr;gap:9px}@media(min-width:600px){.cols{grid-template-columns:1fr 1fr}}
 .panel{border:1px solid var(--line);border-radius:12px;padding:10px;background:#101a2b}.panel p{margin:3px 0}.result{white-space:pre-wrap;line-height:2.1}
 .notice{border-right:3px solid var(--gold);padding:7px 10px;background:#242316;border-radius:8px;font-size:.85rem}
 a{color:#9ecfff}.foot{font-size:.78rem;color:var(--muted);text-align:center;padding:12px}
-</style></head>
+#pageCanvas{display:block;max-width:100%;height:auto;margin:8px auto;background:#fff;border-radius:6px;min-height:160px}
+#scanStatus{font-size:.82rem;color:var(--green);min-height:1.6em}.resultRow{padding:8px 2px;border-bottom:1px solid var(--line)}.resultRow button{margin-inline-start:6px;padding:3px 9px;font-size:.8rem}
+.small{font-size:.76rem;color:var(--muted)}.hidden{display:none!important}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+</head>
 <body>
 <nav><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="rati.html">📖 رتی رہسیَم</a></nav>
-<header><h1>رتی رہسیَم</h1><p>قدیم متن، آسان اردو مفہوم، اور جدید تحقیق سے تقابل</p><span class="pill">مطالعہ گاہ</span><span class="pill">تقابلی تجزیہ</span><span class="pill">حوالہ لازمی</span></header>
+<header><h1>رتی رہسیَم</h1><p>قدیم متن، آسان اردو مفہوم، اور جدید تحقیق سے تقابل</p><span class="pill">196 صفحات</span><span class="pill">صفحہ وار مطالعہ</span><span class="pill">تقابلی تجزیہ</span></header>
+
 <section class="card">
-<h2>اس ٹول کا طریقۂ کار</h2>
-<div class="notice">یہ صفحہ کتابی عبارت کو خود سے گھڑ کر ترجمہ نہیں کرتا۔ اصل سنسکرت عبارت، اس کا قابلِ اعتماد ترجمہ یا صفحے کی تصویر شامل کریں؛ تجزیہ اسی فراہم کردہ مواد تک محدود رہے گا۔ کتاب کے دعوے اور جدید سائنسی شواہد الگ رکھے جائیں گے۔</div>
-<div class="cols" style="margin-top:10px">
-<div class="panel"><h3>① قدیم متن</h3><p>اصل عبارت، لفظی معنی، سیاق، تاریخی و ثقافتی پس منظر۔</p></div>
-<div class="panel"><h3>② جدید تحقیق</h3><p>نفسیات، تعلقات، جنسی صحت اور انسانی رویّوں پر موجودہ شواہد۔</p></div>
-<div class="panel"><h3>③ تقابل</h3><p>اتفاق، اختلاف، جزوی تائید اور غیر ثابت شدہ دعوے۔</p></div>
-<div class="panel"><h3>④ نتیجہ</h3><p>ثبوت کی مضبوطی، حدودِ تحقیق اور محتاط خلاصہ۔</p></div>
-</div></section>
+<h2>① کتاب کے دونوں حصے شامل کریں</h2>
+<div class="notice">اصل PDF فائلیں آپ کی لائبریری میں محفوظ ہیں۔ اس ویب ایپ میں پہلی مرتبہ انہیں فون سے منتخب کریں؛ یہ براؤزر کے اندر محفوظ رہیں گی۔ کتاب کے صفحات آپ کے فون سے باہر اپلوڈ نہیں ہوتے۔ اسکین شدہ سنسکرت متن کے لیے OCR بٹن استعمال کریں۔</div>
+<div class="cols">
+<div class="panel"><h3>حصہ اول — صفحات 1 تا 98</h3><input id="pdf1" type="file" accept="application/pdf"><div id="file1" class="small">ابھی فائل منتخب نہیں</div></div>
+<div class="panel"><h3>حصہ دوم — صفحات 99 تا 196</h3><input id="pdf2" type="file" accept="application/pdf"><div id="file2" class="small">ابھی فائل منتخب نہیں</div></div>
+</div>
+<div class="row" style="margin-top:8px"><button id="saveFiles">دونوں حصے اس فون میں محفوظ کریں</button><button class="secondary" id="clearFiles">محفوظ فائلیں ہٹائیں</button></div>
+<div id="fileStatus" class="muted">محفوظ فائلیں چیک ہو رہی ہیں…</div>
+</section>
+
 <section class="card">
-<h2>عبارت یا صفحے کا تجزیہ تیار کریں</h2>
+<h2>② صفحہ کھولیں اور متن حاصل کریں</h2>
+<div class="cols">
+<div><label for="part">کتاب کا حصہ</label><select id="part"><option value="1">حصہ اول (1–98)</option><option value="2">حصہ دوم (99–196)</option></select></div>
+<div><label for="pageNo">حصہ کے اندر صفحہ نمبر</label><input id="pageNo" type="number" min="1" max="98" value="1"></div>
+</div>
+<div class="row"><button class="secondary" id="prev">پچھلا صفحہ</button><button id="openPage">صفحہ کھولیں</button><button class="secondary" id="next">اگلا صفحہ</button></div>
+<canvas id="pageCanvas"></canvas>
+<div class="row"><button id="ocrPage">اس صفحے کا سنسکرت OCR</button><button class="secondary" id="copyPage">صفحے کا متن کاپی کریں</button></div>
+<div id="scanStatus"></div>
+<label for="pageText">صفحے سے حاصل شدہ متن (درست بھی کر سکتے ہیں)</label>
+<textarea id="pageText" placeholder="OCR چلانے کے بعد متن یہاں آئے گا؛ غلط شناخت شدہ حروف خود درست کر لیں۔"></textarea>
+<div class="row"><button id="saveText">اس صفحے کا متن محفوظ کریں</button><button class="secondary" id="useText">تجزیے میں شامل کریں</button></div>
+</section>
+
+<section class="card">
+<h2>③ تمام محفوظ شدہ صفحات میں تلاش</h2>
+<label for="searchText">سنسکرت لفظ، عنوان یا عبارت تلاش کریں</label>
+<input id="searchText" placeholder="مثلاً रति، काम، प्रेम یا اردو مفہوم">
+<div class="row"><button id="searchBtn">محفوظ OCR صفحات تلاش کریں</button><button class="secondary" id="exportIndex">متن کا اشاریہ برآمد کریں</button></div>
+<div id="searchResults" class="muted">ابھی OCR کیے گئے صفحات تلاش میں آئیں گے۔</div>
+</section>
+
+<section class="card">
+<h2>④ قدیم متن اور جدید تحقیق کا تقابل</h2>
+<div class="notice">قدیم مصنف کا بیان تاریخی و ثقافتی ماخذ ہے؛ اسے خودبخود سائنسی حقیقت نہیں سمجھا جائے گا۔ جدید تحقیق کے ہر دعوے کے ساتھ قابلِ اعتماد حوالہ اور شواہد کی مضبوطی درج کرنا ضروری ہے۔</div>
 <label for="topic">موضوع</label><select id="topic"><option>محبت اور جذبات</option><option>کشش اور رغبت</option><option>عورت و مرد کے تصورات</option><option>ازدواجی تعلقات</option><option>قربت اور جنسی خواہش</option><option>جسمانی و نفسیاتی فرق</option><option>معاشرتی اور تاریخی تصورات</option><option>دیگر</option></select>
-<div class="cols"><div><label for="page">کتاب کا صفحہ / باب</label><input id="page" placeholder="مثلاً حصہ اول، صفحہ 25"></div><div><label for="language">متن کی نوعیت</label><select id="language"><option>اصل سنسکرت</option><option>رومن نقلِ حرفی</option><option>اردو ترجمہ</option><option>انگریزی ترجمہ</option><option>اپنی عبارت / خلاصہ</option></select></div></div>
-<label for="source">اصل عبارت یا مستند ترجمہ</label><textarea id="source" placeholder="یہاں کتاب کی عبارت یا ترجمہ پیسٹ کریں…"></textarea>
-<label for="claim">مصنف کا بنیادی دعویٰ (اگر معلوم ہو)</label><textarea id="claim" placeholder="مصنف اس عبارت میں کیا بات کہہ رہا ہے؟ (اختیاری)" style="min-height:70px"></textarea>
-<div class="row" style="margin-top:10px"><button id="make">تجزیے کا خاکہ بنائیں</button><button id="copy" type="button">خاکہ کاپی کریں</button></div>
-<div id="out" class="card" style="display:none;margin-bottom:0"><h2>تجزیے کا خاکہ</h2><div id="result" class="result"></div></div>
+<label for="pageRef">کتابی حوالہ</label><input id="pageRef" placeholder="حصہ اول، صفحہ 25">
+<label for="source">اصل عبارت یا مستند ترجمہ</label><textarea id="source" placeholder="اوپر سے صفحے کا متن شامل کریں یا عبارت پیسٹ کریں…"></textarea>
+<label for="claim">مصنف کا بنیادی دعویٰ (اختیاری)</label><textarea id="claim" style="min-height:70px" placeholder="اس عبارت میں مصنف کیا بات بیان کر رہا ہے؟"></textarea>
+<div class="row"><button id="make">مکمل تقابلی تجزیے کا سوال بنائیں</button><button class="secondary" id="copyPrompt">سوال کاپی کریں</button></div>
+<div id="out" class="panel hidden"><h3>تحقیقی سوال</h3><div id="result" class="result"></div></div>
 </section>
+
 <section class="card">
-<h2>جدید تحقیق کے لیے جانچ کے اصول</h2>
-<ul>
-<li>جنسی خواہش ہر فرد میں مختلف ہوتی ہے؛ اسے کسی ایک مستقل نسخے یا عمومی صنفی قاعدے سے نہیں سمجھا جا سکتا۔</li>
-<li>خواہش پر جسمانی صحت، ذہنی کیفیت، تعلقات، ماحول، عمر، ادویات اور زندگی کے حالات اثر انداز ہو سکتے ہیں۔</li>
-<li>قدیم متن کا بیان تاریخی تصور کا ثبوت ہے، لازماً جدید حیاتیاتی یا نفسیاتی حقیقت کا نہیں۔</li>
-<li>ایک مطالعہ یا ذاتی مشاہدہ کسی دعوے کو قطعی سائنسی قانون ثابت نہیں کرتا۔</li>
-</ul>
-<p class="muted">معتبر عمومی مطالعہ: <a href="https://www.who.int/health-topics/sexual-health" target="_blank" rel="noopener">WHO — Sexual health</a> · <a href="https://www.nhs.uk/conditions/loss-of-libido/" target="_blank" rel="noopener">NHS — Libido</a> · <a href="https://www.apa.org/topics/relationships" target="_blank" rel="noopener">APA — Relationships</a></p>
+<h2>تقابل کے اصول</h2>
+<div class="cols">
+<div class="panel"><h3>قدیم متن</h3><p>اصل عبارت، لفظی معنی، تاریخی سیاق اور مصنف کا موقف۔</p></div>
+<div class="panel"><h3>جدید تحقیق</h3><p>نفسیات، انسانی رویّے، تعلقات اور جنسی صحت کی تحقیق۔</p></div>
+<div class="panel"><h3>درجۂ ثبوت</h3><p>مضبوط، محدود/ملے جلے، تاریخی تصور، یا غیر ثابت شدہ۔</p></div>
+<div class="panel"><h3>محتاط نتیجہ</h3><p>اتفاق، اختلاف، تحقیق کی حدود اور غیر یقینی باتیں واضح ہوں۔</p></div>
+</div>
+<p class="muted">عمومی معتبر ذرائع: <a href="https://www.who.int/health-topics/sexual-health" target="_blank" rel="noopener">WHO — Sexual health</a> · <a href="https://www.nhs.uk/conditions/loss-of-libido/" target="_blank" rel="noopener">NHS — Libido</a> · <a href="https://www.apa.org/topics/relationships" target="_blank" rel="noopener">APA — Relationships</a></p>
 </section>
-<section class="card">
-<h2>ثبوت کی درجہ بندی</h2>
-<p><span class="pill">مضبوط شواہد</span> متعدد معیاری مطالعات یا معتبر طبی رہنمائی سے تائید۔</p>
-<p><span class="pill">محدود / ملے جلے شواہد</span> کچھ تحقیق تائید کرتی ہے مگر نتائج یکساں نہیں۔</p>
-<p><span class="pill">تاریخی تصور</span> قدیم معاشرتی یا فلسفیانہ خیال؛ جدید تجرباتی ثبوت لازم نہیں۔</p>
-<p><span class="pill">غیر ثابت شدہ</span> قابلِ اعتماد شواہد ناکافی یا دعوے کی تائید موجود نہیں۔</p>
-</section>
-<section class="card">
-<h2>کتاب کی فائل اور حوالہ</h2>
-<p>اس وقت ایپ کے GitHub ذخیرے میں Rati Rahasyam کی اصل PDF یا اس کے صفحات کا قابلِ تلاش متن نہیں ملا۔ اس لیے یہ ابتدائی مطالعہ گاہ ہے؛ اصل صفحہ وار ترجمہ اور مکمل خودکار تلاش کتاب کی فائل شامل ہونے کے بعد جوڑی جائے گی۔</p>
-<p class="muted">پچھلے منصوبے میں کتاب کو دو حصوں میں تقسیم کیا گیا تھا: صفحات 1–98 اور 99–196۔ اس صفحے میں ابھی ان صفحات کا متن شامل نہیں کیا گیا۔</p>
-</section>
-<div class="foot">رتی رہسیَم — علمی مطالعہ، تاریخی سیاق اور جدید شواہد میں واضح فرق</div>
+<div class="foot">رتی رہسیَم — اصل صفحے، OCR متن، تاریخی تشریح اور جدید سائنسی شواہد میں واضح فرق</div>
+
 <script>
+(function(){
 const $=id=>document.getElementById(id);
-let draft="";
-$("make").addEventListener("click",()=>{
- const topic=$("topic").value,page=$("page").value.trim()||"صفحہ درج نہیں",lang=$("language").value,src=$("source").value.trim(),claim=$("claim").value.trim();
- if(!src){$("out").style.display="block";$("result").textContent="براہِ کرم پہلے کتاب کی اصل عبارت یا مستند ترجمہ درج کریں۔";return}
- draft="رتی رہسیَم — تقابلی تجزیہ\nموضوع: "+topic+"\nحوالہ: "+page+"\nمتن کی نوعیت: "+lang+"\n\nاصل عبارت / ترجمہ:\n"+src+"\n\nمصنف کا دعویٰ:\n"+(claim||"عبارت سے الگ طور پر متعین کرنا باقی ہے۔")+"\n\n1) آسان اردو مفہوم:\nعبارت کے ہر جملے کا سادہ ترجمہ کریں؛ غیر واضح الفاظ کو [غیر واضح] لکھیں، قیاس سے پُر نہ کریں۔\n\n2) تاریخی سیاق:\nمصنف کے زمانے، زبان، صنفی و معاشرتی تصورات کو الگ بیان کریں۔\n\n3) جدید نفسیات / صحت سے تقابل:\nمتعلقہ جدید تحقیق اور معتبر ماخذ کے ساتھ دعوے کو جانچیں؛ تحقیق نہ ملے تو صاف لکھیں کہ شواہد ناکافی ہیں۔\n\n4) اتفاق اور اختلاف:\nاتفاق: ___\nاختلاف: ___\nجزوی تائید: ___\n\n5) ثبوت کی درجہ بندی:\nمضبوط / محدود یا ملے جلے / تاریخی تصور / غیر ثابت شدہ — وجہ اور حوالہ درج کریں۔\n\n6) محتاط نتیجہ:\nقدیم مصنف کا نظریہ جدید سائنسی حقیقت کے برابر نہیں سمجھا جائے گا۔\n\nنوٹ: کتاب کا اصل صفحہ یا مستند ترجمہ بطور حوالہ محفوظ رکھیں۔";
- $("result").textContent=draft;$("out").style.display="block";$("out").scrollIntoView({behavior:"smooth",block:"nearest"});
-});
-$("copy").addEventListener("click",async()=>{if(!draft){$("make").click();if(!draft)return}try{await navigator.clipboard.writeText(draft);$("copy").textContent="کاپی ہوگیا ✓"}catch(e){$("copy").textContent="کاپی دستیاب نہیں"}});
+const DB_NAME='ratiRahasyamReader',STORE='items';
+let db=null,pdfs={1:null,2:null},currentPageText='',lastPrompt='';
+function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DB_NAME,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE);q.onsuccess=()=>{db=q.result;resolve(db)};q.onerror=()=>reject(q.error)})}
+function put(key,value){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(value,key);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+function get(key){return new Promise((resolve,reject)=>{const q=db.transaction(STORE).objectStore(STORE).get(key);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+function del(key){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).delete(key);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+function allKeys(){return new Promise((resolve,reject)=>{const q=db.transaction(STORE).objectStore(STORE).getAllKeys();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+function pageKey(){return 'ocr:'+Number($('part').value)+':'+Number($('pageNo').value)}
+function globalPage(){return Number($('pageNo').value)+(Number($('part').value)===2?98:0)}
+async function loadPdf(part,blob){if(!window.pdfjsLib)throw Error('PDF.js لوڈ نہیں ہوا؛ انٹرنیٹ کنکشن چیک کریں۔');const bytes=await blob.arrayBuffer();pdfs[part]=await pdfjsLib.getDocument({data:bytes}).promise;return pdfs[part]}
+async function refreshFileStatus(){for(let p=1;p<=2;p++){const b=await get('pdf:'+p);if(b){try{await loadPdf(p,b);$('file'+p).textContent='محفوظ — '+(b.size/1024/1024).toFixed(2)+' MB';}catch(e){$('file'+p).textContent='فائل موجود ہے، مگر کھل نہ سکی';}}else{$('file'+p).textContent='ابھی فائل محفوظ نہیں';}}$('fileStatus').textContent=(pdfs[1]?'حصہ اول تیار ہے۔ ':'حصہ اول موجود نہیں۔ ')+(pdfs[2]?'حصہ دوم تیار ہے۔':'حصہ دوم موجود نہیں۔')}
+$('saveFiles').onclick=async()=>{try{for(let p=1;p<=2;p++){const f=$('pdf'+p).files[0];if(f){if(f.type!=='application/pdf')throw Error('صرف PDF فائل منتخب کریں۔');await put('pdf:'+p,f)}}await refreshFileStatus();$('fileStatus').textContent='منتخب فائلیں اس فون کے براؤزر میں محفوظ ہوگئیں۔'}catch(e){$('fileStatus').textContent='مسئلہ: '+e.message}};
+$('clearFiles').onclick=async()=>{if(!confirm('اس فون سے محفوظ شدہ دونوں PDF فائلیں ہٹا دیں؟'))return;await del('pdf:1');await del('pdf:2');pdfs={1:null,2:null};await refreshFileStatus()};
+async function renderPage(){const part=Number($('part').value),n=Math.max(1,Math.min(98,Number($('pageNo').value)||1));$('pageNo').value=n;$('pageRef').value='حصہ '+(part===1?'اول':'دوم')+'، صفحہ '+n+' (مجموعی '+(n+(part===2?98:0))+')';$('scanStatus').textContent='صفحہ کھولا جا رہا ہے…';const blob=await get('pdf:'+part);if(!blob){$('scanStatus').textContent='اس حصے کی PDF ابھی اس فون میں شامل نہیں۔ اوپر فائل منتخب کرکے محفوظ کریں۔';return}try{const pdf=pdfs[part]||await loadPdf(part,blob);if(n>pdf.numPages)throw Error('اس PDF میں '+pdf.numPages+' صفحات ہیں۔');const page=await pdf.getPage(n),viewport=page.getViewport({scale:1.45}),canvas=$('pageCanvas'),ctx=canvas.getContext('2d');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:ctx,viewport}).promise;$('scanStatus').textContent='صفحہ تیار ہے۔ OCR کے لیے بٹن دبائیں۔';const saved=await get(pageKey());$('pageText').value=saved||'';currentPageText=saved||'';}catch(e){$('scanStatus').textContent='صفحہ نہیں کھل سکا: '+e.message}}
+$('openPage').onclick=renderPage;
+$('prev').onclick=()=>{let n=Number($('pageNo').value)-1;if(n<1){if(Number($('part').value)===2){$('part').value='1';n=98}else n=1}$('pageNo').value=n;renderPage()};
+$('next').onclick=()=>{let n=Number($('pageNo').value)+1;if(n>98){if(Number($('part').value)===1){$('part').value='2';n=1}else n=98}$('pageNo').value=n;renderPage()};
+$('part').onchange=renderPage;
+$('ocrPage').onclick=async()=>{const canvas=$('pageCanvas');if(!canvas.width){$('scanStatus').textContent='پہلے صفحہ کھولیں۔';return}if(!window.Tesseract){$('scanStatus').textContent='OCR انجن لوڈ نہیں ہوا؛ انٹرنیٹ کنکشن چیک کریں۔';return}try{$('ocrPage').disabled=true;$('scanStatus').textContent='سنسکرت/ہندی OCR جاری ہے؛ پہلی بار زبان کی فائلیں ڈاؤن لوڈ ہوں گی…';const res=await Tesseract.recognize(canvas,'hin+san+eng',{logger:m=>{if(m.status)$('scanStatus').textContent=m.status+(m.progress?' — '+Math.round(m.progress*100)+'%':'')}});$('pageText').value=(res.data.text||'').trim();currentPageText=$('pageText').value;$('scanStatus').textContent='OCR مکمل۔ متن کی درستگی دیکھ کر محفوظ کریں؛ سنسکرت کے بعض حروف غلط پہچانے جا سکتے ہیں۔'}catch(e){$('scanStatus').textContent='OCR میں مسئلہ: '+e.message}finally{$('ocrPage').disabled=false}};
+$('saveText').onclick=async()=>{const t=$('pageText').value.trim();if(!t){$('scanStatus').textContent='محفوظ کرنے کے لیے پہلے متن درج کریں۔';return}await put(pageKey(),t);currentPageText=t;$('scanStatus').textContent='صفحہ '+globalPage()+' کا متن محفوظ ہوگیا۔'};
+$('useText').onclick=()=>{$('source').value=$('pageText').value;$('pageRef').value='صفحہ '+globalPage()+' — '+(Number($('part').value)===1?'حصہ اول':'حصہ دوم');$('source').scrollIntoView({behavior:'smooth',block:'center'})};
+$('copyPage').onclick=async()=>{const t=$('pageText').value||'';if(!t)return;try{await navigator.clipboard.writeText(t);$('scanStatus').textContent='صفحے کا متن کاپی ہوگیا۔'}catch(e){$('scanStatus').textContent='کاپی دستیاب نہیں۔'}};
+$('searchBtn').onclick=async()=>{const q=$('searchText').value.trim().toLowerCase();if(!q){$('searchResults').textContent='تلاش کے لیے لفظ لکھیں۔';return}const keys=(await allKeys()).filter(k=>String(k).startsWith('ocr:'));let hits=[];for(const k of keys){const t=String(await get(k)||'');if(t.toLowerCase().includes(q)){const bits=String(k).split(':');hits.push({part:Number(bits[1]),page:Number(bits[2]),text:t.slice(Math.max(0,t.toLowerCase().indexOf(q)-65),t.toLowerCase().indexOf(q)+q.length+100)})}}$('searchResults').innerHTML=hits.length?'<b>نتائج: '+hits.length+'</b>'+hits.map(h=>'<div class="resultRow">حصہ '+(h.part===1?'اول':'دوم')+'، صفحہ '+h.page+'<p>'+esc(h.text)+'</p><button data-part="'+h.part+'" data-page="'+h.page+'">صفحہ کھولیں</button></div>').join(''):'کوئی محفوظ OCR نتیجہ نہیں ملا۔';$('searchResults').querySelectorAll('button[data-page]').forEach(b=>b.onclick=()=>{$('part').value=b.dataset.part;$('pageNo').value=b.dataset.page;renderPage()})};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('exportIndex').onclick=async()=>{const keys=(await allKeys()).filter(k=>String(k).startsWith('ocr:'));let rows=[];for(const k of keys)rows.push({key:k,text:await get(k)});const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rati-rahasyam-ocr-index.json';a.click();URL.revokeObjectURL(url)};
+function buildPrompt(){const src=$('source').value.trim();if(!src){$('result').textContent='پہلے کتاب کا متن شامل کریں۔';$('out').classList.remove('hidden');return ''}const topic=$('topic').value,ref=$('pageRef').value.trim()||'صفحہ درج نہیں',claim=$('claim').value.trim();return 'رتی رہسیَم — قدیم متن اور جدید تحقیق کا تقابلی تجزیہ\nموضوع: '+topic+'\nاصل کتابی حوالہ: '+ref+'\n\nاصل متن / OCR (ممکنہ OCR غلطیوں کو ملحوظ رکھیں):\n'+src+'\n\nمصنف کا دعویٰ/میرا نوٹ: '+(claim||'عبارت سے خود متعین کریں، قیاس کو واضح رکھیں۔')+'\n\nبراہِ کرم یہ ترتیب اختیار کریں:\n1) متن کو پہلے درست پڑھیں؛ غیر یقینی سنسکرت الفاظ کو نشان زد کریں، اپنی طرف سے متن نہ گھڑیں۔\n2) آسان اردو ترجمہ اور لفظی معنی الگ دیں۔\n3) کتاب کے تاریخی، ادبی اور معاشرتی سیاق کی وضاحت کریں۔\n4) مصنف کے دعوے کو جدید نفسیات، انسانی رویّے، ازدواجی تحقیق اور جنسی صحت کے معتبر شواہد سے الگ الگ جانچیں۔\n5) اتفاق، اختلاف اور جزوی تائید واضح کریں۔\n6) ہر جدید سائنسی دعوے کے ساتھ قابلِ تصدیق ماخذ/لنک اور اشاعت کی تاریخ دیں؛ شواہد نہ ہوں تو صاف کہیں۔\n7) ثبوت کی درجہ بندی کریں: مضبوط، محدود/ملے جلے، تاریخی تصور، یا غیر ثابت شدہ۔\n8) آخر میں مختصر محتاط نتیجہ اور کتابی صفحہ حوالہ دیں۔\nاہم: قدیم متن کو جدید سائنس کا ثبوت نہ سمجھیں، اور کسی فرد کے جذبات یا مرضی پر قابو پانے کی عملی ہدایات اخذ نہ کریں۔'}
+$('make').onclick=()=>{lastPrompt=buildPrompt();if(lastPrompt){$('result').textContent=lastPrompt;$('out').classList.remove('hidden')}};
+$('copyPrompt').onclick=async()=>{if(!lastPrompt)lastPrompt=buildPrompt();if(!lastPrompt)return;try{await navigator.clipboard.writeText(lastPrompt);$('copyPrompt').textContent='کاپی ہوگیا ✓'}catch(e){$('copyPrompt').textContent='کاپی دستیاب نہیں'}};
+(async()=>{try{await openDB();await refreshFileStatus()}catch(e){$('fileStatus').textContent='اس براؤزر میں مقامی ذخیرہ دستیاب نہیں: '+e.message}})();
+})();
 </script></body></html>
