@@ -179,6 +179,13 @@ function A102(){const N=1302+17+10,s=fill(N,CH.n9,360,9,[0,73,64,55,46,37,28,19,
  <p>غسل کر کے صاف کپڑے پہن کر تنہائی میں نئے قلم سے زعفران و گلاب سے سفید کاغذ پر لکھیں۔ <small>کتاب کہتی ہے کسی شخص پر فتح چاہیں تو اس کا نام ملائیں؛ وہ حصہ شامل نہیں، یہ صرف حفاظت کے لیے ہے۔</small></p>`
  +degEvt('mars',4,19,3,['مریخ'],'اوجِ مریخ: مریخ برجِ اسد کے ۱۹ درجے پر۔'))}
 /* ---------- سیاروں کے اگلے شرف و اوج ---------- */
+function nextSO(n,note){const r=[];for(const p in SGN){const [b,d]=SGN[p];atDeg(p,b*30+d,now(),40,2).forEach(t=>r.push([p,'شرف',b,d,t]))}
+ for(const p in AUJ){const [b,d]=AUJ[p];atDeg(p,b*30+d,now(),40,2).forEach(t=>r.push([p,'اوج',b,d,t]))}
+ r.sort((a,b)=>a[4]-b[4]);const top=r.slice(0,n||3);
+ let h=`<div class="wq"><b>⏰ کب کریں:</b> ${esc(note)}<br><b>اگلے ${ur(top.length)} شرف و اوج</b> (${esc(loc().n)}):`;
+ top.forEach(([p,k,b,d,t])=>{const w=WIN[p],hs=hoursIn(t-w,t+w,[PK[p]]);
+  h+=`<br>• <b>${k}ِ ${PK[p]}</b> (${BRJ[b]} ${ur(d)}°): ${at(t)}<br><small>اس کے آس پاس ساعتِ ${PK[p]}:<br>${hrsTxt(hs,3,t)}</small>`});
+ const pls=[...new Set(top.map(x=>PK[x[0]]))];return h+(R.qw?R.qw(pls,[]):'')+'</div>'}
 function upcoming(){const r=[];for(const p in SGN){const [b,d]=SGN[p],t=atDeg(p,b*30+d,now(),40,1)[0];r.push([PK[p],'شرف '+BRJ[b]+' '+ur(d)+'°',t])}
  for(const p in AUJ){const [b,d]=AUJ[p],t=atDeg(p,b*30+d,now(),40,1)[0];r.push([PK[p],'اوج '+BRJ[b]+' '+ur(d)+'°',t])}
  r.sort((a,b)=>(a[2]||9e15)-(b[2]||9e15));
@@ -193,5 +200,5 @@ function more(o){const {nm,m,q,main,A,add}=o;
  if(main==='ilm'){add(()=>A98(nm,m,q))}
  if(main==='hifazat'){add(()=>A102())}
  if(!window.RJC)add(()=>upcoming())}
-window.RJB={upcoming,degEvt,aspEvt,hoursIn,hrsTxt,at,PKT,showSq,f4,NAMES,BRJ,PK,sgn,WIN,isNur,more,plon,atDeg,aspect,asc,fill,CH,asmaFor,A93,A94,A95,A97,A98,A99,A100,A101,A102,tlLines:(l)=>tlLines(l)};
+window.RJB={upcoming,nextSO,degEvt,aspEvt,hoursIn,hrsTxt,at,PKT,showSq,f4,NAMES,BRJ,PK,sgn,WIN,isNur,more,plon,atDeg,aspect,asc,fill,CH,asmaFor,A93,A94,A95,A97,A98,A99,A100,A101,A102,tlLines:(l)=>tlLines(l)};
 })();
