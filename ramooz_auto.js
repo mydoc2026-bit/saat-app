@@ -246,7 +246,7 @@ function go(){const nm=X('xa').value.trim(),m=X('xm').value.trim(),q=X('xq').val
  try{if(X('n1')&&!X('n1').value){X('n1').value=nm;X('n2').value=m}}catch(e){}
  try{localStorage.setItem('rj_auto',JSON.stringify([nm,m,q,amt]))}catch(e){}
  o.scrollIntoView({behavior:'smooth'})}
-window.RJA={mkAK,qw,QK,QD,ayam,go,sq4,imtA,imtB,L,sum,C4,chk,classify,grid,card,pending,loc,sunUTC,fT,fD,ur,esc,PLN,DR,DN,slots,when,kalim,X};
+window.RJA={A10,A56,A57,A58,A59,A64,A65,A66,A123,A125,A126,mkAK,qw,QK,QD,ayam,go,sq4,imtA,imtB,L,sum,C4,chk,classify,grid,card,pending,loc,sunUTC,fT,fD,ur,esc,PLN,DR,DN,slots,when,kalim,X};
 document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')init();
 let did=0;function init(){if(did||!X('xgo'))return;did=1;X('xasm').innerHTML='<option value="">خودکار (مقصد سے)</option>'+H10.map((h,i)=>`<option value="${i}">یا ${h[0]} — ${h[1]}</option>`).join('');X('xgo').onclick=go;
  document.querySelectorAll('#auto .chip').forEach(b=>b.onclick=()=>{X('xq').value=b.textContent.trim();go()});

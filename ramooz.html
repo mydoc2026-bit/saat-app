@@ -49,11 +49,18 @@ select{width:100%;font:inherit;padding:6px;border:1px solid var(--b);border-radi
 </head>
 <body>
 <div class="swb"><a href="index.html">⏳ ساعات</a><a href="hisab.html">🧮 حساب</a><a href="asman.html">🌙 آسمان</a><a href="library.html">📚 لائبریری</a><a href="ramooz.html" class="on">🔮 رموز</a><a href="aamil.html">🧿 عامل</a><a href="talash.html">🔎</a></div>
-<h1>رموز الجفر کیلکولیٹر</h1>
+<h1 style="text-align:center;font-size:30px;margin:4px 0 0">رموز الجفر</h1><p style="text-align:center;margin:0 0 6px;color:#6b5b2a">کاش البرنی کی کتاب کے مطابق عمل کا حساب، نقش، عزیمت، موکلات اور وقت</p>
 <p class="note" style="margin:4px 0">📚 تینوں کتابوں کے حساب: <a href="ramooz.html">🔮 رموز الجفر</a> · <a href="aamil.html">🧿 عاملِ کامل</a> · <a href="qawaid.html">📗 قواعدِ عملیات</a> · <a href="milap.html">⚖️ تینوں کا ملاپ</a></p>
 <p class="note">🔢 ہر سائز کا نقش، موکلات، زکات اور اوقات: <a href="aamil.html">عاملِ کامل کیلکولیٹر</a></p>
 <div class="chips" id="rtabs"><span class="chip" data-t="auto">🪄 خودکار عمل</span><span class="chip" data-t="nm">🔤 نام کا حساب</span><span class="chip" data-t="mar">📊 نو مراتب</span><span class="chip" data-t="tk">🔁 تکسیرِ بطنی</span><span class="chip" data-t="tl">🔠 حروفِ طلسم</span><span class="chip" data-t="chk">✅ کتاب سے جانچ</span><span class="chip" data-t="uqa">🧿 محفوظ حسابِ عقود</span><span class="chip" data-t="all">📜 سب ایک ساتھ</span></div>
 <div class="card" id="auto">
+<div id="anBox" style="border:2px solid #7a1f1f;border-radius:10px;padding:10px;margin-bottom:12px;background:#fffaf3">
+<b style="color:#7a1f1f">📜 عمل نمبر سے: ایک عمل چنیں، صرف اس کے خانے بھریں</b>
+<label>عمل</label><select id="anSel"></select>
+<div id="anF"></div>
+<button id="anGo" hidden>عمل تیار کریں</button> <span id="anMsg" class="bad"></span>
+<p class="note" style="margin:6px 0 0">فہرست میں صرف وہ اعمال ہیں جو ایپ میں شامل ہیں۔ دوسرے شخص کو قابو کرنے، محبت میں باندھنے یا نقصان والے اعمال اس میں نہیں۔ تیار ہونے کے بعد کاپی، واٹس ایپ اور پرنٹ کے بٹن نیچے آ جاتے ہیں۔</p>
+</div>
 <b>🪄 خودکار عمل — نام اور مقصد لکھیں، کتاب کے مطابق سب تیار</b>
 <label>آپ کا نام</label><input id="xa" placeholder="مثلاً: احمد">
 <label>والدہ کا نام</label><input id="xm" placeholder="مثلاً: فاطمہ">
@@ -387,10 +394,11 @@ $('tlgo').onclick=()=>{
 </script>
 <script src="lunar.js"></script>
 <script src="astronomy.min.js"></script>
-<script src="ramooz_auto.js?v=13"></script>
+<script src="ramooz_auto.js?v=14"></script>
 <script src="ramooz_auto2.js?v=5"></script>
 <script src="kutub.js?v=2"></script>
 <script src="ramooz_auto3.js?v=18"></script>
+<script src="ramooz_amal.js?v=1"></script>
 <script>
 /* نتیجہ: کاپی، واٹس ایپ اور پرنٹ */
 (function(){
