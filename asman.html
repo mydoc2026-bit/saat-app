@@ -133,6 +133,24 @@ function render(){
   drawHr(ms,P);
   const st=S.state(ms),mo=S.moonInfo(ms);
   const moon=st.bodies[1],sun=st.bodies[0];
+  // دوسرے صفحات (مثلاً علم الجفر) کے لیے ایک ہی لائیو فلکیاتی ڈیٹا سورس
+  const liveHour=hourNow(ms,P.la,P.lo);
+  const liveHourRule=liveHour?KAM.get(liveHour.wd,liveHour.night,liveHour.k%12):null;
+  const signRulers=["مریخ","زہرہ","عطارد","قمر","شمس","عطارد","زہرہ","مریخ","مشتری","زحل","زحل","مشتری"];
+  const liveData={
+    type:"SAAT_LIVE_DATA",timestamp:ms,iso:new Date(ms).toISOString(),
+    location:{latitude:P.la,longitude:P.lo,label:P.txt,usingFallback:P.txt.indexOf("محفوظ لوکیشن نہیں ملی")===0},
+    weekday:DN[new Date(ms).getDay()],isNight:liveHour?liveHour.night:null,
+    dayPart:liveHour?(liveHour.night?"رات":"دن"):"معلوم نہیں",
+    hour:liveHour?{number:liveHour.k%12+1,planet:PLN[liveHour.p],start:liveHour.a,end:liveHour.b,rule:liveHourRule?liveHourRule.name:null}:null,
+    moon:{westernSign:moon.west.name,westernDegree:moon.west.deg,hinduSign:moon.hind.name,hinduDegree:moon.hind.deg,mansion:S.MANSIONS[mo.mansion],lunarDate:mo.qdate},
+    moonSignRuler:signRulers[moon.west.i],
+    planets:st.bodies.map(b=>({name:b.n,body:b.k,westernSign:b.west.name,westernDegree:b.west.deg,hinduSign:b.hind.name,hinduDegree:b.hind.deg,speed:b.speed,retrograde:b.retro})),
+    ascendant:{available:false,reason:"آسمان ایپ میں طالع کا حساب ابھی موجود نہیں"}
+  };
+  window.SaatLiveData=liveData;
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage(liveData,location.origin)}catch(e){}
+
   /* چاند */
   const bw=S.bounds("Moon",ms,false,3600e3,80),bh=S.bounds("Moon",ms,true,3600e3,80);
   const mans=S.MANSIONS[mo.mansion];
