@@ -864,6 +864,8 @@ var AST=(function(){
 function hijriDay(dt){try{var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric'}).formatToParts(dt);var x=0;p.forEach(function(q){if(q.type==='day')x=parseInt(q.value)});return x||0}catch(e){return 0}}
 function fmtDT(ms){var dt=new Date(ms);try{return dt.toLocaleString('ur-PK',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return dt.toString()}}
 function deg(l){var n=AST.nrm(l);return AST.sign(n)+' '+Math.floor(n%30)+'°'}
+var SIGN_LORDS=['مریخ','زہرہ','عطارد','قمر','شمس','عطارد','زہرہ','مریخ','مشتری','زحل','زحل','مشتری'];
+function lordOf(l){return SIGN_LORDS[Math.floor(AST.nrm(l)/30)]}
 function getLL(){var la=parseFloat($('la').value),lo=parseFloat($('lo').value);if(isNaN(la)||isNaN(lo)||Math.abs(la)>80||Math.abs(lo)>180)return null;return [la,lo]}
 function yn(v){return v?'<span class="ok">✔</span>':'<span class="bad">✘</span>'}
 /* قواعدِ عملیات ص94 کے اضافی نشان: دن، ساعت (کلدانی ترتیب، طلوع سے)، قمر عقرب میں نہ ہو */
@@ -880,8 +882,8 @@ function qMarks(ms,lat,lon){
  var wd=new Date(t.rise+3*36e5).getDay(),k;
  if(ms<t.set)k=Math.floor((ms-t.rise)/((t.set-t.rise)/12));else k=12+Math.floor((ms-t.set)/((t2.rise-t.set)/12));
  k=Math.max(0,Math.min(23,k));
- o.wd=wd;o.day=QDN[wd];o.dayOk=[1,3,4,5].indexOf(wd)>=0;o.hour=QPL[(QDR[wd]+k)%7];o.hourOk=(o.hour==='زہرہ'||o.hour==='مشتری');
- if(typeof SKY!=='undefined'){var ml=SKY.lon('Moon',ms);o.moon=AST.sign(ml);o.moonOk=Math.floor(AST.nrm(ml)/30)!==7}
+ o.wd=wd;o.day=QDN[wd];o.dayOk=[1,3,4,5].indexOf(wd)>=0;o.hour=QPL[(QDR[wd]+k)%7];o.hourOk=(o.hour==='زہرہ'||o.hour==='مشتری');o.hourNo=(k%12)+1;o.night=ms>=t.set;
+ if(typeof SKY!=='undefined'){var ml=SKY.lon('Moon',ms);o.moonLon=ml;o.moon=AST.sign(ml);o.moonLord=lordOf(ml);o.moonOk=Math.floor(AST.nrm(ml)/30)!==7}
  }catch(e){return null}
  return o}
 $('bg').onclick=function(){
@@ -892,12 +894,12 @@ $('bg').onclick=function(){
 $('bn').onclick=function(){
  var ll=getLL(),r=$('r11');r.hidden=false;if(!ll){r.innerHTML='عرض اور طول ٹھیک لکھیں۔';return}
  var e=AST.evaluate(new Date(),ll[0],ll[1]),p=e.p;
- var h='<b>اس وقت</b><br>طالع: '+deg(e.asc)+' &nbsp; شمس: '+deg(p.sun)+'<br>زہرہ: '+deg(p.venus)+' &nbsp; مریخ: '+deg(p.mars)+'<br>مشتری: '+deg(p.jup)+' &nbsp; زحل: '+deg(p.sat)+'<hr>';
+ var h='<b>اس وقت</b><br>طالع: '+deg(e.asc)+' — صاحبِ طالع: '+lordOf(e.asc)+'<br>شمس: '+deg(p.sun)+'<br>زہرہ: '+deg(p.venus)+' &nbsp; مریخ: '+deg(p.mars)+'<br>مشتری: '+deg(p.jup)+' &nbsp; زحل: '+deg(p.sat)+'<hr>';
  h+=yn(e.A)+' طالع ثور یا میزان میں ہے<br>'+yn(e.B)+' زہرہ پر مریخ یا زحل کی نحس نظر نہیں'+(e.bad.length?' ('+e.bad.map(function(b){return (b.k==='mars'?'مریخ ':'زحل ')+b.a.name}).join('، ')+')':'')+'<br>';
  h+='اضافی: '+yn(e.C)+' شمس برجِ حمل میں &nbsp; '+yn(e.D)+' زہرہ و مریخ میں '+(e.vm&&(e.vm.deg===60||e.vm.deg===120)?e.vm.name:'تثلیث/تسدیس')+' &nbsp; '+yn(e.Ej)+' زہرہ پر مشتری کی سعد نظر<hr>';
  var q=qMarks(Date.now(),ll[0],ll[1]);
  if(q){var TT=window.PKL?PKL.dayAt(Date.now(),ll[0],ll[1]):null,hd=TT?TT.day:hijriDay(new Date()),dk=hd?dayKind(hd):null;
-  h+='قواعدِ عملیات کے نشان: '+yn(q.dayOk)+' دن: '+q.day+' &nbsp; '+yn(q.hourOk)+' ساعت: '+q.hour+(q.moon?' &nbsp; '+yn(q.moonOk)+' قمر: '+q.moon:'')+(dk?' &nbsp; '+yn(dk.indexOf('ملانہ')>=0)+' قمری '+hd+': '+dk:'')+'<hr>'}
+  h+='قواعدِ عملیات کے نشان: '+yn(q.dayOk)+' دن: '+q.day+' &nbsp; '+yn(q.hourOk)+' ساعت: '+q.hour+' ('+(q.night?'رات':'دن')+' کی '+q.hourNo+'ویں ساعت)'+(q.moon?' &nbsp; '+yn(q.moonOk)+' قمر: '+q.moon+' — صاحبِ برج: '+q.moonLord:'')+(dk?' &nbsp; '+yn(dk.indexOf('ملانہ')>=0)+' قمری '+hd+': '+dk:'')+'<hr>'}
  h+=e.ok?'<b class="ok">دونوں لازمی شرطیں پوری ہیں</b>':'<b class="bad">ابھی دونوں لازمی شرطیں پوری نہیں</b>';
  r.innerHTML=h;
 };
