@@ -140,6 +140,7 @@ window.addEventListener("message",event=>{
  '<tr><td>منزلِ قمر</td><td>'+esc(d.moon.mansion)+'</td></tr>'+
  '<tr><td>قمری تاریخ (حسابی)</td><td>'+esc(d.moon.lunarDate)+'</td></tr>'+
  '<tr><td>مقام</td><td>'+esc(d.location.label)+(d.location.usingFallback?" — ⚠ محفوظ GPS مقام دستیاب نہیں، ایپ کا متبادل مقام استعمال ہوا":"")+'</td></tr>'+
+ '<tr><td>آفتاب کا کتابی برج (قواعد، ص ۷۵)</td><td>'+esc(d.bookAscendant?.available?d.bookAscendant.sunSign+" "+Number(d.bookAscendant.sunDegree).toFixed(1)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
  '<tr><td>طالعِ وقت (قواعدِ عملیات، ص ۷۸)</td><td>'+esc(d.bookAscendant?.available?d.bookAscendant.sign+" — طلوع کے بعد "+Number(d.bookAscendant.elapsedHours).toFixed(2)+" گھنٹے":"حساب دستیاب نہیں")+"</td></tr>"+
  '<tr><td>صاحبِ طالع (کتابی طریقہ)</td><td>'+esc(d.bookAscendant?.ruler||"حساب دستیاب نہیں")+"</td></tr>"+
  '<tr><td>فلکیاتی طالع (آزاد موازنہ)</td><td>'+esc(d.ascendant?.available?d.ascendant.sign+" — "+Number(d.ascendant.degree).toFixed(2)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
@@ -184,6 +185,7 @@ function renderLiveJafr(d){
  ['قمری تاریخ (حسابی)',d.moon?.lunarDate==null?'معلوم نہیں':String(d.moon.lunarDate),false],
  ['مقام',d.location?.label||'معلوم نہیں',false],
  ...((Array.isArray(d.planets)?d.planets:[]).map(p=>['سیارہ: '+(p.name||'نامعلوم'),(p.westernSign||'برج نامعلوم')+(Number.isFinite(p.westernDegree)?' — '+p.westernDegree.toFixed(2)+'°':'')+(p.retrograde?' — رجعت':'') ,false])),
+ ['آفتاب کا کتابی برج (قواعد، ص ۷۵)',d.bookAscendant?.available?(d.bookAscendant.sunSign+' '+Number(d.bookAscendant.sunDegree).toFixed(1)+'°'):'حساب دستیاب نہیں',false],
  ['طالعِ وقت (قواعدِ عملیات، ص ۷۸)',d.bookAscendant?.available?(d.bookAscendant.sign+' / '+d.bookAscendant.ruler):'حساب دستیاب نہیں',false],
  ['فلکیاتی طالع (آزاد موازنہ)',d.ascendant?.available?(d.ascendant.sign+' '+Number(d.ascendant.degree).toFixed(2)+'° / '+d.ascendant.ruler):'حساب دستیاب نہیں',false]
  ];
