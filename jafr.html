@@ -31,8 +31,8 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <section class="card" id="liveExampleOne">
 <h2>📜 مثال نمبر اول — اصل لائیو کیلکولیٹر</h2>
 <p class="muted" id="exampleOneStatus">آسمان ایپ سے تازہ معلومات کا انتظار ہے۔</p>
-<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>حروف کی سادہ تعداد</th><th>مجموعۂ ابجد</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="4">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
-<p class="note" id="ascendantNote">یہاں حروف کی سادہ تعداد اور معروف ابجد کا مجموعہ دکھایا جاتا ہے؛ یہ کتاب کے مخصوص "تعدادِ حرفی" اور "ضربِ حرفی" کا بدل نہیں۔ کتابی استخراج کا قاعدہ ثابت ہونے تک اس کے اعداد خود سے نہیں بنائے جائیں گے۔ اندراج نمبر ۱۰ کی عبارت بھی اصل صفحے سے دوبارہ پڑھنا باقی ہے۔ طالعِ وقت قواعدِ عملیات کے کتابی قاعدے سے، موجودہ طلوعِ آفتاب کے بعد گزرے وقت پر نکلتا ہے؛ پرانی مثال سے قدر نقل نہیں ہوتی۔</p>
+<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>کتابی تعدادِ حرفی</th><th>سادہ حرفی تعداد</th><th>سادہ مجموعۂ ابجد</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="5">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
+<p class="note" id="ascendantNote">کتابی تعدادِ حرفی کے وہ اعداد جو جدول سے واضح ہیں (السند ۲۲، العقل ۲۳، اندراج ۱۰ کا ۲۳، اسمِ ذات اللہ ۱۸) الگ محفوظ ہیں؛ باقی لائیو قطاروں میں یہ خانہ خالی رہے گا، جب تک کتابی قاعدہ ثابت نہ ہو۔ ساتھ والی سادہ حرفی تعداد اور مجموعۂ ابجد صرف معروف ابجد سے الگ حساب ہیں، کتاب کے ضربِ حرفی یا نطق کا بدل نہیں۔ اندراج نمبر ۱۰ کی عبارت اصل صفحے سے دوبارہ پڑھنا باقی ہے۔ طالعِ وقت قواعدِ عملیات کے کتابی قاعدے سے، موجودہ طلوعِ آفتاب کے بعد گزرے وقت پر نکلتا ہے؛ پرانی مثال سے قدر نقل نہیں ہوتی۔</p>
 </section>
 <section class="card" id="liveJafrCalc">
 <h2>🧮 موجودہ لائیو معلومات سے حساب</h2>
@@ -161,20 +161,20 @@ function renderLiveJafr(d){
  const hour=d.hour?d.hour.planet+' — '+d.hour.number+'ویں ساعت':'معلوم نہیں';
  const ord=n=>({1:'پہلی',2:'دوسری',3:'تیسری',4:'چوتھی',5:'پانچویں',6:'چھٹی',7:'ساتویں',8:'آٹھویں',9:'نویں',10:'دسویں',11:'گیارہویں',12:'بارہویں'}[Number(n)]||String(n)+'ویں');
  const exampleRows=[
- ['السند',true],
- ['العقل',true],
- [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),true],
- [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',true],
- ['طالعِ وقت (قواعدِ عملیات): '+(d.bookAscendant?.available?d.bookAscendant.sign:'حساب دستیاب نہیں'),true],
- ['صاحبِ طالع: '+(d.bookAscendant?.ruler||'حساب دستیاب نہیں'),true],
- ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),true],
- ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),true],
- ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),true],
- ['اندراج نمبر ۱۰ — اصل عبارت کی قرأت درکار',false],
- ['اسمِ ذات اللہ',true]
+ ['السند',22],
+ ['العقل',23],
+ [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),null],
+ [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',null],
+ ['طالعِ وقت (قواعدِ عملیات): '+(d.bookAscendant?.available?d.bookAscendant.sign:'حساب دستیاب نہیں'),null],
+ ['صاحبِ طالع: '+(d.bookAscendant?.ruler||'حساب دستیاب نہیں'),null],
+ ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),null],
+ ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),null],
+ ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),null],
+ ['اندراج نمبر ۱۰ — اصل عبارت کی قرأت درکار',23],
+ ['اسمِ ذات اللہ',18]
  ];
  const exBody=document.getElementById('exampleOneRows');
- if(exBody)exBody.innerHTML=exampleRows.map(([v,ab,total],i)=>{const a=typeof ab==='number'?{count:ab,total}:ab?calc(v):{count:null,total:null};return '<tr><td>'+(i+1)+'</td><td>'+esc(v)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
+ if(exBody)exBody.innerHTML=exampleRows.map(([v,bookCount],i)=>{const a=calc(v);return '<tr><td>'+(i+1)+'</td><td>'+esc(v)+'</td><td>'+(bookCount==null?'—':bookCount)+'</td><td>'+a.count+'</td><td>'+a.total+'</td></tr>';}).join('');
  const exStatus=document.getElementById('exampleOneStatus');
  if(exStatus)exStatus.textContent='موجودہ لائیو مثال: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ہر نئی ساعت/دن کے ساتھ خودکار تازہ کاری۔';
  const items=[
