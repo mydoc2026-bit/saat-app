@@ -163,7 +163,7 @@ function renderLiveJafr(d){
  ['العقل',23,'529'],
  [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),true],
  [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',true],
- ['طالعِ وقت: '+(d.bookAscendant?.available?d.bookAscendant.sign:'قواعدی حساب دستیاب نہیں'),true],
+ ['طالعِ وقت (قواعدِ عملیات): '+(d.bookAscendant?.available?d.bookAscendant.sign:'حساب دستیاب نہیں'),true],
  ['صاحبِ طالع: '+(d.bookAscendant?.ruler||'حساب دستیاب نہیں'),true],
  ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),true],
  ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),true],
@@ -184,7 +184,8 @@ function renderLiveJafr(d){
  ['قمری تاریخ (حسابی)',d.moon?.lunarDate==null?'معلوم نہیں':String(d.moon.lunarDate),false],
  ['مقام',d.location?.label||'معلوم نہیں',false],
  ...((Array.isArray(d.planets)?d.planets:[]).map(p=>['سیارہ: '+(p.name||'نامعلوم'),(p.westernSign||'برج نامعلوم')+(Number.isFinite(p.westernDegree)?' — '+p.westernDegree.toFixed(2)+'°':'')+(p.retrograde?' — رجعت':'') ,false])),
- ['طالعِ وقت / صاحبِ طالع',d.ascendant?.available?(d.ascendant.sign+' / '+d.ascendant.ruler):'ابھی حساب دستیاب نہیں',false]
+ ['طالعِ وقت (قواعدِ عملیات، ص ۷۸)',d.bookAscendant?.available?(d.bookAscendant.sign+' / '+d.bookAscendant.ruler):'حساب دستیاب نہیں',false],
+ ['فلکیاتی طالع (آزاد موازنہ)',d.ascendant?.available?(d.ascendant.sign+' '+Number(d.ascendant.degree).toFixed(2)+'° / '+d.ascendant.ruler):'حساب دستیاب نہیں',false]
  ];
  body.innerHTML=items.map(([label,value,doAbjad])=>{const a=doAbjad?calc(value):{count:null,total:null};return '<tr><td>'+esc(label)+'</td><td>'+esc(value)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
  status.textContent='تازہ لائیو حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ماخذ: آسمان ایپ';
