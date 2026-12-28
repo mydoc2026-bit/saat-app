@@ -31,8 +31,8 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <section class="card" id="liveExampleOne">
 <h2>📜 مثال نمبر اول — اصل لائیو کیلکولیٹر</h2>
 <p class="muted" id="exampleOneStatus">آسمان ایپ سے تازہ معلومات کا انتظار ہے۔</p>
-<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>تعدادِ حرفی</th><th>مجموعۂ ابجد</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="4">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
-<p class="note" id="ascendantNote">طالعِ وقت اور صاحبِ طالع کا خانہ صرف اسی وقت پُر ہوگا جب مقام، تاریخ اور وقت سے طالع کا باقاعدہ فلکیاتی حساب دستیاب ہو؛ پرانی کتابی مثال سے قدر نقل نہیں ہوگی۔</p>
+<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>حروف کی سادہ تعداد</th><th>مجموعۂ ابجد</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="4">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
+<p class="note" id="ascendantNote">یہاں حروف کی سادہ تعداد اور معروف ابجد کا مجموعہ دکھایا جاتا ہے؛ یہ کتاب کے مخصوص "تعدادِ حرفی" اور "ضربِ حرفی" کا بدل نہیں۔ کتابی استخراج کا قاعدہ ثابت ہونے تک اس کے اعداد خود سے نہیں بنائے جائیں گے۔ اندراج نمبر ۱۰ کی عبارت بھی اصل صفحے سے دوبارہ پڑھنا باقی ہے۔ طالعِ وقت قواعدِ عملیات کے کتابی قاعدے سے، موجودہ طلوعِ آفتاب کے بعد گزرے وقت پر نکلتا ہے؛ پرانی مثال سے قدر نقل نہیں ہوتی۔</p>
 </section>
 <section class="card" id="liveJafrCalc">
 <h2>🧮 موجودہ لائیو معلومات سے حساب</h2>
@@ -161,15 +161,17 @@ function renderLiveJafr(d){
  const hour=d.hour?d.hour.planet+' — '+d.hour.number+'ویں ساعت':'معلوم نہیں';
  const ord=n=>({1:'پہلی',2:'دوسری',3:'تیسری',4:'چوتھی',5:'پانچویں',6:'چھٹی',7:'ساتویں',8:'آٹھویں',9:'نویں',10:'دسویں',11:'گیارہویں',12:'بارہویں'}[Number(n)]||String(n)+'ویں');
  const exampleRows=[
- ['السند',22,'383؟'],
- ['العقل',23,'529'],
+ ['السند',true],
+ ['العقل',true],
  [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),true],
  [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',true],
  ['طالعِ وقت (قواعدِ عملیات): '+(d.bookAscendant?.available?d.bookAscendant.sign:'حساب دستیاب نہیں'),true],
  ['صاحبِ طالع: '+(d.bookAscendant?.ruler||'حساب دستیاب نہیں'),true],
  ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),true],
  ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),true],
- ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),true]
+ ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),true],
+ ['اندراج نمبر ۱۰ — اصل عبارت کی قرأت درکار',false],
+ ['اسمِ ذات اللہ',true]
  ];
  const exBody=document.getElementById('exampleOneRows');
  if(exBody)exBody.innerHTML=exampleRows.map(([v,ab,total],i)=>{const a=typeof ab==='number'?{count:ab,total}:ab?calc(v):{count:null,total:null};return '<tr><td>'+(i+1)+'</td><td>'+esc(v)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
