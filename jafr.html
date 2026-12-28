@@ -108,7 +108,8 @@ function render(){
  const grouped={}; rows.forEach(x=>{grouped[x.c]=(grouped[x.c]||0)+1;});
  const detail=Object.entries(grouped).map(([c,n])=>'<tr><td>'+c+'</td><td>'+n+'</td><td class="ltr">'+vals[c]+'</td><td class="ltr">'+(n*vals[c])+'</td></tr>').join('');
  const raw=document.getElementById('bookValue').value.trim();
- const book=raw!==''&&/^\d+$/.test(raw)?Number(raw):null;
+ const digits=raw.replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
+ const book=digits!==''&&/^\d+$/.test(digits)?Number(digits):null;
  let compare='';
  if(book!==null){compare='<p>کتاب کا درج کردہ عدد: <b class="ltr">'+book+'</b><br>فرق (کتاب − ابجد): <b class="ltr">'+(book-total)+'</b> — '+(book===total?'دونوں اعداد برابر ہیں۔':'دونوں اعداد مختلف ہیں؛ قاعدہ یا نقل دوبارہ جانچیں۔')+'</p>';}
  document.getElementById('result').innerHTML=rows.length?
