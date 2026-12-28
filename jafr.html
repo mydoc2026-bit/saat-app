@@ -156,8 +156,8 @@ function renderLiveJafr(d){
  const hour=d.hour?d.hour.planet+' — '+d.hour.number+'ویں ساعت':'معلوم نہیں';
  const ord=n=>({1:'پہلی',2:'دوسری',3:'تیسری',4:'چوتھی',5:'پانچویں',6:'چھٹی',7:'ساتویں',8:'آٹھویں',9:'نویں',10:'دسویں',11:'گیارہویں',12:'بارہویں'}[Number(n)]||String(n)+'ویں');
  const exampleRows=[
- ['السند',true],
- ['العقل',true],
+ ['السند',22,'383؟'],
+ ['العقل',23,'529'],
  [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),true],
  [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',true],
  ['طالعِ وقت: '+(d.ascendant?.available?(d.ascendant.sign||d.ascendant.name||'دستیاب'): 'ابھی حساب دستیاب نہیں'),false],
@@ -167,7 +167,7 @@ function renderLiveJafr(d){
  ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),true]
  ];
  const exBody=document.getElementById('exampleOneRows');
- if(exBody)exBody.innerHTML=exampleRows.map(([v,ab],i)=>{const a=ab?calc(v):{count:null,total:null};return '<tr><td>'+(i+1)+'</td><td>'+esc(v)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
+ if(exBody)exBody.innerHTML=exampleRows.map(([v,ab,total],i)=>{const a=typeof ab==='number'?{count:ab,total}:ab?calc(v):{count:null,total:null};return '<tr><td>'+(i+1)+'</td><td>'+esc(v)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
  const exStatus=document.getElementById('exampleOneStatus');
  if(exStatus)exStatus.textContent='موجودہ لائیو مثال: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ہر نئی ساعت/دن کے ساتھ خودکار تازہ کاری۔';
  const items=[
