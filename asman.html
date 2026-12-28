@@ -115,10 +115,20 @@ function sunU(y,m,d,lat,lon){const n=Math.round((Date.UTC(y,m,d)-Date.UTC(y,0,0)
  const c=Math.cos(90.833*HR)/(Math.cos(lat*HR)*Math.cos(dec))-Math.tan(lat*HR)*Math.tan(dec);if(c>1||c<-1)return null;
  const ha=Math.acos(c)/HR,b=Date.UTC(y,m,d);return{rise:b+(720-4*(lon+ha)-eq)*6e4,set:b+(720-4*(lon-ha)-eq)*6e4}}
 const sunF=(ts,la,lo)=>{const d=new Date(ts);return sunU(d.getFullYear(),d.getMonth(),d.getDate(),la,lo)};
-function hourNow(now,la,lo){const t=sunF(now,la,lo);if(!t)return null;let rise,set,nr;
- if(now<t.rise){const y=sunF(now-864e5,la,lo);rise=y.rise;set=y.set;nr=t.rise}else{rise=t.rise;set=t.set;nr=sunF(now+864e5,la,lo).rise}
- const wd=new Date(rise).getDay(),dl=(set-rise)/12,nl=(nr-set)/12;
- for(let k=0;k<24;k++){const a=k<12?rise+k*dl:set+(k-12)*nl,b=a+(k<12?dl:nl);if(now>=a&&now<b)return{k,a,b,rise,wd,p:(DR[wd]+k)%7,night:k>=12}}return null}
+function hourNow(now,la,lo){
+ const A=window.Astronomy;if(!A)return null;
+ try{
+  const obs=new A.Observer(la,lo,0),prev=A.SearchRiseSet("Sun",obs,+1,new Date(now-864e5*1.1),1.2);
+  if(!prev)return null;
+  const setAfter=A.SearchRiseSet("Sun",obs,-1,prev.date,1),nextRise=setAfter&&A.SearchRiseSet("Sun",obs,+1,setAfter.date,1);
+  if(!setAfter||!nextRise)return null;
+  let rise=prev.date.getTime(),set=setAfter.date.getTime(),nr=nextRise.date.getTime();
+  if(now>=nr){const set2=A.SearchRiseSet("Sun",obs,-1,nextRise.date,1),rise2=set2&&A.SearchRiseSet("Sun",obs,+1,set2.date,1);if(!set2||!rise2)return null;rise=nr;set=set2.date.getTime();nr=rise2.date.getTime()}
+  const wd=new Date(rise).getDay(),dl=(set-rise)/12,nl=(nr-set)/12;
+  for(let k=0;k<24;k++){const a=k<12?rise+k*dl:set+(k-12)*nl,b=a+(k<12?dl:nl);if(now>=a&&now<b)return{k,a,b,rise,wd,p:(DR[wd]+k)%7,night:k>=12}}
+  return null;
+ }catch(e){return null}
+}
 function drawHr(ms,P){const H=hourNow(ms,P.la,P.lo),o=$("hr");if(!H){o.innerHTML="";return}
  const z=KAM.get(H.wd,H.night,H.k%12);
  o.innerHTML=`<h2>⏳ ساعت اور کتاب کا حکم</h2><div class="mute">${DN[H.wd]} · ${H.night?"رات":"دن"} کی ساعت ${H.k%12+1} · ${fHM(H.a)} – ${fHM(H.b)}</div>
