@@ -31,7 +31,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <section class="card" id="liveJafrCalc">
 <h2>🧮 موجودہ لائیو معلومات سے حساب</h2>
 <p class="muted" id="liveCalcStatus">آسمان ایپ سے تازہ ڈیٹا آنے کا انتظار ہے۔</p>
-<p class="note">یہ جدول ہر تازہ لائیو اپڈیٹ سے خود بنتا ہے۔ یہاں بنیادی ابجدی تعداد اور مجموعہ دکھایا جاتا ہے؛ اسے کتاب کے غیر مصدقہ "ضربِ حرفی" یا نطق کے فارمولے کا نتیجہ نہیں سمجھا جائے گا۔ پرانی کتابی مثالیں اس حساب میں استعمال نہیں ہوتیں۔</p>
+<p class="note">یہ جدول آسمان ایپ کے موجودہ لائیو ڈیٹا سے ہر 15 سیکنڈ بعد تازہ ہوتا ہے۔ دن، ساعت، قمر اور تمام سیاروں کے موجودہ برج/درجات یہاں دکھائے جاتے ہیں۔ کتابی مثالیں نیچے الگ بند حصے میں ہیں اور موجودہ حساب میں استعمال نہیں ہوتیں۔</p>
 <div style="overflow-x:auto"><table><thead><tr><th>موجودہ عنصر</th><th>لائیو قدر</th><th>تعدادِ حروف</th><th>مجموعۂ ابجد</th></tr></thead><tbody id="liveJafrRows"><tr><td colspan="4">لائیو ڈیٹا دستیاب ہونے پر یہاں موجودہ معلومات آئیں گی۔</td></tr></tbody></table></div>
 <p class="note" id="liveCalcNote">طالع اور صاحبِ طالع کے لیے آسمان ماڈیول میں حساب دستیاب نہیں؛ اس لیے انہیں پرانی مثال سے نقل نہیں کیا جائے گا۔</p>
 </section>
@@ -47,6 +47,8 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <div id="result" aria-live="polite"></div>
 <p class="note">یہ حصہ معروف ابجدِ قمری کی بنیادی عددی قدروں کا حساب دکھاتا ہے۔ یہ خودبخود کتاب کے مخصوص استخراج، ضربِ حرفی یا نطق کے قاعدے کا متبادل نہیں۔</p>
 </section>
+<details class="card">
+<summary>📚 1999ء کی کتابی مثالیں کھولیں — صرف تاریخی حوالہ، موجودہ لائیو حساب کا حصہ نہیں</summary>
 <section class="card">
 <h2>۲۔ کتابی مثال نمبر اول — صرف تاریخی حوالہ</h2>
 <p class="note"><b>اہم:</b> یہ دسمبر 1999ء کی کتابی مثال ہے۔ اسے موجودہ لائیو حساب میں شامل نہیں کیا جاتا، نہ اس کے پرانے دن، ساعت یا برج کو آج کی حالت سمجھا جائے۔ یہ صرف کتابی موازنہ اور مطالعے کے لیے محفوظ ہے۔</p>
@@ -96,6 +98,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <p class="note">یہ فرق ثابت شدہ کتابی غلطی نہیں: چند اعداد اور نطق کی قرأت تصویر میں غیر واضح ہے۔ اس لیے انفرادی قطاروں کو اصل نسخے سے دوبارہ پڑھنا ہوگا۔ "ضربِ حرفی" کو محض تعدادِ حرفی کا مربع فرض نہیں کیا گیا؛ اس کا قاعدہ متن سے الگ ثابت کرنا ضروری ہے۔</p>
 <p>اگلا تصدیقی مرحلہ: ہر عبارت کے حروف الگ درج کرنا، معروف ابجد کے مطابق اس کا مجموعہ نکالنا، پھر کتاب کے درج کردہ عدد سے موازنہ کرنا۔ جب تک یہ مطابقت واضح نہ ہو، خودکار استخراج کو غیر فعال رکھا جائے گا۔</p>
 </section>
+</details>
 <section class="card">
 <h2>۶۔ ابجد کی بنیادی جدول</h2>
 <div id="abjadTable"></div>
@@ -155,6 +158,7 @@ function renderLiveJafr(d){
  ['منزلِ قمر',d.moon?.mansion||'معلوم نہیں',true],
  ['قمری تاریخ (حسابی)',d.moon?.lunarDate==null?'معلوم نہیں':String(d.moon.lunarDate),false],
  ['مقام',d.location?.label||'معلوم نہیں',false],
+ ...((Array.isArray(d.planets)?d.planets:[]).map(p=>['سیارہ: '+(p.name||'نامعلوم'),(p.westernSign||'برج نامعلوم')+(Number.isFinite(p.westernDegree)?' — '+p.westernDegree.toFixed(2)+'°':'')+(p.retrograde?' — رجعت':'') ,false])),
  ['طالع / صاحبِ طالع',d.ascendant?.available?'دستیاب':'حساب ابھی موجود نہیں',false]
  ];
  body.innerHTML=items.map(([label,value,doAbjad])=>{const a=doAbjad?calc(value):{count:null,total:null};return '<tr><td>'+esc(label)+'</td><td>'+esc(value)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
