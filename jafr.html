@@ -136,7 +136,8 @@ window.addEventListener("message",event=>{
  '<tr><td>صاحبِ ساعت کا حکم</td><td>'+esc(d.hour?.rule||"—")+'</td></tr>'+
  '<tr><td>قمر کا مغربی برج</td><td>'+esc(d.moon.westernSign)+'</td></tr>'+
  '<tr><td>قمر کا ہندی برج</td><td>'+esc(d.moon.hinduSign)+'</td></tr>'+
- '<tr><td>صاحبِ برجِ قمر</td><td>'+esc(d.moonSignRuler)+'</td></tr>'+
+ '<tr><td>صاحبِ برجِ قمر (مغربی)</td><td>'+esc(d.moonSignRuler)+'</td></tr>'+
+ '<tr><td>صاحبِ برجِ قمر (ہندی)</td><td>'+esc(d.moonHinduSignRuler||"—")+'</td></tr>'+
  '<tr><td>منزلِ قمر</td><td>'+esc(d.moon.mansion)+'</td></tr>'+
  '<tr><td>قمری تاریخ (حسابی)</td><td>'+esc(d.moon.lunarDate)+'</td></tr>'+
  '<tr><td>مقام</td><td>'+esc(d.location.label)+(d.location.usingFallback?" — ⚠ محفوظ GPS مقام دستیاب نہیں، ایپ کا متبادل مقام استعمال ہوا":"")+'</td></tr>'+
@@ -180,7 +181,8 @@ function renderLiveJafr(d){
  ['صاحبِ ساعت کا حکم',d.hour?.rule||'معلوم نہیں',true],
  ['قمر کا مغربی برج',d.moon?.westernSign||'معلوم نہیں',true],
  ['قمر کا ہندی برج',d.moon?.hinduSign||'معلوم نہیں',true],
- ['صاحبِ برجِ قمر',d.moonSignRuler||'معلوم نہیں',true],
+ ['صاحبِ برجِ قمر (مغربی)',d.moonSignRuler||'معلوم نہیں',true],
+ ['صاحبِ برجِ قمر (ہندی)',d.moonHinduSignRuler||'معلوم نہیں',true],
  ['منزلِ قمر',d.moon?.mansion||'معلوم نہیں',true],
  ['قمری تاریخ (حسابی)',d.moon?.lunarDate==null?'معلوم نہیں':String(d.moon.lunarDate),false],
  ['مقام',d.location?.label||'معلوم نہیں',false],
