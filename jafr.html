@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<title>علم الجفر — تحقیقی کیلکولیٹر</title>
+<style>
+:root{--bg:#f6f3ea;--card:#fff;--ink:#28251f;--muted:#716954;--line:#ddd3bd;--green:#1f654d;--gold:#8b641e}
+*{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:17px/2 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",sans-serif;max-width:760px;margin:auto}
+h1{font-size:24px;color:var(--green);margin:4px 0}h2{font-size:19px;color:var(--green);margin:0 0 6px}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}nav a{background:#fff;border:1px solid var(--line);border-radius:9px;padding:3px 9px;color:var(--ink);text-decoration:none;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+label{display:block;font-weight:bold}input,textarea,button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px}input,textarea{width:100%;background:#fff;color:var(--ink)}button{background:var(--green);color:white;cursor:pointer;margin:4px 0}
+.muted,.note{font-size:14px;color:var(--muted)}.note{background:#fbf4dc;border-right:4px solid #c49b43;border-radius:7px;padding:7px 10px}
+.row{display:flex;gap:7px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:5px;text-align:center}th{background:#eee8d9}
+.big{font-size:25px;color:var(--green);font-weight:bold}.ltr{direction:ltr;unicode-bidi:embed;font-family:system-ui,sans-serif}
+details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
+</style>
+</head>
+<body>
+<nav><a href="index.html">⏳ الساعات</a><a href="hisab.html">🧮 حساب</a><a href="ramooz.html">🔮 رموز الجفر</a><a href="qawaid.html">📗 قواعدِ عملیات</a></nav>
+<h1>🔢 علم الجفر — تحقیقی کیلکولیٹر</h1>
+<p class="muted">رسالہ روحانی دنیا، دسمبر 1999ء، صفحات 9–10 کی فراہم کردہ تصاویر کے مطالعے کے لیے الگ ماڈیول۔</p>
+<section class="card">
+<h2>۱۔ ابجدی حساب اور حرف بہ حرف جانچ</h2>
+<label for="phrase">نام یا عبارت درج کریں</label>
+<textarea id="phrase" rows="2" placeholder="اردو یا عربی عبارت لکھیں"></textarea>
+<div class="row"><button id="calc">حساب کریں</button><button id="clear" type="button">صاف کریں</button></div>
+<div id="result" aria-live="polite"></div>
+<p class="note">یہ حصہ معروف ابجدِ قمری کی بنیادی عددی قدروں کا حساب دکھاتا ہے۔ یہ خودبخود کتاب کے مخصوص استخراج، ضربِ حرفی یا نطق کے قاعدے کا متبادل نہیں۔</p>
+</section>
+<section class="card">
+<h2>۲۔ کتاب کے جدول کی نقل و تصدیق</h2>
+<p>تصاویر میں جدول کے عنوانات اور چند اندراجات دھندلے ہیں۔ اس لیے اصل کتاب کے اعداد یہاں قیاس سے نہیں بھرے گئے۔ صاف اسکین ملنے پر ہر قطار کو ماخذ کے مطابق درج کرکے الگ الگ جانچا جائے گا۔</p>
+<table>
+<thead><tr><th>ماخذ</th><th>اندراج</th><th>حالت</th></tr></thead>
+<tbody>
+<tr><td>صفحہ 9</td><td>جدولِ موادِ عمل / تعدادِ حرفی / ضربِ حرفی / نطق</td><td>اصل تصویر سے دوبارہ نقل درکار</td></tr>
+<tr><td>صفحہ 10</td><td>جدول کا تسلسل</td><td>اصل تصویر سے دوبارہ نقل درکار</td></tr>
+<tr><td>صفحہ 10</td><td>مثال نمبر سوم — عمل حروفِ تہجی</td><td>قاعدے کی مکمل تصدیق درکار</td></tr>
+</tbody></table>
+</section>
+<section class="card">
+<h2>۳۔ ابجد کی بنیادی جدول</h2>
+<div id="abjadTable"></div>
+</section>
+<section class="card">
+<h2>۴۔ حساب کی حدود</h2>
+<ul>
+<li>ہر حرف کی عددی قیمت الگ دکھائی جاتی ہے؛ غیر ابجدی علامات کو صفر شمار کیا جاتا ہے۔</li>
+<li>اردو کے اضافی حروف پ، چ، ژ، گ کو بالترتیب ب، ج، ز، ک کی قدر دی جاتی ہے۔</li>
+<li>یہ عددی حساب ہے؛ اس سے موکل، غیبی اثر یا کسی عمل کی تاثیر ثابت نہیں ہوتی۔</li>
+<li>کتاب کے مخصوص طریقے کو نافذ کرنے سے پہلے جدول کے تمام ہندسے اور مرحلے اصل صاف صفحے سے نقل اور آزادانہ طور پر دوبارہ حساب کرنا ضروری ہے۔</li>
+</ul>
+</section>
+<script>
+const vals={'ا':1,'ء':1,'آ':1,'أ':1,'إ':1,'ٱ':1,'ب':2,'ج':3,'د':4,'ه':5,'ة':5,'و':6,'ز':7,'ح':8,'ط':9,'ي':10,'ى':10,'ک':20,'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000,'پ':2,'چ':3,'ژ':7,'گ':20,'ں':50,'ٹ':400,'ڈ':4,'ڑ':200,'ھ':5,'ؤ':6,'ئ':10};
+const order=[['ا',1],['ب',2],['ج',3],['د',4],['ہ',5],['و',6],['ز',7],['ح',8],['ط',9],['ی',10],['ک',20],['ل',30],['م',40],['ن',50],['س',60],['ع',70],['ف',80],['ص',90],['ق',100],['ر',200],['ش',300],['ت',400],['ث',500],['خ',600],['ذ',700],['ض',800],['ظ',900],['غ',1000]];
+const norm=c=>({'آ':'ا','أ':'ا','إ':'ا','ٱ':'ا','ى':'ي','ك':'ک','ة':'ه','ؤ':'و','ئ':'ي'}[c]||c);
+function render(){const s=document.getElementById('phrase').value.trim();const chars=[...s].filter(c=>vals[c]!=null);const rows=chars.map(c=>({c,v:vals[c]}));const total=rows.reduce((a,x)=>a+x.v,0);document.getElementById('result').innerHTML=rows.length?'<p>حروف اور قدریں:</p><table><tr><th>حرف</th><th>عدد</th></tr>'+rows.map(x=>'<tr><td>'+x.c+'</td><td class="ltr">'+x.v+'</td></tr>').join('')+'</table><p>کل حروف: <b class="big">'+rows.length+'</b>　مجموعۂ ابجد: <b class="big">'+total+'</b></p>':'<p class="note">حساب کے لیے اردو یا عربی حروف درج کریں۔</p>';}
+document.getElementById('calc').addEventListener('click',render);
+document.getElementById('clear').addEventListener('click',()=>{document.getElementById('phrase').value='';document.getElementById('result').innerHTML='';});
+document.getElementById('abjadTable').innerHTML='<table><tr><th>حرف</th><th>عدد</th><th>حرف</th><th>عدد</th></tr>'+Array.from({length:14},(_,i)=>'<tr><td>'+order[i][0]+'</td><td>'+order[i][1]+'</td><td>'+order[i+14][0]+'</td><td>'+order[i+14][1]+'</td></tr>').join('')+'</table>';
+</script>
+</body></html>
