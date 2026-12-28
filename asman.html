@@ -133,7 +133,7 @@ function drawHr(ms,P){const H=hourNow(ms,P.la,P.lo),o=$("hr");if(!H){o.innerHTML
  const z=KAM.get(H.wd,H.night,H.k%12);
  o.innerHTML=`<h2>⏳ ساعت اور کتاب کا حکم</h2><div class="mute">${DN[H.wd]} · ${H.night?"رات":"دن"} کی ساعت ${H.k%12+1} · ${fHM(H.a)} – ${fHM(H.b)}</div>
  <div class="big">${PLN[H.p]} <span class="mute">/</span> <span style="color:${{g:"#6fd08c",r:"#ff7b72",y:"#f0c35a",p:"#d68cf0"}[z.tone]}">${z.name}</span></div>
- <div class="bk"><b>${z.name}:</b> ${z.txt}</div><div class="mute" style="margin-top:4px">عمل کے لیے (کتاب ص ۹۶): <b style="color:#f0c35a">${(()=>{try{return KAM.actGet(H.wd,H.night,H.k%12)}catch(e){return "—"}})()}</b></div><div class="mute">کتاب «الساعات» حصہ اول، ص ۹۴–۹۶ (پوری ساعتی فہرست ساعات والے صفحے پر)۔</div>`}
+ <div class="bk"><b>${z.name}:</b> ${z.txt}</div><div class="mute" style="margin-top:4px">عمل کے لیے (قواعدِ عملیات، صفحات ۱۰۲–۱۰۶): <b style="color:#f0c35a">${(()=>{try{return KAM.actGet(H.wd,H.night,H.k%12)}catch(e){return "—"}})()}</b></div><div class="mute">قواعدِ عملیات، بابِ ساعاتِ شب و روز، صفحات ۱۰۲–۱۰۶ (پوری ساعتی فہرست ساعات والے صفحے پر)۔</div>`}
 
 function sgn(b){return b.sa?"sa":"na"}
 /* طالعِ وقت: مقامی نجمی وقت اور دائرةالبروج کے افقِ مشرق سے تقاطع */
@@ -167,7 +167,7 @@ function ascendantNow(ms,lat,lon){
  const rulers=["مریخ","زہرہ","عطارد","قمر","شمس","عطارد","زہرہ","مریخ","مشتری","زحل","زحل","مشتری"];
  return{available:true,sign:sg.name,signIndex:sg.i,degree:sg.deg,longitude:longitude,ruler:rulers[sg.i],method:"local-sidereal/ecliptic-horizon"};
 }
-/* قواعدِ عملیات، ص ۷۵-۷۸: کتابی طالعِ وقت۔ اسے حقیقی فلکیاتی طالع سے الگ رکھا گیا ہے۔ */
+/* قواعدِ عملیات، صفحات ۴۷–۴۹: کتابی طالعِ وقت۔ اسے حقیقی فلکیاتی طالع سے الگ رکھا گیا ہے۔ */
 const QW_MON=[31,28,31,30,31,30,31,31,30,31,30,31];
 const QW_BDAYS=[["جدی",29],["دلو",30],["حوت",30],["حمل",31],["ثور",31],["جوزا",32],["سرطان",31],["اسد",31],["سنبلہ",31],["میزان",30],["عقرب",30],["قوس",29]];
 const QW_TULU=[3.5,4,5,6,6,6,6,6,6,5,4,3.5];
@@ -180,13 +180,13 @@ function qawaidBookSun(ms){
  return{sign:QW_BDAYS[i%12][0],degree:n};
 }
 function qawaidBookAscendant(ms,sunrise){
- if(!Number.isFinite(sunrise))return{available:false,method:"قواعدِ عملیات، ص ۷۸"};
+ if(!Number.isFinite(sunrise))return{available:false,method:"قواعدِ عملیات، صفحات ۴۸–۴۹"};
  const day=qawaidBookSun(sunrise),elapsedHours=(ms-sunrise)/3600000;
  let x=elapsedHours*2.5,i=QW_SIGNS.indexOf(day.sign),guard=0;
- if(i<0||elapsedHours<0)return{available:false,method:"قواعدِ عملیات، ص ۷۸"};
+ if(i<0||elapsedHours<0)return{available:false,method:"قواعدِ عملیات، صفحات ۴۸–۴۹"};
  while(x>QW_TULU[i%12]&&guard<12){x-=QW_TULU[i%12];i++;guard++}
  const sign=QW_SIGNS[i%12],idx=i%12;
- return{available:idx>=0,sign,ruler:idx>=0?QW_RULERS[idx]:null,elapsedHours,sunSign:day.sign,sunDegree:day.degree,method:"قواعدِ عملیات، ص ۷۵-۷۸، نمبر ۸۸ و ۹۱"};
+ return{available:idx>=0,sign,ruler:idx>=0?QW_RULERS[idx]:null,elapsedHours,sunSign:day.sign,sunDegree:day.degree,method:"قواعدِ عملیات، صفحات ۴۷–۴۹، طریقۂ طالعِ وقت"};
 }
 function render(){
   const ms=nowMs(),P=place();
