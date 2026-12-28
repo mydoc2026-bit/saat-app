@@ -28,6 +28,12 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <p class="note">صاحبِ برج سے مراد یہاں قمر کے مغربی برج کا روایتی حاکم سیارہ ہے۔ طالع اور صاحبِ طالع ابھی شامل نہیں؛ انہیں درست مقام اور وقت کے ساتھ الگ حساب سے جوڑنا باقی ہے۔</p>
 <iframe id="skyBridge" title="آسمان لائیو ڈیٹا رابطہ" src="asman.html" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none"></iframe>
 </section>
+<section class="card" id="liveExampleOne">
+<h2>📜 مثال نمبر اول — اصل لائیو کیلکولیٹر</h2>
+<p class="muted" id="exampleOneStatus">آسمان ایپ سے تازہ معلومات کا انتظار ہے۔</p>
+<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>تعدادِ حرفی</th><th>مجموعۂ ابجد</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="4">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
+<p class="note" id="ascendantNote">طالعِ وقت اور صاحبِ طالع کا خانہ صرف اسی وقت پُر ہوگا جب مقام، تاریخ اور وقت سے طالع کا باقاعدہ فلکیاتی حساب دستیاب ہو؛ پرانی کتابی مثال سے قدر نقل نہیں ہوگی۔</p>
+</section>
 <section class="card" id="liveJafrCalc">
 <h2>🧮 موجودہ لائیو معلومات سے حساب</h2>
 <p class="muted" id="liveCalcStatus">آسمان ایپ سے تازہ ڈیٹا آنے کا انتظار ہے۔</p>
@@ -148,9 +154,25 @@ function renderLiveJafr(d){
  const esc=s=>String(s??'—').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
  const calc=s=>{const chars=[...String(s??'')].map(ch=>norm(ch)).filter(ch=>vals[ch]!=null);return {count:chars.length,total:chars.reduce((sum,ch)=>sum+vals[ch],0)};};
  const hour=d.hour?d.hour.planet+' — '+d.hour.number+'ویں ساعت':'معلوم نہیں';
+ const ord=n=>({1:'پہلی',2:'دوسری',3:'تیسری',4:'چوتھی',5:'پانچویں',6:'چھٹی',7:'ساتویں',8:'آٹھویں',9:'نویں',10:'دسویں',11:'گیارہویں',12:'بارہویں'}[Number(n)]||String(n)+'ویں');
+ const exampleRows=[
+ ['السند',true],
+ ['العقل',true],
+ [(d.weekday||'معلوم نہیں')+'، '+(d.dayPart||'معلوم نہیں'),true],
+ [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',true],
+ ['طالعِ وقت: '+(d.ascendant?.available?(d.ascendant.sign||d.ascendant.name||'دستیاب'): 'ابھی حساب دستیاب نہیں'),false],
+ ['صاحبِ طالع: '+(d.ascendant?.ruler||'ابھی حساب دستیاب نہیں'),false],
+ ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),true],
+ ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),true],
+ ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),true]
+ ];
+ const exBody=document.getElementById('exampleOneRows');
+ if(exBody)exBody.innerHTML=exampleRows.map(([v,ab],i)=>{const a=ab?calc(v):{count:null,total:null};return '<tr><td>'+(i+1)+'</td><td>'+esc(v)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
+ const exStatus=document.getElementById('exampleOneStatus');
+ if(exStatus)exStatus.textContent='موجودہ لائیو مثال: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ہر نئی ساعت/دن کے ساتھ خودکار تازہ کاری۔';
  const items=[
- ['دن اور حصہ',(d.weekday||'معلوم نہیں')+' / '+(d.dayPart||'معلوم نہیں'),true],
- ['موجودہ ساعت',hour,true],
+ ['دن اور حصہ',(d.weekday||'معلوم نہیں')+'، '+(d.dayPart||'معلوم نہیں'),true],
+ ['موجودہ ساعت',d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'معلوم نہیں',true],
  ['صاحبِ ساعت کا حکم',d.hour?.rule||'معلوم نہیں',true],
  ['قمر کا مغربی برج',d.moon?.westernSign||'معلوم نہیں',true],
  ['قمر کا ہندی برج',d.moon?.hinduSign||'معلوم نہیں',true],
@@ -159,11 +181,11 @@ function renderLiveJafr(d){
  ['قمری تاریخ (حسابی)',d.moon?.lunarDate==null?'معلوم نہیں':String(d.moon.lunarDate),false],
  ['مقام',d.location?.label||'معلوم نہیں',false],
  ...((Array.isArray(d.planets)?d.planets:[]).map(p=>['سیارہ: '+(p.name||'نامعلوم'),(p.westernSign||'برج نامعلوم')+(Number.isFinite(p.westernDegree)?' — '+p.westernDegree.toFixed(2)+'°':'')+(p.retrograde?' — رجعت':'') ,false])),
- ['طالع / صاحبِ طالع',d.ascendant?.available?'دستیاب':'حساب ابھی موجود نہیں',false]
+ ['طالعِ وقت / صاحبِ طالع',d.ascendant?.available?(d.ascendant.sign+' / '+d.ascendant.ruler):'ابھی حساب دستیاب نہیں',false]
  ];
  body.innerHTML=items.map(([label,value,doAbjad])=>{const a=doAbjad?calc(value):{count:null,total:null};return '<tr><td>'+esc(label)+'</td><td>'+esc(value)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
  status.textContent='تازہ لائیو حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ماخذ: آسمان ایپ';
- note.textContent=d.ascendant?.available?'طالع کی قدر لائیو ماخذ سے موصول ہوئی ہے۔':'طالع اور صاحبِ طالع ابھی آسمان ماڈیول میں حساب شدہ نہیں؛ اس لیے ان کے خانے غیر دستیاب رہیں گے، پرانی مثال سے نہیں بھریں گے۔';
+ note.textContent=d.ascendant?.available?'طالع اور صاحبِ طالع لائیو حساب سے موصول ہوئے ہیں۔':'طالع اور صاحبِ طالع ابھی آسمان ماڈیول میں حساب شدہ نہیں؛ اس لیے ان کے خانے غیر دستیاب رہیں گے، پرانی مثال سے نہیں بھریں گے۔';
 }
 window.renderLiveJafr=renderLiveJafr;
 if(window.JafrLiveAstro)renderLiveJafr(window.JafrLiveAstro);
