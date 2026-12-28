@@ -25,7 +25,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <h2>🌌 موجودہ لائیو فلکیاتی معلومات</h2>
 <p class="muted" id="liveStatus">آسمان ایپ سے موجودہ معلومات حاصل کی جا رہی ہیں…</p>
 <div id="liveDetails" class="muted">یہ معلومات اسی ویب ایپ کے آسمان ماڈیول سے خودکار طور پر آئیں گی۔</div>
-<p class="note">صاحبِ برج سے مراد یہاں قمر کے مغربی برج کا روایتی حاکم سیارہ ہے۔ طالع اور صاحبِ طالع ابھی شامل نہیں؛ انہیں درست مقام اور وقت کے ساتھ الگ حساب سے جوڑنا باقی ہے۔</p>
+<p class="note" id="ascendantNote">طالعِ وقت اور صاحبِ طالع آسمان ماڈیول کے موجودہ مقام اور وقت سے خودکار نکلیں گے؛ اگر مقام متبادل ہو تو نتیجے کے ساتھ تنبیہ دکھائی جائے گی۔</p>
 <iframe id="skyBridge" title="آسمان لائیو ڈیٹا رابطہ" src="asman.html" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none"></iframe>
 </section>
 <section class="card" id="liveExampleOne">
@@ -140,7 +140,8 @@ window.addEventListener("message",event=>{
  '<tr><td>منزلِ قمر</td><td>'+esc(d.moon.mansion)+'</td></tr>'+
  '<tr><td>قمری تاریخ (حسابی)</td><td>'+esc(d.moon.lunarDate)+'</td></tr>'+
  '<tr><td>مقام</td><td>'+esc(d.location.label)+(d.location.usingFallback?" — ⚠ محفوظ GPS مقام دستیاب نہیں، ایپ کا متبادل مقام استعمال ہوا":"")+'</td></tr>'+
- '<tr><td>طالع / صاحبِ طالع</td><td>ابھی شامل نہیں — الگ حساب درکار ہے</td></tr></table>'+
+ '<tr><td>طالعِ وقت</td><td>'+esc(d.ascendant?.available?d.ascendant.sign+" — "+Number(d.ascendant.degree).toFixed(2)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
+ '<tr><td>صاحبِ طالع</td><td>'+esc(d.ascendant?.ruler||"حساب دستیاب نہیں")+"</td></tr></table>"+
  '<details><summary>تمام سیاروں کے موجودہ برج دیکھیں</summary><p>'+esc(planets)+'</p></details>';
 });
 </script>
@@ -160,8 +161,8 @@ function renderLiveJafr(d){
  ['العقل',23,'529'],
  [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),true],
  [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',true],
- ['طالعِ وقت: '+(d.ascendant?.available?(d.ascendant.sign||d.ascendant.name||'دستیاب'): 'ابھی حساب دستیاب نہیں'),false],
- ['صاحبِ طالع: '+(d.ascendant?.ruler||'ابھی حساب دستیاب نہیں'),false],
+ ['طالعِ وقت: '+(d.ascendant?.available?(d.ascendant.sign||d.ascendant.name||'دستیاب'): 'حساب دستیاب نہیں'),true],
+ ['صاحبِ طالع: '+(d.ascendant?.ruler||'حساب دستیاب نہیں'),true],
  ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),true],
  ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),true],
  ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),true]
@@ -185,7 +186,8 @@ function renderLiveJafr(d){
  ];
  body.innerHTML=items.map(([label,value,doAbjad])=>{const a=doAbjad?calc(value):{count:null,total:null};return '<tr><td>'+esc(label)+'</td><td>'+esc(value)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
  status.textContent='تازہ لائیو حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ماخذ: آسمان ایپ';
- note.textContent=d.ascendant?.available?'طالع اور صاحبِ طالع لائیو حساب سے موصول ہوئے ہیں۔':'طالع اور صاحبِ طالع ابھی آسمان ماڈیول میں حساب شدہ نہیں؛ اس لیے ان کے خانے غیر دستیاب رہیں گے، پرانی مثال سے نہیں بھریں گے۔';
+ note.textContent=d.ascendant?.available?'طالع اور صاحبِ طالع لائیو مقام/وقت سے موصول ہوئے ہیں۔'+(d.location?.usingFallback?' ⚠ مقام متبادل ہے؛ درست طالع کے لیے ایپ میں GPS مقام محفوظ کریں۔':''):'طالع کا حساب اس مقام/وقت پر دستیاب نہیں؛ پرانی مثال سے کوئی قدر نہیں لی گئی。';
+ const exNote=document.getElementById('ascendantNote');if(exNote)exNote.textContent=note.textContent;
 }
 window.renderLiveJafr=renderLiveJafr;
 if(window.JafrLiveAstro)renderLiveJafr(window.JafrLiveAstro);
