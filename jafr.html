@@ -25,7 +25,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <h2>🌌 موجودہ لائیو فلکیاتی معلومات</h2>
 <p class="muted" id="liveStatus">آسمان ایپ سے موجودہ معلومات حاصل کی جا رہی ہیں…</p>
 <div id="liveDetails" class="muted">یہ معلومات اسی ویب ایپ کے آسمان ماڈیول سے خودکار طور پر آئیں گی۔</div>
-<p class="note" id="ascendantNote">طالعِ وقت اور صاحبِ طالع آسمان ماڈیول کے موجودہ مقام اور وقت سے خودکار نکلیں گے؛ اگر مقام متبادل ہو تو نتیجے کے ساتھ تنبیہ دکھائی جائے گی۔</p>
+<p class="note" id="ascendantTopNote">طالعِ وقت اور صاحبِ طالع قواعدِ عملیات کے کتابی طریقے (ص ۷۵-۷۸) سے موجودہ طلوعِ آفتاب اور گزرے وقت پر نکلیں گے۔ حقیقی فلکیاتی طالع الگ موازنے کے لیے دکھایا جائے گا؛ دونوں کو ایک نہ سمجھیں۔</p>
 <iframe id="skyBridge" title="آسمان لائیو ڈیٹا رابطہ" src="asman.html" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none"></iframe>
 </section>
 <section class="card" id="liveExampleOne">
@@ -140,8 +140,10 @@ window.addEventListener("message",event=>{
  '<tr><td>منزلِ قمر</td><td>'+esc(d.moon.mansion)+'</td></tr>'+
  '<tr><td>قمری تاریخ (حسابی)</td><td>'+esc(d.moon.lunarDate)+'</td></tr>'+
  '<tr><td>مقام</td><td>'+esc(d.location.label)+(d.location.usingFallback?" — ⚠ محفوظ GPS مقام دستیاب نہیں، ایپ کا متبادل مقام استعمال ہوا":"")+'</td></tr>'+
- '<tr><td>طالعِ وقت</td><td>'+esc(d.ascendant?.available?d.ascendant.sign+" — "+Number(d.ascendant.degree).toFixed(2)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
- '<tr><td>صاحبِ طالع</td><td>'+esc(d.ascendant?.ruler||"حساب دستیاب نہیں")+"</td></tr></table>"+
+ '<tr><td>طالعِ وقت (قواعدِ عملیات، ص ۷۸)</td><td>'+esc(d.bookAscendant?.available?d.bookAscendant.sign+" — طلوع کے بعد "+Number(d.bookAscendant.elapsedHours).toFixed(2)+" گھنٹے":"حساب دستیاب نہیں")+"</td></tr>"+
+ '<tr><td>صاحبِ طالع (کتابی طریقہ)</td><td>'+esc(d.bookAscendant?.ruler||"حساب دستیاب نہیں")+"</td></tr>"+
+ '<tr><td>فلکیاتی طالع (آزاد موازنہ)</td><td>'+esc(d.ascendant?.available?d.ascendant.sign+" — "+Number(d.ascendant.degree).toFixed(2)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
+ '<tr><td>صاحبِ فلکیاتی طالع</td><td>'+esc(d.ascendant?.ruler||"حساب دستیاب نہیں")+"</td></tr></table>"+
  '<details><summary>تمام سیاروں کے موجودہ برج دیکھیں</summary><p>'+esc(planets)+'</p></details>';
 });
 </script>
@@ -161,8 +163,8 @@ function renderLiveJafr(d){
  ['العقل',23,'529'],
  [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),true],
  [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',true],
- ['طالعِ وقت: '+(d.ascendant?.available?(d.ascendant.sign||d.ascendant.name||'دستیاب'): 'حساب دستیاب نہیں'),true],
- ['صاحبِ طالع: '+(d.ascendant?.ruler||'حساب دستیاب نہیں'),true],
+ ['طالعِ وقت: '+(d.bookAscendant?.available?d.bookAscendant.sign:'قواعدی حساب دستیاب نہیں'),true],
+ ['صاحبِ طالع: '+(d.bookAscendant?.ruler||'حساب دستیاب نہیں'),true],
  ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),true],
  ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),true],
  ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),true]
@@ -186,7 +188,7 @@ function renderLiveJafr(d){
  ];
  body.innerHTML=items.map(([label,value,doAbjad])=>{const a=doAbjad?calc(value):{count:null,total:null};return '<tr><td>'+esc(label)+'</td><td>'+esc(value)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
  status.textContent='تازہ لائیو حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ماخذ: آسمان ایپ';
- note.textContent=d.ascendant?.available?'طالع اور صاحبِ طالع لائیو مقام/وقت سے موصول ہوئے ہیں۔'+(d.location?.usingFallback?' ⚠ مقام متبادل ہے؛ درست طالع کے لیے ایپ میں GPS مقام محفوظ کریں۔':''):'طالع کا حساب اس مقام/وقت پر دستیاب نہیں؛ پرانی مثال سے کوئی قدر نہیں لی گئی。';
+ note.textContent=d.bookAscendant?.available?'طالعِ وقت اور صاحبِ طالع قواعدِ عملیات کے کتابی قاعدے (ص ۷۵-۷۸) سے لائیو وقت پر نکالے گئے ہیں۔ فلکیاتی طالع الگ موازنے کے لیے دکھایا گیا ہے۔'+(d.location?.usingFallback?' ⚠ مقام متبادل ہے؛ درست طلوع کے لیے ایپ میں GPS مقام محفوظ کریں۔':''):'قواعدِ عملیات کے کتابی طالع کے لیے طلوعِ آفتاب دستیاب نہیں؛ پرانی مثال سے کوئی قدر نہیں لی گئی۔';
  const exNote=document.getElementById('ascendantNote');if(exNote)exNote.textContent=note.textContent;
 }
 window.renderLiveJafr=renderLiveJafr;
