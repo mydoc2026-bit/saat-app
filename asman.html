@@ -178,6 +178,8 @@ function qawaidBookAscendant(ms,sunrise,sunPosition){
  if(i0<0||elapsedHours<0)return{available:false,method:"قواعدِ عملیات، مطبوعہ صفحات ۴۸–۴۹"};
  let x=elapsedHours*2.5,i=i0,guard=0;
  while(x>QW_TULU[i%12]&&guard<12){x-=QW_TULU[i%12];i++;guard++}
+ // اگر 12 برج گزرنے کے باوجود وقت باقی ہو تو غیرمصدقہ طور پر برج دوبارہ نہ دہرائیں۔
+ if(guard>=12&&x>QW_TULU[i%12])return{available:false,reason:"کتابی جدول کے دورانیے میں عدم مطابقت؛ آزاد فلکیاتی طالع الگ دکھایا جائے گا",method:"قواعدِ عملیات، مطبوعہ صفحات ۴۸–۴۹"};
  const idx=i%12;
  return{available:idx>=0,sign:QW_SIGNS[idx],ruler:QW_RULERS[idx],elapsedHours,sunSign:sunPosition.name,sunDegree:sunPosition.deg,method:"قواعدِ عملیات، مطبوعہ صفحات ۴۸–۴۹، طریقۂ طالعِ وقت"};
 }
