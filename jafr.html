@@ -31,7 +31,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <section class="card" id="liveExampleOne">
 <h2>📜 مثال نمبر اول — اصل لائیو کیلکولیٹر</h2>
 <p class="muted" id="exampleOneStatus">آسمان ایپ سے تازہ معلومات کا انتظار ہے۔</p>
-<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>کتابی تعدادِ حرفی (جہاں واضح)</th><th>حروف کی سادہ گنتی</th><th>سادہ ابجدی مجموعہ</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="5">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>کتاب میں درج تعدادِ حرفی (منقول)</th><th>سادہ حرفی گنتی (الگ)</th><th>سادہ ابجدی مجموعہ (الگ)</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="5">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
 <p class="note" id="ascendantNote">رسالہ میں درج تعدادِ حرفی کے وہ اعداد جو جدول سے واضح ہیں (السند ۲۲، العقل ۲۳، اندراج ۱۰ کا ۲۳، اسمِ ذات اللہ ۱۸) الگ محفوظ ہیں؛ باقی لائیو قطاروں میں یہ خانہ خالی رہے گا، جب تک کتابی قاعدہ ثابت نہ ہو۔ ساتھ والی سادہ حرفی تعداد اور مجموعۂ ابجد صرف معروف ابجد سے الگ حساب ہیں، کتاب کے ضربِ حرفی یا نطق کا بدل نہیں۔ قواعدِ عملیات میں طالعِ وقت کا طریقہ مطبوعہ صفحات ۴۸–۴۹ اور سیاروی ساعات کا طریقہ مطبوعہ صفحات ۱۰۲–۱۰۶ پر ہے؛ لائیو ساعت طلوع و غروب کے حقیقی وقت کو ۱۲ دن اور ۱۲ رات کے حصوں میں تقسیم کرکے نکالی جاتی ہے۔ اندراج نمبر ۱۰ کی عبارت اصل صفحے سے دوبارہ پڑھنا باقی ہے۔ طالعِ وقت قواعدِ عملیات کے مطبوعہ صفحات ۴۸–۴۹ کے طریقے سے موجودہ سورج کے برج، طلوعِ آفتاب اور گزرے وقت پر نکلتا ہے؛ پرانی مثال سے قدر نقل نہیں ہوتی۔</p>
 </section>
 <section class="card" id="liveJafrCalc">
@@ -141,7 +141,7 @@ window.addEventListener("message",event=>{
  '<tr><td>منزلِ قمر</td><td>'+esc(d.moon.mansion)+'</td></tr>'+
  '<tr><td>قمری تاریخ (حسابی)</td><td>'+esc(d.moon.lunarDate)+'</td></tr>'+
  '<tr><td>مقام</td><td>'+esc(d.location.label)+(d.location.usingFallback?" — ⚠ محفوظ GPS مقام دستیاب نہیں، ایپ کا متبادل مقام استعمال ہوا":"")+'</td></tr>'+
- '<tr><td>آفتاب کا کتابی برج (قواعد، ص ۷۵)</td><td>'+esc(d.bookAscendant?.available?d.bookAscendant.sunSign+" "+Number(d.bookAscendant.sunDegree).toFixed(1)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
+ '<tr><td>سورج کا موجودہ فلکیاتی برج (لائیو)</td><td>'+esc(d.bookAscendant?.available?d.bookAscendant.sunSign+" "+Number(d.bookAscendant.sunDegree).toFixed(1)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
  '<tr><td>طالعِ وقت (قواعدِ عملیات، صفحات ۴۸–۴۹)</td><td>'+esc(d.bookAscendant?.available?d.bookAscendant.sign+" — طلوع کے بعد "+Number(d.bookAscendant.elapsedHours).toFixed(2)+" گھنٹے":"حساب دستیاب نہیں")+"</td></tr>"+
  '<tr><td>صاحبِ طالع (کتابی طریقہ)</td><td>'+esc(d.bookAscendant?.ruler||"حساب دستیاب نہیں")+"</td></tr>"+
  '<tr><td>فلکیاتی طالع (آزاد موازنہ)</td><td>'+esc(d.ascendant?.available?d.ascendant.sign+" — "+Number(d.ascendant.degree).toFixed(2)+"°":"حساب دستیاب نہیں")+"</td></tr>"+
@@ -190,13 +190,13 @@ function renderLiveJafr(d){
  ['قمری تاریخ (حسابی)',d.moon?.lunarDate==null?'معلوم نہیں':String(d.moon.lunarDate),false],
  ['مقام',d.location?.label||'معلوم نہیں',false],
  ...((Array.isArray(d.planets)?d.planets:[]).map(p=>['سیارہ: '+(p.name||'نامعلوم'),(p.westernSign||'برج نامعلوم')+(Number.isFinite(p.westernDegree)?' — '+p.westernDegree.toFixed(2)+'°':'')+(p.retrograde?' — رجعت':'') ,false])),
- ['آفتاب کا کتابی برج (قواعد، ص ۷۵)',d.bookAscendant?.available?(d.bookAscendant.sunSign+' '+Number(d.bookAscendant.sunDegree).toFixed(1)+'°'):'حساب دستیاب نہیں',false],
+ ['سورج کا موجودہ فلکیاتی برج (لائیو)',d.bookAscendant?.available?(d.bookAscendant.sunSign+' '+Number(d.bookAscendant.sunDegree).toFixed(1)+'°'):'حساب دستیاب نہیں',false],
  ['طالعِ وقت (قواعدِ عملیات، صفحات ۴۸–۴۹)',d.bookAscendant?.available?(d.bookAscendant.sign+' / '+d.bookAscendant.ruler):'حساب دستیاب نہیں',false],
  ['فلکیاتی طالع (آزاد موازنہ)',d.ascendant?.available?(d.ascendant.sign+' '+Number(d.ascendant.degree).toFixed(2)+'° / '+d.ascendant.ruler):'حساب دستیاب نہیں',false]
  ];
  body.innerHTML=items.map(([label,value,doAbjad])=>{const a=doAbjad?calc(value):{count:null,total:null};return '<tr><td>'+esc(label)+'</td><td>'+esc(value)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
  status.textContent='تازہ لائیو حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ماخذ: آسمان ایپ';
- note.textContent=d.bookAscendant?.available?'طالعِ وقت اور صاحبِ طالع قواعدِ عملیات کے کتابی قاعدے (ص ۷۵-۷۸) سے لائیو وقت پر نکالے گئے ہیں۔ فلکیاتی طالع الگ موازنے کے لیے دکھایا گیا ہے۔'+(d.location?.usingFallback?' ⚠ مقام متبادل ہے؛ درست طلوع کے لیے ایپ میں GPS مقام محفوظ کریں۔':''):'قواعدِ عملیات کے کتابی طالع کے لیے طلوعِ آفتاب دستیاب نہیں؛ پرانی مثال سے کوئی قدر نہیں لی گئی۔';
+ note.textContent=d.bookAscendant?.available?'طالعِ وقت کا ابتدائی کتابی حساب قواعدِ عملیات کے مطبوعہ صفحات ۴۸–۴۹ کی دستیاب عبارت اور موجودہ سورج کے برج/طلوعِ آفتاب سے نکالا گیا ہے۔ اس فارمولے کی تمام مثالوں سے عددی توثیق ابھی باقی ہے؛ فلکیاتی طالع الگ آزاد موازنہ ہے۔'+(d.location?.usingFallback?' ⚠ مقام متبادل ہے؛ درست طلوع کے لیے ایپ میں GPS مقام محفوظ کریں۔':''):'قواعدِ عملیات کے کتابی طالع کے لیے طلوعِ آفتاب دستیاب نہیں؛ پرانی مثال سے کوئی قدر نہیں لی گئی۔';
  const exNote=document.getElementById('ascendantNote');if(exNote)exNote.textContent=note.textContent;
 }
 window.renderLiveJafr=renderLiveJafr;
