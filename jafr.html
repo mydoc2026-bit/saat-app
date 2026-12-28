@@ -31,7 +31,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <section class="card" id="liveExampleOne">
 <h2>📜 مثال نمبر اول — اصل لائیو کیلکولیٹر</h2>
 <p class="muted" id="exampleOneStatus">آسمان ایپ سے تازہ معلومات کا انتظار ہے۔</p>
-<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>رسالہ میں درج تعدادِ حرفی</th><th>سادہ حرفی تعداد</th><th>سادہ مجموعۂ ابجد</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="5">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>کتابی تعدادِ حرفی (جہاں واضح)</th><th>حروف کی تعداد (لائیو)</th><th>مجموعۂ ابجد (لائیو)</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="5">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
 <p class="note" id="ascendantNote">رسالہ میں درج تعدادِ حرفی کے وہ اعداد جو جدول سے واضح ہیں (السند ۲۲، العقل ۲۳، اندراج ۱۰ کا ۲۳، اسمِ ذات اللہ ۱۸) الگ محفوظ ہیں؛ باقی لائیو قطاروں میں یہ خانہ خالی رہے گا، جب تک کتابی قاعدہ ثابت نہ ہو۔ ساتھ والی سادہ حرفی تعداد اور مجموعۂ ابجد صرف معروف ابجد سے الگ حساب ہیں، کتاب کے ضربِ حرفی یا نطق کا بدل نہیں۔ قواعدِ عملیات میں طالعِ وقت کا طریقہ صفحات ۴۷–۴۹ اور سیاروی ساعات کا طریقہ صفحات ۱۰۲–۱۰۶ پر ہے؛ لائیو ساعت طلوع و غروب کے حقیقی وقت کو ۱۲ دن اور ۱۲ رات کے حصوں میں تقسیم کرکے نکالی جاتی ہے۔ اندراج نمبر ۱۰ کی عبارت اصل صفحے سے دوبارہ پڑھنا باقی ہے۔ طالعِ وقت قواعدِ عملیات کے صفحات ۴۷–۴۹ کے طریقے سے موجودہ طلوعِ آفتاب اور گزرے وقت پر نکلتا ہے؛ پرانی مثال سے قدر نقل نہیں ہوتی۔</p>
 </section>
 <section class="card" id="liveJafrCalc">
@@ -159,12 +159,13 @@ function renderLiveJafr(d){
  const esc=s=>String(s??'—').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
  const calc=s=>{const chars=[...String(s??'')].map(ch=>norm(ch)).filter(ch=>vals[ch]!=null);return {count:chars.length,total:chars.reduce((sum,ch)=>sum+vals[ch],0)};};
  const hour=d.hour?d.hour.planet+' — '+d.hour.number+'ویں ساعت':'معلوم نہیں';
+ const hm=ms=>Number.isFinite(ms)?new Date(ms).toLocaleTimeString('ur-PK',{hour:'2-digit',minute:'2-digit'}):'—';
  const ord=n=>({1:'پہلی',2:'دوسری',3:'تیسری',4:'چوتھی',5:'پانچویں',6:'چھٹی',7:'ساتویں',8:'آٹھویں',9:'نویں',10:'دسویں',11:'گیارہویں',12:'بارہویں'}[Number(n)]||String(n)+'ویں');
  const exampleRows=[
  ['السند',22],
  ['العقل',23],
  [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),null],
- [d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'ساعت دستیاب نہیں',null],
+ [d.hour?(ord(d.hour.number)+' ساعت — '+d.hour.planet+' ('+hm(d.hour.start)+' تا '+hm(d.hour.end)+')'):'ساعت دستیاب نہیں',null],
  ['طالعِ وقت (قواعدِ عملیات): '+(d.bookAscendant?.available?d.bookAscendant.sign:'حساب دستیاب نہیں'),null],
  ['صاحبِ طالع: '+(d.bookAscendant?.ruler||'حساب دستیاب نہیں'),null],
  ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),null],
