@@ -206,7 +206,7 @@ function render(){
     dayPart:liveHour?(liveHour.night?"رات":"دن"):"معلوم نہیں",
     hour:liveHour?{number:liveHour.k%12+1,planet:PLN[liveHour.p],start:liveHour.a,end:liveHour.b,rule:liveHourRule?liveHourRule.name:null}:null,
     moon:{westernSign:moon.west.name,westernDegree:moon.west.deg,hinduSign:moon.hind.name,hinduDegree:moon.hind.deg,mansion:S.MANSIONS[mo.mansion],lunarDate:mo.qdate},
-    moonSignRuler:signRulers[moon.west.i],
+    moonSignRuler:signRulers[moon.west.i],moonHinduSignRuler:signRulers[moon.hind.i],
     planets:st.bodies.map(b=>({name:b.n,body:b.k,westernSign:b.west.name,westernDegree:b.west.deg,hinduSign:b.hind.name,hinduDegree:b.hind.deg,speed:b.speed,retrograde:b.retro})),
     bookAscendant:qawaidBookAscendant(ms,liveHour?.rise),
     ascendant:ascendantNow(ms,P.la,P.lo)||{available:false,reason:"اس مقام/وقت پر افقِ مشرق کا تقاطع حل نہیں ہوا"}
