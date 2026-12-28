@@ -118,7 +118,7 @@ const sunF=(ts,la,lo)=>{const d=new Date(ts);return sunU(d.getFullYear(),d.getMo
 function hourNow(now,la,lo){const t=sunF(now,la,lo);if(!t)return null;let rise,set,nr;
  if(now<t.rise){const y=sunF(now-864e5,la,lo);rise=y.rise;set=y.set;nr=t.rise}else{rise=t.rise;set=t.set;nr=sunF(now+864e5,la,lo).rise}
  const wd=new Date(rise).getDay(),dl=(set-rise)/12,nl=(nr-set)/12;
- for(let k=0;k<24;k++){const a=k<12?rise+k*dl:set+(k-12)*nl,b=a+(k<12?dl:nl);if(now>=a&&now<b)return{k,a,b,wd,p:(DR[wd]+k)%7,night:k>=12}}return null}
+ for(let k=0;k<24;k++){const a=k<12?rise+k*dl:set+(k-12)*nl,b=a+(k<12?dl:nl);if(now>=a&&now<b)return{k,a,b,rise,wd,p:(DR[wd]+k)%7,night:k>=12}}return null}
 function drawHr(ms,P){const H=hourNow(ms,P.la,P.lo),o=$("hr");if(!H){o.innerHTML="";return}
  const z=KAM.get(H.wd,H.night,H.k%12);
  o.innerHTML=`<h2>⏳ ساعت اور کتاب کا حکم</h2><div class="mute">${DN[H.wd]} · ${H.night?"رات":"دن"} کی ساعت ${H.k%12+1} · ${fHM(H.a)} – ${fHM(H.b)}</div>
@@ -157,6 +157,26 @@ function ascendantNow(ms,lat,lon){
  const rulers=["مریخ","زہرہ","عطارد","قمر","شمس","عطارد","زہرہ","مریخ","مشتری","زحل","زحل","مشتری"];
  return{available:true,sign:sg.name,signIndex:sg.i,degree:sg.deg,longitude:longitude,ruler:rulers[sg.i],method:"local-sidereal/ecliptic-horizon"};
 }
+/* قواعدِ عملیات، ص ۷۵-۷۸: کتابی طالعِ وقت۔ اسے حقیقی فلکیاتی طالع سے الگ رکھا گیا ہے۔ */
+const QW_MON=[31,28,31,30,31,30,31,31,30,31,30,31];
+const QW_BDAYS=[["جدی",29],["دلو",30],["حوت",30],["حمل",31],["ثور",31],["جوزا",32],["سرطان",31],["اسد",31],["سنبلہ",31],["میزان",30],["عقرب",30],["قوس",29]];
+const QW_TULU=[3.5,4,5,6,6,6,6,6,6,5,4,3.5];
+const QW_RULERS=["مریخ","زہرہ","عطارد","قمر","شمس","عطارد","زہرہ","مریخ","مشتری","زحل","زحل","مشتری"];
+function qawaidBookSun(ms){
+ const d=new Date(ms);let n=d.getDate()+10;
+ for(let m=0;m<d.getMonth();m++)n+=QW_MON[m];
+ let i=0;while(n>QW_BDAYS[i%12][1]){n-=QW_BDAYS[i%12][1];i++}
+ return{sign:QW_BDAYS[i%12][0],degree:n};
+}
+function qawaidBookAscendant(ms,sunrise){
+ if(!Number.isFinite(sunrise))return{available:false,method:"قواعدِ عملیات، ص ۷۸"};
+ const day=qawaidBookSun(sunrise),elapsedHours=(ms-sunrise)/3600000;
+ let x=elapsedHours*2.5,i=QW_BDAYS.findIndex(z=>z[0]===day.sign),guard=0;
+ if(i<0||elapsedHours<0)return{available:false,method:"قواعدِ عملیات، ص ۷۸"};
+ while(x>QW_TULU[i%12]&&guard<12){x-=QW_TULU[i%12];i++;guard++}
+ const sign=QW_BDAYS[i%12][0],idx=["حمل","ثور","جوزا","سرطان","اسد","سنبلہ","میزان","عقرب","قوس","جدی","دلو","حوت"].indexOf(sign);
+ return{available:idx>=0,sign,ruler:idx>=0?QW_RULERS[idx]:null,elapsedHours,sunSign:day.sign,sunDegree:day.degree,method:"قواعدِ عملیات، ص ۷۵-۷۸، نمبر ۸۸ و ۹۱"};
+}
 function render(){
   const ms=nowMs(),P=place();
   $("clock").textContent=new Date(ms).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"});
@@ -171,12 +191,13 @@ function render(){
   const liveData={
     type:"SAAT_LIVE_DATA",timestamp:ms,iso:new Date(ms).toISOString(),
     location:{latitude:P.la,longitude:P.lo,label:P.txt,usingFallback:P.txt.indexOf("محفوظ لوکیشن نہیں ملی")===0},
-    weekday:DN[new Date(ms).getDay()],isNight:liveHour?liveHour.night:null,
+    weekday:liveHour?DN[liveHour.wd]:DN[new Date(ms).getDay()],isNight:liveHour?liveHour.night:null,
     dayPart:liveHour?(liveHour.night?"رات":"دن"):"معلوم نہیں",
     hour:liveHour?{number:liveHour.k%12+1,planet:PLN[liveHour.p],start:liveHour.a,end:liveHour.b,rule:liveHourRule?liveHourRule.name:null}:null,
     moon:{westernSign:moon.west.name,westernDegree:moon.west.deg,hinduSign:moon.hind.name,hinduDegree:moon.hind.deg,mansion:S.MANSIONS[mo.mansion],lunarDate:mo.qdate},
     moonSignRuler:signRulers[moon.west.i],
     planets:st.bodies.map(b=>({name:b.n,body:b.k,westernSign:b.west.name,westernDegree:b.west.deg,hinduSign:b.hind.name,hinduDegree:b.hind.deg,speed:b.speed,retrograde:b.retro})),
+    bookAscendant:qawaidBookAscendant(ms,liveHour?.rise),
     ascendant:ascendantNow(ms,P.la,P.lo)||{available:false,reason:"اس مقام/وقت پر افقِ مشرق کا تقاطع حل نہیں ہوا"}
   };
   window.SaatLiveData=liveData;
