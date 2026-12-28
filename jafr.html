@@ -27,6 +27,8 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <h2>۱۔ ابجدی حساب اور حرف بہ حرف جانچ</h2>
 <label for="phrase">نام یا عبارت درج کریں</label>
 <textarea id="phrase" rows="2" placeholder="اردو یا عربی عبارت لکھیں"></textarea>
+<label for="bookValue">کتاب میں درج مجموعہ (اختیاری)</label>
+<input id="bookValue" inputmode="numeric" placeholder="مثلاً 529">
 <div class="row"><button id="calc">حساب کریں</button><button id="clear" type="button">صاف کریں</button></div>
 <div id="result" aria-live="polite"></div>
 <p class="note">یہ حصہ معروف ابجدِ قمری کی بنیادی عددی قدروں کا حساب دکھاتا ہے۔ یہ خودبخود کتاب کے مخصوص استخراج، ضربِ حرفی یا نطق کے قاعدے کا متبادل نہیں۔</p>
@@ -96,9 +98,24 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 const vals={'ا':1,'ء':1,'آ':1,'أ':1,'إ':1,'ٱ':1,'ب':2,'ج':3,'د':4,'ه':5,'ہ':5,'ة':5,'و':6,'ز':7,'ح':8,'ط':9,'ي':10,'ی':10,'ى':10,'ک':20,'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000,'پ':2,'چ':3,'ژ':7,'گ':20,'ں':50,'ٹ':400,'ڈ':4,'ڑ':200,'ھ':5,'ؤ':6,'ئ':10};
 const order=[['ا',1],['ب',2],['ج',3],['د',4],['ہ',5],['و',6],['ز',7],['ح',8],['ط',9],['ی',10],['ک',20],['ل',30],['م',40],['ن',50],['س',60],['ع',70],['ف',80],['ص',90],['ق',100],['ر',200],['ش',300],['ت',400],['ث',500],['خ',600],['ذ',700],['ض',800],['ظ',900],['غ',1000]];
 const norm=c=>({'آ':'ا','أ':'ا','إ':'ا','ٱ':'ا','ى':'ي','ك':'ک','ة':'ه','ؤ':'و','ئ':'ي'}[c]||c);
-function render(){const s=document.getElementById('phrase').value.trim();const chars=[...s].filter(c=>vals[c]!=null);const rows=chars.map(c=>({c,v:vals[c]}));const total=rows.reduce((a,x)=>a+x.v,0);document.getElementById('result').innerHTML=rows.length?'<p>حروف اور قدریں:</p><table><tr><th>حرف</th><th>عدد</th></tr>'+rows.map(x=>'<tr><td>'+x.c+'</td><td class="ltr">'+x.v+'</td></tr>').join('')+'</table><p>کل حروف: <b class="big">'+rows.length+'</b>　مجموعۂ ابجد: <b class="big">'+total+'</b></p>':'<p class="note">حساب کے لیے اردو یا عربی حروف درج کریں۔</p>';}
+function render(){
+ const s=document.getElementById('phrase').value.trim();
+ const chars=[...s].map(c=>norm(c)).filter(c=>vals[c]!=null);
+ const rows=chars.map(c=>({c,v:vals[c]}));
+ const total=rows.reduce((a,x)=>a+x.v,0);
+ const count=rows.length;
+ const grouped={}; rows.forEach(x=>{grouped[x.c]=(grouped[x.c]||0)+1;});
+ const detail=Object.entries(grouped).map(([c,n])=>'<tr><td>'+c+'</td><td>'+n+'</td><td class="ltr">'+vals[c]+'</td><td class="ltr">'+(n*vals[c])+'</td></tr>').join('');
+ const raw=document.getElementById('bookValue').value.trim();
+ const book=raw!==''&&/^\\d+$/.test(raw)?Number(raw):null;
+ let compare='';
+ if(book!==null){compare='<p>کتاب کا درج کردہ عدد: <b class="ltr">'+book+'</b><br>فرق (کتاب − ابجد): <b class="ltr">'+(book-total)+'</b> — '+(book===total?'دونوں اعداد برابر ہیں۔':'دونوں اعداد مختلف ہیں؛ قاعدہ یا نقل دوبارہ جانچیں۔')+'</p>';}
+ document.getElementById('result').innerHTML=rows.length?
+ '<p>ہر منفرد حرف کی تفصیل:</p><table><tr><th>حرف</th><th>تکرار</th><th>ابجدی قدر</th><th>حاصل</th></tr>'+detail+'</table><p>تعدادِ حروف: <b class="big">'+count+'</b><br>مجموعۂ ابجد: <b class="big">'+total+'</b></p>'+compare:
+ '<p class="note">حساب کے لیے اردو یا عربی حروف درج کریں۔</p>';
+}
 document.getElementById('calc').addEventListener('click',render);
-document.getElementById('clear').addEventListener('click',()=>{document.getElementById('phrase').value='';document.getElementById('result').innerHTML='';});
+document.getElementById('clear').addEventListener('click',()=>{document.getElementById('phrase').value='';document.getElementById('bookValue').value='';document.getElementById('result').innerHTML='';});
 document.getElementById('abjadTable').innerHTML='<table><tr><th>حرف</th><th>عدد</th><th>حرف</th><th>عدد</th></tr>'+Array.from({length:14},(_,i)=>'<tr><td>'+order[i][0]+'</td><td>'+order[i][1]+'</td><td>'+order[i+14][0]+'</td><td>'+order[i+14][1]+'</td></tr>').join('')+'</table>';
 </script>
 </body></html>
