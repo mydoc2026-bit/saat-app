@@ -5,7 +5,7 @@ self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET"||u.origin!==location.origin)return;
-  if((u.pathname.includes("/i/")||u.pathname.includes("/q/")||u.pathname.includes("/r/")||u.pathname.includes("/g/")||u.pathname.includes("/j/")||u.pathname.includes("/gsrc/"))){
+  if((u.pathname.includes("/i/")||u.pathname.includes("/q/")||u.pathname.includes("/r/")||u.pathname.includes("/g/")||u.pathname.includes("/j/")||u.pathname.includes("/rd/")||u.pathname.includes("/gsrc/"))){
     e.respondWith(caches.open(IMG).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok)c.put(e.request,n.clone());return n}))));
     return;
   }
