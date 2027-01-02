@@ -45,6 +45,8 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 </div>
 <label for="rdNight" style="margin-top:6px">رات کو دن کا نام</label>
 <select id="rdNight"><option value="0">ساعات والا دن (طلوع سے طلوع تک)</option><option value="1">عربی رواج: غروب کے بعد اگلے دن کا نام</option></select>
+<label style="font-weight:normal;margin-top:6px"><input type="checkbox" id="rdHourNo" style="width:auto"> ساعت کا نمبر بھی الگ سطر میں گنیں (مثال دوم کی طرح، جیسے «الساعۃ الاولی» = 51)</label>
+<p class="muted" id="rdHourNote" style="display:none">اس اختیار سے سطریں بارہ ہو جاتی ہیں۔ رسالے کی مثال دوم میں بھی ساعت کا نمبر گنا گیا ہے، مگر وہاں قمر والی سطریں نہیں تھیں، اس لیے اس کی گنتی گیارہ ہی رہی۔ پہلی ساعت کا لفظ «الساعة الاولی» رسالے سے پکا ہے؛ باقی ساعتوں کے عربی نام (الثانیة، الثالثة…) اسی قاعدے سے ہمارا ترجمہ ہیں۔</p>
 <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>میزان</th><th>گنا گیا عربی لفظ</th><th>تعدادِ حرفی</th><th>ضربِ حرفی</th><th>نطق</th><th>موکل</th></tr></thead><tbody id="rdRows"><tr><td colspan="6">لائیو معلومات آتے ہی جدول بھر جائے گا۔</td></tr></tbody></table></div>
 <div class="tot" id="rdTotal"></div>
 <details><summary>ہر سطر کا بسطِ عددی کھولیں (حرف بہ حرف)</summary><div id="rdParts" style="overflow-x:auto"></div></details>
@@ -104,7 +106,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <p class="note">یہ صرف معروف ابجدِ قمری کا مجموعہ ہے، رسالے کا بسطِ عددی یا ضربِ حرفی نہیں۔ یہ عددی حساب ہے؛ اس سے کسی عمل کی تاثیر ثابت نہیں ہوتی۔</p>
 </section>
 </details>
-<script src="jafr_rd.js?v=1"></script>
+<script src="jafr_rd.js?v=2"></script>
 <script>
 const liveStatus=document.getElementById("liveStatus");
 const liveDetails=document.getElementById("liveDetails");
@@ -200,7 +202,8 @@ var $=function(id){return document.getElementById(id);};
 function partsLine(r){return r.parts.map(function(p){return p.c+'('+p.v+') '+p.word+' '+p.len+(p.ok?'':' ⚠');}).join(' + ')+' = '+r.n;}
 function renderLive(d){
  if(!d)return;
- var R=J.liveRows(d,{talib:$('rdTalib').value.trim(),maqsad:$('rdMaqsad').value.trim(),amal:$('rdAmal').value.trim(),nightNext:$('rdNight').value==='1'});
+ var R=J.liveRows(d,{talib:$('rdTalib').value.trim(),maqsad:$('rdMaqsad').value.trim(),amal:$('rdAmal').value.trim(),nightNext:$('rdNight').value==='1',hourNumber:$('rdHourNo').checked});
+ $('rdHourNote').style.display=$('rdHourNo').checked?'block':'none';
  var miss=R.filter(function(r){return r.missing;});
  $('rdRows').innerHTML=R.map(function(r){
   if(r.missing)return '<tr><td>'+esc(r.label)+'</td><td colspan="5" class="warn">لائیو قدر دستیاب نہیں</td></tr>';
@@ -208,12 +211,12 @@ function renderLive(d){
   return '<tr><td>'+esc(r.label)+'</td><td class="ar">'+esc(r.word)+(r.wordConfirmed?' <span class="ok">✓</span>':'')+w+'</td><td>'+r.n+'</td><td class="ltr">'+r.sq+'</td><td class="ar">'+esc(r.nutq)+'</td><td class="ar">'+esc(r.mokal)+'</td></tr>';}).join('');
  var ok=R.filter(function(r){return !r.missing;}),T=J.total(ok);
  $('rdTotal').innerHTML=miss.length?'<span class="warn">⚠ '+miss.length+' سطروں کی لائیو قدر نہیں ملی، اس لیے کل میزان نامکمل ہے۔</span><br>':'';
- $('rdTotal').innerHTML+='کل اعدادِ موکلات (گیارہ ضربوں کا جوڑ): <b class="big ltr">'+T.total+'</b><br>نطق: <b class="ar">'+esc(T.nutq)+'</b><br>موکل: <b class="ar">'+esc(T.mokal)+'</b><br>بسطِ عزیزی: <b class="ar">'+esc(T.azizi.join('، '))+'</b>';
+ $('rdTotal').innerHTML+='کل اعدادِ موکلات (ضربوں کا جوڑ): <b class="big ltr">'+T.total+'</b><br>نطق: <b class="ar">'+esc(T.nutq)+'</b><br>موکل: <b class="ar">'+esc(T.mokal)+'</b><br>بسطِ عزیزی: <b class="ar">'+esc(T.azizi.join('، '))+'</b>'+(T.total>=10000?'<div class="warn">⚠ کل دس ہزار سے اوپر ہے۔ رسالے کی مثالیں (8219، 9870) دس ہزار سے کم ہیں، اس لیے یہاں ہر ہزار کا ایک غ لکھا ہے؛ دس ہزار سے اوپر کا طریقہ رسالے میں نہیں۔</div>':'');
  $('rdParts').innerHTML='<table><tr><th>میزان</th><th>بسطِ عددی</th></tr>'+ok.map(function(r){return '<tr><td>'+esc(r.label)+'</td><td class="ar" style="text-align:right">'+esc(partsLine(r))+'</td></tr>';}).join('')+'</table>';
  $('rdStatus').textContent='ابھی کا حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+(d.location&&d.location.usingFallback?' — ⚠ محفوظ GPS مقام نہیں ملا، متبادل مقام لیا گیا':'')+(d.bookAscendant&&d.bookAscendant.available?'':' — ⚠ کتابی طالع دستیاب نہیں');
 }
 window.renderRdLive=renderLive;
-['rdTalib','rdMaqsad','rdAmal','rdNight'].forEach(function(id){$(id).addEventListener(id==='rdNight'?'change':'input',function(){if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);});});
+['rdTalib','rdMaqsad','rdAmal','rdNight','rdHourNo'].forEach(function(id){$(id).addEventListener(id==='rdNight'||id==='rdHourNo'?'change':'input',function(){if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);});});
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='SAAT_LIVE_DATA'&&e.origin===location.origin)renderLive(d);});
 if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);
 function exTable(EX,TOT,rowsId,totId){

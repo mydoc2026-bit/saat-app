@@ -55,7 +55,8 @@ var DAY_ORDER=["اتوار","پیر","منگل","بدھ","جمعرات","جمع�
 var AR_PLANET={"شمس":"الشمس","قمر":"القمر","مریخ":"المریخ","عطارد":"عطارد","مشتری":"المشتری","زہرہ":"الزہرة","زحل":"زحل"};
 var AR_SIGN={"حمل":"الحمل","ثور":"الثور","جوزا":"الجوزاء","سرطان":"السرطان","اسد":"الاسد","سنبلہ":"السنبلة","میزان":"المیزان","عقرب":"العقرب","قوس":"القوس","جدی":"الجدی","دلو":"الدلو","حوت":"الحوت"};
 // رسالے میں تصدیق شدہ لفظ (باقی ہمارا ترجمہ، اسی قاعدے سے)
-var CONFIRMED_WORDS=["یوم الاحد","یوم الجمعة","الشمس","المریخ","الحمل","الزہرة","الشرطین","النہار","الماء","اللہ","العقل"];
+var CONFIRMED_WORDS=["یوم الاحد","یوم الجمعة","الشمس","المریخ","الحمل","الزہرة","الشرطین","النہار","الماء","اللہ","العقل","الساعة الاولی"];
+var AR_HOUR_ORD=["الاولی","الثانیة","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادیة عشرة","الثانیة عشرة"];
 var ORD=["پہلی","دوسری","تیسری","چوتھی","پانچویں","چھٹی","ساتویں","آٹھویں","نویں","دسویں","گیارہویں","بارہویں"];
 
 function liveRows(d,opt){
@@ -71,6 +72,8 @@ function liveRows(d,opt){
  add("۳۔ "+(night?"رات":"دن")+" — "+(wd||na)+(night&&opt.nightNext&&dayName!==wd?" (رات اگلے دن "+dayName+" کے نام سے)":""),arDay?((night?"لیلة ":"یوم ")+arDay):"",night?"لائیو (رات کا لفظ «لیلة» رسالے میں نہیں)":"لائیو");
  var hp=d&&d.hour?d.hour.planet:null;
  add("۴۔ "+(d&&d.hour?ORD[(d.hour.number||1)-1]+" ساعت":"ساعت")+" — "+(hp||na),AR_PLANET[hp]||"","لائیو");
+ if(opt.hourNumber){var hn=d&&d.hour?d.hour.number:null;
+  add("۴-الف۔ ساعت کا نمبر — "+(hn?ORD[hn-1]+" ساعت":na),hn?("الساعة "+AR_HOUR_ORD[hn-1]):"",hn===1?"لائیو (رسالہ، مثال دوم: الساعۃ الاولی = 51)":"لائیو (مثال دوم کی طرح؛ صرف «الاولی» رسالے میں ہے)");}
  var ba=d&&d.bookAscendant&&d.bookAscendant.available?d.bookAscendant:null;
  add("۵۔ طالعِ وقت — "+(ba?ba.sign:na),ba?AR_SIGN[ba.sign]:"","لائیو (قواعدِ عملیات ص 48–49)");
  add("۶۔ صاحبِ طالع — "+(ba?ba.ruler:na),ba?AR_PLANET[ba.ruler]:"","لائیو");
@@ -84,6 +87,6 @@ function liveRows(d,opt){
  add("۱۱۔ اسمِ ذات","اللہ","رسالہ");
  return R;
 }
-var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,CONFIRMED_WORDS:CONFIRMED_WORDS};
+var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,AR_HOUR_ORD:AR_HOUR_ORD,CONFIRMED_WORDS:CONFIRMED_WORDS};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else g.JafrRD=API;
 })(this);
