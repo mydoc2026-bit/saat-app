@@ -26,8 +26,8 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 </head>
 <body>
 <nav><a href="index.html">⏳ الساعات</a><a href="hisab.html">🧮 حساب</a><a href="ramooz.html">🔮 رموز الجفر</a><a href="qawaid.html">📗 قواعدِ عملیات</a></nav>
-<h1>📜 علم الجفر — رسالے کا لائیو کیلکولیٹر</h1>
-<p class="muted">رسالہ روحانی دنیا، دسمبر 1999ء، صفحات 9–10 «گیارہ موازین» کا طریقہ۔ ابھی کا دن یا رات، ساعت، طالع، قمر اور منزل آسمان والے حصے سے خود آتے ہیں۔</p>
+<h1>📜 علم الجفر — مقصد سے پورا عمل</h1>
+<p class="muted">رسالہ روحانی دنیا، دسمبر 1999ء، صفحات 9–10 «گیارہ موازین» کے طریقے۔ ابھی کا دن یا رات، ساعت، طالع، قمر اور منزل آسمان والے حصے سے خود آتے ہیں۔</p>
 <section class="card" id="liveAstro">
 <h2>🌌 موجودہ لائیو فلکیاتی معلومات</h2>
 <p class="muted" id="liveStatus">آسمان ایپ سے موجودہ معلومات حاصل کی جا رہی ہیں…</p>
@@ -35,18 +35,30 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <p class="note" id="ascendantTopNote">طالعِ وقت اور صاحبِ طالع قواعدِ عملیات کے مطبوعہ صفحات ۴۸–۴۹ کے طریقے سے موجودہ سورج کے برج اور طلوعِ آفتاب کے بعد گزرے وقت کی بنیاد پر نکالے جائیں گے۔ حقیقی فلکیاتی طالع الگ موازنے کے لیے دکھایا جائے گا؛ دونوں کو ایک نہ سمجھیں۔</p>
 <iframe id="skyBridge" title="آسمان لائیو ڈیٹا رابطہ" src="asman.html" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none"></iframe>
 </section>
-<section class="card" id="rdLive">
-<h2>🧮 گیارہ موازین — ابھی کی فلکی حالت سے (مثال اول کا سانچہ)</h2>
-<p class="muted" id="rdStatus">آسمان سے تازہ معلومات کا انتظار ہے…</p>
+<section class="card" id="amal">
+<h2>🧮 مقصد لکھیں، پورا عمل ترتیب وار بنے</h2>
+<p class="muted">رسالے (روحانی دنیا، دسمبر 1999) کے طریقے اور قواعدِ عملیات کے قاعدے سے، ابھی کی فلکی حالت پر۔</p>
+<label for="amPurpose">عمل کا مقصد (اردو میں لکھیں)</label>
+<input id="amPurpose" placeholder="مثلاً: بچے کا حافظہ اور عقل، کاروبار میں ترقی، بیماری سے شفا">
 <div class="row">
-<div><label for="rdTalib">۱۔ طالب / موادِ عمل (عربی)</label><input id="rdTalib" class="ar" value="السند"></div>
-<div><label for="rdMaqsad">۲۔ مقصد (عربی)</label><input id="rdMaqsad" class="ar" value="العقل"></div>
-<div><label for="rdAmal">۱۰۔ عمل کا عنصر (عربی)</label><input id="rdAmal" class="ar" value="الماء"></div>
+<div><label for="amTalib">طالب کا نام (جس کے لیے عمل ہے)</label><input id="amTalib" class="ar" placeholder="مثلاً احمد"></div>
+<div><label for="amMethod">رسالے کا طریقہ</label><select id="amMethod"><option value="auto">مقصد سے خود</option><option value="1">اول: عقل و دانش، فہم، علم، صحت</option><option value="3">سوم: منازل و حروف، بلندیِ مرتبہ، کشائشِ رزق و کاروبار</option></select></div>
+<div><label for="amElem">عنصر</label><select id="amElem"><option value="auto">مقصد سے خود</option><option value="abi">آبی — الماء</option><option value="badi">بادی — الہواء</option><option value="khaki">خاکی — التراب</option></select></div>
 </div>
-<label for="rdPurpose" style="margin-top:6px">عمل کا مقصد (اس سے عنصر اور سطر نمبر ۱۰ خود بھرتی ہے)</label>
-<select id="rdPurpose"></select>
-<div class="note" id="rdElem"></div>
-<details><summary>عنصر کا قاعدہ کہاں سے ہے؟ (قواعدِ عملیات ص 53–54)</summary>
+<div class="row">
+<div id="amMaqsadBox"><label for="amMaqsad">مطلوب کا عربی لفظ (طریقہ اول کی سطر ۲)</label><input id="amMaqsad" class="ar" placeholder="خود بھرے گا، بدل سکتے ہیں"></div>
+<div id="amIsmBox"><label for="amIsm">اسمِ باری تعالیٰ (طریقہ سوم کی سطر ۱۱)</label><input id="amIsm" class="ar" value="اللہ"></div>
+</div>
+<label for="rdNight" style="margin-top:6px">رات کو دن کا نام</label>
+<select id="rdNight"><option value="0">ساعات والا دن (طلوع سے طلوع تک)</option><option value="1">عربی رواج: غروب کے بعد اگلے دن کا نام</option></select>
+<label style="font-weight:normal;margin-top:6px"><input type="checkbox" id="rdHourNo" style="width:auto"> ساعت کا نمبر بھی الگ سطر میں گنیں (رسالے کی مثال دوم کی طرح، «الساعۃ الاولی» = 51)</label>
+<label style="font-weight:normal"><input type="checkbox" id="amFreeze" style="width:auto"> یہ لمحہ روک لیں (عمل لکھتے وقت حساب نہ بدلے)</label>
+<div id="amOut" aria-live="polite"><p class="note">اوپر مقصد لکھیں، حساب یہاں ترتیب وار آئے گا۔</p></div>
+<p class="muted" id="amCheck"></p>
+</section>
+<details class="card">
+<summary>📚 حوالہ: عنصر کا قاعدہ، حروف کا بسطِ عددی، بسطِ عزیزی اور رسالے کے اصل صفحات</summary>
+<section class="card"><h2>🜂 عنصر کا قاعدہ (قواعدِ عملیات ص 53–54)</h2>
 <p>قواعدِ عملیات §63 «عنصری چالوں کا اثر» میں یاد رکھنے کا شعر ہے: <b>«فتوح است بادی، فرو بست خاک — به مائی محبت، به ناری ہلاک»</b>۔ یعنی بادی فتوحات کے لیے، خاکی بندش اور پائیداری کے لیے، آبی محبت اور شفا کے لیے، آتشی ہلاکت کے لیے۔</p>
 <ul>
 <li><b>آبی (منہ شمال):</b> محبت، شفائے امراض، محبوس کی خلاصی، حاملہ کا دردِ زہ، قضائے حاجات۔ طریقہ §62: لکھ کر پلانا، چینی کی طشتری پر لکھ کر پلانا، پانی میں بہانا یا کنارے دفن کرنا۔</li>
@@ -56,34 +68,13 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 </ul>
 <p><b>رسالے سے ملان:</b> عمل السند کا مقصد عقل و دانش اور صحت ہے، جو آبی کے کام ہیں (§63 ج)۔ اسی لیے رسالے کی سطر ۱۰ «پلانے کا عمل ہے — الماء» ہے، اور رسالہ خود کہتا ہے کہ سطرِ طلسم چینی کے برتن میں مشک و زعفران سے لکھ کر عرقِ گلاب و گاؤزبان میں گھول کر پلائیں، جو بالکل §62 کا آبی طریقہ ہے ✓۔</p>
 <p class="muted">⚠ «الماء» رسالے سے پکا ہے؛ باقی تین عناصر کے عربی لفظ (الہواء، التراب، النار) رسالے میں نہیں، اسی قاعدے سے ہمارا انتخاب ہیں۔ آتشی (ہلاکت، بیماری، تفرقہ) اور دوسروں پر بندش یا محبت والے مقاصد (زبان بندی، دل بندی وغیرہ) یہاں صرف کتاب کی درجہ بندی کے طور پر لکھے ہیں، انتخاب میں نہیں رکھے، کیونکہ یہ ایپ نقصان یا کسی کو قابو کرنے والے اعمال نہیں بناتی۔</p>
-</details>
+</section>
 <label for="rdNight" style="margin-top:6px">رات کو دن کا نام</label>
 <select id="rdNight"><option value="0">ساعات والا دن (طلوع سے طلوع تک)</option><option value="1">عربی رواج: غروب کے بعد اگلے دن کا نام</option></select>
 <label style="font-weight:normal;margin-top:6px"><input type="checkbox" id="rdHourNo" style="width:auto"> ساعت کا نمبر بھی الگ سطر میں گنیں (مثال دوم کی طرح، جیسے «الساعۃ الاولی» = 51)</label>
 <p class="muted" id="rdHourNote" style="display:none">اس اختیار سے سطریں بارہ ہو جاتی ہیں۔ رسالے کی مثال دوم میں بھی ساعت کا نمبر گنا گیا ہے، مگر وہاں قمر والی سطریں نہیں تھیں، اس لیے اس کی گنتی گیارہ ہی رہی۔ پہلی ساعت کا لفظ «الساعة الاولی» رسالے سے پکا ہے؛ باقی ساعتوں کے عربی نام (الثانیة، الثالثة…) اسی قاعدے سے ہمارا ترجمہ ہیں۔</p>
 <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>میزان</th><th>گنا گیا عربی لفظ</th><th>تعدادِ حرفی</th><th>ضربِ حرفی</th><th>نطق</th><th>موکل</th></tr></thead><tbody id="rdRows"><tr><td colspan="6">لائیو معلومات آتے ہی جدول بھر جائے گا۔</td></tr></tbody></table></div>
 <div class="tot" id="rdTotal"></div>
-<details><summary>ہر سطر کا بسطِ عددی کھولیں (حرف بہ حرف)</summary><div id="rdParts" style="overflow-x:auto"></div></details>
-<p class="note"><b>طریقہ (رسالہ ص 9):</b> «طریقہ اس عمل کا یہ ہے کہ گیارہ موازین کے گیارہ موکل نکالے، پھر ان موکلات کے اعداد ابجد کے ذریعہ نکالے، جس قدر اعداد ہوں ان کو گویا کرے اور بسطِ عزیزی کرے۔»<br>
-• <b>تعدادِ حرفی</b> = بسطِ عددی (قواعدِ عملیات ص 68): ہر حرف کا عدد عربی گنتی کے لفظ میں لکھ کر اس کے حروف گنیں، جیسے السند: واحد 4 + ثلثون 5 + ستون 4 + خمسون 5 + اربعة 5۔<br>
-• <b>ضربِ حرفی</b> = تعدادِ حرفی × تعدادِ حرفی۔ • <b>نطق</b> = ضرب کے حروف، اکائی پہلے، پھر دہائی، سینکڑہ، اور ہر ہزار کا ایک غ (رسالہ: 8219 = طی ر غغغغغغغغ)۔<br>
-• <b>موکل</b> = نطق + ائیل (رسالہ: طیرغغغغغغغغائیل)۔ • <b>بسطِ عزیزی</b> = قواعدِ عملیات ص 69 کا نقشہ: ہر حرف کے ساتھ اس کا جوڑا (آتش↔باد، خاک↔آب)۔</p>
-<p class="note">⚠ <b>جو رسالے میں نہیں، وہ الگ نشان زد ہے:</b> رسالے نے صرف «یوم الاحد» اور «یوم الجمعة» (دن کے وقت) کی مثال دی ہے۔ رات کا لفظ «لیلة» اور رات میں دن کا نام رسالے میں نہیں، اس لیے اوپر اپنی مرضی کا انتخاب رکھا ہے۔ باقی دنوں، ستاروں، برجوں اور منزلوں کے عربی نام اسی قاعدے سے ہمارا ترجمہ ہیں۔ جن حروف (ک ف ص ت ث ذ ض ظ غ) کا عربی لفظ رسالے کی کسی سطر سے پکا نہیں ہوا، وہ ⚠ سے دکھائے گئے ہیں۔ رسالے میں ساعت والی سطر میں صرف ستارے کا نام گنا گیا ہے (اول ساعت الشمس = 26)؛ مثال دوم میں ساعت کا نمبر الگ سطر میں گنا گیا ہے۔<br>
-رسالے کی «مخالف عنصر سے ضرب» (شر یا جدائی کے لیے) اور «خلافِ ترتیبِ طبعی» والی باتیں اس کیلکولیٹر میں شامل نہیں کی گئیں۔</p>
-</section>
-<section class="card" id="rdCheck">
-<h2>✅ رسالے کی مثالوں سے جانچ</h2>
-<p class="muted">رسالے کے چھپے اعداد اور اس کیلکولیٹر کا حساب ساتھ ساتھ۔ یہ 1999ء کی مثالیں ہیں، ابھی کا حساب اوپر ہے۔</p>
-<h3>مثال نمبر اول — عمل السند (ص 9)</h3>
-<div style="overflow-x:auto"><table><thead><tr><th>میزان</th><th>گنا گیا لفظ</th><th>رسالہ</th><th>ہمارا بسط</th><th>ضرب (رسالہ)</th><th>نطق</th><th>ملان</th></tr></thead><tbody id="ex1Rows"></tbody></table></div>
-<div class="tot" id="ex1Tot"></div>
-<h3>مثال نمبر دوم — حب و بغض (ص 9–10)</h3>
-<div style="overflow-x:auto"><table><thead><tr><th>میزان</th><th>گنا گیا لفظ</th><th>رسالہ</th><th>ہمارا بسط</th><th>ضرب (رسالہ)</th><th>نطق</th><th>ملان</th></tr></thead><tbody id="ex2Rows"></tbody></table></div>
-<div class="tot" id="ex2Tot"></div>
-<h3>رسالے کی اور مثال (ص 9)</h3>
-<div id="ex3284"></div>
-<p class="note">مثال سوم «عمل حروفِ تہجی» (ص 10) کے گیارہ موازین یہ ہیں: اسمِ طالب، منزل حروف، طالعِ وقت، صاحبِ طالع، ساعت، یوم، صاحبِ یوم، برجِ قمر، صاحبِ برجِ قمر، عنصر، اسمِ باری تعالیٰ۔ اس کا جدول رسالے کے ان صفحوں میں نہیں، اس لیے اس کا حساب نہیں بنایا۔</p>
-</section>
 <section class="card">
 <h2>🔤 حروف کا بسطِ عددی (تعدادِ حرفی کی بنیاد)</h2>
 <div id="letterTable" style="overflow-x:auto"></div>
@@ -100,6 +91,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <p><a href="rd/rd1999-12-p10.webp" target="_blank"><img class="pg" loading="lazy" src="rd/rd1999-12-p10.webp" alt="روحانی دنیا دسمبر 1999 صفحہ 10"></a></p>
 <p class="muted">تصویر پر انگلی رکھیں تو پورا صفحہ کھل جائے گا اور بڑا کر کے پڑھا جا سکتا ہے۔</p>
 </section>
+</details>
 <details class="card">
 <summary>➕ اضافی: پرانا سادہ ابجدی حساب (رسالے کا طریقہ نہیں)</summary>
 <section class="card" id="liveJafrCalc">
@@ -120,7 +112,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <p class="note">یہ صرف معروف ابجدِ قمری کا مجموعہ ہے، رسالے کا بسطِ عددی یا ضربِ حرفی نہیں۔ یہ عددی حساب ہے؛ اس سے کسی عمل کی تاثیر ثابت نہیں ہوتی۔</p>
 </section>
 </details>
-<script src="jafr_rd.js?v=3"></script>
+<script src="jafr_rd.js?v=4"></script>
 <script>
 const liveStatus=document.getElementById("liveStatus");
 const liveDetails=document.getElementById("liveDetails");
@@ -213,47 +205,67 @@ document.getElementById('abjadTable').innerHTML='<table><tr><th>حرف</th><th>�
 var J=window.JafrRD;if(!J)return;
 var esc=function(s){return String(s==null?'—':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 var $=function(id){return document.getElementById(id);};
+var frozen=null,last=null;
 function partsLine(r){return r.parts.map(function(p){return p.c+'('+p.v+') '+p.word+' '+p.len+(p.ok?'':' ⚠');}).join(' + ')+' = '+r.n;}
-function renderLive(d){
- if(!d)return;
- var pk=$('rdPurpose').value,el=pk==='own'?null:J.elementFor(pk);
- var R=J.liveRows(d,{element:el,talib:$('rdTalib').value.trim(),maqsad:$('rdMaqsad').value.trim(),amal:$('rdAmal').value.trim(),nightNext:$('rdNight').value==='1',hourNumber:$('rdHourNo').checked});
- $('rdHourNote').style.display=$('rdHourNo').checked?'block':'none';
- var miss=R.filter(function(r){return r.missing;});
- $('rdRows').innerHTML=R.map(function(r){
-  if(r.missing)return '<tr><td>'+esc(r.label)+'</td><td colspan="5" class="warn">لائیو قدر دستیاب نہیں</td></tr>';
-  var w=(r.unconfirmed.length?' <span class="warn" title="رسالے سے غیر مصدقہ حروف">⚠ '+esc(r.unconfirmed.join(' '))+'</span>':'')+(r.urdu.length?' <span class="warn">اردو حرف: '+esc(r.urdu.join(' '))+'</span>':'');
-  return '<tr><td>'+esc(r.label)+'</td><td class="ar">'+esc(r.word)+(r.wordConfirmed?' <span class="ok">✓</span>':'')+w+'</td><td>'+r.n+'</td><td class="ltr">'+r.sq+'</td><td class="ar">'+esc(r.nutq)+'</td><td class="ar">'+esc(r.mokal)+'</td></tr>';}).join('');
- var ok=R.filter(function(r){return !r.missing;}),T=J.total(ok);
- $('rdTotal').innerHTML=miss.length?'<span class="warn">⚠ '+miss.length+' سطروں کی لائیو قدر نہیں ملی، اس لیے کل میزان نامکمل ہے۔</span><br>':'';
- $('rdTotal').innerHTML+='کل اعدادِ موکلات (ضربوں کا جوڑ): <b class="big ltr">'+T.total+'</b><br>نطق: <b class="ar">'+esc(T.nutq)+'</b><br>موکل: <b class="ar">'+esc(T.mokal)+'</b><br>بسطِ عزیزی: <b class="ar">'+esc(T.azizi.join('، '))+'</b>'+(T.total>=10000?'<div class="warn">⚠ کل دس ہزار سے اوپر ہے۔ رسالے کی مثالیں (8219، 9870) دس ہزار سے کم ہیں، اس لیے یہاں ہر ہزار کا ایک غ لکھا ہے؛ دس ہزار سے اوپر کا طریقہ رسالے میں نہیں۔</div>':'');
- $('rdParts').innerHTML='<table><tr><th>میزان</th><th>بسطِ عددی</th></tr>'+ok.map(function(r){return '<tr><td>'+esc(r.label)+'</td><td class="ar" style="text-align:right">'+esc(partsLine(r))+'</td></tr>';}).join('')+'</table>';
- $('rdStatus').textContent='ابھی کا حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+(d.location&&d.location.usingFallback?' — ⚠ محفوظ GPS مقام نہیں ملا، متبادل مقام لیا گیا':'')+(d.bookAscendant&&d.bookAscendant.available?'':' — ⚠ کتابی طالع دستیاب نہیں');
+function step(n,title,body){return '<div class="card" style="margin:8px 0"><h3 style="margin:0 0 4px;color:var(--green)">'+n+'۔ '+title+'</h3>'+body+'</div>';}
+function render(){
+ var d=$('amFreeze').checked&&frozen?frozen:last;if(!d){return;}
+ var out=$('amOut'),text=$('amPurpose').value.trim(),c=J.classify(text),talib=$('amTalib').value.trim();
+ if(c.blocked){out.innerHTML='<p class="note">یہ مقصد («'+esc(c.hit)+'») کسی دوسرے کو نقصان پہنچانے، جدا کرنے یا اس کا دل یا زبان قابو کرنے والا ہے، اس لیے یہ ایپ اس کا عمل نہیں بناتی۔ رسالے کی مثال دوم «حب و بغض» اور عقل سلب کرنے والا طریقہ بھی اسی وجہ سے شامل نہیں۔</p>';return;}
+ if(!text){out.innerHTML='<p class="note">اوپر مقصد لکھیں، حساب یہاں ترتیب وار آئے گا۔</p>';return;}
+ var mSel=$('amMethod').value,method=mSel==='auto'?c.method:+mSel;
+ if(!method){out.innerHTML='<p class="note">یہ مقصد رسالے کے دونوں بھلائی والے طریقوں میں سے کسی کے لفظوں سے نہیں ملا۔ اوپر «رسالے کا طریقہ» میں خود اول یا سوم چن لیں۔ طریقہ اول: عقل و دانش، فہم و ذکاء، علم و حکمت، صحت۔ طریقہ سوم: خیر، بلندیِ مرتبہ، کشائشِ رزق و کاروبار، ہر دلعزیزی۔</p>';return;}
+ var eSel=$('amElem').value,ek=eSel==='auto'?(c.element||(method===1?'abi':'badi')):eSel,el=J.ELEMENTS[ek];
+ $('amMaqsadBox').style.display=method===1?'':'none';$('amIsmBox').style.display=method===3?'':'none';
+ var maqsad=$('amMaqsad').value.trim();
+ if(method===1&&!$('amMaqsad').dataset.user){maqsad=c.word||'العقل';$('amMaqsad').value=maqsad;}
+ if(!talib){out.innerHTML='<p class="note">طالب کا نام لکھیں (جس کے لیے عمل ہے)؛ یہ سطر نمبر ۱ میں گنا جاتا ہے۔</p>';return;}
+ var R=J.liveRowsFor(method,d,{talib:talib,maqsad:maqsad,element:el,ism:$('amIsm').value.trim(),nightNext:$('rdNight').value==='1',hourNumber:$('rdHourNo').checked});
+ var ok=R.filter(function(r){return !r.missing;}),miss=R.length-ok.length,T=J.total(ok);
+ var when=new Date(d.timestamp).toLocaleString('ur-PK');
+ var h='';
+ // الف: طریقہ
+ h+=step('الف','مقصد، طریقہ اور عنصر','<p>مقصد: <b>'+esc(text)+'</b><br>رسالے کا طریقہ: <b>'+(method===1?'اول — عقل و دانش، فہم و فراست (مثال «عمل السند»)':'سوم — منازلِ قمر اور حروفِ تہجی (بلندیِ مرتبہ، کشائشِ رزق، ہر دلعزیزی)')+'</b>'+(mSel==='auto'&&c.why?'<br><span class="muted">'+esc(c.why)+'</span>':'')+'<br>عنصر: <b>'+el.name+'</b> — لکھتے وقت منہ <b>'+el.dir+'</b> — '+esc(el.ref)+(el.wordOk?'':' <span class="warn">⚠ عنصر کا عربی لفظ رسالے میں نہیں</span>')+'</p>');
+ // ب: وقت
+ h+=step('ب','وقت','<p>رسالہ (ص 9): «اس عمل کا وقت تو وہی ہوگا جس میں آپ عمل تیار کریں گے، اس لیے اوقات و اوضاعِ فلکی کے انتظار کی ضرورت نہیں۔» اس لیے نیچے کا حساب اسی لمحے کا ہے: <b>'+esc(when)+'</b>'+($('amFreeze').checked?' (روکا ہوا)':' — ہر 15 سیکنڈ تازہ؛ لکھنا شروع کریں تو اوپر «یہ لمحہ روک لیں» لگا دیں')+'.</p>'+(d.location&&d.location.usingFallback?'<p class="warn">⚠ محفوظ GPS مقام نہیں ملا، متبادل مقام لیا گیا۔</p>':''));
+ // ج: موازین
+ var tb='<div style="overflow-x:auto"><table><thead><tr><th>میزان</th><th>گنا گیا عربی لفظ</th><th>تعدادِ حرفی</th><th>ضربِ حرفی</th><th>نطق</th></tr></thead><tbody>'+R.map(function(r){if(r.missing)return '<tr><td>'+esc(r.label)+'</td><td colspan="4" class="warn">لائیو قدر دستیاب نہیں</td></tr>';
+  var w=(r.unconfirmed.length?' <span class="warn">⚠ '+esc(r.unconfirmed.join(' '))+'</span>':'')+(r.urdu.length?' <span class="warn">اردو حرف: '+esc(r.urdu.join(' '))+'</span>':'');
+  return '<tr><td>'+esc(r.label)+'</td><td class="ar">'+esc(r.word)+(r.wordConfirmed?' <span class="ok">✓</span>':'')+w+'</td><td>'+r.n+'</td><td class="ltr">'+r.sq+'</td><td class="ar">'+esc(r.nutq)+'</td></tr>';}).join('')+'</tbody></table></div>';
+ tb+='<details><summary>ہر سطر کا بسطِ عددی (حرف بہ حرف)</summary><table>'+ok.map(function(r){return '<tr><td>'+esc(r.label)+'</td><td class="ar" style="text-align:right">'+esc(partsLine(r))+'</td></tr>';}).join('')+'</table></details>';
+ tb+='<p class="muted">تعدادِ حرفی = بسطِ عددی (قواعد ص 68)؛ ضربِ حرفی = اس کا مربع؛ نطق = ضرب کے حروف (اکائی پہلے، ہر ہزار کا ایک غ)۔ ✓ = لفظ رسالے سے پکا؛ ⚠ = حرف کا عربی لفظ رسالے سے پکا نہیں۔</p>';
+ h+=step('ج','گیارہ موازین'+(R.length>11?' (ساعت کے نمبر سمیت '+R.length+')':''),tb+(miss?'<p class="warn">⚠ '+miss+' سطروں کی لائیو قدر نہیں ملی۔</p>':''));
+ // د: موکلات
+ h+=step('د','گیارہ موکلات (ہر میزان کا نطق + ائیل)','<p class="ar" style="line-height:2.4">'+ok.map(function(r,i){return (i+1)+'. '+esc(r.mokal);}).join('<br>')+'</p><p class="muted">رسالہ: «گیارہ موازین کے گیارہ موکل نکالے… گیارہ موکلات لکھیں ائیل لگا کر»۔</p>');
+ // ہ: کل
+ h+=step('ہ','کل اعدادِ موکلات، نطق اور بڑا موکل','<div class="tot">کل اعداد (ضربوں کا جوڑ): <b class="big ltr">'+T.total+'</b><br>نطق: <b class="ar">'+esc(T.nutq)+'</b><br>موکل: <b class="ar">'+esc(T.mokal)+'</b></div>'+(T.total>=10000?'<p class="warn">⚠ کل دس ہزار سے اوپر ہے؛ رسالے کی مثالیں اس سے کم ہیں، اس لیے یہاں ہر ہزار کا ایک غ لکھا ہے۔</p>':'')+'<p class="muted">رسالہ (مثال اول): «مندرجہ بالا مثال میں کل موکلات کے اعداد 8219 ہوئے، نطق طی ر غغغغغغغغ، موکل اس کا طیرغغغغغغغغائیل ہوا»۔'+(method===3?' طریقہ سوم میں «خلیفہ موکل» کا لفظ آیا ہے؛ یہاں ہم نے اسے یہی کل کا موکل سمجھا ہے ⚠ (رسالے نے صاف نہیں بتایا)۔':'')+'</p>');
+ // و: بسط عزیزی
+ var az=T.azizi.join('، ');
+ h+=step('و',method===1?'بسطِ عزیزی — سطرِ طلسم':'بسطِ عزیزی سے مربی و مقوی، دو دو حرف مرکب','<p class="ar big" style="font-size:22px;line-height:2.2">'+esc(az)+'</p><p class="muted">'+(method===1?'رسالہ: «اب حروفِ نطق کو بسطِ عزیزی کیا: طک، یل، رص، غض…» — یہی سطرِ طلسم ہے۔ قاعدہ: قواعد ص 69 (آتش↔باد، خاک↔آب)۔ رسالہ: «اس مثال میں بسطِ عزیزی موافق حروف کی ہے»۔':'رسالہ (طریقہ سوم): «مجموعہ اعداد کے حرف بنا کر ان کو بسطِ عزیزی سے مربی و مقوی کریں، بعد ازاں حروف بسطِ عزیزی کے دو دو حرف مرکب کریں»۔ قاعدہ: قواعد ص 69۔')+'</p>');
+ // ز: نقش / تعویذ
+ var nq='';
+ if(method===1){nq='<p>رسالے کے طریقہ اول میں کوئی خانوں والا نقش نہیں۔ تعویذ یوں بنتا ہے: <b>سطرِ طلسم</b> (اوپر «و») لکھیں، اس کے بعد <b>گیارہ موکلات</b> (اوپر «د»)۔</p><p class="muted">رسالہ: «گیارہ موازین کے موکلات کو بھی بعد سطرِ طلسم کے لکھنا چاہیے، نیز ایک تعویذ سطرِ طلسم اور موکلات کا لکھ کر طالب کے گلے میں ڈالنا چاہیے»۔</p>';}
+ else{var mn=d.moon&&d.moon.mansion,ml=J.mansionLetter(mn),nm=J.abjadSum(talib),nmq=J.nutq(nm);
+  nq='<p><b>نقشِ مثلث:</b> رسالہ: «پھر جس حرف کی منزل ہو اس حرف کا نقشِ مثلث وضع کریں»۔ ابھی کی منزل <b>'+esc(mn||'—')+'</b> ہے، اس کا حرف <b class="ar">'+esc(ml||'—')+'</b>'+(ml?' (ابجد '+J.W[ml][0]+')':'')+' (منزلوں کے حروف: عاملِ کامل ح۱ ص 97، ابجد کی ترتیب)۔ <span class="warn">⚠ رسالہ یہ نہیں بتاتا کہ ایک حرف کا مثلث کس عدد سے بھریں؛ اس لیے یہاں نقش نہیں بھرا۔ کسی عدد کا مثلث <a href="qawaid.html#nq">قواعدِ عملیات کے نقش ساز</a> میں بنا سکتے ہیں۔</span></p>';
+  nq+='<p><b>تصویر (نقش کی پشت پر):</b> رسالہ: «مقصد کے موافق اس کی پشت پر تصویر وضع کریں»۔ رسالے نے صرف «ہر دلعزیزی» کی مثال دی ہے: <b>کرسی پر بیٹھا ایک مرد</b>۔ دوسرے مقاصد کی تصویر رسالے میں نہیں۔</p>';
+  nq+='<ul><li><b>تصویر کے سر پر:</b> طالب کے نام کے حروف مفرد کا ابجد مجموعہ: <b class="ltr">'+nm+'</b></li><li><b>پیشانی پر:</b> اس عدد کے حروف <b class="ar">'+esc(nmq)+'</b> بسطِ عزیزی سے مرکب: <b class="ar">'+esc(J.azizi(nmq).join('، '))+'</b></li><li><b>سر پر:</b> خلیفہ موکل <b class="ar">'+esc(T.mokal)+'</b> <span class="warn">⚠</span></li><li><b>تصویر کے اردگرد:</b> باقی گیارہ موکلات (اوپر «د») اور بسطِ عزیزی کے مرکب حروف (اوپر «و»)</li></ul>';}
+ h+=step('ز',method===1?'تعویذ کی ترتیب':'نقش اور تصویر',nq);
+ // ح: عزیمت
+ h+=step('ح','عزیمت','<p>رسالے کے ان صفحوں میں کسی عزیمت کے الفاظ نہیں دیے گئے؛ صرف سطرِ طلسم اور موکلات کے نام لکھے جاتے ہیں۔ اس لیے یہاں اپنی طرف سے کوئی عزیمت نہیں بنائی۔</p>');
+ // ط: استعمال
+ var use=method===1?'<ul><li>رسالہ: «سطرِ طلسم کو چینی کے برتن میں مشک و زعفران سے لکھ کر عرقِ گلاب و گاؤزبان سے گھول کر اور شہد سے میٹھا کر کے طالب کو روزانہ پلانا چاہیے»۔</li><li>رسالے کی مثال میں یہ اتوار سے شروع کر کے آٹھ دن پلایا گیا۔</li><li>سطرِ طلسم اور موکلات کا ایک تعویذ طالب کے گلے میں ڈالیں۔</li>'+(ek!=='abi'?'<li class="warn">⚠ رسالے کا پلانے والا طریقہ آبی کا ہے؛ آپ نے '+el.name+' چنا ہے، اس کا طریقہ قواعد سے: '+esc(el.how)+'</li>':'')+'</ul>':'<ul><li>رسالہ: «اب یہ طلسم تیار ہو گیا۔ اس کو ہمیشہ پاس رکھیں»۔ رسالے کے مطابق اس کا فائدہ: جاہ و جلال، کشائشِ رزق، بلندیِ مرتبہ، حکام کے ہاں قدر، احباب میں مقبولیت۔</li><li>عنصر '+el.name+' کا طریقہ (قواعد): '+esc(el.how)+'۔</li></ul>';
+ h+=step('ط','استعمال کا طریقہ',use+'<p class="muted">لکھتے وقت منہ '+el.dir+' کی طرف (قواعد §63)۔ قواعدِ عملیات کی «خاص بات»: اس کتاب کے عمل ایک ایک کر کے اور اجازت سے کیے جاتے ہیں۔</p>');
+ out.innerHTML=h;
 }
-window.renderRdLive=renderLive;
-(function(){var sel=$('rdPurpose'),groups={abi:'آبی',badi:'بادی',khaki:'خاکی'},h='';
- Object.keys(groups).forEach(function(g){h+='<optgroup label="'+groups[g]+' — '+J.ELEMENTS[g].word+'">'+J.PURPOSES.filter(function(p){return p[2]===g;}).map(function(p){return '<option value="'+p[0]+'">'+esc(p[1])+'</option>';}).join('')+'</optgroup>';});
- sel.innerHTML=h+'<option value="own">اپنا لفظ خود لکھوں گا</option>';
- function info(){var el=sel.value==='own'?null:J.elementFor(sel.value);
-  if(el){$('rdAmal').value=el.word;$('rdElem').innerHTML='عنصر: <b>'+el.name+'</b> — سطر ۱۰ کا لفظ <b class="ar">'+el.word+'</b>'+(el.wordOk?' <span class="ok">✓ رسالے سے</span>':' <span class="warn">⚠ رسالے میں نہیں</span>')+'<br>طریقہ: '+esc(el.how)+'<br>لکھتے وقت منہ: <b>'+el.dir+'</b> — حوالہ: '+esc(el.ref);}
-  else $('rdElem').innerHTML='سطر ۱۰ میں اپنا عربی لفظ لکھیں؛ عنصر کا قاعدہ نیچے دیکھیں۔';
-  if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);}
- sel.addEventListener('change',info);$('rdAmal').addEventListener('input',function(){if(sel.value!=='own'){var el=J.elementFor(sel.value);if(el&&$('rdAmal').value.trim()!==el.word){sel.value='own';info();}}});
- info();})();
-['rdTalib','rdMaqsad','rdAmal','rdNight','rdHourNo'].forEach(function(id){$(id).addEventListener(id==='rdNight'||id==='rdHourNo'?'change':'input',function(){if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);});});
-window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='SAAT_LIVE_DATA'&&e.origin===location.origin)renderLive(d);});
-if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);
-function exTable(EX,TOT,rowsId,totId){
- var sum=0,ours=0,good=0;
- $(rowsId).innerHTML=EX.map(function(x){var r=J.row(x[0],x[1]);sum+=x[3];ours+=r.sq;var m=r.n===x[2]&&x[2]*x[2]===x[3];if(m)good++;
-  return '<tr><td>'+esc(x[0])+'</td><td class="ar">'+esc(x[1])+'</td><td>'+x[2]+'</td><td>'+r.n+'</td><td class="ltr">'+x[3]+'</td><td class="ar">'+esc(J.nutq(x[3]))+'</td><td>'+(m?'<span class="ok">✓</span>':'<span class="bad">✗ فرق '+(r.n-x[2])+'</span>')+(x[4]?'<div class="muted">'+esc(x[4])+'</div>':'')+'</td></tr>';}).join('');
- $(totId).innerHTML='رسالے کی ضربوں کا جوڑ: <b class="ltr">'+sum+'</b> — رسالے میں لکھا: <b class="ltr">'+TOT+'</b> '+(sum===TOT?'<span class="ok">✓ برابر</span>':'<span class="bad">✗</span>')+'<br>نطق: <b class="ar">'+esc(J.nutq(TOT))+'</b> — موکل: <b class="ar">'+esc(J.mokal(TOT))+'</b><br>بسطِ عزیزی: <b class="ar">'+esc(J.azizi(J.nutq(TOT)).join('، '))+'</b><br>بسطِ عددی کی ملان: <b>'+good+' / '+EX.length+'</b> سطریں'+(good<EX.length?' — ہمارے حساب سے جوڑ '+ours+' بنتا ہے':'');
-}
-exTable(J.EX1,J.EX1_TOTAL,'ex1Rows','ex1Tot');
-exTable(J.EX2,J.EX2_TOTAL,'ex2Rows','ex2Tot');
-$('ex1Tot').innerHTML+='<div class="note">مثال اول میں صرف «السند» نہیں ملتا: بسطِ عددی سے 23 بنتا ہے، رسالے نے 22 لکھا (شاید «اربع» گنا)۔ رسالے کا کل 8219 اسی 22 پر ہے، اس لیے یہاں رسالے کا عدد ہی رکھا ہے۔</div>';
-var q=J.nutq(3284);
-$('ex3284').innerHTML='<p>«گیارہ موازین کے اعداد 3284 ہیں، ان کے حروف دف رغغغ، ہر حرف کا بسطِ عزیزی دب، فق، رص، غض غض غض»</p><p>کیلکولیٹر: نطق <b class="ar">'+q+'</b> '+(q==='دفرغغغ'?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+' — بسطِ عزیزی <b class="ar">'+J.azizi(q).join('، ')+'</b> '+(J.azizi(q).join(',')==='دب,فق,رص,غض,غض,غض'?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+'</p>';
+function onData(d){last=d;if(!frozen||!$('amFreeze').checked)frozen=d;if(!$('amFreeze').checked)render();}
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='SAAT_LIVE_DATA'&&e.origin===location.origin)onData(d);});
+['amPurpose','amTalib','amIsm'].forEach(function(id){$(id).addEventListener('input',render);});
+$('amMaqsad').addEventListener('input',function(){this.dataset.user=this.value.trim()?'1':'';render();});
+$('amPurpose').addEventListener('input',function(){if(!$('amMaqsad').dataset.user)$('amMaqsad').value='';});
+['amMethod','amElem','rdNight','rdHourNo'].forEach(function(id){$(id).addEventListener('change',render);});
+$('amFreeze').addEventListener('change',function(){frozen=last;render();});
+if(window.JafrLiveAstro)onData(window.JafrLiveAstro);
+var sc=J.selfCheck();$('amCheck').textContent='اندرونی جانچ: رسالے کی دونوں مثالیں اس حساب سے '+(sc.ok?'✓ پوری (کل 8219 اور 9870)':'✗ نہیں ملیں')+'؛ بسطِ عددی کی سطریں '+sc.ex1+' اور '+sc.ex2+'۔';
 var L=J.ORDER.split('');
 $('letterTable').innerHTML='<table><tr><th>حرف</th><th>عدد</th><th>عربی لفظ</th><th>حروف</th><th></th><th>حرف</th><th>عدد</th><th>عربی لفظ</th><th>حروف</th><th></th></tr>'+Array.from({length:14},function(_,i){return [L[i],L[i+14]].map(function(c){var w=J.W[c];return '<td class="ar">'+c+'</td><td>'+w[0]+'</td><td class="ar">'+w[1]+'</td><td>'+w[1].length+'</td><td>'+(w[2]?'<span class="ok">✓</span>':'<span class="warn">⚠</span>')+'</td>';}).join('');}).map(function(x){return '<tr>'+x+'</tr>';}).join('')+'</table>';
 var rows=['مرتبہ','درجہ','دقیقہ','ثانیہ','ثالثہ','رابعہ','خامسہ'];

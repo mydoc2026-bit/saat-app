@@ -102,6 +102,50 @@ var PURPOSES=[
  ["sihr","سحر و جادو دور کرنا","khaki"],["qaim","کسی کام کی پائیداری، قائمی و اثبات","khaki"]
 ];
 function elementFor(key){for(var i=0;i<PURPOSES.length;i++)if(PURPOSES[i][0]===key)return ELEMENTS[PURPOSES[i][2]];return null;}
-var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,ELEMENTS:ELEMENTS,PURPOSES:PURPOSES,elementFor:elementFor,AR_HOUR_ORD:AR_HOUR_ORD,CONFIRMED_WORDS:CONFIRMED_WORDS};
+// ——— مقصد سے عمل: رسالے کے طریقے اول اور سوم (دوم «حب و بغض» نہیں بنایا جاتا) ———
+var DAY_RULER={"اتوار":"شمس","پیر":"قمر","منگل":"مریخ","بدھ":"عطارد","جمعرات":"مشتری","جمعہ":"زہرہ","ہفتہ":"زحل"};
+var MANSION_ORDER=["الشرطین","البطین","الثریا","الدبران","الہقعہ","الہنعہ","الذراع","النثرہ","الطرف","الجبہہ","الزبرہ","الصرفہ","العوا","السماک","الغفر","الزبانا","الاکلیل","القلب","الشولہ","النعائم","البلدہ","سعد الذابح","سعد بلع","سعد السعود","سعد الاخبیہ","فرع الدلو المقدم","فرع الدلو المؤخر","بطن الحوت"];
+function mansionLetter(name){var i=MANSION_ORDER.indexOf(name);return i<0?"":ORDER[i];}
+var BLOCK=["بغض","نفرت","تفرقہ","تفریق","جدائی","جدا کر","طلاق","ہلاک","موت","مار د","بیمار کر","بیمار ڈال","تباہ","برباد","نقصان","دشمن","زبان بند","دل بند","خواب بند","شہوت","بندش کر","باندھ","سحر کر","جادو کر","تسخیر","مسخر","قابو","جلب","محبت","عشق","مطیع","عقل سلب","سلب","پاگل","شر "];
+var M1_WORDS=[["عقل","العقل",1],["دانش","العقل",1],["ذہن","الذکاء",0],["ذکاء","الذکاء",0],["ذہانت","الذکاء",0],["فہم","الفہم",0],["سمجھ","الفہم",0],["فراست","الفراسة",0],["حافظہ","الحفظ",0],["یاد","الحفظ",0],["علم","العلم",0],["پڑھائی","العلم",0],["تعلیم","العلم",0],["امتحان","العلم",0],["حکمت","الحکمة",0],["صحت","الصحة",0],["شفا","الشفاء",0],["بیماری سے","الشفاء",0]];
+var M3_WORDS=["مرتبہ","عہدہ","ترقی","عزت","رزق","روزی","کاروبار","تجارت","دکان","نوکری","ملازمت","کشائش","دلعزیز","دل عزیز","مقبول","قدر","حکام","افسر","جاہ","جلال","منزلت","کمائی","آمدن","برکت"];
+function classify(text){
+ var t=String(text||"").replace(/[\u064B-\u065F\u0670]/g,"");
+ if(!t.trim())return {method:null};
+ for(var i=0;i<BLOCK.length;i++)if(t.indexOf(BLOCK[i])>=0)return {blocked:true,hit:BLOCK[i].trim()};
+ for(var j=0;j<M1_WORDS.length;j++)if(t.indexOf(M1_WORDS[j][0])>=0){var sh=/صحت|شفا|بیماری/.test(t);return {method:1,word:M1_WORDS[j][1],wordOk:!!M1_WORDS[j][2],element:"abi",why:sh?"رسالہ: طریقہ اول «عقل و دانش، فہم و ذکاء، علم و حکمت، صحتِ سقم» کے لیے؛ قواعد §63 ج: شفا آبی":"رسالہ: طریقہ اول «عقل و دانش، فہم و ذکاء، علم و حکمت» کے لیے؛ رسالے کی مثال «عمل السند» میں عنصر آبی (الماء)"};}
+ for(var k=0;k<M3_WORDS.length;k++)if(t.indexOf(M3_WORDS[k])>=0)return {method:3,element:"badi",why:"رسالہ: طریقہ سوم «خیر، بلندیِ مرتبہ، کشائشِ کاروبار» کے لیے؛ قواعد §63 ب: فتوحات، برآمدِ حاجات، ترقیِ درجات بادی (عنصر کا یہ انتخاب ہمارا ہے، آپ بدل سکتے ہیں)"};
+ return {method:null,unknown:true};
+}
+function liveRowsFor(method,d,opt){
+ opt=opt||{};var el=opt.element||ELEMENTS.abi;
+ if(method===1){return liveRows(d,{talib:opt.talib,maqsad:opt.maqsad,amal:el.word,element:el,nightNext:opt.nightNext,hourNumber:opt.hourNumber});}
+ var R=[],na="—";
+ function add(label,word,src){if(!word){R.push({label:label,word:"",n:0,sq:0,nutq:"",mokal:"",parts:[],unconfirmed:[],urdu:[],missing:true,src:src});return;}
+  R.push(row(label,word,{src:src,wordConfirmed:CONFIRMED_WORDS.indexOf(word.replace(/\s+/g," ").trim())>=0}));}
+ var night=!!(d&&d.isNight),wd=d&&d.weekday,dayName=wd;
+ if(night&&opt.nightNext&&wd){var i=DAY_ORDER.indexOf(wd);if(i>=0)dayName=DAY_ORDER[(i+1)%7];}
+ var mn=d&&d.moon?d.moon.mansion:null,ba=d&&d.bookAscendant&&d.bookAscendant.available?d.bookAscendant:null,hp=d&&d.hour?d.hour.planet:null;
+ add("۱۔ اسمِ طالب",opt.talib||"","آپ کا لکھا");
+ add("۲۔ منزل (حروفِ منازل) — "+(mn||na)+(mn?" ، حرف "+mansionLetter(mn):""),mn||"","لائیو");
+ add("۳۔ طالعِ وقت — "+(ba?ba.sign:na),ba?AR_SIGN[ba.sign]:"","لائیو (قواعد ص 48–49)");
+ add("۴۔ صاحبِ طالع — "+(ba?ba.ruler:na),ba?AR_PLANET[ba.ruler]:"","لائیو");
+ add("۵۔ ساعت — "+(d&&d.hour?ORD[(d.hour.number||1)-1]+" ساعت، ":"")+(hp||na),AR_PLANET[hp]||"","لائیو");
+ if(opt.hourNumber){var hn=d&&d.hour?d.hour.number:null;add("۵-الف۔ ساعت کا نمبر",hn?("الساعة "+AR_HOUR_ORD[hn-1]):"","لائیو");}
+ add("۶۔ یوم — "+(night?"رات، ":"")+(wd||na),AR_DAY[dayName]?((night?"لیلة ":"یوم ")+AR_DAY[dayName]):"",night?"لائیو (لیلة رسالے میں نہیں)":"لائیو");
+ var dr=DAY_RULER[dayName];
+ add("۷۔ صاحبِ یوم — "+(dr||na),AR_PLANET[dr]||"","لائیو");
+ var ms=d&&d.moon?d.moon.westernSign:null;add("۸۔ برجِ قمر — "+(ms||na),AR_SIGN[ms]||"","لائیو");
+ var mr=d?d.moonSignRuler:null;add("۹۔ صاحبِ برجِ قمر — "+(mr||na),AR_PLANET[mr]||"","لائیو");
+ add("۱۰۔ عنصر — "+el.name,el.word,el.ref);
+ add("۱۱۔ اسمِ باری تعالیٰ",opt.ism||"اللہ","رسالہ");
+ return R;
+}
+function abjadSum(s){return letters(s).reduce(function(a,o){return a+W[o.x][0];},0);}
+// اندرونی جانچ (صفحے پر صرف ایک سطر): رسالے کی مثالیں
+function selfCheck(){function sum(E){return E.reduce(function(a,x){return a+x[3];},0);}
+ var ok1=sum(EX1)===EX1_TOTAL&&nutq(8219)==="طیرغغغغغغغغ",ok2=sum(EX2)===EX2_TOTAL&&EX2.every(function(x){return basat(x[1]).n===x[2];}),ok3=nutq(3284)==="دفرغغغ"&&azizi("دفرغغغ").join(",")==="دب,فق,رص,غض,غض,غض";
+ var m1=EX1.filter(function(x){return basat(x[1]).n===x[2];}).length;return {ok:ok1&&ok2&&ok3,ex1:m1+"/"+EX1.length,ex2:EX2.length+"/"+EX2.length};}
+var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,liveRowsFor:liveRowsFor,classify:classify,mansionLetter:mansionLetter,abjadSum:abjadSum,selfCheck:selfCheck,DAY_RULER:DAY_RULER,ELEMENTS:ELEMENTS,PURPOSES:PURPOSES,elementFor:elementFor,AR_HOUR_ORD:AR_HOUR_ORD,CONFIRMED_WORDS:CONFIRMED_WORDS};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else g.JafrRD=API;
 })(this);
