@@ -1,0 +1,89 @@
+/* رسالہ روحانی دنیا، دسمبر 1999، صفحات 9–10: علم الجفر — گیارہ موازین کا طریقہ
+   تعدادِ حرفی = بسطِ عددی (قواعدِ عملیات مطبوعہ ص 68): ہر حرف کا عدد عربی گنتی کے لفظ میں لکھ کر اس لفظ کے حروف گنیں
+   ضربِ حرفی = تعدادِ حرفی کا مربع؛ نطق = اس عدد کے حروف (اکائی، دہائی، سینکڑہ، پھر ہر ہزار کا ایک غ)
+   موکل = نطق + ائیل؛ بسطِ عزیزی = قواعدِ عملیات مطبوعہ ص 69 کا نقشہ (آتش↔باد، خاک↔آب) */
+(function(g){
+"use strict";
+// حرف: [عدد، عربی لفظ، رسالے کی کسی سطر سے تصدیق]
+var W={
+ "ا":[1,"واحد",1],"ب":[2,"اثنان",1],"ج":[3,"ثلثة",1],"د":[4,"اربعة",1],"ہ":[5,"خمسة",1],"و":[6,"ستة",1],"ز":[7,"سبعة",1],"ح":[8,"ثمانیة",1],"ط":[9,"تسعة",1],
+ "ی":[10,"عشرة",1],"ک":[20,"عشرون",0],"ل":[30,"ثلثون",1],"م":[40,"اربعون",1],"ن":[50,"خمسون",1],"س":[60,"ستون",1],"ع":[70,"سبعون",1],"ف":[80,"ثمانون",0],"ص":[90,"تسعون",0],
+ "ق":[100,"مائة",1],"ر":[200,"مئتان",1],"ش":[300,"ثلثمائة",1],"ت":[400,"اربعمائة",0],"ث":[500,"خمسمائة",0],"خ":[600,"ستمائة",1],"ذ":[700,"سبعمائة",0],"ض":[800,"ثمانمائة",0],"ظ":[900,"تسعمائة",0],"غ":[1000,"الف",0]
+};
+var ORDER="ابجدہوزحطیکلمنسعفصقرشتثخذضظغ";
+var MAP={"آ":"ا","أ":"ا","إ":"ا","ٱ":"ا","ء":"ا","ة":"ہ","ه":"ہ","ۃ":"ہ","ھ":"ہ","ي":"ی","ى":"ی","ے":"ی","ئ":"ی","ك":"ک","ؤ":"و","ں":"ن",
+ "پ":"ب","چ":"ج","ژ":"ز","گ":"ک","ٹ":"ت","ڈ":"د","ڑ":"ر"};
+var URDU_EXTRA="پچژگٹڈڑ";
+function letters(s){var out=[];Array.from(String(s||"")).forEach(function(c){var x=MAP[c]||c;if(W[x])out.push({c:c,x:x,urdu:URDU_EXTRA.indexOf(c)>=0});});return out;}
+// تعدادِ حرفی (بسطِ عددی)
+function basat(s){
+ var L=letters(s),n=0,unconf=[],urdu=[];
+ var parts=L.map(function(o){var w=W[o.x];n+=w[1].length;if(!w[2]&&unconf.indexOf(o.x)<0)unconf.push(o.x);if(o.urdu)urdu.push(o.c);return {c:o.x,v:w[0],word:w[1],len:w[1].length,ok:!!w[2]};});
+ return {n:n,parts:parts,unconfirmed:unconf,urdu:urdu};
+}
+// نطق: عدد کے حروف، چھوٹے سے بڑا، ہزاروں کے لیے ہر ہزار کا ایک غ (رسالہ: 8219 = طی ر غغغغغغغغ)
+var U="ابجدہوزحط",T="یکلمنسعفص",H="قرشتثخذضظ";
+function nutq(N){
+ N=Math.floor(Number(N));if(!(N>0))return "";
+ var u=N%10,t=Math.floor(N/10)%10,h=Math.floor(N/100)%10,k=Math.floor(N/1000),s="";
+ if(u)s+=U[u-1];if(t)s+=T[t-1];if(h)s+=H[h-1];s+=new Array(k+1).join("غ");return s;
+}
+function mokal(N){var q=nutq(N);return q?q+"ائیل":"";}
+// بسطِ عزیزی: ابجد کے سات چوکے (آتش، خاک، باد، آب) — آتش↔باد، خاک↔آب
+function aziziPair(c){var x=MAP[c]||c,i=ORDER.indexOf(x);if(i<0)return "";var p=i%4,b=i-p,j=b+[2,3,0,1][p];return x+ORDER[j];}
+function azizi(str){return Array.from(String(str||"")).map(aziziPair).filter(Boolean);}
+function row(label,word,extra){var b=basat(word);var sq=b.n*b.n;var o={label:label,word:word,n:b.n,sq:sq,nutq:nutq(sq),mokal:mokal(sq),parts:b.parts,unconfirmed:b.unconfirmed,urdu:b.urdu};if(extra)for(var k in extra)o[k]=extra[k];return o;}
+function total(rows){var t=rows.reduce(function(a,r){return a+r.sq;},0),q=nutq(t);return {total:t,nutq:q,mokal:q?q+"ائیل":"",azizi:azizi(q)};}
+
+// رسالے کی دونوں مثالیں (سطریں، رسالے کے چھپے اعداد، اور ہم نے کس عربی لفظ کو گنا)
+var EX1=[
+ ["السند","السند",22,484],["العقل","العقل",23,529],["دن — اتوار","یوم الاحد",37,1369,"رسالے نے اردو میں «دن — اتوار» لکھا؛ اس کا عربی «یوم الاحد» گننے سے 37 بنتا ہے"],
+ ["اول ساعت — الشمس","الشمس",26,676],["طالعِ وقت — الحمل","الحمل",26,676],["صاحبِ طالع — المریخ","المریخ",30,900,"رسالے میں 20 چھپا ہے، مگر ضرب 900 = 30×30 ہے، اس لیے 30 درست ہے"],
+ ["قمر در حمل — الحمل","الحمل",26,676],["صاحبِ برجِ قمر — المریخ","المریخ",30,900],["منزلِ قمر — الشرطین","الشرطین",34,1156],
+ ["پلانے کا عمل ہے — الماء","الماء",23,529],["اسمِ ذات — اللہ","اللہ",18,324]];
+var EX1_TOTAL=8219;
+var EX2=[
+ ["(طالب) احمد","احمد",21,441],["جلب قلب","جلب قلب",28,784],["(مطلوب) محمد","محمد",23,529],["عنصر — الباد","الباد",23,529],
+ ["روزِ عمل — الجمعہ","یوم الجمعة",41,1681,"«روز» کا عربی «یوم» ساتھ گننے سے 41 بنتا ہے، جیسے مثال اول میں «دن — اتوار»"],
+ ["دن یا رات — النہار","النہار",27,729],["ساعت — الساعۃ الاول","الساعة الاولی",51,2601,"رسالے میں «الاول» چھپا ہے؛ «الاول» سے 47 بنتا ہے، عربی مؤنث «الاولی» سے 51"],
+ ["ساعتِ زہرہ — الزہرہ","الزہرة",26,676],["طالعِ وقت حمل — الحمل","الحمل",26,676],["صاحبِ طالع — المریخ","المریخ",30,900],["اسمِ ذات — اللہ","اللہ",18,324]];
+var EX2_TOTAL=9870;
+
+// لائیو: اردو نام → عربی (رسالے کی طرح)
+var AR_DAY={"اتوار":"الاحد","پیر":"الاثنین","منگل":"الثلثاء","بدھ":"الاربعاء","جمعرات":"الخمیس","جمعہ":"الجمعة","ہفتہ":"السبت"};
+var DAY_ORDER=["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
+var AR_PLANET={"شمس":"الشمس","قمر":"القمر","مریخ":"المریخ","عطارد":"عطارد","مشتری":"المشتری","زہرہ":"الزہرة","زحل":"زحل"};
+var AR_SIGN={"حمل":"الحمل","ثور":"الثور","جوزا":"الجوزاء","سرطان":"السرطان","اسد":"الاسد","سنبلہ":"السنبلة","میزان":"المیزان","عقرب":"العقرب","قوس":"القوس","جدی":"الجدی","دلو":"الدلو","حوت":"الحوت"};
+// رسالے میں تصدیق شدہ لفظ (باقی ہمارا ترجمہ، اسی قاعدے سے)
+var CONFIRMED_WORDS=["یوم الاحد","یوم الجمعة","الشمس","المریخ","الحمل","الزہرة","الشرطین","النہار","الماء","اللہ","العقل"];
+var ORD=["پہلی","دوسری","تیسری","چوتھی","پانچویں","چھٹی","ساتویں","آٹھویں","نویں","دسویں","گیارہویں","بارہویں"];
+
+function liveRows(d,opt){
+ opt=opt||{};
+ var R=[],na="—";
+ function add(label,word,src){if(!word){R.push({label:label,word:"",n:0,sq:0,nutq:"",mokal:"",parts:[],unconfirmed:[],urdu:[],missing:true,src:src});return;}
+  R.push(row(label,word,{src:src,wordConfirmed:CONFIRMED_WORDS.indexOf(word.replace(/\s+/g," ").trim())>=0}));}
+ add("۱۔ طالب / موادِ عمل",opt.talib||"السند","آپ کا لکھا");
+ add("۲۔ مقصد",opt.maqsad||"العقل","آپ کا لکھا");
+ var night=!!(d&&d.isNight),wd=d&&d.weekday,dayName=wd;
+ if(night&&opt.nightNext&&wd){var i=DAY_ORDER.indexOf(wd);if(i>=0)dayName=DAY_ORDER[(i+1)%7];}
+ var arDay=AR_DAY[dayName];
+ add("۳۔ "+(night?"رات":"دن")+" — "+(wd||na)+(night&&opt.nightNext&&dayName!==wd?" (رات اگلے دن "+dayName+" کے نام سے)":""),arDay?((night?"لیلة ":"یوم ")+arDay):"",night?"لائیو (رات کا لفظ «لیلة» رسالے میں نہیں)":"لائیو");
+ var hp=d&&d.hour?d.hour.planet:null;
+ add("۴۔ "+(d&&d.hour?ORD[(d.hour.number||1)-1]+" ساعت":"ساعت")+" — "+(hp||na),AR_PLANET[hp]||"","لائیو");
+ var ba=d&&d.bookAscendant&&d.bookAscendant.available?d.bookAscendant:null;
+ add("۵۔ طالعِ وقت — "+(ba?ba.sign:na),ba?AR_SIGN[ba.sign]:"","لائیو (قواعدِ عملیات ص 48–49)");
+ add("۶۔ صاحبِ طالع — "+(ba?ba.ruler:na),ba?AR_PLANET[ba.ruler]:"","لائیو");
+ var ms=d&&d.moon?d.moon.westernSign:null;
+ add("۷۔ قمر در برج — "+(ms||na),AR_SIGN[ms]||"","لائیو");
+ var mr=d?d.moonSignRuler:null;
+ add("۸۔ صاحبِ برجِ قمر — "+(mr||na),AR_PLANET[mr]||"","لائیو");
+ var mn=d&&d.moon?d.moon.mansion:null;
+ add("۹۔ منزلِ قمر — "+(mn||na),mn||"","لائیو");
+ add("۱۰۔ عمل کی قسم",opt.amal||"الماء","آپ کا لکھا");
+ add("۱۱۔ اسمِ ذات","اللہ","رسالہ");
+ return R;
+}
+var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,CONFIRMED_WORDS:CONFIRMED_WORDS};
+if(typeof module!=="undefined"&&module.exports)module.exports=API;else g.JafrRD=API;
+})(this);

@@ -17,10 +17,17 @@ label{display:block;font-weight:bold}input,textarea,button{font:inherit;border:1
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:5px;text-align:center}th{background:#eee8d9}
 .big{font-size:25px;color:var(--green);font-weight:bold}.ltr{direction:ltr;unicode-bidi:embed;font-family:system-ui,sans-serif}
 details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
+.ok{color:#1f654d;font-weight:bold}.bad{color:#a33;font-weight:bold}.warn{color:#9a6a00}
+.tot{background:#eef6f1;border:1px solid #b9d8c8;border-radius:10px;padding:8px 10px;margin:8px 0}
+.ar{font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",serif;font-size:18px}
+img.pg{width:100%;border:1px solid var(--line);border-radius:8px}
+select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff}
 </style>
 </head>
 <body>
 <nav><a href="index.html">⏳ الساعات</a><a href="hisab.html">🧮 حساب</a><a href="ramooz.html">🔮 رموز الجفر</a><a href="qawaid.html">📗 قواعدِ عملیات</a></nav>
+<h1>📜 علم الجفر — رسالے کا لائیو کیلکولیٹر</h1>
+<p class="muted">رسالہ روحانی دنیا، دسمبر 1999ء، صفحات 9–10 «گیارہ موازین» کا طریقہ۔ ابھی کا دن یا رات، ساعت، طالع، قمر اور منزل آسمان والے حصے سے خود آتے ہیں۔</p>
 <section class="card" id="liveAstro">
 <h2>🌌 موجودہ لائیو فلکیاتی معلومات</h2>
 <p class="muted" id="liveStatus">آسمان ایپ سے موجودہ معلومات حاصل کی جا رہی ہیں…</p>
@@ -28,96 +35,76 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
 <p class="note" id="ascendantTopNote">طالعِ وقت اور صاحبِ طالع قواعدِ عملیات کے مطبوعہ صفحات ۴۸–۴۹ کے طریقے سے موجودہ سورج کے برج اور طلوعِ آفتاب کے بعد گزرے وقت کی بنیاد پر نکالے جائیں گے۔ حقیقی فلکیاتی طالع الگ موازنے کے لیے دکھایا جائے گا؛ دونوں کو ایک نہ سمجھیں۔</p>
 <iframe id="skyBridge" title="آسمان لائیو ڈیٹا رابطہ" src="asman.html" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none"></iframe>
 </section>
-<section class="card" id="liveExampleOne">
-<h2>📜 مثال نمبر اول — اصل لائیو کیلکولیٹر</h2>
-<p class="muted" id="exampleOneStatus">آسمان ایپ سے تازہ معلومات کا انتظار ہے۔</p>
-<div style="overflow-x:auto"><table><thead><tr><th>نمبر</th><th>موادِ عمل</th><th>کتاب میں درج تعدادِ حرفی (منقول)</th><th>سادہ حرفی گنتی (الگ)</th><th>سادہ ابجدی مجموعہ (الگ)</th></tr></thead><tbody id="exampleOneRows"><tr><td colspan="5">لائیو معلومات آتے ہی یہ مثال خود بھر جائے گی۔</td></tr></tbody></table></div>
-<p class="note" id="ascendantNote">رسالہ میں درج تعدادِ حرفی کے وہ اعداد جو جدول سے واضح ہیں (السند ۲۲، العقل ۲۳، اندراج ۱۰ کا ۲۳، اسمِ ذات اللہ ۱۸) الگ محفوظ ہیں؛ باقی لائیو قطاروں میں یہ خانہ خالی رہے گا، جب تک کتابی قاعدہ ثابت نہ ہو۔ ساتھ والی سادہ حرفی تعداد اور مجموعۂ ابجد صرف معروف ابجد سے الگ حساب ہیں، کتاب کے ضربِ حرفی یا نطق کا بدل نہیں۔ قواعدِ عملیات میں طالعِ وقت کا طریقہ مطبوعہ صفحات ۴۸–۴۹ اور سیاروی ساعات کا طریقہ مطبوعہ صفحات ۱۰۲–۱۰۶ پر ہے؛ لائیو ساعت طلوع و غروب کے حقیقی وقت کو ۱۲ دن اور ۱۲ رات کے حصوں میں تقسیم کرکے نکالی جاتی ہے۔ اندراج نمبر ۱۰ کی عبارت اصل صفحے سے دوبارہ پڑھنا باقی ہے۔ طالعِ وقت قواعدِ عملیات کے مطبوعہ صفحات ۴۸–۴۹ کے طریقے سے موجودہ سورج کے برج، طلوعِ آفتاب اور گزرے وقت پر نکلتا ہے؛ پرانی مثال سے قدر نقل نہیں ہوتی۔</p>
+<section class="card" id="rdLive">
+<h2>🧮 گیارہ موازین — ابھی کی فلکی حالت سے (مثال اول کا سانچہ)</h2>
+<p class="muted" id="rdStatus">آسمان سے تازہ معلومات کا انتظار ہے…</p>
+<div class="row">
+<div><label for="rdTalib">۱۔ طالب / موادِ عمل (عربی)</label><input id="rdTalib" class="ar" value="السند"></div>
+<div><label for="rdMaqsad">۲۔ مقصد (عربی)</label><input id="rdMaqsad" class="ar" value="العقل"></div>
+<div><label for="rdAmal">۱۰۔ عمل کی قسم (عربی)</label><input id="rdAmal" class="ar" value="الماء"></div>
+</div>
+<label for="rdNight" style="margin-top:6px">رات کو دن کا نام</label>
+<select id="rdNight"><option value="0">ساعات والا دن (طلوع سے طلوع تک)</option><option value="1">عربی رواج: غروب کے بعد اگلے دن کا نام</option></select>
+<div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>میزان</th><th>گنا گیا عربی لفظ</th><th>تعدادِ حرفی</th><th>ضربِ حرفی</th><th>نطق</th><th>موکل</th></tr></thead><tbody id="rdRows"><tr><td colspan="6">لائیو معلومات آتے ہی جدول بھر جائے گا۔</td></tr></tbody></table></div>
+<div class="tot" id="rdTotal"></div>
+<details><summary>ہر سطر کا بسطِ عددی کھولیں (حرف بہ حرف)</summary><div id="rdParts" style="overflow-x:auto"></div></details>
+<p class="note"><b>طریقہ (رسالہ ص 9):</b> «طریقہ اس عمل کا یہ ہے کہ گیارہ موازین کے گیارہ موکل نکالے، پھر ان موکلات کے اعداد ابجد کے ذریعہ نکالے، جس قدر اعداد ہوں ان کو گویا کرے اور بسطِ عزیزی کرے۔»<br>
+• <b>تعدادِ حرفی</b> = بسطِ عددی (قواعدِ عملیات ص 68): ہر حرف کا عدد عربی گنتی کے لفظ میں لکھ کر اس کے حروف گنیں، جیسے السند: واحد 4 + ثلثون 5 + ستون 4 + خمسون 5 + اربعة 5۔<br>
+• <b>ضربِ حرفی</b> = تعدادِ حرفی × تعدادِ حرفی۔ • <b>نطق</b> = ضرب کے حروف، اکائی پہلے، پھر دہائی، سینکڑہ، اور ہر ہزار کا ایک غ (رسالہ: 8219 = طی ر غغغغغغغغ)۔<br>
+• <b>موکل</b> = نطق + ائیل (رسالہ: طیرغغغغغغغغائیل)۔ • <b>بسطِ عزیزی</b> = قواعدِ عملیات ص 69 کا نقشہ: ہر حرف کے ساتھ اس کا جوڑا (آتش↔باد، خاک↔آب)۔</p>
+<p class="note">⚠ <b>جو رسالے میں نہیں، وہ الگ نشان زد ہے:</b> رسالے نے صرف «یوم الاحد» اور «یوم الجمعة» (دن کے وقت) کی مثال دی ہے۔ رات کا لفظ «لیلة» اور رات میں دن کا نام رسالے میں نہیں، اس لیے اوپر اپنی مرضی کا انتخاب رکھا ہے۔ باقی دنوں، ستاروں، برجوں اور منزلوں کے عربی نام اسی قاعدے سے ہمارا ترجمہ ہیں۔ جن حروف (ک ف ص ت ث ذ ض ظ غ) کا عربی لفظ رسالے کی کسی سطر سے پکا نہیں ہوا، وہ ⚠ سے دکھائے گئے ہیں۔ رسالے میں ساعت والی سطر میں صرف ستارے کا نام گنا گیا ہے (اول ساعت الشمس = 26)؛ مثال دوم میں ساعت کا نمبر الگ سطر میں گنا گیا ہے۔<br>
+رسالے کی «مخالف عنصر سے ضرب» (شر یا جدائی کے لیے) اور «خلافِ ترتیبِ طبعی» والی باتیں اس کیلکولیٹر میں شامل نہیں کی گئیں۔</p>
 </section>
-<section class="card" id="liveJafrCalc">
-<h2>🧮 موجودہ لائیو معلومات سے حساب</h2>
-<p class="muted" id="liveCalcStatus">آسمان ایپ سے تازہ ڈیٹا آنے کا انتظار ہے۔</p>
-<p class="note">یہ جدول آسمان ایپ کے موجودہ لائیو ڈیٹا سے ہر 15 سیکنڈ بعد تازہ ہوتا ہے۔ دن، ساعت، قمر اور تمام سیاروں کے موجودہ برج/درجات یہاں دکھائے جاتے ہیں۔ کتابی مثالیں نیچے الگ بند حصے میں ہیں اور موجودہ حساب میں استعمال نہیں ہوتیں۔</p>
-<div style="overflow-x:auto"><table><thead><tr><th>موجودہ عنصر</th><th>لائیو قدر</th><th>تعدادِ حروف</th><th>مجموعۂ ابجد</th></tr></thead><tbody id="liveJafrRows"><tr><td colspan="4">لائیو ڈیٹا دستیاب ہونے پر یہاں موجودہ معلومات آئیں گی۔</td></tr></tbody></table></div>
-<p class="note" id="liveCalcNote">طالع اور صاحبِ طالع کے لیے آسمان ماڈیول میں حساب دستیاب نہیں؛ اس لیے انہیں پرانی مثال سے نقل نہیں کیا جائے گا۔</p>
+<section class="card" id="rdCheck">
+<h2>✅ رسالے کی مثالوں سے جانچ</h2>
+<p class="muted">رسالے کے چھپے اعداد اور اس کیلکولیٹر کا حساب ساتھ ساتھ۔ یہ 1999ء کی مثالیں ہیں، ابھی کا حساب اوپر ہے۔</p>
+<h3>مثال نمبر اول — عمل السند (ص 9)</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>میزان</th><th>گنا گیا لفظ</th><th>رسالہ</th><th>ہمارا بسط</th><th>ضرب (رسالہ)</th><th>نطق</th><th>ملان</th></tr></thead><tbody id="ex1Rows"></tbody></table></div>
+<div class="tot" id="ex1Tot"></div>
+<h3>مثال نمبر دوم — حب و بغض (ص 9–10)</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>میزان</th><th>گنا گیا لفظ</th><th>رسالہ</th><th>ہمارا بسط</th><th>ضرب (رسالہ)</th><th>نطق</th><th>ملان</th></tr></thead><tbody id="ex2Rows"></tbody></table></div>
+<div class="tot" id="ex2Tot"></div>
+<h3>رسالے کی اور مثال (ص 9)</h3>
+<div id="ex3284"></div>
+<p class="note">مثال سوم «عمل حروفِ تہجی» (ص 10) کے گیارہ موازین یہ ہیں: اسمِ طالب، منزل حروف، طالعِ وقت، صاحبِ طالع، ساعت، یوم، صاحبِ یوم، برجِ قمر، صاحبِ برجِ قمر، عنصر، اسمِ باری تعالیٰ۔ اس کا جدول رسالے کے ان صفحوں میں نہیں، اس لیے اس کا حساب نہیں بنایا۔</p>
 </section>
-<h1>🔢 علم الجفر — تحقیقی کیلکولیٹر</h1>
-<p class="muted">رسالہ روحانی دنیا، دسمبر 1999ء، صفحات 9–10 کی فراہم کردہ تصاویر کے مطالعے کے لیے الگ ماڈیول۔</p>
 <section class="card">
-<h2>۱۔ ابجدی حساب اور حرف بہ حرف جانچ</h2>
+<h2>🔤 حروف کا بسطِ عددی (تعدادِ حرفی کی بنیاد)</h2>
+<div id="letterTable" style="overflow-x:auto"></div>
+<p class="note">✓ = یہ لفظ رسالے کی کسی سطر کے عدد سے پکا ہوا۔ ⚠ = رسالے کی سطروں میں یہ حرف نہیں آیا، عام عربی لفظ لیا ہے۔ قواعدِ عملیات ص 68 میں «احمد کا بسطِ عددی احد، ثمانیۃ، اربعین، اربعہ» لکھا ہے؛ رسالے کے اعداد «واحد» (4 حروف) سے پورے ہوتے ہیں، «احد» سے نہیں۔ ء کو ا اور ۃ کو ہ کی طرح گنا گیا ہے (رسالہ: الماء 23، الزہرة 26)۔ اردو کے حروف پ چ ژ گ ٹ ڈ ڑ کو ب ج ز ک ت د ر مان کر گنا جاتا ہے۔</p>
+</section>
+<section class="card">
+<h2>🔁 بسطِ عزیزی کا نقشہ (قواعدِ عملیات ص 69)</h2>
+<div id="aziziTable" style="overflow-x:auto"></div>
+<p class="note">کتاب کے چھپے جدول میں «درجہ» والی صف میں باد کے خانے میں «ن» چھپا ہے، مگر کتاب کی اپنی مثالیں «ہز» اور «زہ» ہیں، اس لیے وہاں «ز» ہے۔ رسالے کی مثالیں (دب، فق، رص، غض، طک، یل، عن، ضغ) سب اسی نقشے سے ملتی ہیں۔</p>
+</section>
+<section class="card">
+<h2>🖼️ رسالے کے اصل صفحات</h2>
+<p><a href="rd/rd1999-12-p09.webp" target="_blank"><img class="pg" loading="lazy" src="rd/rd1999-12-p09.webp" alt="روحانی دنیا دسمبر 1999 صفحہ 9"></a></p>
+<p><a href="rd/rd1999-12-p10.webp" target="_blank"><img class="pg" loading="lazy" src="rd/rd1999-12-p10.webp" alt="روحانی دنیا دسمبر 1999 صفحہ 10"></a></p>
+<p class="muted">تصویر پر انگلی رکھیں تو پورا صفحہ کھل جائے گا اور بڑا کر کے پڑھا جا سکتا ہے۔</p>
+</section>
+<details class="card">
+<summary>➕ اضافی: پرانا سادہ ابجدی حساب (رسالے کا طریقہ نہیں)</summary>
+<section class="card" id="liveJafrCalc">
+<h2>لائیو معلومات کا سادہ ابجد</h2>
+<p class="muted" id="liveCalcStatus">آسمان ایپ سے تازہ ڈیٹا آنے کا انتظار ہے۔</p>
+<div style="overflow-x:auto"><table><thead><tr><th>موجودہ عنصر</th><th>لائیو قدر</th><th>تعدادِ حروف</th><th>مجموعۂ ابجد</th></tr></thead><tbody id="liveJafrRows"><tr><td colspan="4">لائیو ڈیٹا دستیاب ہونے پر یہاں موجودہ معلومات آئیں گی۔</td></tr></tbody></table></div>
+<p class="note" id="liveCalcNote"></p>
+</section>
+<section class="card">
+<h2>نام یا عبارت کا سادہ ابجد</h2>
 <label for="phrase">نام یا عبارت درج کریں</label>
 <textarea id="phrase" rows="2" placeholder="اردو یا عربی عبارت لکھیں"></textarea>
 <label for="bookValue">کتاب میں درج مجموعہ (اختیاری)</label>
 <input id="bookValue" inputmode="numeric" placeholder="مثلاً 529">
 <div class="row"><button id="calc">حساب کریں</button><button id="clear" type="button">صاف کریں</button></div>
 <div id="result" aria-live="polite"></div>
-<p class="note">یہ حصہ معروف ابجدِ قمری کی بنیادی عددی قدروں کا حساب دکھاتا ہے۔ یہ خودبخود کتاب کے مخصوص استخراج، ضربِ حرفی یا نطق کے قاعدے کا متبادل نہیں۔</p>
-</section>
-<details class="card">
-<summary>📚 1999ء کی کتابی مثالیں کھولیں — صرف تاریخی حوالہ، موجودہ لائیو حساب کا حصہ نہیں</summary>
-<section class="card">
-<h2>۲۔ کتابی مثال نمبر اول — صرف تاریخی حوالہ</h2>
-<p class="note"><b>اہم:</b> یہ دسمبر 1999ء کی کتابی مثال ہے۔ اسے موجودہ لائیو حساب میں شامل نہیں کیا جاتا، نہ اس کے پرانے دن، ساعت یا برج کو آج کی حالت سمجھا جائے۔ یہ صرف کتابی موازنہ اور مطالعے کے لیے محفوظ ہے۔</p>
-<div style="overflow-x:auto"><table>
-<thead><tr><th>نمبر</th><th>موادِ عمل (نقل)</th><th>تعدادِ حرفی</th><th>ضربِ حرفی</th><th>نطق (نقل)</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>السند</td><td>22</td><td>383؟</td><td>وقت</td></tr>
-<tr><td>2</td><td>العقل</td><td>23</td><td>529</td><td>طاک ث؟</td></tr>
-<tr><td>3</td><td>دن — اتوار</td><td>34</td><td>1349؟</td><td>طس شرغ؟</td></tr>
-<tr><td>4</td><td>اول ساعت الشمس</td><td>26</td><td>646</td><td>وعغ؟</td></tr>
-<tr><td>5</td><td>طالع وقت الحمل</td><td>26</td><td>646</td><td>وعغ؟</td></tr>
-<tr><td>6</td><td>صاحب طالع المریخ</td><td>30</td><td>900</td><td>ظ</td></tr>
-<tr><td>7</td><td>قمر حمل (لفظ غیر واضح)</td><td>26</td><td>646</td><td>وعغ؟</td></tr>
-<tr><td>8</td><td>صاحب برج قمر المریخ</td><td>30</td><td>900</td><td>ظ</td></tr>
-<tr><td>9</td><td>منزل قمر (لفظ غیر واضح)</td><td>33</td><td>1156؟</td><td>دن ق؟</td></tr>
-<tr><td>10</td><td>پلانے کا عمل (لفظ غیر واضح)</td><td>23</td><td>529</td><td>طاک ث؟</td></tr>
-<tr><td>11</td><td>اسم ذات اللہ</td><td>18</td><td>322؟</td><td>وک ش؟</td></tr>
-</tbody></table></div>
-<p class="note">سوالیہ نشان والے اندراجات تصویر میں موجود ہیں مگر ہندسے/الفاظ پوری قطعیت سے نہیں پڑھے جا رہے۔ کتاب کے متن میں کل مجموعے کا عدد 8219 بھی مذکور ہے؛ موجودہ نقل کے اعداد کا مجموعہ اس سے مطابقت نہیں رکھتا، اس لیے خودکار نتیجہ فی الحال جاری نہیں کیا گیا۔</p>
-</section>
-<section class="card">
-<h2>۳۔ کتابی مثال نمبر دوم — صرف حوالہ، موجودہ حساب سے الگ</h2>
-<p>صفحہ 9 کے نچلے جدول میں چار اندراجات ہیں۔ ناموں اور بعض خانوں کی قرأت مزید تقابل چاہتی ہے، اس لیے اسے فی الحال حوالہ جاتی ریکارڈ رکھا گیا ہے۔</p>
-<div style="overflow-x:auto"><table>
-<thead><tr><th>اندراج</th><th>تعدادِ حرفی</th><th>ضربِ حرفی</th><th>نطق</th></tr></thead>
-<tbody>
-<tr><td>طالب احمد (نام جزوی واضح)</td><td>21</td><td>321؟</td><td>ام ت؟</td></tr>
-<tr><td>جلب قلب</td><td>28</td><td>483؟</td><td>وز؟</td></tr>
-<tr><td>مطلوب محمد</td><td>23</td><td>529</td><td>طاک ث؟</td></tr>
-<tr><td>عنصر — الباد (قرأت غیر قطعی)</td><td>23</td><td>529</td><td>طاک ث؟</td></tr>
-</tbody></table></div>
-</section>
-<section class="card">
-<h2>۴۔ مثال نمبر سوم — عمل حروفِ تہجی</h2>
-<p>صفحہ 10 میں حروفِ تہجی سے متعلق ایک الگ مثال اور اس کے بعد حروف کو جمع/مرکب کرنے کی وضاحت ہے۔ مکمل قاعدہ اور اصل جدول کی ہر علامت کو واضح طور پر پڑھنے کے بعد ہی اسے الگ حسابی مرحلے کے طور پر شامل کیا جائے گا۔</p>
-<p class="note">اس وقت ایپ صرف بنیادی ابجدی مجموعہ نکالتی ہے۔ کتاب کے مخصوص "ضربِ حرفی"، "نطق" اور استخراج کے نتائج کو اندازے سے اخذ نہیں کرتی۔</p>
-</section>
-<section class="card">
-<h2>۵۔ پرانی کتابی مثال کی ریاضیاتی جانچ — لائیو حساب سے الگ</h2>
-<p>صرف تاریخی مثال کی نقل میں درج 11 قطاروں کے اعداد کا عارضی مجموعہ؛ یہ آج کے لائیو اعداد نہیں:</p>
-<table><tr><th>جانچ</th><th>نتیجہ</th></tr>
-<tr><td>تعدادِ حرفی کا مجموعہ</td><td>291</td></tr>
-<tr><td>ضربِ حرفی کے نقل شدہ اعداد کا مجموعہ</td><td>8006</td></tr>
-<tr><td>متن میں مذکور مجموعہ</td><td>8219</td></tr>
-<tr><td>عارضی فرق</td><td>213</td></tr></table>
-<p class="note">اردو کے اضافی حروف کے لیے اس کیلکولیٹر میں معروف متبادل قدریں استعمال ہوتی ہیں: پ=2، چ=3، ژ=7، گ=20، ٹ=400، ڈ=4، ڑ=200، ں=50، ھ=5، ے=10۔ یہ توسیعی نسبتیں ہیں؛ مختلف ابجدی روایات میں اختلاف ممکن ہے۔</p>
-<p class="note">یہ فرق ثابت شدہ کتابی غلطی نہیں: چند اعداد اور نطق کی قرأت تصویر میں غیر واضح ہے۔ اس لیے انفرادی قطاروں کو اصل نسخے سے دوبارہ پڑھنا ہوگا۔ "ضربِ حرفی" کو محض تعدادِ حرفی کا مربع فرض نہیں کیا گیا؛ اس کا قاعدہ متن سے الگ ثابت کرنا ضروری ہے۔</p>
-<p>اگلا تصدیقی مرحلہ: ہر عبارت کے حروف الگ درج کرنا، معروف ابجد کے مطابق اس کا مجموعہ نکالنا، پھر کتاب کے درج کردہ عدد سے موازنہ کرنا۔ جب تک یہ مطابقت واضح نہ ہو، خودکار استخراج کو غیر فعال رکھا جائے گا۔</p>
+<div id="abjadTable"></div>
+<p class="note">یہ صرف معروف ابجدِ قمری کا مجموعہ ہے، رسالے کا بسطِ عددی یا ضربِ حرفی نہیں۔ یہ عددی حساب ہے؛ اس سے کسی عمل کی تاثیر ثابت نہیں ہوتی۔</p>
 </section>
 </details>
-<section class="card">
-<h2>۶۔ ابجد کی بنیادی جدول</h2>
-<div id="abjadTable"></div>
-</section>
-<section class="card">
-<h2>۷۔ حساب کی حدود</h2>
-<ul>
-<li>ہر حرف کی عددی قیمت الگ دکھائی جاتی ہے؛ غیر ابجدی علامات کو صفر شمار کیا جاتا ہے۔</li>
-<li>اردو کے اضافی حروف پ، چ، ژ، گ کو بالترتیب ب، ج، ز، ک کی قدر دی جاتی ہے۔</li>
-<li>یہ عددی حساب ہے؛ اس سے موکل، غیبی اثر یا کسی عمل کی تاثیر ثابت نہیں ہوتی۔</li>
-<li>کتاب کے مخصوص طریقے کو نافذ کرنے سے پہلے جدول کے تمام ہندسے اور مرحلے اصل صاف صفحے سے نقل اور آزادانہ طور پر دوبارہ حساب کرنا ضروری ہے۔</li>
-</ul>
-</section>
+<script src="jafr_rd.js?v=1"></script>
 <script>
 const liveStatus=document.getElementById("liveStatus");
 const liveDetails=document.getElementById("liveDetails");
@@ -161,23 +148,7 @@ function renderLiveJafr(d){
  const hour=d.hour?d.hour.planet+' — '+d.hour.number+'ویں ساعت':'معلوم نہیں';
  const hm=ms=>Number.isFinite(ms)?new Date(ms).toLocaleTimeString('ur-PK',{hour:'2-digit',minute:'2-digit'}):'—';
  const ord=n=>({1:'پہلی',2:'دوسری',3:'تیسری',4:'چوتھی',5:'پانچویں',6:'چھٹی',7:'ساتویں',8:'آٹھویں',9:'نویں',10:'دسویں',11:'گیارہویں',12:'بارہویں'}[Number(n)]||String(n)+'ویں');
- const exampleRows=[
- ['السند',22],
- ['العقل',23],
- [(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),null],
- [d.hour?(ord(d.hour.number)+' ساعت — '+d.hour.planet+' ('+hm(d.hour.start)+' تا '+hm(d.hour.end)+')'):'ساعت دستیاب نہیں',null],
- ['طالعِ وقت (قواعدِ عملیات): '+(d.bookAscendant?.available?d.bookAscendant.sign:'حساب دستیاب نہیں'),null],
- ['صاحبِ طالع: '+(d.bookAscendant?.ruler||'حساب دستیاب نہیں'),null],
- ['قمر در '+(d.moon?.westernSign||'معلوم نہیں'),null],
- ['صاحبِ برجِ قمر: '+(d.moonSignRuler||'معلوم نہیں'),null],
- ['منزلِ قمر: '+(d.moon?.mansion||'معلوم نہیں'),null],
- ['رسالہ کا اندراج نمبر ۱۰ — عبارت کی تصدیق درکار',null],
- ['اسمِ ذات اللہ',18]
- ];
- const exBody=document.getElementById('exampleOneRows');
- if(exBody)exBody.innerHTML=exampleRows.map(([v,bookCount],i)=>{const a=calc(v);return '<tr><td>'+(i+1)+'</td><td>'+esc(v)+'</td><td>'+(bookCount==null?'—':bookCount)+'</td><td>'+a.count+'</td><td>'+a.total+'</td></tr>';}).join('');
- const exStatus=document.getElementById('exampleOneStatus');
- if(exStatus)exStatus.textContent='موجودہ لائیو مثال: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — دن/رات، ہفتے کا دن، سیاروی ساعت اور فلکیاتی معلومات آسمان ماڈیول سے خودکار تازہ ہوتی ہیں۔';
+
  const items=[
  ['دن اور حصہ',(d.dayPart||'معلوم نہیں')+'، '+(d.weekday||'معلوم نہیں'),true],
  ['موجودہ ساعت',d.hour?(ord(d.hour.number)+' ساعت '+d.hour.planet):'معلوم نہیں',true],
@@ -197,7 +168,6 @@ function renderLiveJafr(d){
  body.innerHTML=items.map(([label,value,doAbjad])=>{const a=doAbjad?calc(value):{count:null,total:null};return '<tr><td>'+esc(label)+'</td><td>'+esc(value)+'</td><td>'+(a.count==null?'—':a.count)+'</td><td>'+(a.total==null?'—':a.total)+'</td></tr>';}).join('');
  status.textContent='تازہ لائیو حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+' — ماخذ: آسمان ایپ';
  note.textContent=d.bookAscendant?.available?'طالعِ وقت کا ابتدائی کتابی حساب قواعدِ عملیات کے مطبوعہ صفحات ۴۸–۴۹ کی دستیاب عبارت اور موجودہ سورج کے برج/طلوعِ آفتاب سے نکالا گیا ہے۔ اس فارمولے کی تمام مثالوں سے عددی توثیق ابھی باقی ہے؛ فلکیاتی طالع الگ آزاد موازنہ ہے۔'+(d.location?.usingFallback?' ⚠ مقام متبادل ہے؛ درست طلوع کے لیے ایپ میں GPS مقام محفوظ کریں۔':''):'قواعدِ عملیات کے کتابی طالع کے لیے طلوعِ آفتاب دستیاب نہیں؛ پرانی مثال سے کوئی قدر نہیں لی گئی۔';
- const exNote=document.getElementById('ascendantNote');if(exNote)exNote.textContent=note.textContent;
 }
 window.renderLiveJafr=renderLiveJafr;
 if(window.JafrLiveAstro)renderLiveJafr(window.JafrLiveAstro);
@@ -221,5 +191,47 @@ function render(){
 document.getElementById('calc').addEventListener('click',render);
 document.getElementById('clear').addEventListener('click',()=>{document.getElementById('phrase').value='';document.getElementById('bookValue').value='';document.getElementById('result').innerHTML='';});
 document.getElementById('abjadTable').innerHTML='<table><tr><th>حرف</th><th>عدد</th><th>حرف</th><th>عدد</th></tr>'+Array.from({length:14},(_,i)=>'<tr><td>'+order[i][0]+'</td><td>'+order[i][1]+'</td><td>'+order[i+14][0]+'</td><td>'+order[i+14][1]+'</td></tr>').join('')+'</table>';
+</script>
+<script>
+(function(){
+var J=window.JafrRD;if(!J)return;
+var esc=function(s){return String(s==null?'—':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var $=function(id){return document.getElementById(id);};
+function partsLine(r){return r.parts.map(function(p){return p.c+'('+p.v+') '+p.word+' '+p.len+(p.ok?'':' ⚠');}).join(' + ')+' = '+r.n;}
+function renderLive(d){
+ if(!d)return;
+ var R=J.liveRows(d,{talib:$('rdTalib').value.trim(),maqsad:$('rdMaqsad').value.trim(),amal:$('rdAmal').value.trim(),nightNext:$('rdNight').value==='1'});
+ var miss=R.filter(function(r){return r.missing;});
+ $('rdRows').innerHTML=R.map(function(r){
+  if(r.missing)return '<tr><td>'+esc(r.label)+'</td><td colspan="5" class="warn">لائیو قدر دستیاب نہیں</td></tr>';
+  var w=(r.unconfirmed.length?' <span class="warn" title="رسالے سے غیر مصدقہ حروف">⚠ '+esc(r.unconfirmed.join(' '))+'</span>':'')+(r.urdu.length?' <span class="warn">اردو حرف: '+esc(r.urdu.join(' '))+'</span>':'');
+  return '<tr><td>'+esc(r.label)+'</td><td class="ar">'+esc(r.word)+(r.wordConfirmed?' <span class="ok">✓</span>':'')+w+'</td><td>'+r.n+'</td><td class="ltr">'+r.sq+'</td><td class="ar">'+esc(r.nutq)+'</td><td class="ar">'+esc(r.mokal)+'</td></tr>';}).join('');
+ var ok=R.filter(function(r){return !r.missing;}),T=J.total(ok);
+ $('rdTotal').innerHTML=miss.length?'<span class="warn">⚠ '+miss.length+' سطروں کی لائیو قدر نہیں ملی، اس لیے کل میزان نامکمل ہے۔</span><br>':'';
+ $('rdTotal').innerHTML+='کل اعدادِ موکلات (گیارہ ضربوں کا جوڑ): <b class="big ltr">'+T.total+'</b><br>نطق: <b class="ar">'+esc(T.nutq)+'</b><br>موکل: <b class="ar">'+esc(T.mokal)+'</b><br>بسطِ عزیزی: <b class="ar">'+esc(T.azizi.join('، '))+'</b>';
+ $('rdParts').innerHTML='<table><tr><th>میزان</th><th>بسطِ عددی</th></tr>'+ok.map(function(r){return '<tr><td>'+esc(r.label)+'</td><td class="ar" style="text-align:right">'+esc(partsLine(r))+'</td></tr>';}).join('')+'</table>';
+ $('rdStatus').textContent='ابھی کا حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+(d.location&&d.location.usingFallback?' — ⚠ محفوظ GPS مقام نہیں ملا، متبادل مقام لیا گیا':'')+(d.bookAscendant&&d.bookAscendant.available?'':' — ⚠ کتابی طالع دستیاب نہیں');
+}
+window.renderRdLive=renderLive;
+['rdTalib','rdMaqsad','rdAmal','rdNight'].forEach(function(id){$(id).addEventListener(id==='rdNight'?'change':'input',function(){if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);});});
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='SAAT_LIVE_DATA'&&e.origin===location.origin)renderLive(d);});
+if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);
+function exTable(EX,TOT,rowsId,totId){
+ var sum=0,ours=0,good=0;
+ $(rowsId).innerHTML=EX.map(function(x){var r=J.row(x[0],x[1]);sum+=x[3];ours+=r.sq;var m=r.n===x[2]&&x[2]*x[2]===x[3];if(m)good++;
+  return '<tr><td>'+esc(x[0])+'</td><td class="ar">'+esc(x[1])+'</td><td>'+x[2]+'</td><td>'+r.n+'</td><td class="ltr">'+x[3]+'</td><td class="ar">'+esc(J.nutq(x[3]))+'</td><td>'+(m?'<span class="ok">✓</span>':'<span class="bad">✗ فرق '+(r.n-x[2])+'</span>')+(x[4]?'<div class="muted">'+esc(x[4])+'</div>':'')+'</td></tr>';}).join('');
+ $(totId).innerHTML='رسالے کی ضربوں کا جوڑ: <b class="ltr">'+sum+'</b> — رسالے میں لکھا: <b class="ltr">'+TOT+'</b> '+(sum===TOT?'<span class="ok">✓ برابر</span>':'<span class="bad">✗</span>')+'<br>نطق: <b class="ar">'+esc(J.nutq(TOT))+'</b> — موکل: <b class="ar">'+esc(J.mokal(TOT))+'</b><br>بسطِ عزیزی: <b class="ar">'+esc(J.azizi(J.nutq(TOT)).join('، '))+'</b><br>بسطِ عددی کی ملان: <b>'+good+' / '+EX.length+'</b> سطریں'+(good<EX.length?' — ہمارے حساب سے جوڑ '+ours+' بنتا ہے':'');
+}
+exTable(J.EX1,J.EX1_TOTAL,'ex1Rows','ex1Tot');
+exTable(J.EX2,J.EX2_TOTAL,'ex2Rows','ex2Tot');
+$('ex1Tot').innerHTML+='<div class="note">مثال اول میں صرف «السند» نہیں ملتا: بسطِ عددی سے 23 بنتا ہے، رسالے نے 22 لکھا (شاید «اربع» گنا)۔ رسالے کا کل 8219 اسی 22 پر ہے، اس لیے یہاں رسالے کا عدد ہی رکھا ہے۔</div>';
+var q=J.nutq(3284);
+$('ex3284').innerHTML='<p>«گیارہ موازین کے اعداد 3284 ہیں، ان کے حروف دف رغغغ، ہر حرف کا بسطِ عزیزی دب، فق، رص، غض غض غض»</p><p>کیلکولیٹر: نطق <b class="ar">'+q+'</b> '+(q==='دفرغغغ'?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+' — بسطِ عزیزی <b class="ar">'+J.azizi(q).join('، ')+'</b> '+(J.azizi(q).join(',')==='دب,فق,رص,غض,غض,غض'?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+'</p>';
+var L=J.ORDER.split('');
+$('letterTable').innerHTML='<table><tr><th>حرف</th><th>عدد</th><th>عربی لفظ</th><th>حروف</th><th></th><th>حرف</th><th>عدد</th><th>عربی لفظ</th><th>حروف</th><th></th></tr>'+Array.from({length:14},function(_,i){return [L[i],L[i+14]].map(function(c){var w=J.W[c];return '<td class="ar">'+c+'</td><td>'+w[0]+'</td><td class="ar">'+w[1]+'</td><td>'+w[1].length+'</td><td>'+(w[2]?'<span class="ok">✓</span>':'<span class="warn">⚠</span>')+'</td>';}).join('');}).map(function(x){return '<tr>'+x+'</tr>';}).join('')+'</table>';
+var rows=['مرتبہ','درجہ','دقیقہ','ثانیہ','ثالثہ','رابعہ','خامسہ'];
+$('aziziTable').innerHTML='<table><tr><th>صف</th><th>آتش</th><th>خاک</th><th>باد</th><th>آب</th><th>جوڑے</th></tr>'+rows.map(function(n,i){var g=L.slice(i*4,i*4+4);return '<tr><td>'+n+'</td>'+g.map(function(c){return '<td class="ar">'+c+'</td>';}).join('')+'<td class="ar">'+g.map(J.aziziPair).join('، ')+'</td></tr>';}).join('')+'</table>';
+})();
+
 </script>
 </body></html>
