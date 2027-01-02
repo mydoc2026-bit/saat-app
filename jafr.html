@@ -36,13 +36,12 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <iframe id="skyBridge" title="آسمان لائیو ڈیٹا رابطہ" src="asman.html" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none"></iframe>
 </section>
 <section class="card" id="amal">
-<h2>🧮 مقصد لکھیں، پورا عمل ترتیب وار بنے</h2>
+<h2>🧮 نام لکھیں، مقصد چنیں، پورا عمل ترتیب وار بنے</h2>
 <p class="muted">رسالے (روحانی دنیا، دسمبر 1999) کے طریقے اور قواعدِ عملیات کے قاعدے سے، ابھی کی فلکی حالت پر۔</p>
-<label for="amPurpose">عمل کا مقصد (اردو میں لکھیں)</label>
-<input id="amPurpose" placeholder="مثلاً: بچے کا حافظہ اور عقل، کاروبار میں ترقی، بیماری سے شفا">
-<div class="row">
 <div><label for="amTalib">طالب کا نام (جس کے لیے عمل ہے)</label><input id="amTalib" class="ar" placeholder="مثلاً احمد"></div>
-<div><label for="amMethod">رسالے کا طریقہ</label><select id="amMethod"><option value="auto">مقصد سے خود</option><option value="1">اول: عقل و دانش، فہم، علم، صحت</option><option value="3">سوم: منازل و حروف، بلندیِ مرتبہ، کشائشِ رزق و کاروبار</option></select></div>
+<label style="margin-top:8px">رسالے میں لکھے مقاصد میں سے ایک چنیں</label>
+<div id="amPurposes" style="line-height:2.2"></div>
+<div class="row">
 <div><label for="amElem">عنصر</label><select id="amElem"><option value="auto">مقصد سے خود</option><option value="abi">آبی — الماء</option><option value="badi">بادی — الہواء</option><option value="khaki">خاکی — التراب</option></select></div>
 </div>
 <div class="row">
@@ -53,7 +52,8 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <select id="rdNight"><option value="0">ساعات والا دن (طلوع سے طلوع تک)</option><option value="1">عربی رواج: غروب کے بعد اگلے دن کا نام</option></select>
 <label style="font-weight:normal;margin-top:6px"><input type="checkbox" id="rdHourNo" style="width:auto"> ساعت کا نمبر بھی الگ سطر میں گنیں (رسالے کی مثال دوم کی طرح، «الساعۃ الاولی» = 51)</label>
 <label style="font-weight:normal"><input type="checkbox" id="amFreeze" style="width:auto"> یہ لمحہ روک لیں (عمل لکھتے وقت حساب نہ بدلے)</label>
-<div id="amOut" aria-live="polite"><p class="note">اوپر مقصد لکھیں، حساب یہاں ترتیب وار آئے گا۔</p></div>
+<button id="amGo" type="button" style="font-size:19px;padding:8px 22px">🧮 عمل بنائیں</button>
+<div id="amOut" aria-live="polite"><p class="note">نام لکھیں، مقصد پر نشان لگائیں اور «عمل بنائیں» دبائیں۔</p></div>
 <p class="muted" id="amCheck"></p>
 </section>
 <details class="card">
@@ -112,7 +112,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <p class="note">یہ صرف معروف ابجدِ قمری کا مجموعہ ہے، رسالے کا بسطِ عددی یا ضربِ حرفی نہیں۔ یہ عددی حساب ہے؛ اس سے کسی عمل کی تاثیر ثابت نہیں ہوتی۔</p>
 </section>
 </details>
-<script src="jafr_rd.js?v=4"></script>
+<script src="jafr_rd.js?v=5"></script>
 <script>
 const liveStatus=document.getElementById("liveStatus");
 const liveDetails=document.getElementById("liveDetails");
@@ -205,20 +205,20 @@ document.getElementById('abjadTable').innerHTML='<table><tr><th>حرف</th><th>�
 var J=window.JafrRD;if(!J)return;
 var esc=function(s){return String(s==null?'—':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 var $=function(id){return document.getElementById(id);};
-var frozen=null,last=null;
+var frozen=null,last=null,built=false;
 function partsLine(r){return r.parts.map(function(p){return p.c+'('+p.v+') '+p.word+' '+p.len+(p.ok?'':' ⚠');}).join(' + ')+' = '+r.n;}
 function step(n,title,body){return '<div class="card" style="margin:8px 0"><h3 style="margin:0 0 4px;color:var(--green)">'+n+'۔ '+title+'</h3>'+body+'</div>';}
 function render(){
  var d=$('amFreeze').checked&&frozen?frozen:last;if(!d){return;}
- var out=$('amOut'),text=$('amPurpose').value.trim(),c=J.classify(text),talib=$('amTalib').value.trim();
- if(c.blocked){out.innerHTML='<p class="note">یہ مقصد («'+esc(c.hit)+'») کسی دوسرے کو نقصان پہنچانے، جدا کرنے یا اس کا دل یا زبان قابو کرنے والا ہے، اس لیے یہ ایپ اس کا عمل نہیں بناتی۔ رسالے کی مثال دوم «حب و بغض» اور عقل سلب کرنے والا طریقہ بھی اسی وجہ سے شامل نہیں۔</p>';return;}
- if(!text){out.innerHTML='<p class="note">اوپر مقصد لکھیں، حساب یہاں ترتیب وار آئے گا۔</p>';return;}
- var mSel=$('amMethod').value,method=mSel==='auto'?c.method:+mSel;
- if(!method){out.innerHTML='<p class="note">یہ مقصد رسالے کے دونوں بھلائی والے طریقوں میں سے کسی کے لفظوں سے نہیں ملا۔ اوپر «رسالے کا طریقہ» میں خود اول یا سوم چن لیں۔ طریقہ اول: عقل و دانش، فہم و ذکاء، علم و حکمت، صحت۔ طریقہ سوم: خیر، بلندیِ مرتبہ، کشائشِ رزق و کاروبار، ہر دلعزیزی۔</p>';return;}
+ if(!built)return;var out=$('amOut'),pk=(document.querySelector('input[name=amP]:checked')||{}).value,P=J.MAG_PURPOSES.filter(function(x){return x.k===pk;})[0],talib=$('amTalib').value.trim();
+ if(!P){out.innerHTML='<p class="note">اوپر کسی مقصد پر نشان لگائیں۔</p>';return;}
+ var text=P.label,c={method:P.m,word:P.word,wordOk:P.wordOk,element:P.m===1?'abi':'badi',why:'رسالہ '+P.src+(P.m===1?'؛ عنصر آبی (الماء) رسالے کی مثال سے':'؛ عنصر: قواعد §63 ب، فتوحات، حاجات، ترقیِ درجات بادی (یہ انتخاب ہمارا ہے، آپ بدل سکتے ہیں)')};
+
+ var mSel='auto',method=c.method;
  var eSel=$('amElem').value,ek=eSel==='auto'?(c.element||(method===1?'abi':'badi')):eSel,el=J.ELEMENTS[ek];
  $('amMaqsadBox').style.display=method===1?'':'none';$('amIsmBox').style.display=method===3?'':'none';
  var maqsad=$('amMaqsad').value.trim();
- if(method===1&&!$('amMaqsad').dataset.user){maqsad=c.word||'العقل';$('amMaqsad').value=maqsad;}
+ if(method===1&&(!$('amMaqsad').dataset.user||$('amMaqsad').dataset.for!==pk)){maqsad=c.word||'العقل';$('amMaqsad').value=maqsad;$('amMaqsad').dataset.user='';$('amMaqsad').dataset.for=pk;}
  if(!talib){out.innerHTML='<p class="note">طالب کا نام لکھیں (جس کے لیے عمل ہے)؛ یہ سطر نمبر ۱ میں گنا جاتا ہے۔</p>';return;}
  var R=J.liveRowsFor(method,d,{talib:talib,maqsad:maqsad,element:el,ism:$('amIsm').value.trim(),nightNext:$('rdNight').value==='1',hourNumber:$('rdHourNo').checked});
  var ok=R.filter(function(r){return !r.missing;}),miss=R.length-ok.length,T=J.total(ok);
@@ -257,12 +257,17 @@ function render(){
  h+=step('ط','استعمال کا طریقہ',use+'<p class="muted">لکھتے وقت منہ '+el.dir+' کی طرف (قواعد §63)۔ قواعدِ عملیات کی «خاص بات»: اس کتاب کے عمل ایک ایک کر کے اور اجازت سے کیے جاتے ہیں۔</p>');
  out.innerHTML=h;
 }
+(function(){var g={1:'طریقہ اول — عقل و دانش، فہم و فراست',3:'طریقہ سوم — منازلِ قمر اور حروفِ تہجی'},h='';
+ [1,3].forEach(function(m){h+='<div class="muted" style="margin-top:4px"><b>'+g[m]+'</b></div>'+J.MAG_PURPOSES.filter(function(p){return p.m===m;}).map(function(p){return '<label style="font-weight:normal;display:inline-block;margin-left:14px"><input type="radio" name="amP" value="'+p.k+'" style="width:auto"> '+esc(p.label)+'</label>';}).join('');});
+ h+='<div class="muted" style="margin-top:4px"><b>رسالے میں یہ بھی لکھے ہیں، مگر یہاں نہیں بنتے:</b></div>'+J.MAG_BLOCKED.map(function(b){return '<label style="font-weight:normal;display:inline-block;margin-left:14px;opacity:.5"><input type="radio" disabled style="width:auto"> '+esc(b)+'</label>';}).join('')+'<div class="muted">یہ کسی دوسرے کو نقصان پہنچانے، جدا کرنے یا قابو کرنے والے ہیں، اس لیے یہ ایپ ان کا عمل نہیں بناتی۔</div>';
+ $('amPurposes').innerHTML=h;
+ $('amPurposes').addEventListener('change',function(){if(built)render();});
+ $('amGo').addEventListener('click',function(){built=true;render();});})();
 function onData(d){last=d;if(!frozen||!$('amFreeze').checked)frozen=d;if(!$('amFreeze').checked)render();}
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='SAAT_LIVE_DATA'&&e.origin===location.origin)onData(d);});
-['amPurpose','amTalib','amIsm'].forEach(function(id){$(id).addEventListener('input',render);});
+['amTalib','amIsm'].forEach(function(id){$(id).addEventListener('input',render);});
 $('amMaqsad').addEventListener('input',function(){this.dataset.user=this.value.trim()?'1':'';render();});
-$('amPurpose').addEventListener('input',function(){if(!$('amMaqsad').dataset.user)$('amMaqsad').value='';});
-['amMethod','amElem','rdNight','rdHourNo'].forEach(function(id){$(id).addEventListener('change',render);});
+['amElem','rdNight','rdHourNo'].forEach(function(id){$(id).addEventListener('change',render);});
 $('amFreeze').addEventListener('change',function(){frozen=last;render();});
 if(window.JafrLiveAstro)onData(window.JafrLiveAstro);
 var sc=J.selfCheck();$('amCheck').textContent='اندرونی جانچ: رسالے کی دونوں مثالیں اس حساب سے '+(sc.ok?'✓ پوری (کل 8219 اور 9870)':'✗ نہیں ملیں')+'؛ بسطِ عددی کی سطریں '+sc.ex1+' اور '+sc.ex2+'۔';

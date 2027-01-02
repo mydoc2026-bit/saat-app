@@ -146,6 +146,22 @@ function abjadSum(s){return letters(s).reduce(function(a,o){return a+W[o.x][0];}
 function selfCheck(){function sum(E){return E.reduce(function(a,x){return a+x[3];},0);}
  var ok1=sum(EX1)===EX1_TOTAL&&nutq(8219)==="طیرغغغغغغغغ",ok2=sum(EX2)===EX2_TOTAL&&EX2.every(function(x){return basat(x[1]).n===x[2];}),ok3=nutq(3284)==="دفرغغغ"&&azizi("دفرغغغ").join(",")==="دب,فق,رص,غض,غض,غض";
  var m1=EX1.filter(function(x){return basat(x[1]).n===x[2];}).length;return {ok:ok1&&ok2&&ok3,ex1:m1+"/"+EX1.length,ex2:EX2.length+"/"+EX2.length};}
-var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,liveRowsFor:liveRowsFor,classify:classify,mansionLetter:mansionLetter,abjadSum:abjadSum,selfCheck:selfCheck,DAY_RULER:DAY_RULER,ELEMENTS:ELEMENTS,PURPOSES:PURPOSES,elementFor:elementFor,AR_HOUR_ORD:AR_HOUR_ORD,CONFIRMED_WORDS:CONFIRMED_WORDS};
+// رسالے کے اپنے لفظوں میں مقاصد (ص 9 اور 10)
+var MAG_PURPOSES=[
+ {k:"aql",label:"عقل و دانش",m:1,word:"العقل",wordOk:1,src:"ص 9: «اول: عقل و دانش، فہم و فراست وغیرہ کے اعمال»؛ مثال «عمل السند»"},
+ {k:"firasat",label:"فہم و فراست",m:1,word:"الفراسة",wordOk:0,src:"ص 9: «اول: عقل و دانش، فہم و فراست وغیرہ کے اعمال»"},
+ {k:"zaka",label:"فہم و ذکاء",m:1,word:"الذکاء",wordOk:0,src:"ص 9: «یہ طریقہ کار عقل و دانش، فہم و ذکاء، علم و حکمت، صحت سقم (بیماری) وغیرہ کے اعمال میں کام آئے گا»"},
+ {k:"hikmat",label:"علم و حکمت",m:1,word:"الحکمة",wordOk:0,src:"ص 9: اسی سطر سے"},
+ {k:"sehat",label:"صحتِ سقم (بیماری)",m:1,word:"الصحة",wordOk:0,src:"ص 9: اسی سطر سے"},
+ {k:"khair",label:"خیر",m:3,src:"ص 9: «سوم: منازل قمر یا حروف تہجی سے خیر و شر یا بلندی مرتبہ و کشائش کاروبار کے اعمال» (صرف خیر)"},
+ {k:"martaba",label:"بلندیِ مرتبہ",m:3,src:"ص 9 اور ص 10"},
+ {k:"karobar",label:"کشائشِ کاروبار",m:3,src:"ص 9"},
+ {k:"rizq",label:"کشائشِ رزق",m:3,src:"ص 10: «جاہ و جلال و کشائشِ رزق و بلندیِ مرتبہ»"},
+ {k:"jah",label:"جاہ و جلال",m:3,src:"ص 10"},
+ {k:"hukkam",label:"حکام کے نزدیک قدر و منزلت",m:3,src:"ص 10: «ہمیشہ نزد حکام اس کی قدر و منزلت ہو»"},
+ {k:"dilaziz",label:"ہر دلعزیزی، عزیزوں اور احباب میں مقبولیت",m:3,src:"ص 10: «ہر دلعزیز خلائق»، «اعزاء اور حلقہ احباب میں بہت مقبول ہو»"}
+];
+var MAG_BLOCKED=["حب و بغض (مثال دوم)","شر یا جدائی","کسی کی عقل سلب کرنا"];
+var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,liveRowsFor:liveRowsFor,MAG_PURPOSES:MAG_PURPOSES,MAG_BLOCKED:MAG_BLOCKED,classify:classify,mansionLetter:mansionLetter,abjadSum:abjadSum,selfCheck:selfCheck,DAY_RULER:DAY_RULER,ELEMENTS:ELEMENTS,PURPOSES:PURPOSES,elementFor:elementFor,AR_HOUR_ORD:AR_HOUR_ORD,CONFIRMED_WORDS:CONFIRMED_WORDS};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else g.JafrRD=API;
 })(this);
