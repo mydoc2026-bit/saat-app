@@ -83,10 +83,25 @@ function liveRows(d,opt){
  add("۸۔ صاحبِ برجِ قمر — "+(mr||na),AR_PLANET[mr]||"","لائیو");
  var mn=d&&d.moon?d.moon.mansion:null;
  add("۹۔ منزلِ قمر — "+(mn||na),mn||"","لائیو");
- add("۱۰۔ عمل کی قسم",opt.amal||"الماء","آپ کا لکھا");
+ add("۱۰۔ عمل کا عنصر"+(opt.element?" — "+opt.element.name+" ("+opt.element.verb+")":""),opt.amal||"الماء",opt.element?opt.element.ref:"آپ کا لکھا");
  add("۱۱۔ اسمِ ذات","اللہ","رسالہ");
  return R;
 }
-var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,AR_HOUR_ORD:AR_HOUR_ORD,CONFIRMED_WORDS:CONFIRMED_WORDS};
+// قواعدِ عملیات ص 53–54 (§59–63): عمل کا عنصر مقصد سے۔ شعر: «فتوح است بادی، فرو بست خاک / به مائی محبت، به ناری هلاک»
+var ELEMENTS={
+ abi:{name:"آبی",word:"الماء",wordOk:1,dir:"شمال",how:"کاغذ یا چینی کی طشتری پر لکھ کر پلانا، پانی کے پیالے پر دم کر کے پلانا، یا بند کر کے پانی میں بہانا / پانی کے کنارے دفن کرنا",ref:"قواعدِ عملیات ص 54 (§62، §63 ج)",verb:"پلانے کا عمل"},
+ badi:{name:"بادی",word:"الہواء",wordOk:0,dir:"مغرب",how:"خوشبودار چیز پر دم کر کے سنگھانا، پھل یا میٹھی چیز پر دم کر کے کھلانا، یا لکھ کر درخت یا اونچی جگہ لٹکانا",ref:"قواعدِ عملیات ص 53 (§60) اور ص 54 (§63 ب)",verb:"سنگھانے / لٹکانے کا عمل"},
+ khaki:{name:"خاکی",word:"التراب",wordOk:0,dir:"جنوب",how:"لکھ کر زمین میں یا بھاری پتھر کے نیچے دبانا، یا بازوئے راست پر باندھنا",ref:"قواعدِ عملیات ص 53 (§61) اور ص 54 (§63 د)",verb:"دبانے کا عمل"},
+ atashi:{name:"آتشی",word:"النار",wordOk:0,dir:"مشرق",how:"آگ میں جلانا یا آگ کے نیچے دفن کرنا",ref:"قواعدِ عملیات ص 53 (§59) اور ص 54 (§63 الف)",verb:"جلانے کا عمل"}
+};
+// انتخاب کے قابل مقاصد (بھلائی والے)؛ باقی کتابی درجہ بندی صرف معلومات کے لیے
+var PURPOSES=[
+ ["aql","عقل و دانش، فہم، صحت (رسالے کی مثال «عمل السند»)","abi"],
+ ["shifa","شفائے امراض","abi"],["hajat","قضائے حاجات","abi"],["mahbus","قیدی / محبوس کی خلاصی","abi"],["zachgi","حاملہ کا دردِ زہ آسان ہونا","abi"],
+ ["fath","فتوحات، کامیابی","badi"],["barar","حاجات کا بر آنا","badi"],["taraqqi","ترقیِ درجات","badi"],
+ ["sihr","سحر و جادو دور کرنا","khaki"],["qaim","کسی کام کی پائیداری، قائمی و اثبات","khaki"]
+];
+function elementFor(key){for(var i=0;i<PURPOSES.length;i++)if(PURPOSES[i][0]===key)return ELEMENTS[PURPOSES[i][2]];return null;}
+var API={W:W,ORDER:ORDER,letters:letters,basat:basat,nutq:nutq,mokal:mokal,aziziPair:aziziPair,azizi:azizi,row:row,total:total,EX1:EX1,EX1_TOTAL:EX1_TOTAL,EX2:EX2,EX2_TOTAL:EX2_TOTAL,AR_DAY:AR_DAY,AR_PLANET:AR_PLANET,AR_SIGN:AR_SIGN,liveRows:liveRows,ELEMENTS:ELEMENTS,PURPOSES:PURPOSES,elementFor:elementFor,AR_HOUR_ORD:AR_HOUR_ORD,CONFIRMED_WORDS:CONFIRMED_WORDS};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else g.JafrRD=API;
 })(this);

@@ -41,8 +41,22 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <div class="row">
 <div><label for="rdTalib">۱۔ طالب / موادِ عمل (عربی)</label><input id="rdTalib" class="ar" value="السند"></div>
 <div><label for="rdMaqsad">۲۔ مقصد (عربی)</label><input id="rdMaqsad" class="ar" value="العقل"></div>
-<div><label for="rdAmal">۱۰۔ عمل کی قسم (عربی)</label><input id="rdAmal" class="ar" value="الماء"></div>
+<div><label for="rdAmal">۱۰۔ عمل کا عنصر (عربی)</label><input id="rdAmal" class="ar" value="الماء"></div>
 </div>
+<label for="rdPurpose" style="margin-top:6px">عمل کا مقصد (اس سے عنصر اور سطر نمبر ۱۰ خود بھرتی ہے)</label>
+<select id="rdPurpose"></select>
+<div class="note" id="rdElem"></div>
+<details><summary>عنصر کا قاعدہ کہاں سے ہے؟ (قواعدِ عملیات ص 53–54)</summary>
+<p>قواعدِ عملیات §63 «عنصری چالوں کا اثر» میں یاد رکھنے کا شعر ہے: <b>«فتوح است بادی، فرو بست خاک — به مائی محبت، به ناری ہلاک»</b>۔ یعنی بادی فتوحات کے لیے، خاکی بندش اور پائیداری کے لیے، آبی محبت اور شفا کے لیے، آتشی ہلاکت کے لیے۔</p>
+<ul>
+<li><b>آبی (منہ شمال):</b> محبت، شفائے امراض، محبوس کی خلاصی، حاملہ کا دردِ زہ، قضائے حاجات۔ طریقہ §62: لکھ کر پلانا، چینی کی طشتری پر لکھ کر پلانا، پانی میں بہانا یا کنارے دفن کرنا۔</li>
+<li><b>بادی (منہ مغرب):</b> فتوحات، حاجات کا بر آنا، ترقیِ درجات۔ طریقہ §60: سنگھانا، کھلانا، اونچی جگہ لٹکانا۔</li>
+<li><b>خاکی (منہ جنوب):</b> عقود (بندشیں)، سحر و جادو دور کرنا، کسی امر کی قائمی و اثبات۔ طریقہ §61: زمین یا پتھر کے نیچے دبانا۔</li>
+<li><b>آتشی (منہ مشرق):</b> کتاب میں ہلاکت، بیمار کرنا، تفرقہ کے لیے۔ طریقہ §59: جلانا۔</li>
+</ul>
+<p><b>رسالے سے ملان:</b> عمل السند کا مقصد عقل و دانش اور صحت ہے، جو آبی کے کام ہیں (§63 ج)۔ اسی لیے رسالے کی سطر ۱۰ «پلانے کا عمل ہے — الماء» ہے، اور رسالہ خود کہتا ہے کہ سطرِ طلسم چینی کے برتن میں مشک و زعفران سے لکھ کر عرقِ گلاب و گاؤزبان میں گھول کر پلائیں، جو بالکل §62 کا آبی طریقہ ہے ✓۔</p>
+<p class="muted">⚠ «الماء» رسالے سے پکا ہے؛ باقی تین عناصر کے عربی لفظ (الہواء، التراب، النار) رسالے میں نہیں، اسی قاعدے سے ہمارا انتخاب ہیں۔ آتشی (ہلاکت، بیماری، تفرقہ) اور دوسروں پر بندش یا محبت والے مقاصد (زبان بندی، دل بندی وغیرہ) یہاں صرف کتاب کی درجہ بندی کے طور پر لکھے ہیں، انتخاب میں نہیں رکھے، کیونکہ یہ ایپ نقصان یا کسی کو قابو کرنے والے اعمال نہیں بناتی۔</p>
+</details>
 <label for="rdNight" style="margin-top:6px">رات کو دن کا نام</label>
 <select id="rdNight"><option value="0">ساعات والا دن (طلوع سے طلوع تک)</option><option value="1">عربی رواج: غروب کے بعد اگلے دن کا نام</option></select>
 <label style="font-weight:normal;margin-top:6px"><input type="checkbox" id="rdHourNo" style="width:auto"> ساعت کا نمبر بھی الگ سطر میں گنیں (مثال دوم کی طرح، جیسے «الساعۃ الاولی» = 51)</label>
@@ -106,7 +120,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 <p class="note">یہ صرف معروف ابجدِ قمری کا مجموعہ ہے، رسالے کا بسطِ عددی یا ضربِ حرفی نہیں۔ یہ عددی حساب ہے؛ اس سے کسی عمل کی تاثیر ثابت نہیں ہوتی۔</p>
 </section>
 </details>
-<script src="jafr_rd.js?v=2"></script>
+<script src="jafr_rd.js?v=3"></script>
 <script>
 const liveStatus=document.getElementById("liveStatus");
 const liveDetails=document.getElementById("liveDetails");
@@ -202,7 +216,8 @@ var $=function(id){return document.getElementById(id);};
 function partsLine(r){return r.parts.map(function(p){return p.c+'('+p.v+') '+p.word+' '+p.len+(p.ok?'':' ⚠');}).join(' + ')+' = '+r.n;}
 function renderLive(d){
  if(!d)return;
- var R=J.liveRows(d,{talib:$('rdTalib').value.trim(),maqsad:$('rdMaqsad').value.trim(),amal:$('rdAmal').value.trim(),nightNext:$('rdNight').value==='1',hourNumber:$('rdHourNo').checked});
+ var pk=$('rdPurpose').value,el=pk==='own'?null:J.elementFor(pk);
+ var R=J.liveRows(d,{element:el,talib:$('rdTalib').value.trim(),maqsad:$('rdMaqsad').value.trim(),amal:$('rdAmal').value.trim(),nightNext:$('rdNight').value==='1',hourNumber:$('rdHourNo').checked});
  $('rdHourNote').style.display=$('rdHourNo').checked?'block':'none';
  var miss=R.filter(function(r){return r.missing;});
  $('rdRows').innerHTML=R.map(function(r){
@@ -216,6 +231,15 @@ function renderLive(d){
  $('rdStatus').textContent='ابھی کا حساب: '+new Date(d.timestamp).toLocaleString('ur-PK')+(d.location&&d.location.usingFallback?' — ⚠ محفوظ GPS مقام نہیں ملا، متبادل مقام لیا گیا':'')+(d.bookAscendant&&d.bookAscendant.available?'':' — ⚠ کتابی طالع دستیاب نہیں');
 }
 window.renderRdLive=renderLive;
+(function(){var sel=$('rdPurpose'),groups={abi:'آبی',badi:'بادی',khaki:'خاکی'},h='';
+ Object.keys(groups).forEach(function(g){h+='<optgroup label="'+groups[g]+' — '+J.ELEMENTS[g].word+'">'+J.PURPOSES.filter(function(p){return p[2]===g;}).map(function(p){return '<option value="'+p[0]+'">'+esc(p[1])+'</option>';}).join('')+'</optgroup>';});
+ sel.innerHTML=h+'<option value="own">اپنا لفظ خود لکھوں گا</option>';
+ function info(){var el=sel.value==='own'?null:J.elementFor(sel.value);
+  if(el){$('rdAmal').value=el.word;$('rdElem').innerHTML='عنصر: <b>'+el.name+'</b> — سطر ۱۰ کا لفظ <b class="ar">'+el.word+'</b>'+(el.wordOk?' <span class="ok">✓ رسالے سے</span>':' <span class="warn">⚠ رسالے میں نہیں</span>')+'<br>طریقہ: '+esc(el.how)+'<br>لکھتے وقت منہ: <b>'+el.dir+'</b> — حوالہ: '+esc(el.ref);}
+  else $('rdElem').innerHTML='سطر ۱۰ میں اپنا عربی لفظ لکھیں؛ عنصر کا قاعدہ نیچے دیکھیں۔';
+  if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);}
+ sel.addEventListener('change',info);$('rdAmal').addEventListener('input',function(){if(sel.value!=='own'){var el=J.elementFor(sel.value);if(el&&$('rdAmal').value.trim()!==el.word){sel.value='own';info();}}});
+ info();})();
 ['rdTalib','rdMaqsad','rdAmal','rdNight','rdHourNo'].forEach(function(id){$(id).addEventListener(id==='rdNight'||id==='rdHourNo'?'change':'input',function(){if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);});});
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='SAAT_LIVE_DATA'&&e.origin===location.origin)renderLive(d);});
 if(window.JafrLiveAstro)renderLive(window.JafrLiveAstro);
